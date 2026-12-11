@@ -200,4 +200,19 @@ export const lookupFixtures: ContentInput[] = [
       },
     ],
   },
+  {
+    kind: "feat",
+    key: "speedy",
+    name: "Speedy",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    prerequisite: { level: 4 },
+    grants: [
+      { type: "speed", value: "walk-bonus", amount: 10 },
+      { type: "speed", value: "climb", amount: 30 },
+      { type: "hp-bonus", value: "fortitude", amount: 40 },
+    ],
+  },
 ];

@@ -66,7 +66,7 @@ class Builder {
     if (!cls) this.error(`Unknown class "${selection.class}"`);
 
     if (species) {
-      this.out.speed = species.speed;
+      this.addSpeed("walk", species.speed);
       this.walk(species.grants, `species:${species.key}`, `Species: ${species.name}`);
     }
     if (background) {
@@ -155,7 +155,7 @@ class Builder {
         source,
         level: g.level ?? 1,
       }),
-    speed: (g) => (this.out.speed = Math.max(this.out.speed, g.amount ?? 0)),
+    speed: (g) => this.addSpeed(g.value, g.amount ?? 0),
     sense: (g) =>
       (this.out.senses[g.value] = Math.max(
         this.out.senses[g.value] ?? 0,
@@ -169,6 +169,7 @@ class Builder {
     "weapon-mastery": (g) => this.addMastery(g.value),
     ability: (g) => this.addAbility(g.value as Ability, g.amount ?? 1),
     "hp-per-level": (g) => (this.out.hpPerLevel += g.amount ?? 0),
+    "hp-bonus": (g) => (this.out.hpBonus += g.amount ?? 0),
   };
 
   private addSkill(key: string, source: string) {
@@ -240,6 +241,16 @@ class Builder {
         options,
       });
     }
+  }
+
+  private walkSpeed = { base: 0, bonus: 0 };
+
+  /** The highest walking speed set wins; bonuses stack on top of it. */
+  private addSpeed(mode: string, feet: number) {
+    if (mode === "walk") this.walkSpeed.base = Math.max(this.walkSpeed.base, feet);
+    else if (mode === "walk-bonus") this.walkSpeed.bonus += feet;
+    else this.out.speeds[mode] = Math.max(this.out.speeds[mode] ?? 0, feet);
+    this.out.speed = this.walkSpeed.base + this.walkSpeed.bonus;
   }
 
   private skillOrExpertise(skill: string, path: string, source: string) {

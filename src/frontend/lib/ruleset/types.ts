@@ -88,8 +88,12 @@ export interface BuiltCharacter {
   /** Named options picked in grouped choices, e.g. invocations. */
   optionPicks: { group: string; key: string; path: string }[];
   senses: Record<string, number>;
+  /** Walking speed in feet, bonuses included. */
   speed: number;
+  /** Climb, swim and fly speeds. */
+  speeds: Record<string, number>;
   hpPerLevel: number;
+  hpBonus: number;
   pending: PendingChoice[];
   errors: string[];
 }
@@ -113,7 +117,9 @@ export function emptyCharacter(): BuiltCharacter {
     optionPicks: [],
     senses: {},
     speed: 0,
+    speeds: {},
     hpPerLevel: 0,
+    hpBonus: 0,
     pending: [],
     errors: [],
   };

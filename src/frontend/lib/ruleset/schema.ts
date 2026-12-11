@@ -40,6 +40,7 @@ export const FIXED_GRANT_TYPES = [
   "feat",
   "spell",
   "feature",
+  /** value "walk" sets walking speed, "walk-bonus" adds to it, others (climb, swim, fly) are separate modes. */
   "speed",
   "size",
   "sense",
@@ -49,6 +50,8 @@ export const FIXED_GRANT_TYPES = [
   "weapon-mastery",
   "ability",
   "hp-per-level",
+  /** A flat Hit Point maximum increase (Boon of Fortitude). */
+  "hp-bonus",
 ] as const;
 
 const levelField = z.number().int().min(1).max(20).optional();

@@ -288,3 +288,14 @@ describe("buildCharacter avoids wasted picks", () => {
     expect(optionsAt(b, "class:rogue/asi-4:resilient/ability")).toEqual(["strength"]);
   });
 });
+
+describe("buildCharacter speed and hit points", () => {
+  it("R1: speed bonuses add to walking speed; other movement modes are kept apart", () => {
+    const b = buildCharacter(ruleset, select({ level: 4 }), {
+      "class:rogue/asi-4": ["speedy"],
+    });
+    expect(b.speed).toBe(40);
+    expect(b.speeds).toEqual({ climb: 30 });
+    expect(b.hpBonus).toBe(40);
+  });
+});
