@@ -1,0 +1,640 @@
+[
+  {
+    "kind": "class",
+    "key": "ranger",
+    "name": "Ranger",
+    "summary": "A wandering warrior imbued with primal magic.",
+    "source": {
+      "book": "SRD 5.2",
+      "section": "Classes › Ranger",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "hitDie": 10,
+    "primaryAbilities": ["dexterity", "wisdom"],
+    "subclassLevel": 3,
+    "spellcasting": {
+      "ability": "wisdom",
+      "list": "ranger",
+      "progression": "half",
+      "preparedSpells": [
+        2, 3, 4, 5, 6, 6, 7, 7, 9, 9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15
+      ]
+    },
+    "columns": {
+      "Favored Enemy": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6"
+      ],
+      "Prepared Spells": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "9",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    "grants": [
+      {
+        "type": "save",
+        "value": "strength"
+      },
+      {
+        "type": "save",
+        "value": "dexterity"
+      },
+      {
+        "type": "choice",
+        "id": "skills",
+        "choose": "skill",
+        "count": 3,
+        "label": "Skills",
+        "from": {
+          "list": [
+            "animal-handling",
+            "athletics",
+            "insight",
+            "investigation",
+            "nature",
+            "perception",
+            "stealth",
+            "survival"
+          ]
+        }
+      },
+      {
+        "type": "weapon",
+        "value": "simple"
+      },
+      {
+        "type": "weapon",
+        "value": "martial"
+      },
+      {
+        "type": "armor",
+        "value": "light"
+      },
+      {
+        "type": "armor",
+        "value": "medium"
+      },
+      {
+        "type": "armor",
+        "value": "shield"
+      },
+      {
+        "type": "choice",
+        "id": "equipment",
+        "choose": "option",
+        "count": 1,
+        "label": "Starting equipment",
+        "options": [
+          {
+            "key": "a",
+            "name": "Option A",
+            "summary": "Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Druidic Focus (sprig of mistletoe), Explorer's Pack, and 7 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "Studded Leather Armor",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Scimitar",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Shortsword",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Longbow",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Arrow",
+                "amount": 20
+              },
+              {
+                "type": "equipment",
+                "value": "Quiver",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Druidic Focus (sprig of mistletoe)",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Explorer's Pack",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 7
+              }
+            ]
+          },
+          {
+            "key": "b",
+            "name": "Option B",
+            "summary": "150 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 150
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Spellcasting",
+        "level": 1,
+        "summary": "You have learned to channel the magical essence of nature to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Ranger spells, which appear in the Ranger spell list later in the class's description.\n\n_Spell Slots._ The Ranger Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n_Prepared Spells of Level 1+._ You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Ranger spells. _Cure Wounds_ and _Ensnaring Strike_ are recommended.\n\nThe number of spells on your list increases as you gain Ranger levels, as shown in the Prepared Spells column of the Ranger Features table. Whenever that number increases, choose additional Ranger spells until the number of spells on your list matches the number in the Ranger Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 5 Ranger, your list of prepared spells can include six Ranger spells of level 1 or 2 in any combination.\n\nIf another Ranger feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Ranger spells for you.\n\n_Changing Your Prepared Spells._ Whenever you finish a Long Rest, you can replace one spell on your list with another Ranger spell for which you have spell slots.\n\n_Spellcasting Ability._ Wisdom is your spellcasting ability for your Ranger spells.\n\n_Spellcasting Focus._ You can use a Druidic Focus as a Spellcasting Focus for your Ranger spells."
+      },
+      {
+        "type": "feature",
+        "value": "Favored Enemy",
+        "level": 1,
+        "summary": "You always have the _Hunter's Mark_ spell prepared. You can cast it twice without expending a spell slot, and you regain all expended uses of this ability when you finish a Long Rest.\n\nThe number of times you can cast the spell without a spell slot increases when you reach certain Ranger levels, as shown in the Favored Enemy column of the Ranger Features table."
+      },
+      {
+        "type": "feature",
+        "value": "Weapon Mastery",
+        "level": 1,
+        "summary": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your\nchoice with which you have proficiency, such as Longbows and Shortswords.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Longswords."
+      },
+      {
+        "type": "feature",
+        "value": "Deft Explorer",
+        "level": 2,
+        "summary": "Thanks to your travels, you gain the following benefits.\n\n_Expertise._ Choose one of your skill proficiencies with which you lack Expertise. You gain Expertise in that skill.\n\n_Languages._ You know two languages of your choice from the language tables in \"Character Creation.\""
+      },
+      {
+        "type": "feature",
+        "value": "Fighting Style",
+        "level": 2,
+        "summary": "You gain a Fighting Style feat of your choice (see \"Feats\"). Instead of choosing one of those feats, you can choose the option below.\n\n_Druidic Warrior._ You learn two Druid cantrips of your choice (see the Druid class's section for a list of Druid spells). _Guidance_ and _Starry Wisp_ are recommended. The chosen cantrips count as Ranger spells for you, and Wisdom is your spellcasting ability for them. Whenever you gain a Ranger level, you can replace one of these cantrips with another Druid cantrip."
+      },
+      {
+        "type": "feature",
+        "value": "Extra Attack",
+        "level": 5,
+        "summary": "You can attack twice instead of once whenever you take the Attack action on your turn."
+      },
+      {
+        "type": "feature",
+        "value": "Roving",
+        "level": 6,
+        "summary": "Your Speed increases by 10 feet while you aren't wearing Heavy armor. You also have a Climb Speed and a Swim Speed equal to your Speed."
+      },
+      {
+        "type": "feature",
+        "value": "Expertise",
+        "level": 9,
+        "summary": "Choose two of your skill proficiencies with which you lack Expertise. You gain Expertise in those skills."
+      },
+      {
+        "type": "feature",
+        "value": "Tireless",
+        "level": 10,
+        "summary": "Primal forces now help fuel you on your journeys, granting you the following benefits.\n\n_Temporary Hit Points._ As a Magic action, you can give yourself a number of Temporary Hit Points equal to 1d8 plus your Wisdom modifier (minimum of 1). You can use this action a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n_Decrease Exhaustion._ Whenever you finish a Short Rest, your Exhaustion level, if any, decreases by 1."
+      },
+      {
+        "type": "feature",
+        "value": "Relentless Hunter",
+        "level": 13,
+        "summary": "Taking damage can't break your Concentration on _Hunter's Mark_."
+      },
+      {
+        "type": "feature",
+        "value": "Nature's Veil",
+        "level": 14,
+        "summary": "You invoke spirits of nature to magically hide yourself. As a Bonus Action, you can give yourself the Invisible condition until the end of your next turn. You can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Precise Hunter",
+        "level": 17,
+        "summary": "You have Advantage on attack rolls against the creature currently marked by your _Hunter's Mark_."
+      },
+      {
+        "type": "feature",
+        "value": "Feral Senses",
+        "level": 18,
+        "summary": "Your connection to the forces of nature grants you Blindsight with a range of 30 feet."
+      },
+      {
+        "type": "feature",
+        "value": "Foe Slayer",
+        "level": 20,
+        "summary": "The damage die of your _Hunter's Mark_ is a d10 rather than a d6."
+      },
+      {
+        "type": "choice",
+        "id": "asi-4",
+        "choose": "feat",
+        "count": 1,
+        "level": 4,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-8",
+        "choose": "feat",
+        "count": 1,
+        "level": 8,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-12",
+        "choose": "feat",
+        "count": 1,
+        "level": 12,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-16",
+        "choose": "feat",
+        "count": 1,
+        "level": 16,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "epic-boon",
+        "choose": "feat",
+        "count": 1,
+        "level": 19,
+        "label": "Epic Boon or feat",
+        "from": {
+          "feats": {
+            "category": ["epic-boon", "general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "mastery-1",
+        "choose": "weapon-mastery",
+        "count": 2,
+        "level": 1,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-1",
+        "choose": "spell",
+        "count": 2,
+        "level": 1,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-2",
+        "choose": "spell",
+        "count": 1,
+        "level": 2,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-3",
+        "choose": "spell",
+        "count": 1,
+        "level": 3,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-4",
+        "choose": "spell",
+        "count": 1,
+        "level": 4,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-5",
+        "choose": "spell",
+        "count": 1,
+        "level": 5,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-7",
+        "choose": "spell",
+        "count": 1,
+        "level": 7,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-9",
+        "choose": "spell",
+        "count": 2,
+        "level": 9,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-11",
+        "choose": "spell",
+        "count": 1,
+        "level": 11,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-13",
+        "choose": "spell",
+        "count": 1,
+        "level": 13,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-15",
+        "choose": "spell",
+        "count": 1,
+        "level": 15,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-17",
+        "choose": "spell",
+        "count": 2,
+        "level": 17,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 5
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-19",
+        "choose": "spell",
+        "count": 1,
+        "level": 19,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "ranger",
+            "minLevel": 1,
+            "maxLevel": 5
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "spell",
+        "value": "hunters-mark",
+        "alwaysPrepared": true
+      },
+      {
+        "type": "choice",
+        "id": "deft-explorer",
+        "choose": "expertise",
+        "count": 1,
+        "label": "Expertise",
+        "level": 2,
+        "from": {
+          "proficientSkills": true
+        }
+      },
+      {
+        "type": "choice",
+        "id": "deft-explorer-languages",
+        "choose": "language",
+        "count": 2,
+        "label": "Deft Explorer languages",
+        "level": 2,
+        "from": {
+          "languages": "any"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "fighting-style",
+        "choose": "option",
+        "count": 1,
+        "label": "Fighting Style",
+        "level": 2,
+        "options": [
+          {
+            "key": "feat",
+            "name": "Fighting Style feat",
+            "grants": [
+              {
+                "type": "choice",
+                "id": "feat",
+                "choose": "feat",
+                "count": 1,
+                "label": "Fighting Style feat",
+                "from": {
+                  "feats": {
+                    "category": "fighting-style"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "druidic-warrior",
+            "name": "Druidic Warrior",
+            "summary": "Two druid cantrips that count as class spells for you.",
+            "grants": [
+              {
+                "type": "choice",
+                "id": "cantrips",
+                "choose": "spell",
+                "count": 2,
+                "label": "Druidic Warrior cantrips",
+                "from": {
+                  "spells": {
+                    "list": "druid",
+                    "level": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "speed",
+        "value": "walk-bonus",
+        "amount": 10,
+        "level": 6
+      },
+      {
+        "type": "choice",
+        "id": "expertise-9",
+        "choose": "expertise",
+        "count": 2,
+        "label": "Expertise",
+        "level": 9,
+        "from": {
+          "proficientSkills": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,600 @@
+[
+  {
+    "kind": "class",
+    "key": "paladin",
+    "name": "Paladin",
+    "summary": "A devout warrior bound to a sacred oath.",
+    "source": {
+      "book": "SRD 5.2",
+      "section": "Classes › Paladin",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "hitDie": 10,
+    "primaryAbilities": ["strength", "charisma"],
+    "subclassLevel": 3,
+    "spellcasting": {
+      "ability": "charisma",
+      "list": "paladin",
+      "progression": "half",
+      "preparedSpells": [
+        2, 3, 4, 5, 6, 6, 7, 7, 9, 9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15
+      ]
+    },
+    "columns": {
+      "Channel Divinity": [
+        "—",
+        "—",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "Prepared Spells": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "9",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    "grants": [
+      {
+        "type": "save",
+        "value": "wisdom"
+      },
+      {
+        "type": "save",
+        "value": "charisma"
+      },
+      {
+        "type": "choice",
+        "id": "skills",
+        "choose": "skill",
+        "count": 2,
+        "label": "Skills",
+        "from": {
+          "list": [
+            "athletics",
+            "insight",
+            "intimidation",
+            "medicine",
+            "persuasion",
+            "religion"
+          ]
+        }
+      },
+      {
+        "type": "weapon",
+        "value": "simple"
+      },
+      {
+        "type": "weapon",
+        "value": "martial"
+      },
+      {
+        "type": "armor",
+        "value": "light"
+      },
+      {
+        "type": "armor",
+        "value": "medium"
+      },
+      {
+        "type": "armor",
+        "value": "heavy"
+      },
+      {
+        "type": "armor",
+        "value": "shield"
+      },
+      {
+        "type": "choice",
+        "id": "equipment",
+        "choose": "option",
+        "count": 1,
+        "label": "Starting equipment",
+        "options": [
+          {
+            "key": "a",
+            "name": "Option A",
+            "summary": "Chain Mail, Shield, Longsword, 6 Javelins, Holy Symbol, Priest's Pack, and 9 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "Chain Mail",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Shield",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Longsword",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Javelin",
+                "amount": 6
+              },
+              {
+                "type": "equipment",
+                "value": "Holy Symbol",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Priest's Pack",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 9
+              }
+            ]
+          },
+          {
+            "key": "b",
+            "name": "Option B",
+            "summary": "150 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 150
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Lay On Hands",
+        "level": 1,
+        "summary": "Your blessed touch can heal wounds. You have a pool of healing power that replenishes when you finish a Long Rest. With that pool, you can restore a total number of Hit Points equal to five times your Paladin level.\n\nAs a Bonus Action, you can touch a creature (which could be yourself) and draw power from the pool of healing to restore a number of Hit Points to that creature, up to the maximum amount remaining in the pool.\n\nYou can also expend 5 Hit Points from the pool of healing power to remove the Poisoned condition from the creature; those points don't also restore Hit Points to the creature."
+      },
+      {
+        "type": "feature",
+        "value": "Spellcasting",
+        "level": 1,
+        "summary": "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Paladin spells, which appear in the Paladin spell list later in the class's description.\n\n**Spell Slots.** The Paladin Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Paladin spells. _Heroism_ and _Searing Smite_ are recommended.\n\nThe number of spells on your list increases as you gain Paladin levels, as shown in the Prepared Spells column of the Paladin Features table. Whenever that number increases, choose additional Paladin spells until the number of spells on your list matches the number in the Paladin Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 5 Paladin, your list of prepared spells can include six Paladin spells of level 1 or 2 in any combination.\n\nIf another Paladin feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Paladin spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can replace one spell on your list with another Paladin spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Paladin spells.\n\n**Spellcasting Focus.** You can use a Holy Symbol as a Spellcasting Focus for your Paladin spells."
+      },
+      {
+        "type": "feature",
+        "value": "Weapon Mastery",
+        "level": 1,
+        "summary": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longswords and Javelins.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Halberds and Flails."
+      },
+      {
+        "type": "feature",
+        "value": "Fighting Style",
+        "level": 2,
+        "summary": "You gain a Fighting Style feat of your choice (see \"Feats\" for feats). Instead of choosing one of those feats, you can choose the option below.\n\n**Blessed Warrior.** You learn two Cleric cantrips of your choice (see the Cleric class's section for a list of Cleric spells). _Guidance_ and _Sacred Flame_ are recommended. The chosen cantrips count as Paladin spells for you, and Charisma is your spellcasting ability for them. Whenever you gain a Paladin level, you can replace one of these cantrips with another Cleric cantrip."
+      },
+      {
+        "type": "feature",
+        "value": "Paladin's Smite",
+        "level": 2,
+        "summary": "You always have the _Divine Smite_ spell prepared. In addition, you can cast it without expending a spell slot, but you must finish a Long Rest before you can cast it in this way again."
+      },
+      {
+        "type": "feature",
+        "value": "Channel Divinity",
+        "level": 3,
+        "summary": "You can channel divine energy directly from the Outer Planes, using it to fuel magical effects. You start with one such effect: Divine Sense, which is described below. Other Paladin features give additional Channel Divinity effect options. Each time you use this class's Channel Divinity, you choose which effect from this class to create.\n\nYou can use this class's Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain an additional use when you reach Paladin level 11.\n\n> ### Breaking Your Oath\n>\n> A Paladin tries to hold to the highest standards of conduct, but even the most dedicated are fallible. Sometimes a Paladin transgresses their oath.\n>\n> A Paladin who has broken a vow typically seeks absolution, spending an all-night vigil as a sign of penitence or undertaking a fast. After a rite of forgiveness, the Paladin starts fresh.\n>\n> If your Paladin unrepentantly violates their oath, talk to your GM. Your Paladin should probably take a more appropriate subclass or even abandon the class and adopt another one.\n> If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class's Spellcasting feature.\n\n_Divine Sense._ As a Bonus Action, you can open your awareness to detect Celestials, Fiends, and Undead. For the next 10 minutes or until you have the Incapacitated condition, you know the location of any creature of those types within 60 feet of yourself, and you know its creature type. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the _Hallow_ spell."
+      },
+      {
+        "type": "feature",
+        "value": "Extra Attack",
+        "level": 5,
+        "summary": "You can attack twice instead of once whenever you take the Attack action on your turn."
+      },
+      {
+        "type": "feature",
+        "value": "Faithful Steed",
+        "level": 5,
+        "summary": "You can call on the aid of an otherworldly steed. You always have the _Find Steed_ spell prepared.\n\nYou can also cast the spell once without expending a spell slot, and you regain the ability to do so when you finish a Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Aura of Protection",
+        "level": 6,
+        "summary": "You radiate a protective, unseeable aura in a 10-foot Emanation that originates from you. The aura is inactive while you have the Incapacitated condition.\n\nYou and your allies in the aura gain a bonus to saving throws equal to your Charisma modifier (minimum bonus of +1).\n\nIf another Paladin is present, a creature can benefit from only one Aura of Protection at a time; the creature chooses which aura while in them."
+      },
+      {
+        "type": "feature",
+        "value": "Abjure Foes",
+        "level": 9,
+        "summary": "As a Magic action, you can expend one use of this class's Channel Divinity to overwhelm foes with awe. As you present your Holy Symbol or weapon, you can target a number of creatures equal to your Charisma modifier (minimum of one creature) that you can see within 60 feet of yourself. Each target must succeed on a Wisdom saving throw or have the Frightened condition for 1 minute or until it takes any damage. While Frightened in this way, a target can do only one of the following on its turns: move, take an action, or take a Bonus Action."
+      },
+      {
+        "type": "feature",
+        "value": "Aura of Courage",
+        "level": 10,
+        "summary": "You and your allies have Immunity to the Frightened condition while in your Aura of Protection. If a Frightened ally enters the aura, that condition has no effect on that ally while there."
+      },
+      {
+        "type": "feature",
+        "value": "Radiant Strikes",
+        "level": 11,
+        "summary": "Your strikes now carry supernatural power. When you hit a target with an attack roll using a Melee weapon or an Unarmed Strike, the target takes an extra 1d8 Radiant damage."
+      },
+      {
+        "type": "feature",
+        "value": "Restoring Touch",
+        "level": 14,
+        "summary": "When you use Lay On Hands on a creature, you can also remove one or more of the following conditions from the creature: Blinded, Charmed, Deafened, Frightened, Paralyzed, or Stunned. You must expend 5 Hit Points from the healing pool of Lay On Hands for each of these conditions you remove; those points don't also restore Hit Points to the creature."
+      },
+      {
+        "type": "feature",
+        "value": "Aura Expansion",
+        "level": 18,
+        "summary": "Your Aura of Protection is now a 30-foot Emanation."
+      },
+      {
+        "type": "choice",
+        "id": "asi-4",
+        "choose": "feat",
+        "count": 1,
+        "level": 4,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-8",
+        "choose": "feat",
+        "count": 1,
+        "level": 8,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-12",
+        "choose": "feat",
+        "count": 1,
+        "level": 12,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-16",
+        "choose": "feat",
+        "count": 1,
+        "level": 16,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "epic-boon",
+        "choose": "feat",
+        "count": 1,
+        "level": 19,
+        "label": "Epic Boon or feat",
+        "from": {
+          "feats": {
+            "category": ["epic-boon", "general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "mastery-1",
+        "choose": "weapon-mastery",
+        "count": 2,
+        "level": 1,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-1",
+        "choose": "spell",
+        "count": 2,
+        "level": 1,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-2",
+        "choose": "spell",
+        "count": 1,
+        "level": 2,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-3",
+        "choose": "spell",
+        "count": 1,
+        "level": 3,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-4",
+        "choose": "spell",
+        "count": 1,
+        "level": 4,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-5",
+        "choose": "spell",
+        "count": 1,
+        "level": 5,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-7",
+        "choose": "spell",
+        "count": 1,
+        "level": 7,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-9",
+        "choose": "spell",
+        "count": 2,
+        "level": 9,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-11",
+        "choose": "spell",
+        "count": 1,
+        "level": 11,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-13",
+        "choose": "spell",
+        "count": 1,
+        "level": 13,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-15",
+        "choose": "spell",
+        "count": 1,
+        "level": 15,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-17",
+        "choose": "spell",
+        "count": 2,
+        "level": 17,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 5
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-19",
+        "choose": "spell",
+        "count": 1,
+        "level": 19,
+        "label": "Prepared spells",
+        "from": {
+          "spells": {
+            "list": "paladin",
+            "minLevel": 1,
+            "maxLevel": 5
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "fighting-style",
+        "choose": "option",
+        "count": 1,
+        "label": "Fighting Style",
+        "level": 2,
+        "options": [
+          {
+            "key": "feat",
+            "name": "Fighting Style feat",
+            "grants": [
+              {
+                "type": "choice",
+                "id": "feat",
+                "choose": "feat",
+                "count": 1,
+                "label": "Fighting Style feat",
+                "from": {
+                  "feats": {
+                    "category": "fighting-style"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "key": "blessed-warrior",
+            "name": "Blessed Warrior",
+            "summary": "Two cleric cantrips that count as class spells for you.",
+            "grants": [
+              {
+                "type": "choice",
+                "id": "cantrips",
+                "choose": "spell",
+                "count": 2,
+                "label": "Blessed Warrior cantrips",
+                "from": {
+                  "spells": {
+                    "list": "cleric",
+                    "level": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "spell",
+        "value": "divine-smite",
+        "alwaysPrepared": true,
+        "level": 2
+      },
+      {
+        "type": "spell",
+        "value": "find-steed",
+        "alwaysPrepared": true,
+        "level": 5
+      }
+    ]
+  }
+]

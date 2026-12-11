@@ -11,12 +11,18 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "4d4",
@@ -36,12 +42,18 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d6",
@@ -63,12 +75,22 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -83,12 +105,19 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["ranger", "wizard"],
+    "classes": [
+      "ranger",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -103,12 +132,18 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -123,12 +158,20 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -143,12 +186,20 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -163,12 +214,17 @@
     },
     "level": 8,
     "school": "transmutation",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "24 hours"
   },
   {
@@ -183,12 +239,19 @@
     },
     "level": 3,
     "school": "necromancy",
-    "classes": ["cleric", "wizard"],
+    "classes": [
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -203,12 +266,19 @@
     },
     "level": 5,
     "school": "transmutation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -223,12 +293,17 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -243,12 +318,19 @@
     },
     "level": 8,
     "school": "abjuration",
-    "classes": ["cleric", "wizard"],
+    "classes": [
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -263,12 +345,20 @@
     },
     "level": 8,
     "school": "enchantment",
-    "classes": ["bard", "druid", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "10 days"
   },
   {
@@ -283,12 +373,18 @@
     },
     "level": 4,
     "school": "divination",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -303,12 +399,19 @@
     },
     "level": 5,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "5d8",
@@ -328,12 +431,18 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -348,12 +457,19 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -368,12 +484,18 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -388,12 +510,20 @@
     },
     "level": 9,
     "school": "necromancy",
-    "classes": ["cleric", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -408,12 +538,20 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -428,12 +566,17 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -448,12 +591,19 @@
     },
     "level": 5,
     "school": "transmutation",
-    "classes": ["bard", "druid"],
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "8 hours",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -468,12 +618,20 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "cleric", "warlock"],
+    "classes": [
+      "bard",
+      "cleric",
+      "warlock"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -488,12 +646,22 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["cleric", "paladin", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "paladin",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -508,7 +676,10 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
@@ -528,12 +699,17 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -548,12 +724,21 @@
     },
     "level": 8,
     "school": "enchantment",
-    "classes": ["bard", "druid", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "10d12",
@@ -575,12 +760,19 @@
     },
     "level": 3,
     "school": "necromancy",
-    "classes": ["bard", "cleric", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -595,12 +787,18 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "3d6",
@@ -622,12 +820,17 @@
     },
     "level": 6,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "6d10",
@@ -649,12 +852,19 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -669,12 +879,20 @@
     },
     "level": 4,
     "school": "necromancy",
-    "classes": ["druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "8d8",
@@ -696,12 +914,19 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["bard", "cleric", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "1 minute"
   },
   {
@@ -716,12 +941,18 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 minute"
   },
   {
@@ -736,12 +967,17 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -756,12 +992,18 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "3d6",
@@ -783,12 +1025,17 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "3d10",
@@ -810,12 +1057,18 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "cleric"],
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -830,12 +1083,19 @@
     },
     "level": 6,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "10d8",
@@ -857,12 +1117,21 @@
     },
     "level": 4,
     "school": "enchantment",
-    "classes": ["bard", "druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -877,12 +1146,21 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -897,12 +1175,19 @@
     },
     "level": 0,
     "school": "necromancy",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d10",
@@ -922,12 +1207,19 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -942,12 +1234,20 @@
     },
     "level": 6,
     "school": "necromancy",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "8d8",
@@ -969,12 +1269,21 @@
     },
     "level": 3,
     "school": "divination",
-    "classes": ["bard", "cleric", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "10 minutes",
     "range": "1 mile",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -989,12 +1298,18 @@
     },
     "level": 8,
     "school": "necromancy",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1009,12 +1324,18 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "5d8",
@@ -1036,12 +1357,20 @@
     },
     "level": 1,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1056,12 +1385,18 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "cleric", "paladin"],
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1076,12 +1411,18 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -1096,12 +1437,18 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1116,12 +1463,21 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -1136,12 +1492,17 @@
     },
     "level": 4,
     "school": "enchantment",
-    "classes": ["bard"],
+    "classes": [
+      "bard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1156,12 +1517,20 @@
     },
     "level": 5,
     "school": "evocation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "8d8",
@@ -1183,12 +1552,21 @@
     },
     "level": 4,
     "school": "enchantment",
-    "classes": ["bard", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1203,12 +1581,18 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "3d10",
@@ -1230,12 +1614,17 @@
     },
     "level": 7,
     "school": "conjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "6d12",
@@ -1257,12 +1646,18 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["druid", "wizard"],
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1277,12 +1672,17 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1297,12 +1697,18 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["druid", "wizard"],
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1317,12 +1723,18 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "5d8",
@@ -1344,12 +1756,17 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["warlock", "wizard"],
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "1 minute",
     "damage": {
       "dice": "6d6",
@@ -1371,7 +1788,10 @@
     },
     "level": 5,
     "school": "necromancy",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
@@ -1398,12 +1818,18 @@
     },
     "level": 6,
     "school": "abjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "10 days"
   },
   {
@@ -1418,12 +1844,20 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -1438,12 +1872,20 @@
     },
     "level": 4,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "2d8",
@@ -1465,12 +1907,20 @@
     },
     "level": 8,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "10 minutes",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 8 hours"
   },
   {
@@ -1485,12 +1935,18 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Reaction, which you take when you see a creature within 60 feet of yourself casting a spell with Verbal, Somatic, or Material components",
     "range": "60 feet",
-    "components": ["S"],
+    "components": [
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1505,12 +1961,18 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1525,12 +1987,19 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1545,12 +2014,20 @@
     },
     "level": 6,
     "school": "necromancy",
-    "classes": ["cleric", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1565,12 +2042,19 @@
     },
     "level": 5,
     "school": "illusion",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Special"
   },
   {
@@ -1585,12 +2069,21 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1605,12 +2098,20 @@
     },
     "level": 0,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1625,12 +2126,19 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1645,12 +2153,21 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -1665,12 +2182,21 @@
     },
     "level": 3,
     "school": "evocation",
-    "classes": ["cleric", "druid", "paladin", "ranger", "sorcerer"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -1685,12 +2211,18 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "8 hours"
   },
   {
@@ -1705,12 +2237,19 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1725,12 +2264,18 @@
     },
     "level": 8,
     "school": "conjuration",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["S"],
+    "components": [
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -1745,12 +2290,18 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1779,7 +2330,10 @@
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1794,12 +2348,21 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -1814,12 +2377,20 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1834,12 +2405,19 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "500 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1854,12 +2432,19 @@
     },
     "level": 1,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -1874,12 +2459,19 @@
     },
     "level": 6,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "10d6",
@@ -1901,12 +2493,19 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -1935,7 +2534,10 @@
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1950,12 +2552,16 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard"],
+    "classes": [
+      "bard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "3d6",
@@ -1977,12 +2583,20 @@
     },
     "level": 4,
     "school": "divination",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -1997,12 +2611,17 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["paladin"],
+    "classes": [
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 minute"
   },
   {
@@ -2017,7 +2636,9 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["paladin"],
+    "classes": [
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
@@ -2037,12 +2658,16 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "30 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2057,12 +2682,19 @@
     },
     "level": 4,
     "school": "enchantment",
-    "classes": ["druid", "ranger", "sorcerer"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2077,12 +2709,20 @@
     },
     "level": 8,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -2097,12 +2737,19 @@
     },
     "level": 5,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2117,12 +2764,19 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2137,12 +2791,20 @@
     },
     "level": 5,
     "school": "illusion",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Special",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours",
     "damage": {
       "dice": "3d6",
@@ -2164,12 +2826,17 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2184,12 +2851,20 @@
     },
     "level": 8,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "sorcerer"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "500 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "12d6",
@@ -2211,12 +2886,17 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["warlock"],
+    "classes": [
+      "warlock"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d10",
@@ -2236,12 +2916,19 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2256,12 +2943,23 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["bard", "cleric", "druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -2276,12 +2974,21 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["bard", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "1d4",
@@ -2303,12 +3010,16 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["ranger"],
+    "classes": [
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action, which you take immediately after hitting a creature with a weapon",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "1d6",
@@ -2330,12 +3041,18 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2350,12 +3067,18 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "warlock"],
+    "classes": [
+      "bard",
+      "warlock"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2370,12 +3093,21 @@
     },
     "level": 7,
     "school": "conjuration",
-    "classes": ["bard", "cleric", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Up to 8 hours"
   },
   {
@@ -2390,12 +3122,19 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -2410,12 +3149,20 @@
     },
     "level": 6,
     "school": "necromancy",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2430,12 +3177,17 @@
     },
     "level": 4,
     "school": "transmutation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2450,12 +3202,17 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["bard", "druid"],
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2470,12 +3227,18 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours",
     "damage": {
       "dice": "4d8",
@@ -2497,12 +3260,19 @@
     },
     "level": 1,
     "school": "necromancy",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2517,12 +3287,21 @@
     },
     "level": 3,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2537,12 +3316,19 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Reaction, which you take when you or a creature you can see within 60 feet of you falls",
     "range": "60 feet",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -2557,12 +3343,18 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2577,7 +3369,9 @@
     },
     "level": 2,
     "school": "conjuration",
-    "classes": ["paladin"],
+    "classes": [
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
@@ -2597,12 +3391,20 @@
     },
     "level": 6,
     "school": "divination",
-    "classes": ["bard", "cleric", "druid"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 day"
   },
   {
@@ -2617,12 +3419,19 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["cleric", "druid", "ranger"],
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -2637,12 +3446,19 @@
     },
     "level": 7,
     "school": "necromancy",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "7d8",
@@ -2664,12 +3480,18 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d10",
@@ -2689,12 +3511,20 @@
     },
     "level": 4,
     "school": "evocation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "10 minutes"
   },
   {
@@ -2709,12 +3539,19 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["cleric", "druid", "sorcerer"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "7d10",
@@ -2736,12 +3573,19 @@
     },
     "level": 3,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "8d6",
@@ -2763,12 +3607,19 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["druid", "sorcerer"],
+    "classes": [
+      "druid",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -2783,12 +3634,18 @@
     },
     "level": 5,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "5d6",
@@ -2810,12 +3667,20 @@
     },
     "level": 2,
     "school": "conjuration",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "2d6",
@@ -2837,12 +3702,20 @@
     },
     "level": 6,
     "school": "transmutation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -2857,12 +3730,18 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -2877,12 +3756,20 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -2897,12 +3784,20 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -2917,12 +3812,18 @@
     },
     "level": 6,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 day"
   },
   {
@@ -2937,12 +3838,20 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "100 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -2957,12 +3866,21 @@
     },
     "level": 9,
     "school": "divination",
-    "classes": ["bard", "druid", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -2977,12 +3895,21 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -2997,12 +3924,19 @@
     },
     "level": 6,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "10d6",
@@ -3024,12 +3958,20 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -3044,12 +3986,21 @@
     },
     "level": 9,
     "school": "conjuration",
-    "classes": ["cleric", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3064,12 +4015,20 @@
     },
     "level": 5,
     "school": "enchantment",
-    "classes": ["bard", "cleric", "druid", "paladin", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "30 days",
     "damage": {
       "dice": "5d10",
@@ -3091,12 +4050,20 @@
     },
     "level": 2,
     "school": "necromancy",
-    "classes": ["cleric", "paladin", "wizard"],
+    "classes": [
+      "cleric",
+      "paladin",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "10 days"
   },
   {
@@ -3111,12 +4078,17 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -3131,12 +4103,17 @@
     },
     "level": 8,
     "school": "enchantment",
-    "classes": ["bard", "warlock"],
+    "classes": [
+      "bard",
+      "warlock"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "1 hour"
   },
   {
@@ -3151,12 +4128,19 @@
     },
     "level": 6,
     "school": "abjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3171,12 +4155,20 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled or triggered"
   },
   {
@@ -3191,12 +4183,19 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -3211,12 +4210,19 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -3231,12 +4237,19 @@
     },
     "level": 4,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3251,12 +4264,22 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -3271,12 +4294,16 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "8 hours"
   },
   {
@@ -3291,12 +4318,19 @@
     },
     "level": 6,
     "school": "abjuration",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -3311,7 +4345,10 @@
     },
     "level": 0,
     "school": "divination",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
@@ -3331,12 +4368,17 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 round",
     "damage": {
       "dice": "4d6",
@@ -3356,12 +4398,21 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3376,12 +4427,18 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "24 hours",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -3396,12 +4453,21 @@
     },
     "level": 4,
     "school": "illusion",
-    "classes": ["bard", "druid", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -3416,12 +4482,17 @@
     },
     "level": 6,
     "school": "necromancy",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "14d6",
@@ -3443,12 +4514,19 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3463,12 +4541,18 @@
     },
     "level": 6,
     "school": "abjuration",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -3483,12 +4567,18 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -3503,12 +4593,19 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["bard", "druid"],
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "2d8",
@@ -3530,12 +4627,17 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["warlock"],
+    "classes": [
+      "warlock"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Reaction, which you take in response to taking damage from a creature that you can see within 60 feet of yourself",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d10",
@@ -3557,12 +4659,20 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["bard", "cleric", "druid"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -3577,12 +4687,18 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "paladin"],
+    "classes": [
+      "bard",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3597,12 +4713,18 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["warlock"],
+    "classes": [
+      "warlock"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -3617,12 +4739,20 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3637,12 +4767,21 @@
     },
     "level": 5,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3657,12 +4796,23 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3677,12 +4827,18 @@
     },
     "level": 8,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3697,12 +4853,16 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["ranger"],
+    "classes": [
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "90 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -3717,12 +4877,20 @@
     },
     "level": 3,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3737,12 +4905,19 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d10",
@@ -3762,12 +4937,20 @@
     },
     "level": 4,
     "school": "evocation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d10",
@@ -3789,12 +4972,19 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -3809,12 +4999,19 @@
     },
     "level": 1,
     "school": "illusion",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "10 days"
   },
   {
@@ -3829,12 +5026,19 @@
     },
     "level": 9,
     "school": "abjuration",
-    "classes": ["warlock", "wizard"],
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -3849,12 +5053,19 @@
     },
     "level": 8,
     "school": "conjuration",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "10d8",
@@ -3876,12 +5087,17 @@
     },
     "level": 1,
     "school": "necromancy",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d10",
@@ -3903,12 +5119,20 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["cleric", "druid", "sorcerer"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "4d10",
@@ -3930,12 +5154,18 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -3950,12 +5180,21 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -3970,12 +5209,17 @@
     },
     "level": 6,
     "school": "enchantment",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -3990,7 +5234,12 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
@@ -4010,12 +5259,18 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4030,12 +5285,20 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["bard", "cleric", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4050,12 +5313,21 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4070,12 +5342,19 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -4090,12 +5369,20 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["bard", "cleric", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4110,12 +5397,19 @@
     },
     "level": 3,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "8d6",
@@ -4137,12 +5431,20 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["bard", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4157,12 +5459,23 @@
     },
     "level": 4,
     "school": "divination",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -4177,12 +5490,23 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["bard", "cleric", "druid", "paladin", "ranger", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -4197,12 +5521,21 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["bard", "druid", "ranger", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4217,12 +5550,19 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -4237,12 +5577,20 @@
     },
     "level": 0,
     "school": "conjuration",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 minute"
   },
   {
@@ -4257,12 +5605,21 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["cleric", "paladin", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4277,12 +5634,18 @@
     },
     "level": 6,
     "school": "necromancy",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -4297,12 +5660,18 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4317,12 +5686,19 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -4337,12 +5713,20 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["paladin", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "paladin",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4357,12 +5741,19 @@
     },
     "level": 7,
     "school": "conjuration",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "300 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -4377,12 +5768,21 @@
     },
     "level": 3,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -4397,12 +5797,19 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4417,12 +5824,17 @@
     },
     "level": 9,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4437,12 +5849,17 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["bard", "cleric"],
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4457,12 +5874,19 @@
     },
     "level": 6,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -4477,12 +5901,17 @@
     },
     "level": 8,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -4497,12 +5926,19 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "ranger"],
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "8 hours"
   },
   {
@@ -4517,12 +5953,22 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["bard", "cleric", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4537,12 +5983,20 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["bard", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "1 round"
   },
   {
@@ -4557,12 +6011,18 @@
     },
     "level": 9,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "1 mile",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "20d6",
@@ -4584,12 +6044,18 @@
     },
     "level": 8,
     "school": "abjuration",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "24 hours"
   },
   {
@@ -4604,12 +6070,18 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["S"],
+    "components": [
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour",
     "damage": {
       "dice": "3d8",
@@ -4631,12 +6103,20 @@
     },
     "level": 0,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -4651,12 +6131,19 @@
     },
     "level": 7,
     "school": "illusion",
-    "classes": ["bard", "druid", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "Sight",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 days"
   },
   {
@@ -4671,12 +6158,20 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 minute"
   },
   {
@@ -4691,12 +6186,18 @@
     },
     "level": 5,
     "school": "illusion",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["S"],
+    "components": [
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -4711,12 +6212,18 @@
     },
     "level": 2,
     "school": "conjuration",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4731,12 +6238,18 @@
     },
     "level": 5,
     "school": "enchantment",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -4751,12 +6264,18 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "2d10",
@@ -4778,12 +6297,20 @@
     },
     "level": 6,
     "school": "transmutation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 2 hours"
   },
   {
@@ -4798,12 +6325,20 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["bard", "ranger", "wizard"],
+    "classes": [
+      "bard",
+      "ranger",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -4818,12 +6353,19 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -4838,12 +6380,18 @@
     },
     "level": 5,
     "school": "transmutation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4858,12 +6406,20 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "2d8",
@@ -4885,12 +6441,18 @@
     },
     "level": 4,
     "school": "illusion",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "4d10",
@@ -4912,12 +6474,17 @@
     },
     "level": 3,
     "school": "illusion",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -4932,12 +6499,17 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4952,12 +6524,22 @@
     },
     "level": 5,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -4972,12 +6554,22 @@
     },
     "level": 7,
     "school": "conjuration",
-    "classes": ["cleric", "druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -4992,12 +6584,19 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["bard", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action (Overgrowth) or 8 hours (Enrichment)",
     "range": "150 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5012,12 +6611,20 @@
     },
     "level": 0,
     "school": "necromancy",
-    "classes": ["druid", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d12",
@@ -5037,12 +6644,21 @@
     },
     "level": 4,
     "school": "transmutation",
-    "classes": ["bard", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -5057,7 +6673,10 @@
     },
     "level": 9,
     "school": "enchantment",
-    "classes": ["bard", "cleric"],
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
@@ -5077,7 +6696,12 @@
     },
     "level": 9,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
@@ -5097,12 +6721,19 @@
     },
     "level": 8,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5117,12 +6748,17 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "30 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5137,12 +6773,20 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "10 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Up to 1 hour"
   },
   {
@@ -5157,12 +6801,19 @@
     },
     "level": 7,
     "school": "evocation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5177,12 +6828,18 @@
     },
     "level": 9,
     "school": "abjuration",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 minutes"
   },
   {
@@ -5197,12 +6854,18 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "10 minutes",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -5217,12 +6880,17 @@
     },
     "level": 0,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 minutes",
     "damage": {
       "dice": "1d8",
@@ -5242,12 +6910,19 @@
     },
     "level": 6,
     "school": "illusion",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -5262,12 +6937,19 @@
     },
     "level": 7,
     "school": "illusion",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "500 miles",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 day"
   },
   {
@@ -5282,12 +6964,21 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["cleric", "druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -5302,12 +6993,22 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["cleric", "druid", "paladin", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -5322,12 +7023,20 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 hour"
   },
   {
@@ -5342,12 +7051,19 @@
     },
     "level": 1,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "paladin"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "10 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5362,12 +7078,20 @@
     },
     "level": 5,
     "school": "necromancy",
-    "classes": ["bard", "cleric", "paladin"],
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5382,12 +7106,18 @@
     },
     "level": 2,
     "school": "necromancy",
-    "classes": ["warlock", "wizard"],
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -5402,12 +7132,18 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d8",
@@ -5427,12 +7163,18 @@
     },
     "level": 1,
     "school": "necromancy",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d8",
@@ -5452,12 +7194,20 @@
     },
     "level": 7,
     "school": "transmutation",
-    "classes": ["bard", "cleric", "druid"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -5472,12 +7222,18 @@
     },
     "level": 5,
     "school": "necromancy",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5492,12 +7248,20 @@
     },
     "level": 3,
     "school": "abjuration",
-    "classes": ["cleric", "paladin", "warlock", "wizard"],
+    "classes": [
+      "cleric",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5512,12 +7276,18 @@
     },
     "level": 4,
     "school": "abjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -5532,7 +7302,10 @@
     },
     "level": 0,
     "school": "abjuration",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
@@ -5552,12 +7325,19 @@
     },
     "level": 7,
     "school": "necromancy",
-    "classes": ["bard", "cleric"],
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5572,12 +7352,20 @@
     },
     "level": 7,
     "school": "transmutation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "100 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -5592,12 +7380,21 @@
     },
     "level": 3,
     "school": "necromancy",
-    "classes": ["cleric", "druid", "paladin", "ranger"],
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5612,12 +7409,18 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -5632,12 +7435,17 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d8",
@@ -5659,12 +7467,18 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -5679,12 +7493,18 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d6",
@@ -5704,12 +7524,22 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["bard", "cleric", "druid", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "10 minutes",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -5724,7 +7554,9 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["paladin"],
+    "classes": [
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
@@ -5751,12 +7583,18 @@
     },
     "level": 4,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -5771,12 +7609,20 @@
     },
     "level": 2,
     "school": "divination",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -5791,12 +7637,19 @@
     },
     "level": 5,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "8 hours"
   },
   {
@@ -5811,12 +7664,20 @@
     },
     "level": 3,
     "school": "divination",
-    "classes": ["bard", "cleric", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Unlimited",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -5831,12 +7692,18 @@
     },
     "level": 7,
     "school": "transmutation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -5851,12 +7718,19 @@
     },
     "level": 9,
     "school": "transmutation",
-    "classes": ["druid", "wizard"],
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -5871,12 +7745,20 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "3d8",
@@ -5898,12 +7780,18 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Reaction, which you take when you are hit by an attack roll or targeted by the _Magic Missile_ spell",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 round"
   },
   {
@@ -5918,12 +7806,19 @@
     },
     "level": 1,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -5938,12 +7833,18 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Bonus Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 minute"
   },
   {
@@ -5958,7 +7859,9 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["paladin"],
+    "classes": [
+      "paladin"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action, which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike",
@@ -5978,12 +7881,18 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d8",
@@ -6003,12 +7912,19 @@
     },
     "level": 2,
     "school": "illusion",
-    "classes": ["bard", "cleric", "ranger"],
+    "classes": [
+      "bard",
+      "cleric",
+      "ranger"
+    ],
     "ritual": true,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -6023,12 +7939,20 @@
     },
     "level": 1,
     "school": "illusion",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -6043,12 +7967,18 @@
     },
     "level": 7,
     "school": "illusion",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "12 hours",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled"
   },
   {
@@ -6063,12 +7993,20 @@
     },
     "level": 1,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6083,12 +8021,20 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6103,12 +8049,20 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6123,7 +8077,9 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["sorcerer"],
+    "classes": [
+      "sorcerer"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
@@ -6148,12 +8104,18 @@
     },
     "level": 0,
     "school": "necromancy",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "15 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6168,12 +8130,20 @@
     },
     "level": 1,
     "school": "divination",
-    "classes": ["bard", "druid", "ranger", "warlock"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger",
+      "warlock"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 minutes"
   },
   {
@@ -6188,12 +8158,20 @@
     },
     "level": 3,
     "school": "necromancy",
-    "classes": ["bard", "cleric", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "10 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "10 minutes"
   },
   {
@@ -6208,12 +8186,19 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["bard", "druid", "ranger"],
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 minutes"
   },
   {
@@ -6228,12 +8213,20 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -6248,12 +8241,19 @@
     },
     "level": 2,
     "school": "transmutation",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -6268,12 +8268,18 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "3d8",
@@ -6295,12 +8301,17 @@
     },
     "level": 2,
     "school": "evocation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Bonus Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6315,12 +8326,18 @@
     },
     "level": 0,
     "school": "evocation",
-    "classes": ["bard", "druid"],
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d8",
@@ -6340,12 +8357,20 @@
     },
     "level": 3,
     "school": "conjuration",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "90 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6360,12 +8385,20 @@
     },
     "level": 4,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6380,12 +8413,21 @@
     },
     "level": 4,
     "school": "transmutation",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -6400,12 +8442,17 @@
     },
     "level": 9,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "1 mile",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "2d6",
@@ -6427,12 +8474,20 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "Concentration, up to 8 hours"
   },
   {
@@ -6447,12 +8502,18 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -6467,12 +8528,21 @@
     },
     "level": 6,
     "school": "evocation",
-    "classes": ["cleric", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "6d8",
@@ -6494,12 +8564,21 @@
     },
     "level": 8,
     "school": "evocation",
-    "classes": ["cleric", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "12d6",
@@ -6521,12 +8600,21 @@
     },
     "level": 7,
     "school": "abjuration",
-    "classes": ["bard", "cleric", "druid", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Until dispelled or triggered",
     "damage": {
       "dice": "10d10",
@@ -6548,12 +8636,18 @@
     },
     "level": 5,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -6568,12 +8662,19 @@
     },
     "level": 5,
     "school": "divination",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -6588,12 +8689,18 @@
     },
     "level": 7,
     "school": "conjuration",
-    "classes": ["bard", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "10 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6608,12 +8715,20 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "10 feet",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "1 round"
   },
   {
@@ -6628,12 +8743,16 @@
     },
     "level": 0,
     "school": "transmutation",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Up to 1 minute"
   },
   {
@@ -6648,12 +8767,20 @@
     },
     "level": 1,
     "school": "evocation",
-    "classes": ["bard", "druid", "sorcerer", "wizard"],
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "2d8",
@@ -6675,12 +8802,17 @@
     },
     "level": 9,
     "school": "transmutation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6695,12 +8827,19 @@
     },
     "level": 3,
     "school": "evocation",
-    "classes": ["bard", "wizard"],
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "Self",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -6715,12 +8854,21 @@
     },
     "level": 3,
     "school": "divination",
-    "classes": ["bard", "cleric", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "M"],
+    "components": [
+      "V",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -6735,12 +8883,17 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "10 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "1 minute"
   },
   {
@@ -6755,12 +8908,18 @@
     },
     "level": 5,
     "school": "conjuration",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute"
   },
   {
@@ -6775,12 +8934,20 @@
     },
     "level": 9,
     "school": "transmutation",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour"
   },
   {
@@ -6795,12 +8962,19 @@
     },
     "level": 9,
     "school": "necromancy",
-    "classes": ["cleric", "druid"],
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 hour",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6815,12 +8989,22 @@
     },
     "level": 6,
     "school": "divination",
-    "classes": ["bard", "cleric", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -6835,12 +9019,20 @@
     },
     "level": 0,
     "school": "divination",
-    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["S", "M"],
+    "components": [
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -6855,12 +9047,17 @@
     },
     "level": 8,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "1 minute",
     "range": "1 mile",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 6 rounds",
     "damage": {
       "dice": "6d10",
@@ -6882,12 +9079,20 @@
     },
     "level": 1,
     "school": "conjuration",
-    "classes": ["bard", "warlock", "wizard"],
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -6902,12 +9107,19 @@
     },
     "level": 3,
     "school": "necromancy",
-    "classes": ["sorcerer", "warlock", "wizard"],
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "3d6",
@@ -6927,12 +9139,16 @@
     },
     "level": 0,
     "school": "enchantment",
-    "classes": ["bard"],
+    "classes": [
+      "bard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "1d6",
@@ -6954,12 +9170,19 @@
     },
     "level": 4,
     "school": "evocation",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "150 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Instantaneous",
     "damage": {
       "dice": "10d4",
@@ -6981,12 +9204,20 @@
     },
     "level": 4,
     "school": "evocation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "5d8",
@@ -7008,12 +9239,18 @@
     },
     "level": 5,
     "school": "evocation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -7028,12 +9265,18 @@
     },
     "level": 6,
     "school": "evocation",
-    "classes": ["wizard"],
+    "classes": [
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "10d6",
@@ -7055,12 +9298,20 @@
     },
     "level": 5,
     "school": "evocation",
-    "classes": ["druid", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes"
   },
   {
@@ -7075,12 +9326,18 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 10 minutes",
     "damage": {
       "dice": "7d8",
@@ -7102,12 +9359,19 @@
     },
     "level": 2,
     "school": "abjuration",
-    "classes": ["cleric", "paladin"],
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Touch",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -7122,12 +9386,21 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["druid", "ranger", "sorcerer", "wizard"],
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "24 hours"
   },
   {
@@ -7142,12 +9415,21 @@
     },
     "level": 3,
     "school": "transmutation",
-    "classes": ["cleric", "druid", "ranger", "sorcerer"],
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer"
+    ],
     "ritual": true,
     "concentration": false,
     "castingTime": "Action",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "1 hour"
   },
   {
@@ -7162,12 +9444,19 @@
     },
     "level": 2,
     "school": "conjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 hour",
     "damage": {
       "dice": "2d4",
@@ -7189,12 +9478,18 @@
     },
     "level": 9,
     "school": "illusion",
-    "classes": ["warlock", "wizard"],
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "10d10",
@@ -7216,12 +9511,18 @@
     },
     "level": 6,
     "school": "transmutation",
-    "classes": ["druid"],
+    "classes": [
+      "druid"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "1 minute",
     "range": "30 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "8 hours"
   },
   {
@@ -7236,12 +9537,19 @@
     },
     "level": 3,
     "school": "evocation",
-    "classes": ["druid", "ranger"],
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "ritual": false,
     "concentration": true,
     "castingTime": "Action",
     "range": "120 feet",
-    "components": ["V", "S", "M"],
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
     "duration": "Concentration, up to 1 minute",
     "damage": {
       "dice": "4d8",
@@ -7263,12 +9571,17 @@
     },
     "level": 9,
     "school": "conjuration",
-    "classes": ["sorcerer", "wizard"],
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "Self",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -7283,12 +9596,16 @@
     },
     "level": 6,
     "school": "conjuration",
-    "classes": ["cleric"],
+    "classes": [
+      "cleric"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "5 feet",
-    "components": ["V"],
+    "components": [
+      "V"
+    ],
     "duration": "Instantaneous"
   },
   {
@@ -7303,12 +9620,19 @@
     },
     "level": 2,
     "school": "enchantment",
-    "classes": ["bard", "cleric", "paladin"],
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "ritual": false,
     "concentration": false,
     "castingTime": "Action",
     "range": "60 feet",
-    "components": ["V", "S"],
+    "components": [
+      "V",
+      "S"
+    ],
     "duration": "10 minutes"
   }
 ]
