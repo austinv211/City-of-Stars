@@ -1,0 +1,317 @@
+[
+  {
+    "kind": "subclass",
+    "key": "light-domain",
+    "name": "Light Domain",
+    "class": "cleric",
+    "summary": "Bring light to banish darkness.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/cleric-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 cleric page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "burning-hands",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "faerie-fire",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "scorching-ray",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "see-invisibility",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "daylight",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "fireball",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "arcane-eye",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "wall-of-fire",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "flame-strike",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "scrying",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Radiance of the Dawn",
+        "level": 3,
+        "summary": "Channel Divinity: dispel magical darkness; nearby foes take 2d10 + Cleric level Radiant (Constitution save for half)."
+      },
+      {
+        "type": "feature",
+        "value": "Warding Flare",
+        "level": 3,
+        "summary": "Reaction: give an attacker within 30 ft Disadvantage, Wisdom-modifier times per Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Improved Warding Flare",
+        "level": 6,
+        "summary": "Warding Flare recharges on a Short Rest and grants 2d6 + Wisdom Temporary HP."
+      },
+      {
+        "type": "feature",
+        "value": "Corona of Light",
+        "level": 17,
+        "summary": "Emit sunlight for 1 minute; enemies in it have Disadvantage on saves against your fire and radiant effects."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "trickery-domain",
+    "name": "Trickery Domain",
+    "class": "cleric",
+    "summary": "Make mischief and challenge authority.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/cleric-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 cleric page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "charm-person",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "disguise-self",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "invisibility",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "pass-without-trace",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hypnotic-pattern",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "nondetection",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "confusion",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dimension-door",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dominate-person",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "modify-memory",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Blessing of the Trickster",
+        "level": 3,
+        "summary": "Give a creature Advantage on Stealth checks until your next Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Invoke Duplicity",
+        "level": 3,
+        "summary": "Channel Divinity: an illusory double you can cast through and that grants Advantage."
+      },
+      {
+        "type": "feature",
+        "value": "Trickster's Transposition",
+        "level": 6,
+        "summary": "Swap places with your illusion."
+      },
+      {
+        "type": "feature",
+        "value": "Improved Duplicity",
+        "level": 17,
+        "summary": "Allies gain Advantage near the illusion; it heals when it ends."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "war-domain",
+    "name": "War Domain",
+    "class": "cleric",
+    "summary": "Inspire valor and smite foes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/cleric-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 cleric page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "guiding-bolt",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "magic-weapon",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "shield-of-faith",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "spiritual-weapon",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "crusaders-mantle",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "spirit-guardians",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "fire-shield",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "freedom-of-movement",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hold-monster",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "steel-wind-strike",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Guided Strike",
+        "level": 3,
+        "summary": "Channel Divinity: +10 to a missed attack roll by you or a creature within 30 ft."
+      },
+      {
+        "type": "feature",
+        "value": "War Priest",
+        "level": 3,
+        "summary": "Bonus Action weapon or Unarmed attack, Wisdom-modifier times per Short Rest."
+      },
+      {
+        "type": "feature",
+        "value": "War God's Blessing",
+        "level": 6,
+        "summary": "Channel Divinity to cast Shield of Faith or Spiritual Weapon without a slot or Concentration."
+      },
+      {
+        "type": "feature",
+        "value": "Avatar of Battle",
+        "level": 17,
+        "summary": "Resistance to Bludgeoning, Piercing and Slashing damage."
+      },
+      {
+        "type": "resistance",
+        "value": "bludgeoning",
+        "level": 17
+      },
+      {
+        "type": "resistance",
+        "value": "piercing",
+        "level": 17
+      },
+      {
+        "type": "resistance",
+        "value": "slashing",
+        "level": 17
+      }
+    ]
+  }
+]

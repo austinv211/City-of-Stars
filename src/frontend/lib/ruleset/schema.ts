@@ -245,6 +245,16 @@ export const Feat = z.object({
 
 const twenty = z.array(z.number().int().min(0)).length(20);
 
+/** A class's casting, or a subclass that adds it (Eldritch Knight, Arcane Trickster). */
+const Spellcasting = z.object({
+  ability: Ability,
+  list: z.string(),
+  /** Decides the slot table: full, half, third (Eldritch Knight) or pact. */
+  progression: z.enum(["full", "half", "third", "pact"]),
+  cantripsKnown: twenty.optional(),
+  preparedSpells: twenty,
+});
+
 export const Class = z.object({
   ...base,
   kind: z.literal("class"),
@@ -253,22 +263,14 @@ export const Class = z.object({
   hitDie: z.number().int(),
   primaryAbilities: z.array(Ability).min(1),
   subclassLevel: z.number().int(),
-  spellcasting: z
-    .object({
-      ability: Ability,
-      list: z.string(),
-      /** "full" | "half" | "pact" decides the slot table. */
-      progression: z.enum(["full", "half", "pact"]),
-      cantripsKnown: twenty.optional(),
-      preparedSpells: twenty,
-    })
-    .optional(),
+  spellcasting: Spellcasting.optional(),
 });
 
 export const Subclass = z.object({
   ...base,
   kind: z.literal("subclass"),
   class: z.string(),
+  spellcasting: Spellcasting.optional(),
 });
 
 export const Spell = z.object({

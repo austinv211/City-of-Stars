@@ -1,0 +1,242 @@
+[
+  {
+    "kind": "subclass",
+    "key": "beast-master",
+    "name": "Beast Master",
+    "class": "ranger",
+    "summary": "Bond with a primal beast.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/ranger-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 ranger page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Primal Companion",
+        "level": 3,
+        "summary": "A primal beast companion of the land, sea or sky that fights at your command."
+      },
+      {
+        "type": "choice",
+        "id": "primal-companion",
+        "choose": "option",
+        "count": 1,
+        "label": "Primal Companion",
+        "level": 3,
+        "options": [
+          {
+            "key": "land",
+            "name": "Beast of the Land",
+            "grants": []
+          },
+          {
+            "key": "sea",
+            "name": "Beast of the Sea",
+            "grants": []
+          },
+          {
+            "key": "sky",
+            "name": "Beast of the Sky",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "feature",
+        "value": "Exceptional Training",
+        "level": 7,
+        "summary": "Command your beast to Dash, Disengage, Dodge or Help; its hits can deal Force."
+      },
+      {
+        "type": "feature",
+        "value": "Bestial Fury",
+        "level": 11,
+        "summary": "Your beast strikes twice and adds Hunter's Mark damage."
+      },
+      {
+        "type": "feature",
+        "value": "Share Spells",
+        "level": 15,
+        "summary": "Spells you cast on yourself can also affect your beast."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "fey-wanderer",
+    "name": "Fey Wanderer",
+    "class": "ranger",
+    "summary": "Wield fey mirth and fury.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://wastedwizardgames.com/dnd/2024/classes/ranger/subclasses/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "charm-person",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "misty-step",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-fey",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dimension-door",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "mislead",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Dreadful Strikes",
+        "level": 3,
+        "summary": "Once per turn, +1d4 Psychic on a weapon hit (1d6 at level 11)."
+      },
+      {
+        "type": "feature",
+        "value": "Otherworldly Glamour",
+        "level": 3,
+        "summary": "Add Wisdom to Charisma checks and gain one of Deception, Performance or Persuasion."
+      },
+      {
+        "type": "choice",
+        "id": "otherworldly-glamour",
+        "choose": "skill",
+        "count": 1,
+        "label": "Otherworldly Glamour",
+        "level": 3,
+        "from": {
+          "list": ["deception", "performance", "persuasion"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Beguiling Twist",
+        "level": 7,
+        "summary": "Advantage on saves against Charmed and Frightened; turn a success into charming or frightening a foe."
+      },
+      {
+        "type": "feature",
+        "value": "Fey Reinforcements",
+        "level": 11,
+        "summary": "Summon Fey without components, once per Long Rest free."
+      },
+      {
+        "type": "feature",
+        "value": "Misty Wanderer",
+        "level": 15,
+        "summary": "Misty Step free Wisdom-modifier times per Long Rest, bringing an ally."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "gloom-stalker",
+    "name": "Gloom Stalker",
+    "class": "ranger",
+    "summary": "Draw on shadow magic to fight foes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/ranger-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 ranger page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "disguise-self",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "rope-trick",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "fear",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "greater-invisibility",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "seeming",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Dread Ambusher",
+        "level": 3,
+        "summary": "Add Wisdom to Initiative, +10 ft Speed on your first turn, and Dreadful Strike for extra Psychic damage."
+      },
+      {
+        "type": "feature",
+        "value": "Umbral Sight",
+        "level": 3,
+        "summary": "Darkvision 60 ft (or +60 ft); invisible to darkvision in darkness."
+      },
+      {
+        "type": "sense",
+        "value": "darkvision",
+        "amount": 60,
+        "level": 3
+      },
+      {
+        "type": "feature",
+        "value": "Iron Mind",
+        "level": 7,
+        "summary": "Proficiency in Wisdom saves (Intelligence or Charisma instead if you already have it, e.g. through multiclassing)."
+      },
+      {
+        "type": "save",
+        "value": "wisdom",
+        "level": 7
+      },
+      {
+        "type": "feature",
+        "value": "Stalker's Flurry",
+        "level": 11,
+        "summary": "Dreadful Strike becomes 2d8 and adds a sudden strike or mass fear."
+      },
+      {
+        "type": "feature",
+        "value": "Shadowy Dodge",
+        "level": 15,
+        "summary": "Reaction: impose Disadvantage on an attack and teleport 30 ft."
+      }
+    ]
+  }
+]

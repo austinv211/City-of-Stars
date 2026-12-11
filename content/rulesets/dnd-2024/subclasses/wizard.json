@@ -1,0 +1,554 @@
+[
+  {
+    "kind": "subclass",
+    "key": "abjurer",
+    "name": "Abjurer",
+    "class": "wizard",
+    "summary": "Shield companions and banish foes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/wizard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 wizard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Abjuration Savant",
+        "level": 3,
+        "summary": "Add Abjuration spells to your spellbook for free."
+      },
+      {
+        "type": "choice",
+        "id": "savant",
+        "choose": "spell",
+        "count": 2,
+        "label": "Abjuration Savant",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-5",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 5,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-7",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 7,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-9",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 9,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 5,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-11",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 11,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 6,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-13",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 13,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 7,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-15",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 15,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 8,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-17",
+        "choose": "spell",
+        "count": 1,
+        "label": "Abjuration Savant",
+        "level": 17,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 9,
+            "school": ["abjuration"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Arcane Ward",
+        "level": 3,
+        "summary": "Casting Abjuration spells creates a ward with 2 × Wizard level + Intelligence HP."
+      },
+      {
+        "type": "feature",
+        "value": "Projected Ward",
+        "level": 6,
+        "summary": "Use your ward to absorb damage for a creature within 30 ft."
+      },
+      {
+        "type": "feature",
+        "value": "Spell Breaker",
+        "level": 10,
+        "summary": "Counterspell and Dispel Magic always prepared; Dispel Magic as a Bonus Action adding your Proficiency Bonus."
+      },
+      {
+        "type": "spell",
+        "value": "counterspell",
+        "level": 10,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dispel-magic",
+        "level": 10,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Spell Resistance",
+        "level": 14,
+        "summary": "Advantage on saves against spells and Resistance to their damage."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "diviner",
+    "name": "Diviner",
+    "class": "wizard",
+    "summary": "Learn the multiverse's secrets.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/wizard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 wizard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Divination Savant",
+        "level": 3,
+        "summary": "Add Divination spells to your spellbook for free."
+      },
+      {
+        "type": "choice",
+        "id": "savant",
+        "choose": "spell",
+        "count": 2,
+        "label": "Divination Savant",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-5",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 5,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-7",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 7,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-9",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 9,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 5,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-11",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 11,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 6,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-13",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 13,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 7,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-15",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 15,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 8,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-17",
+        "choose": "spell",
+        "count": 1,
+        "label": "Divination Savant",
+        "level": 17,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 9,
+            "school": ["divination"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Portent",
+        "level": 3,
+        "summary": "Roll two d20s after a Long Rest and replace d20 Tests with them."
+      },
+      {
+        "type": "feature",
+        "value": "Expert Divination",
+        "level": 6,
+        "summary": "Casting a Divination spell recovers a lower spell slot."
+      },
+      {
+        "type": "feature",
+        "value": "The Third Eye",
+        "level": 10,
+        "summary": "Gain darkvision, read any language, or See Invisibility until your next rest."
+      },
+      {
+        "type": "feature",
+        "value": "Greater Portent",
+        "level": 14,
+        "summary": "Roll three d20s for Portent."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "illusionist",
+    "name": "Illusionist",
+    "class": "wizard",
+    "summary": "Weave subtle spells of deception.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/wizard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 wizard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Illusion Savant",
+        "level": 3,
+        "summary": "Add Illusion spells to your spellbook for free."
+      },
+      {
+        "type": "choice",
+        "id": "savant",
+        "choose": "spell",
+        "count": 2,
+        "label": "Illusion Savant",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-5",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 5,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-7",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 7,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-9",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 9,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 5,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-11",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 11,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 6,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-13",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 13,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 7,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-15",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 15,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 8,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "savant-17",
+        "choose": "spell",
+        "count": 1,
+        "label": "Illusion Savant",
+        "level": 17,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 9,
+            "school": ["illusion"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Improved Illusions",
+        "level": 3,
+        "summary": "Illusions need no Verbal components and reach 60 ft further; know Minor Illusion and cast it as a Bonus Action."
+      },
+      {
+        "type": "spell",
+        "value": "minor-illusion",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Phantasmal Creatures",
+        "level": 6,
+        "summary": "Summon Beast and Summon Fey always prepared; cast an illusory version free once per Long Rest."
+      },
+      {
+        "type": "spell",
+        "value": "summon-beast",
+        "level": 6,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-fey",
+        "level": 6,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Illusory Self",
+        "level": 10,
+        "summary": "Reaction: an attack that hits you misses instead."
+      },
+      {
+        "type": "feature",
+        "value": "Illusory Reality",
+        "level": 14,
+        "summary": "Make one object in your illusion real for 1 minute."
+      }
+    ]
+  }
+]

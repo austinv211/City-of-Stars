@@ -1,0 +1,269 @@
+[
+  {
+    "kind": "subclass",
+    "key": "aberrant-sorcery",
+    "name": "Aberrant Sorcery",
+    "class": "sorcerer",
+    "summary": "Wield unnatural psionic power.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": [
+        "https://dungeonmister.com/guides/classes-in-dungeons-dragons/aberrant-sorcery-sorcerer-dnd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "arms-of-hadar",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "calm-emotions",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "detect-thoughts",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dissonant-whispers",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "mind-sliver",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hunger-of-hadar",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "sending",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "black-tentacles",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-aberration",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "telepathic-bond",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "telekinesis",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Telepathic Speech",
+        "level": 3,
+        "summary": "Speak telepathically with a creature for minutes equal to your Sorcerer level."
+      },
+      {
+        "type": "feature",
+        "value": "Psionic Sorcery",
+        "level": 6,
+        "summary": "Cast Psionic Spells with Sorcery Points and no Verbal or Somatic components."
+      },
+      {
+        "type": "feature",
+        "value": "Psychic Defenses",
+        "level": 6,
+        "summary": "Resistance to Psychic damage; Advantage on saves against Charmed and Frightened."
+      },
+      {
+        "type": "resistance",
+        "value": "psychic",
+        "level": 6
+      },
+      {
+        "type": "feature",
+        "value": "Revelation in Flesh",
+        "level": 14,
+        "summary": "Spend Sorcery Points to see the invisible, fly, swim or squeeze through gaps."
+      },
+      {
+        "type": "feature",
+        "value": "Warping Implosion",
+        "level": 18,
+        "summary": "Teleport 120 ft and pull creatures near your old space in for 3d10 Force."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "clockwork-sorcery",
+    "name": "Clockwork Sorcery",
+    "class": "sorcerer",
+    "summary": "Channel the cosmic forces of order.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": [
+        "https://dungeonmister.com/guides/classes-in-dungeons-dragons/clockwork-sorcery-sorcerer-dnd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "aid",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "alarm",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "lesser-restoration",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "protection-from-evil-and-good",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dispel-magic",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "protection-from-energy",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "freedom-of-movement",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-construct",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "greater-restoration",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "wall-of-force",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Restore Balance",
+        "level": 3,
+        "summary": "Reaction: cancel Advantage or Disadvantage on a d20 Test, Charisma-modifier times per Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Bastion of Law",
+        "level": 6,
+        "summary": "Spend 1–5 Sorcery Points to ward a creature with d8s that reduce damage."
+      },
+      {
+        "type": "feature",
+        "value": "Trance of Order",
+        "level": 14,
+        "summary": "For 1 minute, attacks against you lack Advantage and your d20 rolls of 9 or lower count as 10."
+      },
+      {
+        "type": "feature",
+        "value": "Clockwork Cavalcade",
+        "level": 18,
+        "summary": "Summon spirits of order to heal, repair and dispel in a 30-ft Cube."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "wild-magic-sorcery",
+    "name": "Wild Magic Sorcery",
+    "class": "sorcerer",
+    "summary": "Unleash chaotic magic.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/sorcerer-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 sorcerer page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Wild Magic Surge",
+        "level": 3,
+        "summary": "After a Sorcerer spell with a slot, roll a d20; on a 20, roll on the Wild Magic Surge table."
+      },
+      {
+        "type": "feature",
+        "value": "Tides of Chaos",
+        "level": 3,
+        "summary": "Gain Advantage on one D20 Test; casting a slot spell afterwards triggers a Surge."
+      },
+      {
+        "type": "feature",
+        "value": "Bend Luck",
+        "level": 6,
+        "summary": "Spend 1 Sorcery Point to add or subtract 1d4 from another creature's d20 roll."
+      },
+      {
+        "type": "feature",
+        "value": "Controlled Chaos",
+        "level": 14,
+        "summary": "Roll twice on the Surge table and choose."
+      },
+      {
+        "type": "feature",
+        "value": "Tamed Surge",
+        "level": 18,
+        "summary": "Choose a Surge effect instead of rolling, once per Long Rest."
+      }
+    ]
+  }
+]

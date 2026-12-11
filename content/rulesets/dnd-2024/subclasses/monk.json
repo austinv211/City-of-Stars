@@ -1,0 +1,179 @@
+[
+  {
+    "kind": "subclass",
+    "key": "warrior-of-mercy",
+    "name": "Warrior of Mercy",
+    "class": "monk",
+    "summary": "Manipulate forces of life and death.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://wastedwizardgames.com/dnd/2024/classes/monk/subclasses/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Hand of Harm",
+        "level": 3,
+        "summary": "Spend 1 Focus Point on an Unarmed hit for extra Necrotic damage (Martial Arts die + Wisdom)."
+      },
+      {
+        "type": "feature",
+        "value": "Hand of Healing",
+        "level": 3,
+        "summary": "Spend 1 Focus Point to heal by touch (Martial Arts die + Wisdom), even within Flurry of Blows."
+      },
+      {
+        "type": "feature",
+        "value": "Implements of Mercy",
+        "level": 3,
+        "summary": "Proficiency in Insight and Medicine, and with the Herbalism Kit."
+      },
+      {
+        "type": "skill",
+        "value": "insight",
+        "level": 3
+      },
+      {
+        "type": "skill",
+        "value": "medicine",
+        "level": 3
+      },
+      {
+        "type": "tool",
+        "value": "herbalism-kit",
+        "level": 3
+      },
+      {
+        "type": "feature",
+        "value": "Physician's Touch",
+        "level": 6,
+        "summary": "Hand of Harm poisons; Hand of Healing ends a condition."
+      },
+      {
+        "type": "feature",
+        "value": "Flurry of Healing and Harm",
+        "level": 11,
+        "summary": "Heal instead of striking in a Flurry; add Hand of Harm free once per turn."
+      },
+      {
+        "type": "feature",
+        "value": "Hand of Ultimate Mercy",
+        "level": 17,
+        "summary": "Spend 5 Focus Points to restore a creature dead under 24 hours."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "warrior-of-shadow",
+    "name": "Warrior of Shadow",
+    "class": "monk",
+    "summary": "Harness shadow power for stealth and subterfuge.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/monk-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 monk page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Shadow Arts",
+        "level": 3,
+        "summary": "Darkness for 1 Focus Point (you see through it), Darkvision 60 ft, and Minor Illusion."
+      },
+      {
+        "type": "spell",
+        "value": "darkness",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "minor-illusion",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "sense",
+        "value": "darkvision",
+        "amount": 60,
+        "level": 3
+      },
+      {
+        "type": "feature",
+        "value": "Shadow Step",
+        "level": 6,
+        "summary": "Teleport 60 ft between shadows as a Bonus Action, with Advantage on your next melee attack."
+      },
+      {
+        "type": "feature",
+        "value": "Improved Shadow Step",
+        "level": 11,
+        "summary": "Spend 1 Focus Point to Shadow Step anywhere and strike right after."
+      },
+      {
+        "type": "feature",
+        "value": "Cloak of Shadows",
+        "level": 17,
+        "summary": "Spend 3 Focus Points to become Invisible in darkness and pass through creatures."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "warrior-of-the-elements",
+    "name": "Warrior of the Elements",
+    "class": "monk",
+    "summary": "Wield strikes and bursts of elemental power.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/monk-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 monk page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Elemental Attunement",
+        "level": 3,
+        "summary": "Spend 1 Focus Point: +10 ft reach and elemental damage that pushes or pulls."
+      },
+      {
+        "type": "feature",
+        "value": "Manipulate Elements",
+        "level": 3,
+        "summary": "You know Elementalism."
+      },
+      {
+        "type": "spell",
+        "value": "elementalism",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Elemental Burst",
+        "level": 6,
+        "summary": "Spend 2 Focus Points for a 20-ft Sphere of elemental damage."
+      },
+      {
+        "type": "feature",
+        "value": "Stride of the Elements",
+        "level": 11,
+        "summary": "While attuned, fly and swim at your Speed."
+      },
+      {
+        "type": "feature",
+        "value": "Elemental Epitome",
+        "level": 17,
+        "summary": "While attuned, resist an element, deal damage as you move, and add a die to hits."
+      }
+    ]
+  }
+]

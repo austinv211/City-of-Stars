@@ -1,0 +1,876 @@
+[
+  {
+    "kind": "subclass",
+    "key": "battle-master",
+    "name": "Battle Master",
+    "class": "fighter",
+    "summary": "Master sophisticated battle maneuvers.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/fighter-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 fighter page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Combat Superiority",
+        "level": 3,
+        "summary": "Maneuvers fueled by Superiority Dice: four d8s, a fifth at 7 and a sixth at 15."
+      },
+      {
+        "type": "choice",
+        "id": "maneuvers-3",
+        "choose": "option",
+        "count": 3,
+        "label": "Maneuvers",
+        "level": 3,
+        "group": "maneuver",
+        "options": [
+          {
+            "key": "ambush",
+            "name": "Ambush",
+            "grants": []
+          },
+          {
+            "key": "bait-and-switch",
+            "name": "Bait and Switch",
+            "grants": []
+          },
+          {
+            "key": "commanders-strike",
+            "name": "Commander's Strike",
+            "grants": []
+          },
+          {
+            "key": "commanding-presence",
+            "name": "Commanding Presence",
+            "grants": []
+          },
+          {
+            "key": "disarming-attack",
+            "name": "Disarming Attack",
+            "grants": []
+          },
+          {
+            "key": "distracting-strike",
+            "name": "Distracting Strike",
+            "grants": []
+          },
+          {
+            "key": "evasive-footwork",
+            "name": "Evasive Footwork",
+            "grants": []
+          },
+          {
+            "key": "feinting-attack",
+            "name": "Feinting Attack",
+            "grants": []
+          },
+          {
+            "key": "goading-attack",
+            "name": "Goading Attack",
+            "grants": []
+          },
+          {
+            "key": "lunging-attack",
+            "name": "Lunging Attack",
+            "grants": []
+          },
+          {
+            "key": "maneuvering-attack",
+            "name": "Maneuvering Attack",
+            "grants": []
+          },
+          {
+            "key": "menacing-attack",
+            "name": "Menacing Attack",
+            "grants": []
+          },
+          {
+            "key": "parry",
+            "name": "Parry",
+            "grants": []
+          },
+          {
+            "key": "precision-attack",
+            "name": "Precision Attack",
+            "grants": []
+          },
+          {
+            "key": "pushing-attack",
+            "name": "Pushing Attack",
+            "grants": []
+          },
+          {
+            "key": "rally",
+            "name": "Rally",
+            "grants": []
+          },
+          {
+            "key": "riposte",
+            "name": "Riposte",
+            "grants": []
+          },
+          {
+            "key": "sweeping-attack",
+            "name": "Sweeping Attack",
+            "grants": []
+          },
+          {
+            "key": "tactical-assessment",
+            "name": "Tactical Assessment",
+            "grants": []
+          },
+          {
+            "key": "trip-attack",
+            "name": "Trip Attack",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "maneuvers-7",
+        "choose": "option",
+        "count": 2,
+        "label": "Maneuvers",
+        "level": 7,
+        "group": "maneuver",
+        "options": [
+          {
+            "key": "ambush",
+            "name": "Ambush",
+            "grants": []
+          },
+          {
+            "key": "bait-and-switch",
+            "name": "Bait and Switch",
+            "grants": []
+          },
+          {
+            "key": "commanders-strike",
+            "name": "Commander's Strike",
+            "grants": []
+          },
+          {
+            "key": "commanding-presence",
+            "name": "Commanding Presence",
+            "grants": []
+          },
+          {
+            "key": "disarming-attack",
+            "name": "Disarming Attack",
+            "grants": []
+          },
+          {
+            "key": "distracting-strike",
+            "name": "Distracting Strike",
+            "grants": []
+          },
+          {
+            "key": "evasive-footwork",
+            "name": "Evasive Footwork",
+            "grants": []
+          },
+          {
+            "key": "feinting-attack",
+            "name": "Feinting Attack",
+            "grants": []
+          },
+          {
+            "key": "goading-attack",
+            "name": "Goading Attack",
+            "grants": []
+          },
+          {
+            "key": "lunging-attack",
+            "name": "Lunging Attack",
+            "grants": []
+          },
+          {
+            "key": "maneuvering-attack",
+            "name": "Maneuvering Attack",
+            "grants": []
+          },
+          {
+            "key": "menacing-attack",
+            "name": "Menacing Attack",
+            "grants": []
+          },
+          {
+            "key": "parry",
+            "name": "Parry",
+            "grants": []
+          },
+          {
+            "key": "precision-attack",
+            "name": "Precision Attack",
+            "grants": []
+          },
+          {
+            "key": "pushing-attack",
+            "name": "Pushing Attack",
+            "grants": []
+          },
+          {
+            "key": "rally",
+            "name": "Rally",
+            "grants": []
+          },
+          {
+            "key": "riposte",
+            "name": "Riposte",
+            "grants": []
+          },
+          {
+            "key": "sweeping-attack",
+            "name": "Sweeping Attack",
+            "grants": []
+          },
+          {
+            "key": "tactical-assessment",
+            "name": "Tactical Assessment",
+            "grants": []
+          },
+          {
+            "key": "trip-attack",
+            "name": "Trip Attack",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "maneuvers-10",
+        "choose": "option",
+        "count": 2,
+        "label": "Maneuvers",
+        "level": 10,
+        "group": "maneuver",
+        "options": [
+          {
+            "key": "ambush",
+            "name": "Ambush",
+            "grants": []
+          },
+          {
+            "key": "bait-and-switch",
+            "name": "Bait and Switch",
+            "grants": []
+          },
+          {
+            "key": "commanders-strike",
+            "name": "Commander's Strike",
+            "grants": []
+          },
+          {
+            "key": "commanding-presence",
+            "name": "Commanding Presence",
+            "grants": []
+          },
+          {
+            "key": "disarming-attack",
+            "name": "Disarming Attack",
+            "grants": []
+          },
+          {
+            "key": "distracting-strike",
+            "name": "Distracting Strike",
+            "grants": []
+          },
+          {
+            "key": "evasive-footwork",
+            "name": "Evasive Footwork",
+            "grants": []
+          },
+          {
+            "key": "feinting-attack",
+            "name": "Feinting Attack",
+            "grants": []
+          },
+          {
+            "key": "goading-attack",
+            "name": "Goading Attack",
+            "grants": []
+          },
+          {
+            "key": "lunging-attack",
+            "name": "Lunging Attack",
+            "grants": []
+          },
+          {
+            "key": "maneuvering-attack",
+            "name": "Maneuvering Attack",
+            "grants": []
+          },
+          {
+            "key": "menacing-attack",
+            "name": "Menacing Attack",
+            "grants": []
+          },
+          {
+            "key": "parry",
+            "name": "Parry",
+            "grants": []
+          },
+          {
+            "key": "precision-attack",
+            "name": "Precision Attack",
+            "grants": []
+          },
+          {
+            "key": "pushing-attack",
+            "name": "Pushing Attack",
+            "grants": []
+          },
+          {
+            "key": "rally",
+            "name": "Rally",
+            "grants": []
+          },
+          {
+            "key": "riposte",
+            "name": "Riposte",
+            "grants": []
+          },
+          {
+            "key": "sweeping-attack",
+            "name": "Sweeping Attack",
+            "grants": []
+          },
+          {
+            "key": "tactical-assessment",
+            "name": "Tactical Assessment",
+            "grants": []
+          },
+          {
+            "key": "trip-attack",
+            "name": "Trip Attack",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "maneuvers-15",
+        "choose": "option",
+        "count": 2,
+        "label": "Maneuvers",
+        "level": 15,
+        "group": "maneuver",
+        "options": [
+          {
+            "key": "ambush",
+            "name": "Ambush",
+            "grants": []
+          },
+          {
+            "key": "bait-and-switch",
+            "name": "Bait and Switch",
+            "grants": []
+          },
+          {
+            "key": "commanders-strike",
+            "name": "Commander's Strike",
+            "grants": []
+          },
+          {
+            "key": "commanding-presence",
+            "name": "Commanding Presence",
+            "grants": []
+          },
+          {
+            "key": "disarming-attack",
+            "name": "Disarming Attack",
+            "grants": []
+          },
+          {
+            "key": "distracting-strike",
+            "name": "Distracting Strike",
+            "grants": []
+          },
+          {
+            "key": "evasive-footwork",
+            "name": "Evasive Footwork",
+            "grants": []
+          },
+          {
+            "key": "feinting-attack",
+            "name": "Feinting Attack",
+            "grants": []
+          },
+          {
+            "key": "goading-attack",
+            "name": "Goading Attack",
+            "grants": []
+          },
+          {
+            "key": "lunging-attack",
+            "name": "Lunging Attack",
+            "grants": []
+          },
+          {
+            "key": "maneuvering-attack",
+            "name": "Maneuvering Attack",
+            "grants": []
+          },
+          {
+            "key": "menacing-attack",
+            "name": "Menacing Attack",
+            "grants": []
+          },
+          {
+            "key": "parry",
+            "name": "Parry",
+            "grants": []
+          },
+          {
+            "key": "precision-attack",
+            "name": "Precision Attack",
+            "grants": []
+          },
+          {
+            "key": "pushing-attack",
+            "name": "Pushing Attack",
+            "grants": []
+          },
+          {
+            "key": "rally",
+            "name": "Rally",
+            "grants": []
+          },
+          {
+            "key": "riposte",
+            "name": "Riposte",
+            "grants": []
+          },
+          {
+            "key": "sweeping-attack",
+            "name": "Sweeping Attack",
+            "grants": []
+          },
+          {
+            "key": "tactical-assessment",
+            "name": "Tactical Assessment",
+            "grants": []
+          },
+          {
+            "key": "trip-attack",
+            "name": "Trip Attack",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "feature",
+        "value": "Student of War",
+        "level": 3,
+        "summary": "One kind of Artisan's Tools and one Fighter skill."
+      },
+      {
+        "type": "choice",
+        "id": "student-of-war-tool",
+        "choose": "tool",
+        "count": 1,
+        "label": "Student of War tool",
+        "level": 3,
+        "from": {
+          "list": [
+            "alchemists-supplies",
+            "brewers-supplies",
+            "calligraphers-supplies",
+            "carpenters-tools",
+            "cartographers-tools",
+            "cobblers-tools",
+            "cooks-utensils",
+            "glassblowers-tools",
+            "jewelers-tools",
+            "leatherworkers-tools",
+            "masons-tools",
+            "painters-supplies",
+            "potters-tools",
+            "smiths-tools",
+            "tinkers-tools",
+            "weavers-tools",
+            "woodcarvers-tools"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "student-of-war-skill",
+        "choose": "skill",
+        "count": 1,
+        "label": "Student of War skill",
+        "level": 3,
+        "from": {
+          "list": [
+            "acrobatics",
+            "animal-handling",
+            "athletics",
+            "history",
+            "insight",
+            "intimidation",
+            "persuasion",
+            "perception",
+            "survival"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Know Your Enemy",
+        "level": 7,
+        "summary": "Bonus Action: learn a creature's immunities, resistances and vulnerabilities."
+      },
+      {
+        "type": "feature",
+        "value": "Improved Combat Superiority",
+        "level": 10,
+        "summary": "Superiority Dice become d10s."
+      },
+      {
+        "type": "feature",
+        "value": "Relentless",
+        "level": 15,
+        "summary": "Once per turn, use a d8 instead of spending a Superiority Die."
+      },
+      {
+        "type": "feature",
+        "value": "Ultimate Combat Superiority",
+        "level": 18,
+        "summary": "Superiority Dice become d12s."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "eldritch-knight",
+    "name": "Eldritch Knight",
+    "class": "fighter",
+    "summary": "Support combat skills with arcane magic.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/fighter-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 fighter page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Spellcasting",
+        "level": 3,
+        "summary": "Cast Wizard spells using Intelligence; cantrips and prepared spells grow with Fighter level."
+      },
+      {
+        "type": "choice",
+        "id": "cantrips-3",
+        "choose": "spell",
+        "count": 2,
+        "label": "Cantrips",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 0
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-3",
+        "choose": "spell",
+        "count": 3,
+        "label": "Prepared spells",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-4",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 4,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-7",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 7,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-8",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 8,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "cantrips-10",
+        "choose": "spell",
+        "count": 1,
+        "label": "Cantrips",
+        "level": 10,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 0
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-10",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 10,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-11",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 11,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-13",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 13,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-14",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 14,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-16",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 16,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-19",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 19,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-20",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 20,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "feature",
+        "value": "War Bond",
+        "level": 3,
+        "summary": "Bond with up to two weapons; summon one to your hand as a Bonus Action."
+      },
+      {
+        "type": "feature",
+        "value": "War Magic",
+        "level": 7,
+        "summary": "Replace one attack in the Attack action with a Wizard cantrip."
+      },
+      {
+        "type": "feature",
+        "value": "Eldritch Strike",
+        "level": 10,
+        "summary": "A weapon hit gives the target Disadvantage on its next save against your spell."
+      },
+      {
+        "type": "feature",
+        "value": "Arcane Charge",
+        "level": 15,
+        "summary": "Teleport 30 ft when you Action Surge."
+      },
+      {
+        "type": "feature",
+        "value": "Improved War Magic",
+        "level": 18,
+        "summary": "Replace two attacks with a level 1–2 Wizard spell."
+      }
+    ],
+    "spellcasting": {
+      "ability": "intelligence",
+      "list": "wizard",
+      "progression": "third",
+      "cantripsKnown": [0, 0, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+      "preparedSpells": [
+        0, 0, 3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13
+      ]
+    }
+  },
+  {
+    "kind": "subclass",
+    "key": "psi-warrior",
+    "name": "Psi Warrior",
+    "class": "fighter",
+    "summary": "Augment physical might with psionic power.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://wastedwizardgames.com/dnd/2024/classes/fighter/subclasses/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Psionic Power",
+        "level": 3,
+        "summary": "Psionic Energy Dice (four d6s, growing with level) for Protective Field, Psionic Strike and Telekinetic Movement."
+      },
+      {
+        "type": "feature",
+        "value": "Telekinetic Adept",
+        "level": 7,
+        "summary": "Psi-Powered Leap (fly briefly) and Telekinetic Thrust (push or knock Prone)."
+      },
+      {
+        "type": "feature",
+        "value": "Guarded Mind",
+        "level": 10,
+        "summary": "Resistance to Psychic damage; spend a die to end Charmed or Frightened."
+      },
+      {
+        "type": "resistance",
+        "value": "psychic",
+        "level": 10
+      },
+      {
+        "type": "feature",
+        "value": "Bulwark of Force",
+        "level": 15,
+        "summary": "Grant Half Cover to up to Intelligence-modifier creatures for 1 minute."
+      },
+      {
+        "type": "feature",
+        "value": "Telekinetic Master",
+        "level": 18,
+        "summary": "Telekinesis without a slot, plus a weapon attack each turn while concentrating."
+      },
+      {
+        "type": "spell",
+        "value": "telekinesis",
+        "level": 18,
+        "alwaysPrepared": true
+      }
+    ]
+  }
+]
