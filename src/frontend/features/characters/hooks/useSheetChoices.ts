@@ -8,7 +8,8 @@ import {
   type RulesetIndex,
 } from "@/lib/ruleset/engine";
 import { applySync } from "../lib/applySync";
-import { planLevelSync, planSync, type CharacterHoldings } from "../lib/buildSync";
+import { planSync, type CharacterHoldings } from "../lib/buildSync";
+import { planLevelSync } from "../lib/levelSync";
 import { describeSync } from "../lib/describeSync";
 import { characterBuild, loadHoldings } from "../lib/holdings";
 import { inferDecisions, promptChoices } from "../lib/pendingChoices";

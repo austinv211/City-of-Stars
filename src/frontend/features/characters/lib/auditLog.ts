@@ -5,7 +5,7 @@ export async function logAudit(
   changedBy: string,
   fieldName: string,
   oldValue: string | null | undefined,
-  newValue: string | null | undefined,
+  newValue: string | null | undefined
 ): Promise<void> {
   if (oldValue === newValue) return;
   await supabase.from("character_audit_log").insert({

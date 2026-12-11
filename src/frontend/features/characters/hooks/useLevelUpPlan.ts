@@ -3,7 +3,8 @@ import { withDecision } from "@/lib/ruleset/build";
 import type { Decisions, RulesetIndex } from "@/lib/ruleset/engine";
 import type { Ability } from "@/lib/ruleset/schema";
 import { errorMessage } from "@/lib/errorMessage";
-import { planLevelSync, type CharacterHoldings } from "../lib/buildSync";
+import type { CharacterHoldings } from "../lib/buildSync";
+import { planLevelSync } from "../lib/levelSync";
 import { describeSync } from "../lib/describeSync";
 import { characterBuild, loadHoldings } from "../lib/holdings";
 import {

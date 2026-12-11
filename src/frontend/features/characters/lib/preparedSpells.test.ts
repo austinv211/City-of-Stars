@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { buildCharacter, indexContent, type Selection } from "@/lib/ruleset/engine";
-import { EMPTY_HOLDINGS, planLevelSync, planSync } from "./buildSync";
+import { EMPTY_HOLDINGS, planSync } from "./buildSync";
+import { planLevelSync } from "./levelSync";
 import { inferDecisions } from "./pendingChoices";
 
 /** Preparing a Wizard's spellbook spells, from creation to the sheet (decision 0010). */

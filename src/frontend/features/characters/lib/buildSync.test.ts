@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { ruleset, select } from "@/lib/ruleset/engine.test-helpers";
-import { EMPTY_HOLDINGS, planLevelSync, planSync } from "./buildSync";
+import { EMPTY_HOLDINGS, planSync } from "./buildSync";
+import { planLevelSync } from "./levelSync";
 import { describeSync, isEmptySync } from "./describeSync";
 
 /** What a build adds to a character's existing rows (decisions 0006, 0009). */

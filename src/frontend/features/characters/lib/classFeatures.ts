@@ -6,10 +6,7 @@ const SKIP_FEATURES = new Set(["Ability Score Improvement"]);
 
 // Insert any of the species' SRD traits the character is missing (by name).
 // Lets existing characters backfill species features. Returns count added.
-export async function addMissingSpeciesFeatures(
-  characterId: string,
-  species: string,
-): Promise<number> {
+export async function addMissingSpeciesFeatures(characterId: string, species: string): Promise<number> {
   const traits = SPECIES_TRAITS[species] ?? [];
   if (traits.length === 0) return 0;
   const { data: existing } = await supabase
