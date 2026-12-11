@@ -21,7 +21,7 @@ export const Source = z.object({
   /** e.g. "SRD 5.2.1", "PHB 2024". */
   book: z.string(),
   section: z.string().optional(),
-  urls: z.array(z.string().url()).default([]),
+  urls: z.array(z.url()).default([]),
   /** "single" when only one source supports it (decision 0004). */
   confidence: z.enum(["srd", "confirmed", "single"]),
   notes: z.string().optional(),
@@ -184,10 +184,10 @@ export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
       prepared: z.boolean().optional(),
     })
     .refine((c) => (c.choose === "option") === Boolean(c.options?.length), {
-      message: "option choices need options; other choices must not have them",
+      error: "option choices need options; other choices must not have them",
     })
     .refine((c) => c.choose === "option" || c.from !== undefined, {
-      message: "non-option choices need a `from` filter",
+      error: "non-option choices need a `from` filter",
     }),
 );
 
@@ -265,7 +265,7 @@ export const Class = z.object({
   ...base,
   kind: z.literal("class"),
   /** Class table columns other than features (Rages, Sneak Attack…), one value per level. */
-  columns: z.record(z.array(z.string()).length(20)).default({}),
+  columns: z.record(z.string(), z.array(z.string()).length(20)).default({}),
   hitDie: z.number().int(),
   primaryAbilities: z.array(Ability).min(1),
   subclassLevel: z.number().int(),

@@ -14,10 +14,10 @@ export const Build = z.object({
     class: z.string(),
     subclass: z.string().nullable(),
     level: z.number().int().min(1).max(20),
-    backgroundAbilities: z.record(Ability, z.number().int()),
-    baseScores: z.record(Ability, z.number().int()).optional(),
+    backgroundAbilities: z.partialRecord(Ability, z.number().int()),
+    baseScores: z.partialRecord(Ability, z.number().int()).optional(),
   }),
-  decisions: z.record(z.array(z.string())),
+  decisions: z.record(z.string(), z.array(z.string())),
 });
 export type Build = z.infer<typeof Build>;
 
