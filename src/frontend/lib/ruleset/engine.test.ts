@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCharacter, indexContent, type Selection } from "./engine";
+import { buildCharacter, type Decisions, indexContent, type Selection } from "./engine";
 import { content } from "./engine.fixtures";
 const ruleset = indexContent(content);
 
@@ -155,14 +155,13 @@ describe("buildCharacter choices", () => {
     expect(b.abilityBonuses.dexterity).toBe(4);
   });
 
-  it("R1: one skill from two sources is one proficiency with both sources", () => {
+  it("R3: picking a skill the background already gives is flagged and the pick stays open", () => {
     const b = buildCharacter(ruleset, select(), {
       "class:rogue/skills": ["stealth", "insight"],
     });
-    expect(b.skills.stealth?.sources).toEqual([
-      "Background: Criminal",
-      "Class: Rogue (Skills)",
-    ]);
+    expect(b.skills.stealth?.sources).toEqual(["Background: Criminal"]);
+    expect(b.errors).toEqual(['"stealth" isn\'t a legal pick for Skills']);
+    expect(b.pending.find((p) => p.path === "class:rogue/skills")?.remaining).toBe(1);
   });
 });
 
@@ -255,5 +254,37 @@ describe("buildCharacter feat prerequisites", () => {
     const options = featOptions(select({ level: 4, baseScores: scores(10, 10) }));
     expect(options).not.toContain("war-caster");
     expect(options).not.toContain("heavy-armor-master");
+  });
+});
+
+describe("buildCharacter avoids wasted picks", () => {
+  const at4 = (decisions: Decisions) =>
+    buildCharacter(ruleset, select({ level: 4 }), decisions);
+  const optionsAt = (b: ReturnType<typeof buildCharacter>, path: string) =>
+    b.pending.find((p) => p.path === path)?.options.map((o) => o.value) ?? [];
+
+  it("R3: skill pickers leave out skills the character already has from elsewhere", () => {
+    expect(
+      optionsAt(buildCharacter(ruleset, select(), {}), "class:rogue/skills"),
+    ).toEqual(["perception", "insight"]);
+  });
+
+  it("R3: proficiency-or-expertise gives Expertise when the skill is already proficient", () => {
+    const b = at4({
+      "class:rogue/asi-4": ["keen-mind"],
+      "class:rogue/asi-4:keen-mind/lore": ["stealth"],
+    });
+    expect(b.errors).toEqual([]);
+    expect(b.skills.stealth?.expertise).toBe(true);
+    const fresh = at4({
+      "class:rogue/asi-4": ["keen-mind"],
+      "class:rogue/asi-4:keen-mind/lore": ["perception"],
+    });
+    expect(fresh.skills.perception?.expertise).toBe(false);
+  });
+
+  it("R3: an option needing a missing save is hidden once that save is proficient", () => {
+    const b = at4({ "class:rogue/asi-4": ["resilient"] });
+    expect(optionsAt(b, "class:rogue/asi-4:resilient/ability")).toEqual(["strength"]);
   });
 });

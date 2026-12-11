@@ -152,4 +152,52 @@ export const lookupFixtures: ContentInput[] = [
     grants: [],
     prerequisite: { level: 4, armor: "heavy" },
   },
+  {
+    kind: "feat",
+    key: "keen-mind",
+    name: "Keen Mind",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    prerequisite: { level: 4 },
+    grants: [
+      {
+        type: "choice",
+        id: "lore",
+        choose: "skill-or-expertise",
+        count: 1,
+        label: "Lore Knowledge",
+        from: { list: ["stealth", "perception"] },
+      },
+    ],
+  },
+  {
+    kind: "feat",
+    key: "resilient",
+    name: "Resilient",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    prerequisite: { level: 4 },
+    grants: [
+      {
+        type: "choice",
+        id: "ability",
+        choose: "option",
+        count: 1,
+        label: "Resilient",
+        options: ["strength", "dexterity"].map((a) => ({
+          key: a,
+          name: a,
+          prerequisite: { withoutSave: a },
+          grants: [
+            { type: "save" as const, value: a },
+            { type: "ability" as const, value: a, amount: 1 },
+          ],
+        })),
+      },
+    ],
+  },
 ];

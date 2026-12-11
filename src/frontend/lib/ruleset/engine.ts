@@ -215,7 +215,7 @@ class Builder {
       view: this.view,
       level: this.selection.level,
       baseScores: this.selection.baseScores,
-    }).for(choice, path);
+    }).for(choice, path, source);
     const legal = new Set(options.map((o) => o.value));
     const picked: string[] = [];
 
@@ -242,37 +242,51 @@ class Builder {
     }
   }
 
+  private skillOrExpertise(skill: string, path: string, source: string) {
+    const proficientElsewhere = this.view.skills[skill]?.sources.some(
+      (s) => s !== source,
+    );
+    if (proficientElsewhere) this.addExpertise(skill, path);
+    else this.addSkill(skill, source);
+  }
+
+  /** Choice type → how one picked value lands on the character. */
+  private readonly pickHandlers: Record<
+    ChoiceGrant["choose"],
+    (value: string, path: string, source: string, choice: ChoiceGrant) => void
+  > = {
+    skill: (v, _p, source) => this.addSkill(v, source),
+    expertise: (v, path) => this.addExpertise(v, path),
+    tool: (v, _p, source) => addTo(this.out.tools, v, source),
+    language: (v, _p, source) => addTo(this.out.languages, v, source),
+    "skill-or-tool": (v, _p, source) => {
+      if (this.ruleset.get("skill", v)) this.addSkill(v, source);
+      else addTo(this.out.tools, v, source);
+    },
+    "skill-or-expertise": (v, path, source) => this.skillOrExpertise(v, path, source),
+    feat: (v, path) => this.addFeat(v, path, path),
+    spell: (v, _p, source) =>
+      this.out.spells.push({ key: v, source, alwaysPrepared: true }),
+    "weapon-mastery": (v) => this.addMastery(v),
+    ability: (v) => this.addAbility(v as Ability, 1),
+    option: (v, path, source, choice) => this.applyOption(choice, v, path, source),
+  };
+
   private applyPick(choice: ChoiceGrant, value: string, path: string, source: string) {
-    const out = this.out;
-    switch (choice.choose) {
-      case "skill":
-        return this.addSkill(value, source);
-      case "expertise":
-        return this.addExpertise(value, path);
-      case "tool":
-        return addTo(out.tools, value, source);
-      case "language":
-        return addTo(out.languages, value, source);
-      case "skill-or-tool":
-        return this.ruleset.get("skill", value)
-          ? this.addSkill(value, source)
-          : addTo(out.tools, value, source);
-      case "feat":
-        return this.addFeat(value, path, path);
-      case "spell":
-        return void out.spells.push({ key: value, source, alwaysPrepared: true });
-      case "weapon-mastery":
-        return this.addMastery(value);
-      case "ability":
-        return this.addAbility(value as Ability, 1);
-      case "option": {
-        const option = choice.options?.find((o) => o.key === value);
-        if (choice.group)
-          this.out.optionPicks.push({ group: choice.group, key: value, path });
-        if (option)
-          this.walk(option.grants, `${path}:${value}`, `${source}: ${option.name}`);
-      }
-    }
+    this.pickHandlers[choice.choose](value, path, source, choice);
+  }
+
+  private applyOption(
+    choice: ChoiceGrant,
+    value: string,
+    path: string,
+    source: string,
+  ) {
+    const option = choice.options?.find((o) => o.key === value);
+    if (choice.group)
+      this.out.optionPicks.push({ group: choice.group, key: value, path });
+    if (option)
+      this.walk(option.grants, `${path}:${value}`, `${source}: ${option.name}`);
   }
 }
 

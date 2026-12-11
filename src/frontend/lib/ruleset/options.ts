@@ -18,11 +18,45 @@ export interface OptionContext {
   baseScores?: Partial<Record<Ability, number>>;
 }
 
+/** Choice types whose picks would be wasted if already held from elsewhere. */
+const HOLDINGS = {
+  skill: ["skills"],
+  tool: ["tools"],
+  language: ["languages"],
+  "skill-or-tool": ["skills", "tools"],
+} as const;
+
 export class ChoiceOptions {
   constructor(private readonly ctx: OptionContext) {}
 
-  for(choice: ChoiceGrant, path: string): ChoiceOption[] {
-    if (choice.options) return this.optionOptions(choice, path);
+  /**
+   * Legal values for a choice. `source` is the label this choice's picks are
+   * recorded under, so holdings from anywhere else can be told apart.
+   */
+  for(choice: ChoiceGrant, path: string, source: string): ChoiceOption[] {
+    const holdings = HOLDINGS[choice.choose as keyof typeof HOLDINGS] as
+      readonly ("skills" | "tools" | "languages")[] | undefined;
+    const options = this.candidates(choice, path, source);
+    if (!holdings) return options;
+    return options.filter(
+      (o) =>
+        !holdings.some((field) =>
+          this.heldElsewhere(this.ctx.view[field][o.value], source),
+        ),
+    );
+  }
+
+  /** Held through some grant other than this choice (or its options). */
+  private heldElsewhere(granted: { sources: string[] } | undefined, source: string) {
+    return granted?.sources.some((s) => !s.startsWith(source)) ?? false;
+  }
+
+  private candidates(
+    choice: ChoiceGrant,
+    path: string,
+    source: string,
+  ): ChoiceOption[] {
+    if (choice.options) return this.optionOptions(choice, path, source);
     const from = choice.from;
     if (!from) return [];
     if ("list" in from)
@@ -45,7 +79,11 @@ export class ChoiceOptions {
    * Named options, minus those whose prerequisites aren't met and those
    * another choice in the same group already took (unless repeatable).
    */
-  private optionOptions(choice: ChoiceGrant, path: string): ChoiceOption[] {
+  private optionOptions(
+    choice: ChoiceGrant,
+    path: string,
+    source: string,
+  ): ChoiceOption[] {
     const groupPicks = this.ctx.view.optionPicks.filter(
       (p) => choice.group !== undefined && p.group === choice.group,
     );
@@ -57,6 +95,12 @@ export class ChoiceOptions {
       .filter((o) => o.repeatable === true || !takenElsewhere.has(o.key))
       .filter((o) => (o.prerequisite?.level ?? 0) <= this.ctx.level)
       .filter((o) => (o.prerequisite?.options ?? []).every((k) => picked.has(k)))
+      .filter((o) => {
+        const save = o.prerequisite?.withoutSave;
+        return (
+          save === undefined || !this.heldElsewhere(this.ctx.view.saves[save], source)
+        );
+      })
       .map((o) => ({ value: o.key, label: o.name }));
   }
 

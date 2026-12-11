@@ -106,6 +106,8 @@ export const CHOICE_TYPES = [
   "ability",
   "option",
   "skill-or-tool",
+  /** Proficiency in the skill, or Expertise if already proficient (Keen Mind). */
+  "skill-or-expertise",
 ] as const;
 
 export interface ChoiceGrantInput {
@@ -130,8 +132,11 @@ export interface OptionInput {
   grants: GrantInput[];
   /** May be picked again in another choice of the same group. */
   repeatable?: boolean;
-  /** Class level needed, and options (same group) that must already be picked. */
-  prerequisite?: { level?: number; options?: string[] };
+  /**
+   * Class level needed, options (same group) that must already be picked, and
+   * a saving throw the character must not already have (Resilient).
+   */
+  prerequisite?: { level?: number; options?: string[]; withoutSave?: string };
 }
 
 export type GrantInput = FixedGrant | ChoiceGrantInput;
@@ -147,6 +152,7 @@ export const Option: z.ZodType<OptionInput> = z.lazy(() =>
       .object({
         level: z.number().int().optional(),
         options: z.array(z.string()).optional(),
+        withoutSave: z.string().optional(),
       })
       .optional(),
   }),
