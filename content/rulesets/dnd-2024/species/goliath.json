@@ -1,0 +1,109 @@
+{
+  "kind": "species",
+  "key": "goliath",
+  "name": "Goliath",
+  "summary": "Towering descendants of giants with a boon from their giant ancestry.",
+  "creatureType": "Humanoid",
+  "sizes": ["Medium"],
+  "speed": 35,
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "choice",
+      "id": "giant-ancestry",
+      "choose": "option",
+      "count": 1,
+      "label": "Giant Ancestry",
+      "options": [
+        {
+          "key": "clouds-jaunt",
+          "name": "Cloud's Jaunt (Cloud Giant)",
+          "summary": "Bonus Action: teleport up to 30 ft to a space you can see.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Cloud's Jaunt (Cloud Giant)",
+              "summary": "Bonus Action: teleport up to 30 ft to a space you can see. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "fires-burn",
+          "name": "Fire's Burn (Fire Giant)",
+          "summary": "On a hit that deals damage, deal an extra 1d10 Fire damage.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Fire's Burn (Fire Giant)",
+              "summary": "On a hit that deals damage, deal an extra 1d10 Fire damage. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "frosts-chill",
+          "name": "Frost's Chill (Frost Giant)",
+          "summary": "On a hit that deals damage, deal an extra 1d6 Cold damage and reduce the target's Speed by 10 ft.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Frost's Chill (Frost Giant)",
+              "summary": "On a hit that deals damage, deal an extra 1d6 Cold damage and reduce the target's Speed by 10 ft. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "hills-tumble",
+          "name": "Hill's Tumble (Hill Giant)",
+          "summary": "On a hit that deals damage to a Large or smaller creature, knock it Prone.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Hill's Tumble (Hill Giant)",
+              "summary": "On a hit that deals damage to a Large or smaller creature, knock it Prone. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "stones-endurance",
+          "name": "Stone's Endurance (Stone Giant)",
+          "summary": "Reaction when you take damage: reduce it by 1d12 + Con modifier.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Stone's Endurance (Stone Giant)",
+              "summary": "Reaction when you take damage: reduce it by 1d12 + Con modifier. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "storms-thunder",
+          "name": "Storm's Thunder (Storm Giant)",
+          "summary": "Reaction when a creature within 60 ft damages you: deal 1d8 Thunder damage to it.",
+          "grants": [
+            {
+              "type": "feature",
+              "value": "Storm's Thunder (Storm Giant)",
+              "summary": "Reaction when a creature within 60 ft damages you: deal 1d8 Thunder damage to it. Uses equal to PB per Long Rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "value": "Large Form",
+      "summary": "Bonus Action: become Large for 10 minutes with Advantage on Strength checks and +10 ft Speed. Once per Long Rest.",
+      "level": 5
+    },
+    {
+      "type": "feature",
+      "value": "Powerful Build",
+      "summary": "Advantage on checks to end the Grappled condition; count as one size larger for carrying capacity."
+    }
+  ]
+}

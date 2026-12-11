@@ -1,0 +1,32 @@
+{
+  "kind": "species",
+  "key": "orc",
+  "name": "Orc",
+  "summary": "Powerful, relentless people who surge forward and refuse to fall.",
+  "creatureType": "Humanoid",
+  "sizes": ["Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 120
+    },
+    {
+      "type": "feature",
+      "value": "Adrenaline Rush",
+      "summary": "Dash as a Bonus Action and gain Temporary HP equal to PB. Uses equal to PB per Short or Long Rest."
+    },
+    {
+      "type": "feature",
+      "value": "Relentless Endurance",
+      "summary": "When reduced to 0 HP but not killed, drop to 1 HP instead. Once per Long Rest."
+    }
+  ]
+}

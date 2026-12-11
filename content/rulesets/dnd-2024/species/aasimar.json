@@ -1,0 +1,57 @@
+{
+  "kind": "species",
+  "key": "aasimar",
+  "name": "Aasimar",
+  "summary": "Mortals carrying a spark of the Upper Planes: they heal with a touch, shed light, and at level 3 can briefly transform with celestial power.",
+  "creatureType": "Humanoid",
+  "sizes": ["Small", "Medium"],
+  "speed": 30,
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Character Origins",
+    "urls": ["https://www.dndbeyond.com/sources/dnd/phb-2024/character-origins"],
+    "confidence": "single",
+    "notes": "Mechanics only; summaries in our own words. Celestial Revelation's form is picked each time it's used, so it isn't a stored choice."
+  },
+  "grants": [
+    {
+      "type": "resistance",
+      "value": "necrotic"
+    },
+    {
+      "type": "resistance",
+      "value": "radiant"
+    },
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 60
+    },
+    {
+      "type": "feature",
+      "value": "Celestial Resistance",
+      "summary": "Resistance to Necrotic and Radiant damage."
+    },
+    {
+      "type": "feature",
+      "value": "Healing Hands",
+      "summary": "Magic action: touch a creature and roll d4s equal to your Proficiency Bonus; it regains that many HP. Once per Long Rest."
+    },
+    {
+      "type": "feature",
+      "value": "Light Bearer",
+      "summary": "You know the Light cantrip; Charisma is your spellcasting ability for it."
+    },
+    {
+      "type": "spell",
+      "value": "light",
+      "alwaysPrepared": true
+    },
+    {
+      "type": "feature",
+      "value": "Celestial Revelation",
+      "summary": "Bonus Action, once per Long Rest, for 1 minute: Heavenly Wings (Fly Speed equal to Speed), Inner Radiance (light and Radiant damage to nearby creatures each turn) or Necrotic Shroud (frighten nearby creatures). Once per turn, deal extra Radiant or Necrotic damage equal to your Proficiency Bonus.",
+      "level": 3
+    }
+  ]
+}

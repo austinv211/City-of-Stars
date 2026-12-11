@@ -1,0 +1,99 @@
+{
+  "kind": "species",
+  "key": "gnome",
+  "name": "Gnome",
+  "summary": "Small, clever folk with sharp minds and a touch of illusion or tinkering magic.",
+  "creatureType": "Humanoid",
+  "sizes": ["Small"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 60
+    },
+    {
+      "type": "feature",
+      "value": "Gnomish Cunning",
+      "summary": "Advantage on Intelligence, Wisdom and Charisma saving throws."
+    },
+    {
+      "type": "choice",
+      "id": "lineage",
+      "choose": "option",
+      "count": 1,
+      "label": "Gnomish Lineage",
+      "options": [
+        {
+          "key": "forest-gnome",
+          "name": "Forest Gnome",
+          "summary": "Minor Illusion; Speak with Animals always prepared, free casts equal to PB per Long Rest.",
+          "grants": [
+            {
+              "type": "spell",
+              "value": "minor-illusion",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "speak-with-animals",
+              "alwaysPrepared": true
+            }
+          ]
+        },
+        {
+          "key": "rock-gnome",
+          "name": "Rock Gnome",
+          "summary": "Mending and Prestidigitation; build Tiny clockwork devices.",
+          "grants": [
+            {
+              "type": "spell",
+              "value": "mending",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "prestidigitation",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "feature",
+              "value": "Clockwork Device",
+              "summary": "Spend 10 minutes casting Prestidigitation to make a Tiny clockwork device (AC 5, 1 HP) holding one Prestidigitation effect. Up to three at once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "spellcasting-ability",
+      "choose": "option",
+      "count": 1,
+      "label": "Lineage spellcasting ability",
+      "options": [
+        {
+          "key": "intelligence",
+          "name": "Intelligence",
+          "grants": []
+        },
+        {
+          "key": "wisdom",
+          "name": "Wisdom",
+          "grants": []
+        },
+        {
+          "key": "charisma",
+          "name": "Charisma",
+          "grants": []
+        }
+      ]
+    }
+  ]
+}
