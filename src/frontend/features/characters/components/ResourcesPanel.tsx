@@ -42,12 +42,12 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
   }, [characterId]);
 
   useEffect(() => {
-    load();
+    void load();
     const channel = supabase
       .channel(`character-resources:${characterId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "character_resources", filter: `character_id=eq.${characterId}` }, () => load())
+      .on("postgres_changes", { event: "*", schema: "public", table: "character_resources", filter: `character_id=eq.${characterId}` }, () => void load())
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    return () => { void supabase.removeChannel(channel); };
   }, [characterId, load]);
 
   async function adjust(r: CharacterResource, delta: number) {
@@ -73,12 +73,12 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
     setSaving(false);
     setOpen(false);
     setForm(BLANK);
-    load();
+    await load();
   }
 
   async function removeResource(id: string) {
     await supabase.from("character_resources").delete().eq("id", id);
-    load();
+    await load();
   }
 
   if (!canEdit && resources.length === 0) return null;
@@ -101,7 +101,7 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
         {resources.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-5 text-muted-foreground">
             <Sparkle className="h-7 w-7 opacity-40" />
-            <p className="text-xs">No tracked resources (e.g. Rage, Ki, Channel Divinity)</p>
+            <p className="text-xs">No tracked resources (e.g. Rage, Focus Points, Channel Divinity)</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -117,7 +117,7 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
                   <Button
                     size="icon" variant="outline" className="h-6 w-6"
                     disabled={!canEdit || r.current <= 0}
-                    onClick={() => adjust(r, -1)}
+                    onClick={() => void adjust(r, -1)}
                   >−</Button>
                   <span className="w-12 text-center text-sm font-bold tabular-nums">
                     {r.current}<span className="text-muted-foreground font-normal">/{r.max}</span>
@@ -125,13 +125,13 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
                   <Button
                     size="icon" variant="outline" className="h-6 w-6"
                     disabled={!canEdit || r.current >= r.max}
-                    onClick={() => adjust(r, 1)}
+                    onClick={() => void adjust(r, 1)}
                   >+</Button>
                   {canEdit && (
                     <Button
                       size="icon" variant="ghost"
                       className="h-6 w-6 text-muted-foreground hover:text-destructive"
-                      onClick={() => removeResource(r.id)}
+                      onClick={() => void removeResource(r.id)}
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>
@@ -155,7 +155,7 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
                 value={form.name}
                 autoFocus
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                placeholder="e.g. Rage, Ki Points, Channel Divinity"
+                placeholder="e.g. Rage, Focus Points, Channel Divinity"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -182,7 +182,7 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={addResource} disabled={saving || !form.name.trim()}>
+            <Button onClick={() => void addResource()} disabled={saving || !form.name.trim()}>
               {saving ? "Adding…" : "Add"}
             </Button>
           </DialogFooter>

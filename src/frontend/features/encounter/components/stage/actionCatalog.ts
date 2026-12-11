@@ -11,23 +11,26 @@ export interface ActionEntry {
   label: string;
 }
 
+// The 2024 actions. Ids predate the renames (Magic was "cast", Utilize was
+// "use_object") and stay, as the button styles key on them.
 export const STANDARD_ACTIONS: ActionEntry[] = [
   { id: "attack", label: "Attack" },
-  { id: "cast", label: "Cast a Spell" },
   { id: "dash", label: "Dash" },
   { id: "disengage", label: "Disengage" },
   { id: "dodge", label: "Dodge" },
   { id: "help", label: "Help" },
   { id: "hide", label: "Hide" },
+  { id: "influence", label: "Influence" },
+  { id: "cast", label: "Magic" },
   { id: "ready", label: "Ready" },
   { id: "search", label: "Search" },
-  { id: "use_object", label: "Use Object" },
+  { id: "study", label: "Study" },
+  { id: "use_object", label: "Utilize" },
 ];
 
 export const CLASS_BONUS_ACTIONS: Partial<Record<string, ActionEntry[]>> = {
   Barbarian: [
     { id: "rage", label: "Rage" },
-    { id: "reckless_attack", label: "Reckless Attack" },
   ],
   Bard: [
     { id: "bardic_inspiration", label: "Bardic Inspiration" },
@@ -43,13 +46,13 @@ export const CLASS_BONUS_ACTIONS: Partial<Record<string, ActionEntry[]>> = {
   ],
   Fighter: [
     { id: "second_wind", label: "Second Wind" },
-    { id: "action_surge", label: "Action Surge" },
     { id: "two_weapon", label: "Two-Weapon Attack" },
   ],
   Monk: [
-    { id: "flurry", label: "Flurry of Blows (1 Ki)" },
-    { id: "patient_defense", label: "Patient Defense (1 Ki)" },
-    { id: "step_wind", label: "Step of the Wind (1 Ki)" },
+    { id: "martial_arts", label: "Martial Arts Strike" },
+    { id: "flurry", label: "Flurry of Blows (1 Focus)" },
+    { id: "patient_defense", label: "Patient Defense" },
+    { id: "step_wind", label: "Step of the Wind" },
   ],
   Paladin: [
     { id: "divine_smite", label: "Divine Smite" },
@@ -61,11 +64,11 @@ export const CLASS_BONUS_ACTIONS: Partial<Record<string, ActionEntry[]>> = {
   ],
   Rogue: [
     { id: "cunning_action", label: "Cunning Action" },
+    { id: "steady_aim", label: "Steady Aim" },
     { id: "two_weapon", label: "Two-Weapon Attack" },
   ],
   Sorcerer: [
     { id: "quickened_spell", label: "Quickened Spell (2 SP)" },
-    { id: "twinned_spell", label: "Twinned Spell" },
   ],
   Warlock: [{ id: "two_weapon", label: "Two-Weapon Attack" }],
   Wizard: [{ id: "two_weapon", label: "Two-Weapon Attack" }],
@@ -77,11 +80,8 @@ export const CLASS_REACTIONS: Partial<Record<string, ActionEntry[]>> = {
   Cleric: [],
   Druid: [],
   Fighter: [],
-  Monk: [{ id: "deflect_missiles", label: "Deflect Missiles" }],
-  Paladin: [
-    { id: "divine_smite_reaction", label: "Smite (Reaction)" },
-    { id: "aura_protection", label: "Aura of Protection" },
-  ],
+  Monk: [{ id: "deflect_missiles", label: "Deflect Attacks" }],
+  Paladin: [],
   Ranger: [],
   Rogue: [{ id: "uncanny_dodge", label: "Uncanny Dodge" }],
   Sorcerer: [],

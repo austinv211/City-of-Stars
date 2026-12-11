@@ -116,7 +116,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name: "Monk",
-    description: "A martial artist who harnesses inner energy (Ki) to perform superhuman feats of speed, stunning strikes, and deflecting missiles with bare hands.",
+    description: "A martial artist who channels Focus Points into blinding speed, stunning strikes, and deflecting attacks with bare hands.",
     skillCount: 2,
     skillChoices: ["Acrobatics", "Athletics", "History", "Insight", "Religion", "Stealth"],
     savingThrows: ["strength", "dexterity"],
@@ -311,7 +311,7 @@ export const PREPARED_SPELLS_BY_LEVEL: Record<string, number[]> = {
 
 // Max prepared level-1+ spells for a class at a level, or null if not a prepared caster.
 export function maxPreparedSpells(className: string, level: number): number | null {
-  const table = PREPARED_SPELLS_BY_LEVEL[className];
+  const table = PREPARED_SPELLS_BY_LEVEL[className] as number[] | undefined;
   if (!table) return null;
   return table[Math.max(0, Math.min(19, level - 1))] ?? null;
 }
