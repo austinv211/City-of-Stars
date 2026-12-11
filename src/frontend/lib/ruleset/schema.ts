@@ -75,17 +75,22 @@ export const ChoiceFrom = z.union([
   z.object({ proficientSkills: z.literal(true) }),
   z.object({ tools: z.object({ category: z.string() }) }),
   z.object({ languages: z.literal("any") }),
-  z.object({ feats: z.object({ category: z.string() }) }),
+  z.object({
+    feats: z.object({ category: z.union([z.string(), z.array(z.string()).min(1)]) }),
+  }),
   z.object({
     spells: z.object({
-      list: z.string(),
+      /** One class spell list, or several (e.g. Magical Discoveries). */
+      list: z.union([z.string(), z.array(z.string()).min(1)]),
       level: z.number().int().min(0).max(9).optional(),
+      minLevel: z.number().int().min(0).max(9).optional(),
       maxLevel: z.number().int().min(0).max(9).optional(),
       school: z.array(z.string()).optional(),
       ritual: z.boolean().optional(),
     }),
   }),
-  z.object({ weapons: z.object({ category: z.string() }) }),
+  /** Weapons carrying any of these tags, e.g. "simple", "martial-finesse", "melee". */
+  z.object({ weapons: z.object({ tags: z.array(z.string()).min(1) }) }),
   z.object({ abilities: z.array(Ability).min(1) }),
 ]);
 export type ChoiceFrom = z.infer<typeof ChoiceFrom>;
@@ -114,6 +119,8 @@ export interface ChoiceGrantInput {
   options?: OptionInput[];
   /** May the same value be picked again at a later level (e.g. Expertise twice)? */
   replaceable?: boolean;
+  /** Choices sharing a group can't pick the same option twice (e.g. invocations). */
+  group?: string;
 }
 
 export interface OptionInput {
@@ -121,6 +128,10 @@ export interface OptionInput {
   name: string;
   summary?: string;
   grants: GrantInput[];
+  /** May be picked again in another choice of the same group. */
+  repeatable?: boolean;
+  /** Class level needed, and options (same group) that must already be picked. */
+  prerequisite?: { level?: number; options?: string[] };
 }
 
 export type GrantInput = FixedGrant | ChoiceGrantInput;
@@ -131,6 +142,13 @@ export const Option: z.ZodType<OptionInput> = z.lazy(() =>
     name: z.string(),
     summary: z.string().optional(),
     grants: z.array(Grant),
+    repeatable: z.boolean().optional(),
+    prerequisite: z
+      .object({
+        level: z.number().int().optional(),
+        options: z.array(z.string()).optional(),
+      })
+      .optional(),
   }),
 );
 
@@ -146,6 +164,7 @@ export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
       from: ChoiceFrom.optional(),
       options: z.array(Option).optional(),
       replaceable: z.boolean().optional(),
+      group: z.string().optional(),
     })
     .refine((c) => (c.choose === "option") === Boolean(c.options?.length), {
       message: "option choices need options; other choices must not have them",
@@ -270,6 +289,8 @@ export const Lookup = z.object({
   source: Source,
   /** Weapons: their mastery property. Skills: governing ability. */
   mastery: z.string().optional(),
+  /** Weapons: "simple", "martial", "melee", "ranged", plus property tags such as "martial-finesse". */
+  tags: z.array(z.string()).default([]),
   ability: Ability.optional(),
 });
 
@@ -286,6 +307,8 @@ export const Content = z.discriminatedUnion("kind", [
   Lookup.extend({ kind: z.literal("skill") }),
 ]);
 export type Content = z.infer<typeof Content>;
+/** Content as authored in files, before defaults are filled in. */
+export type ContentInput = z.input<typeof Content>;
 export type ContentKind = Content["kind"];
 export type SpeciesContent = z.infer<typeof Species>;
 export type BackgroundContent = z.infer<typeof Background>;

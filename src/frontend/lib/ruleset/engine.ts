@@ -266,6 +266,8 @@ class Builder {
         return this.addAbility(value as Ability, 1);
       case "option": {
         const option = choice.options?.find((o) => o.key === value);
+        if (choice.group)
+          this.out.optionPicks.push({ group: choice.group, key: value, path });
         if (option)
           this.walk(option.grants, `${path}:${value}`, `${source}: ${option.name}`);
       }

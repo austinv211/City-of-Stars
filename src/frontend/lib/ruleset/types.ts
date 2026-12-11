@@ -80,6 +80,8 @@ export interface BuiltCharacter {
   equipment: { value: string; amount: number; source: string }[];
   resources: { name: string; max: number; source: string }[];
   weaponMasteries: Record<string, string>;
+  /** Named options picked in grouped choices, e.g. invocations. */
+  optionPicks: { group: string; key: string; path: string }[];
   senses: Record<string, number>;
   speed: number;
   hpPerLevel: number;
@@ -103,6 +105,7 @@ export function emptyCharacter(): BuiltCharacter {
     equipment: [],
     resources: [],
     weaponMasteries: {},
+    optionPicks: [],
     senses: {},
     speed: 0,
     hpPerLevel: 0,

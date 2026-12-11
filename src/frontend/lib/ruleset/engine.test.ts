@@ -124,13 +124,13 @@ describe("buildCharacter choices", () => {
     expect(versatile?.options.map((o) => o.value)).toEqual(["skilled"]);
   });
 
-  it("R2: weapon mastery offers weapons of the category and records the mastery property", () => {
+  it("R2: weapon mastery offers only the weapons the class allows and records the mastery property", () => {
     const b = buildCharacter(ruleset, select(), {
       "class:rogue/mastery": ["dagger", "shortbow"],
     });
     expect(b.weaponMasteries).toEqual({ dagger: "Nick", shortbow: "Vex" });
     const bad = buildCharacter(ruleset, select(), {
-      "class:rogue/mastery": ["rapier"],
+      "class:rogue/mastery": ["greataxe"],
     });
     expect(bad.errors).toHaveLength(1);
   });
@@ -162,6 +162,59 @@ describe("buildCharacter choices", () => {
     expect(b.skills.stealth?.sources).toEqual([
       "Background: Criminal",
       "Class: Rogue (Skills)",
+    ]);
+  });
+});
+
+describe("buildCharacter grouped and filtered choices", () => {
+  const warlock = (level: number) => select({ class: "warlock", level });
+  const optionsAt = (b: ReturnType<typeof buildCharacter>, path: string) =>
+    b.pending.find((p) => p.path === path)?.options.map((o) => o.value) ?? [];
+
+  it("R3: an option taken in one choice of a group isn't offered by the others, unless repeatable", () => {
+    const b = buildCharacter(ruleset, warlock(2), {
+      "class:warlock/invocations-1": ["lessons"],
+      "class:warlock/invocations-2": ["armor-of-shadows"],
+    });
+    expect(b.errors).toEqual([]);
+    const next = buildCharacter(ruleset, warlock(5), {
+      "class:warlock/invocations-1": ["lessons"],
+      "class:warlock/invocations-2": ["armor-of-shadows"],
+    });
+    expect(optionsAt(next, "class:warlock/invocations-5")).toEqual([
+      "pact-of-the-blade",
+      "lessons",
+    ]);
+  });
+
+  it("R3: options with a level or option prerequisite appear only once it's met", () => {
+    const decisions = {
+      "class:warlock/invocations-1": ["pact-of-the-blade"],
+      "class:warlock/invocations-2": ["armor-of-shadows"],
+    };
+    expect(
+      optionsAt(
+        buildCharacter(ruleset, warlock(5), decisions),
+        "class:warlock/invocations-5",
+      ),
+    ).toContain("thirsting-blade");
+    const noPact = {
+      "class:warlock/invocations-1": ["lessons"],
+      "class:warlock/invocations-2": ["armor-of-shadows"],
+    };
+    expect(
+      optionsAt(
+        buildCharacter(ruleset, warlock(5), noPact),
+        "class:warlock/invocations-5",
+      ),
+    ).not.toContain("thirsting-blade");
+  });
+
+  it("R2: a spell choice can draw on several class lists within a level range", () => {
+    const b = buildCharacter(ruleset, warlock(1), {});
+    expect(optionsAt(b, "class:warlock/secrets").sort()).toEqual([
+      "bless",
+      "detect-magic",
     ]);
   });
 });
