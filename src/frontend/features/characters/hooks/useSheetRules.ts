@@ -2,12 +2,19 @@ import { useMemo } from "react";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { armoredAcBonus } from "../lib/armorClass";
 import { equipmentCatalog } from "../lib/equipmentCatalog";
+import { proficiencyOptions, type ProficiencyOptions } from "../lib/grantLabels";
 import { characterBuild } from "../lib/holdings";
 import { preparedOutsideLimit } from "../lib/preparedLimit";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
 
 const NONE = new Set<string>();
+const NO_OPTIONS: ProficiencyOptions = {
+  armor: [],
+  weapons: [],
+  tools: [],
+  languages: [],
+};
 
 /**
  * What the rules engine says about a sheet, for the panels that read it.
@@ -25,6 +32,8 @@ export function useSheetRules(character: CharacterWithScores | null) {
       catalog: ruleset ? equipmentCatalog(ruleset) : [],
       /** 2024 spells, for the spell picker. */
       spells: ruleset?.all("spell") ?? [],
+      /** Suggestions for the Proficiencies pickers. */
+      proficiencyOptions: ruleset ? proficiencyOptions(ruleset) : NO_OPTIONS,
     };
     const build = ruleset && character ? characterBuild(ruleset, character) : null;
     if (!ruleset || !build) {

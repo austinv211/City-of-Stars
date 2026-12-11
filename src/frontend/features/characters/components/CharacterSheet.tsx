@@ -467,6 +467,7 @@ export function CharacterSheet({
         character={character}
         isOwn={canEdit}
         onRefresh={onRefreshCharacter}
+        options={rules.proficiencyOptions}
       />
 
       {/* ── Defenses, Senses & Movement ── */}
