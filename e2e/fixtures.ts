@@ -1,4 +1,4 @@
-import { test as base, type Browser, type Page } from "@playwright/test";
+import { test as base, expect, type Browser, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { admin, must } from "./support/admin";
 import { USERS, storageStatePath, type Role } from "./support/users";
@@ -156,6 +156,9 @@ async function deleteCampaign(id: string) {
   if (error) throw new Error(`e2e teardown: campaign ${id}: ${error.message}`);
 }
 
+/** Rules sites the app used to call; R10 of the ruleset-2024-data plan. */
+const OUTSIDE_RULES = /dnd5eapi\.co|open5e\.com/;
+
 /** Matches CampaignContext's STORAGE_KEY: which campaign the app opens on. */
 const SELECTED_CAMPAIGN_KEY = "cityofstars:selectedCampaign";
 
@@ -200,14 +203,22 @@ export const test = base.extend<{ campaign: TestCampaign; openAs: OpenAs }>({
     use,
   ) => {
     const contexts: Awaited<ReturnType<typeof openContext>>[] = [];
+    const outside: string[] = [];
     const device = { viewport, hasTouch, isMobile, deviceScaleFactor, userAgent };
     await use(async (role) => {
       const context = await openContext(browser, role, campaign.id, device);
+      // Rules come from our own database (decision 0012): any call to an
+      // outside rules site is a regression, so it's refused and fails the test.
+      await context.route(OUTSIDE_RULES, async (route) => {
+        outside.push(route.request().url());
+        await route.abort("blockedbyclient");
+      });
       contexts.push(context);
       return context.newPage();
     });
     await Promise.all(contexts.map((c) => c.close()));
+    expect(outside, "requests to outside rules sites").toEqual([]);
   },
 });
 
-export { expect } from "@playwright/test";
+export { expect };

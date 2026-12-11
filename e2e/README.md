@@ -61,8 +61,9 @@ intermittently failed under nine parallel browsers.
 in its `KNOWN_AXE_DEBT` list (today: colour contrast, a theme-token decision),
 which it reports as test annotations instead. That list only ever shrinks.
 
-**No spec reaches the network beyond the local stack.** The D&D 5e SRD API is
-replayed from `recordings/dnd5eapi/` by `support/srdApi.ts`; an unrecorded
-request is aborted. SRD tables are empty in a test database (they are parsed
+**No spec reaches the network beyond the local stack.** Rules content comes
+from `ruleset_content`, which the migrations load. The `openAs` fixture
+refuses any request to an outside rules site (dnd5eapi.co, open5e) and fails
+the test that made it. SRD tables are empty in a test database (they are parsed
 from the uncommitted `docs/rules`), so specs that need SRD rows insert their
 own, uniquely named, and delete them.

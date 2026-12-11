@@ -199,7 +199,7 @@ export interface DerivedStats {
 }
 
 // Canonical implementation lives in lib/abilityScore.ts (lib cannot import
-// features, and lib/dnd5eApi.ts needs it). Imported for local use below and
+// features). Imported for local use below and
 // re-exported so the existing call sites across the sheet, encounter and
 // wizard keep working unchanged.
 export { abilityModifier };

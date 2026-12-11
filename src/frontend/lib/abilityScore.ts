@@ -3,11 +3,11 @@
  *
  * `Math.floor((score - 10) / 2)` was reimplemented in four places before this:
  * wizard/Step3_AbilityScores.tsx, wizard/Step6_Review.tsx, DmMonstersPage.tsx
- * (as `abilityMod`), and twice inside lib/dnd5eApi.ts.
+ * (as `abilityMod`), and in the old SRD API client.
  *
  * It lives in `lib/` rather than in features/characters/types/character.types.ts
- * because `lib/dnd5eApi.ts` needs it, and the architecture rule in
- * eslint.config.js forbids `lib` from importing `features`. character.types.ts
+ * so `lib` code can use it: the architecture rule in eslint.config.js forbids
+ * `lib` from importing `features`. character.types.ts
  * re-exports it, so the ~15 existing call sites are unaffected.
  */
 

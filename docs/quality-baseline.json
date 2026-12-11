@@ -60,7 +60,7 @@
     "clones": 18
   },
   "knip": {
-    "_comment": "files + dependencies are BLOCKING (npm run knip:strict). unusedExports is reported only -- dnd5eApi.ts is an API-client surface where an unused export is a weak signal.",
+    "_comment": "files + dependencies are BLOCKING (npm run knip:strict). unusedExports is reported only.",
     "unusedFiles": 0,
     "unusedDependencies": 0,
     "unusedExports": 11,

@@ -25,7 +25,7 @@ import {
   type SrdSpell,
   type SrdFeat,
   type SrdFeatureDetail,
-} from "@/lib/dnd5eApi";
+} from "@/lib/srdTables";
 import { CLASSES } from "@/features/characters/data/dnd2024.constants";
 import { cn } from "@/lib/utils";
 import { RichText } from "@/core/components/RichText";
@@ -97,7 +97,7 @@ function GlossaryPanel() {
     const fn = debouncedQuery.trim()
       ? () => searchRulesGlossary(debouncedQuery)
       : () => getRulesGlossaryByCategory(filter === "all" ? undefined : filter);
-    fn().then(setResults).finally(() => setLoading(false));
+    void fn().then(setResults).finally(() => setLoading(false));
   }, [debouncedQuery, filter]);
 
   const categories = ["all", "Condition", "Action", "Hazard", "General"];
@@ -191,10 +191,10 @@ function SpellsPanel() {
   // Load the whole list once and filter client-side — it's small (~339) and
   // browsing the full list is more useful than a blank "type to search".
   useEffect(() => {
-    getAllLocalSpells().then(setAllSpells).finally(() => setLoading(false));
+    void getAllLocalSpells().then(setAllSpells).finally(() => setLoading(false));
   }, []);
 
-  const levelLabel = (l: number) => l === 0 ? "Cantrip" : `Level ${l}`;
+  const levelLabel = (l: number) => l === 0 ? "Cantrip" : `Level ${String(l)}`;
 
   const q = query.trim().toLowerCase();
   const results = q
@@ -211,11 +211,10 @@ function SpellsPanel() {
     <div className="flex h-[65dvh] flex-col gap-4 md:h-[520px] md:flex-row">
       <div className="flex max-h-[45%] shrink-0 flex-col gap-2 md:max-h-none md:w-64">
         <Input
-          placeholder={`Search ${allSpells.length || ""} spells…`}
+          placeholder={allSpells.length > 0 ? `Search ${String(allSpells.length)} spells…` : "Search spells…"}
           aria-label="Search spells"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          autoFocus
           className={searchInputCls}
         />
         <div className={listPanelCls}>
@@ -302,7 +301,7 @@ function ClassFeaturesPanel() {
   useEffect(() => {
     setLoading(true);
     setSelected(null);
-    getClassFeatureDetails(selectedClass).then(setFeatures).finally(() => setLoading(false));
+    void getClassFeatureDetails(selectedClass).then(setFeatures).finally(() => setLoading(false));
   }, [selectedClass]);
 
   return (
@@ -327,7 +326,7 @@ function ClassFeaturesPanel() {
             </p>
           ) : features.map((f) => (
             <button
-              key={`${f.class_name}-${f.feature_name}-${f.level}`}
+              key={`${f.class_name}-${f.feature_name}-${String(f.level)}`}
               type="button"
               onClick={() => setSelected(f)}
               className={cn(
@@ -374,7 +373,7 @@ function FeatsPanel() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getLocalFeats().then(setFeats).finally(() => setLoading(false));
+    void getLocalFeats().then(setFeats).finally(() => setLoading(false));
   }, []);
 
   const filtered = feats.filter(

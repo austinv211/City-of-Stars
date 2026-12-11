@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { getRuleByTitle } from "@/lib/dnd5eApi";
+import { getRuleByTitle } from "@/lib/srdTables";
 import { DEFAULT_RULESET } from "@/lib/ruleset/build";
 import { loadRuleset } from "@/lib/ruleset/load";
 import { publicActionText } from "../lib/publicText";
