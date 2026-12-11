@@ -121,7 +121,7 @@ export class ChoiceOptions {
         const save = o.prerequisite?.withoutSave;
         return save === undefined || !this.heldElsewhere("saves", save, source);
       })
-      .map((o) => ({ value: o.key, label: o.name }));
+      .map((o) => ({ value: o.key, label: o.name, hint: o.summary }));
   }
 
   labelFor(choice: ChoiceGrant, key: string): string {
@@ -150,7 +150,11 @@ export class ChoiceOptions {
     return this.ctx.ruleset
       .all("weapon")
       .filter((w) => w.tags.some((t) => tags.includes(t)))
-      .map((w) => ({ value: w.key, label: w.name }));
+      .map((w) => ({
+        value: w.key,
+        label: w.name,
+        hint: w.mastery ? `Mastery: ${capitalize(w.mastery)}` : undefined,
+      }));
   }
 
   /** Skills already proficient and not made expert by some other choice. */
@@ -176,7 +180,7 @@ export class ChoiceOptions {
       .filter((f) => categories.includes(f.category))
       .filter((f) => f.repeatable || !takenElsewhere.has(f.key))
       .filter((f) => this.meetsPrerequisite(f))
-      .map((f) => ({ value: f.key, label: f.name }));
+      .map((f) => ({ value: f.key, label: f.name, hint: f.summary }));
   }
 
   meetsPrerequisite(feat: FeatContent): boolean {
@@ -220,7 +224,11 @@ export class ChoiceOptions {
     return this.ctx.ruleset
       .all("spell")
       .filter(matches)
-      .map((s) => ({ value: s.key, label: s.name }));
+      .map((s) => ({
+        value: s.key,
+        label: s.name,
+        hint: `${s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`} ${s.school} · ${s.summary}`,
+      }));
   }
 }
 

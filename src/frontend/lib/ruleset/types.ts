@@ -48,6 +48,8 @@ export type Decisions = Record<string, string[]>;
 export interface ChoiceOption {
   value: string;
   label: string;
+  /** A short line on what picking it gives, when the content has one. */
+  hint?: string;
 }
 
 export interface PendingChoice {
