@@ -1,5 +1,7 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { AppShell } from "./AppShell";
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** The six-step character creation wizard at /characters/new. */
 export class CharacterWizardPage {
@@ -33,8 +35,11 @@ export class CharacterWizardPage {
     await this.expectStep(2);
   }
 
-  async background(background: string) {
+  /** The background, and its +2/+1 when given (otherwise the default split). */
+  async background(background: string, plusTwo?: string, plusOne?: string) {
     await this.choose("Background", background);
+    if (plusTwo) await this.choose("+2 Ability Score", plusTwo);
+    if (plusOne) await this.choose("+1 Ability Score", plusOne);
     await this.next("Ability Scores");
     await this.expectStep(3);
   }
@@ -45,12 +50,49 @@ export class CharacterWizardPage {
   ) {
     for (const [ability, score] of Object.entries(scores))
       await this.choose(`${ability} score`, String(score));
-    await this.next("Proficiencies");
+    await this.next("Choices");
     await this.expectStep(4);
   }
 
-  async skills(names: string[]) {
-    for (const name of names) await this.page.getByLabel(name, { exact: true }).check();
+  /** The card for one choice on the Choices step, by its label. */
+  choiceCard(label: string): Locator {
+    return this.page.getByRole("region", { name: label, exact: true });
+  }
+
+  /** Pick options (by their name) in the choice labelled `label`. */
+  async pick(label: string, ...options: string[]) {
+    const card = this.choiceCard(label);
+    for (const option of options) {
+      const name = new RegExp(`^${escape(option)}`);
+      await card
+        .getByRole("radio", { name })
+        .or(card.getByRole("checkbox", { name }))
+        .first()
+        .click();
+    }
+  }
+
+  /** Fill every choice still open with its first options; the test doesn't care which. */
+  async completeRemainingChoices() {
+    const open = this.page.locator("[data-choice-open='true']");
+    for (let guard = 0; guard < 40 && (await open.count()) > 0; guard++) {
+      const card = open.first();
+      const option = card
+        .locator(
+          "[role=radio]:not([disabled]), [role=checkbox][aria-checked=false]:not([disabled])",
+        )
+        .or(
+          card
+            .getByRole("button", { name: /^Increase / })
+            .and(card.locator(":enabled")),
+        )
+        .first();
+      await option.click();
+    }
+    await expect(open).toHaveCount(0);
+  }
+
+  async finishChoices() {
     await this.next("Portrait");
     await this.expectStep(5);
   }
