@@ -12,6 +12,7 @@ import {
   uploadTempPortrait,
   type NewCharacter,
 } from "../lib/createCharacter";
+import { rebuildCampaign, rebuildPortrait } from "../lib/rebuildCharacter";
 
 /** The two pictures a character can have: round portrait, and full art. */
 export type CharacterImage = "portrait" | "art";
@@ -30,12 +31,14 @@ export function useCharacterMutation() {
 
     let charId: string | null = null;
     try {
-      const portraitUrl = await uploadTempPortrait(user.id, state.portraitFile);
-      charId = await insertCharacter(character, campaign.id, user.id, portraitUrl);
+      const uploaded = await uploadTempPortrait(user.id, state.portraitFile);
+      const portraitUrl = uploaded ?? rebuildPortrait(state);
+      const campaignId = rebuildCampaign(state, campaign.id);
+      charId = await insertCharacter(character, campaignId, user.id, portraitUrl);
       await applyScoresAndStats(character, charId);
       await applyGrants(character, charId);
       await applyEquipment(character, charId);
-      await finalizePortrait(user.id, charId, state.portraitFile, portraitUrl);
+      await finalizePortrait(user.id, charId, state.portraitFile, uploaded);
       return charId;
     } catch (err) {
       // Roll back the character row if it was created but a later step failed.

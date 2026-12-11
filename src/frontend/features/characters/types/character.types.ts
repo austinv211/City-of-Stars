@@ -370,6 +370,21 @@ export interface WizardState {
   // Step 5
   portraitFile: File | null;
   portraitPreviewUrl: string | null;
+  /** Set when rebuilding from an existing character (decision 0011). */
+  rebuild: RebuildSource | null;
+}
+
+/** What a rebuild keeps from the original, beyond the fields the steps show. */
+export interface RebuildSource {
+  characterId: string;
+  /** The original's name, for "Rebuilding …"; the new name can differ. */
+  name: string;
+  campaignId: string;
+  artUrl: string | null;
+  personality: Pick<
+    Character,
+    "personality_traits" | "ideals" | "bonds" | "flaws" | "features_notes"
+  >;
 }
 
 export const BLANK_SCORES: AbilityScores = {
@@ -397,13 +412,16 @@ export const INITIAL_WIZARD_STATE: WizardState = {
   decisions: {},
   portraitFile: null,
   portraitPreviewUrl: null,
+  rebuild: null,
 };
 
 export type WizardAction =
   | { type: "SET_STEP"; step: WizardState["step"] }
   | { type: "SET_FIELD"; field: keyof WizardState; value: WizardState[keyof WizardState] }
   | { type: "SET_SCORE"; ability: AbilityName; value: number }
-  | { type: "SET_DECISION"; path: string; values: string[] };
+  | { type: "SET_DECISION"; path: string; values: string[] }
+  /** Replace the whole state, e.g. with a rebuild's start (decision 0011). */
+  | { type: "START"; state: WizardState };
 
 /** Picks under a species, class or background no longer apply once it changes. */
 const OWNER_PREFIX: Partial<Record<keyof WizardState, string>> = {
@@ -418,6 +436,8 @@ function withoutPrefix(decisions: WizardState["decisions"], prefix: string) {
 
 export function wizardReducer(state: WizardState, action: WizardAction): WizardState {
   switch (action.type) {
+    case "START":
+      return action.state;
     case "SET_STEP":
       return { ...state, step: action.step };
     case "SET_FIELD": {

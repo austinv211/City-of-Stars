@@ -21,8 +21,9 @@ retype and re-upload everything that makes them mine.
   feature notes carried over.
 - **R2** — Species, class, background, ability scores and every choice
   start blank, as in a new creation.
-- **R3** — Finishing creates a new level-1 draft in the original's
-  campaign, holding the carried fields. The original is unchanged: its
+- **R3** — Finishing creates a new level-1 character in the original's
+  campaign, holding the carried fields. The creator's usual rule sets its
+  status, so it's a draft while the original is active. The original is unchanged: its
   status, sheet and pictures.
 - **R4** — Only the character's owner is offered "Rebuild".
 - **R5** — The creator says it's a rebuild and that the original stays as
@@ -54,12 +55,12 @@ All resolved; see decision 0011.
 
 ## Test plan
 
-| Req    | Test                                                                                                          | Layer     |
-| ------ | ------------------------------------------------------------------------------------------------------------- | --------- |
-| R1, R2 | A character becomes a wizard start state with its flavor filled in and every rules field blank                | unit      |
-| R3     | Creating from that state writes the carried fields and the original's campaign                                | unit      |
-| R4, R5 | The creator shows the rebuild banner; the sheet offers Rebuild to the owner only                              | component |
-| R1–R5  | player1 rebuilds Lyra as another class: a new level-1 draft with her name, story and portrait; Lyra unchanged | e2e       |
+| Req    | Test                                                                                                                                 | Layer |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| R1, R2 | A character becomes a wizard start state with its flavor filled in and every rules field blank                                       | unit  |
+| R3     | Creating from that state writes the carried fields and the original's campaign                                                       | unit  |
+| R4     | The DM isn't offered Rebuild; another player's `?from=` link starts a fresh creator                                                  | e2e   |
+| R1–R5  | player1 rebuilds the fixture Fighter as an Elf Wizard: a new level-1 draft with her name, story and pictures; the original unchanged | e2e   |
 
 ## Manual testing
 
