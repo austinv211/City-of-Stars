@@ -31,12 +31,25 @@ export function buildCharacter(
   decisions: Decisions,
 ): BuiltCharacter {
   let view = emptyCharacter();
+  let seen = fingerprint(view);
   for (let pass = 0; pass < 6; pass++) {
     const next = new Builder(ruleset, selection, decisions, view).build();
-    if (JSON.stringify(next) === JSON.stringify(view)) return next;
+    const now = fingerprint(next);
+    if (now === seen) return next;
     view = next;
+    seen = now;
   }
   return view;
+}
+
+/**
+ * What a pass hands the next one. Choices and their options are computed
+ * from these grants, so when the grants stop changing the build is settled;
+ * leaving the option lists out keeps the check cheap for big spell lists.
+ */
+function fingerprint(built: BuiltCharacter): string {
+  const { choices: _choices, pending: _pending, ...grants } = built;
+  return JSON.stringify(grants);
 }
 
 // ── Builder ─────────────────────────────────────────────────────────────────
