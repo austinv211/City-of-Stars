@@ -56,6 +56,7 @@ export const Gear = z.object({
   key: ContentKey,
   name: z.string(),
   summary: z.string(),
+  weight: z.string(),
   cost: z.string(),
   /** Packs: the items inside, as written ("10 Candles"). */
   contents: z.array(z.string()).optional(),

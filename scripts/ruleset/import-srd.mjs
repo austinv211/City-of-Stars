@@ -153,21 +153,25 @@ const GEAR_FAMILIES = {
   Ammunition: {
     table: "**Ammunition**",
     name: (c) => `${c[0]} (${c[1]})`,
+    weight: (c) => c[3],
     cost: (c) => c[4],
   },
   "Arcane Focus": {
     table: "**Arcane Focuses**",
     name: (c) => `Arcane Focus (${variant(c[0])})`,
+    weight: (c) => c[1],
     cost: (c) => c[2],
   },
   "Druidic Focus": {
     table: "**Druidic Focuses**",
     name: (c) => `Druidic Focus (${variant(c[0])})`,
+    weight: (c) => c[1],
     cost: (c) => c[2],
   },
   "Holy Symbol": {
     table: "**Holy Symbols**",
     name: (c) => `Holy Symbol (${variant(c[0])})`,
+    weight: (c) => c[1],
     cost: (c) => c[2],
   },
 };
@@ -183,13 +187,14 @@ function gear() {
   for (const m of section.matchAll(/^#### (.+?) \(([^)]*)\)\n\n(.+)$/gm))
     entries.set(m[1], m[3].trim());
 
-  const item = (name, cost, summary) => {
+  const item = (name, weight, cost, summary) => {
     const pack = summary.match(/contains the following items: (.+?)\.?$/);
     return {
       kind: "gear",
       key: slug(name),
       name,
       summary,
+      weight,
       cost,
       ...(pack && { contents: pack[1].replace(/, and /, ", ").split(", ") }),
       source: SOURCE,
@@ -199,16 +204,17 @@ function gear() {
   const out = [];
   for (const cells of tableRows(section, "**Adventuring Gear**").slice(1)) {
     if (cells.length < 3) continue;
-    const [name, , cost] = cells;
+    const [name, weight, cost] = cells;
     // "Spell Scroll (Cantrip)" is described under "Spell Scroll".
     const summary = entries.get(name) ?? entries.get(variant(name)) ?? "";
     const family = GEAR_FAMILIES[name];
     if (!family) {
-      out.push(item(name, cost, summary));
+      out.push(item(name, weight, cost, summary));
       continue;
     }
     for (const c of tableRows(section, family.table).slice(1)) {
-      if (c.length >= 3) out.push(item(family.name(c), family.cost(c), summary));
+      if (c.length >= 3)
+        out.push(item(family.name(c), family.weight(c), family.cost(c), summary));
     }
   }
   return out;
