@@ -1,6 +1,7 @@
 import { Button } from "@/core/components/ui/button";
 import { Progress } from "@/core/components/ui/progress";
 import type { ChoiceState } from "@/lib/ruleset/engine";
+import type { Ability } from "@/lib/ruleset/schema";
 import { ChoicePicker } from "./ChoicePicker";
 
 /**
@@ -12,7 +13,7 @@ interface Props {
   choices: ChoiceState[];
   onChange: (path: string, values: string[]) => void;
   disabled?: boolean;
-  abilityTotals?: Partial<Record<string, number>>;
+  abilityTotals?: Partial<Record<Ability, number>>;
   /** Shown when there's nothing to choose at all. */
   emptyText?: string;
 }

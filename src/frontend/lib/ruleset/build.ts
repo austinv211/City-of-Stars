@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Ability } from "./schema";
-import type { Decisions, RulesetIndex } from "./types";
+import type { BuiltCharacter, Decisions, RulesetIndex } from "./types";
 
 /**
  * What `characters.build` stores (decision 0009): the ruleset, the picks that
@@ -100,4 +100,14 @@ export function withDecision(
     Object.entries(decisions).filter(([p]) => p !== path),
   );
   return values.length ? { ...rest, [path]: values } : rest;
+}
+
+/**
+ * The decisions worth storing: the legal picks of every choice the build
+ * reached. Drops stale picks left behind by a changed species or feat.
+ */
+export function decisionsOf(built: BuiltCharacter): Decisions {
+  return Object.fromEntries(
+    built.choices.filter((c) => c.picked.length > 0).map((c) => [c.path, c.picked]),
+  );
 }

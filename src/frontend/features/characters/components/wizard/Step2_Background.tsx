@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
 import { Button } from "@/core/components/ui/button";
 import { Label } from "@/core/components/ui/label";
 import { Textarea } from "@/core/components/ui/textarea";
-import { Badge } from "@/core/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -10,67 +8,194 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/core/components/ui/select";
-import { BACKGROUNDS, ALIGNMENTS } from "../../data/dnd2024.constants";
-import { getSrdBackground, type SrdBackground } from "@/lib/dnd5eApi";
-import type { WizardState, WizardAction, AbilityName } from "../../types/character.types";
-
-const ABILITY_LABELS: Record<AbilityName, string> = {
-  strength: "Strength",
-  dexterity: "Dexterity",
-  constitution: "Constitution",
-  intelligence: "Intelligence",
-  wisdom: "Wisdom",
-  charisma: "Charisma",
-};
+import type { RulesetIndex } from "@/lib/ruleset/engine";
+import { ALIGNMENTS } from "../../data/dnd2024.constants";
+import { capitalize, nameOf } from "../../lib/grantLabels";
+import type {
+  WizardState,
+  WizardAction,
+  AbilityName,
+} from "../../types/character.types";
 
 interface Props {
   state: WizardState;
   dispatch: React.Dispatch<WizardAction>;
   onNext: () => void;
+  ruleset: RulesetIndex;
 }
 
-export function Step2_Background({ state, dispatch, onNext }: Props) {
-  const bg = BACKGROUNDS.find((b) => b.name === state.background);
-  const [srdBg, setSrdBg] = useState<SrdBackground | null>(null);
+type Split = "2-1" | "1-1-1";
 
-  // Load SRD data for the selected background
-  useEffect(() => {
-    if (!state.background) { setSrdBg(null); return; }
-    getSrdBackground(state.background).then(setSrdBg).catch(() => setSrdBg(null));
-  }, [state.background]);
+function splitOf(bonuses: WizardState["backgroundAbilities"]): Split {
+  return Object.values(bonuses).includes(2) ? "2-1" : "1-1-1";
+}
 
-  const primaryOptions = bg?.primaryOptions ?? [];
-  const secondaryOptions = (bg?.secondaryOptions ?? []).filter(
-    (a) => a !== state.backgroundBonusPrimary
+/** The 2024 rule: +2 and +1 to two of the three, or +1 to all three. */
+function isValidBackgroundSplit(
+  bonuses: WizardState["backgroundAbilities"],
+  allowed: readonly string[],
+): boolean {
+  const entries = Object.entries(bonuses).filter(([, v]) => v);
+  const shape = entries
+    .map(([, v]) => v)
+    .sort()
+    .join(",");
+  return (
+    entries.every(([a]) => allowed.includes(a)) &&
+    (shape === "1,2" || shape === "1,1,1")
   );
+}
 
+function AbilitySplit({
+  options,
+  value,
+  onChange,
+}: {
+  options: readonly AbilityName[];
+  value: WizardState["backgroundAbilities"];
+  onChange: (next: WizardState["backgroundAbilities"]) => void;
+}) {
+  const split = splitOf(value);
+  const plusTwo = options.find((a) => value[a] === 2) ?? options[0];
+  const plusOne =
+    options.find((a) => value[a] === 1 && a !== plusTwo) ??
+    options.find((a) => a !== plusTwo);
+
+  const setSplit = (next: Split) =>
+    onChange(
+      next === "1-1-1"
+        ? Object.fromEntries(options.map((a) => [a, 1]))
+        : { [options[0]]: 2, [options[1]]: 1 },
+    );
+  const setPair = (two: AbilityName, one: AbilityName | undefined) =>
+    onChange(one && one !== two ? { [two]: 2, [one]: 1 } : { [two]: 2 });
+
+  return (
+    <fieldset className="space-y-3">
+      <legend className="text-sm font-medium">Ability score increases</legend>
+      <div
+        role="radiogroup"
+        aria-label="Increase split"
+        className="grid grid-cols-2 gap-2"
+      >
+        {(["2-1", "1-1-1"] as const).map((s) => (
+          <Button
+            key={s}
+            type="button"
+            role="radio"
+            aria-checked={split === s}
+            variant={split === s ? "default" : "outline"}
+            className="h-11"
+            onClick={() => setSplit(s)}
+          >
+            {s === "2-1" ? "+2 and +1" : "+1 to all three"}
+          </Button>
+        ))}
+      </div>
+      {split === "2-1" ? (
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="char-bonus-primary">+2 Ability Score</Label>
+            <Select
+              value={plusTwo}
+              onValueChange={(v) =>
+                setPair(
+                  v as AbilityName,
+                  plusOne === v ? options.find((a) => a !== v) : plusOne,
+                )
+              }
+            >
+              <SelectTrigger id="char-bonus-primary">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {options.map((a) => (
+                  <SelectItem key={a} value={a}>
+                    {capitalize(a)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="char-bonus-secondary">+1 Ability Score</Label>
+            <Select
+              value={plusOne}
+              onValueChange={(v) => setPair(plusTwo, v as AbilityName)}
+            >
+              <SelectTrigger id="char-bonus-secondary">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {options
+                  .filter((a) => a !== plusTwo)
+                  .map((a) => (
+                    <SelectItem key={a} value={a}>
+                      {capitalize(a)}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          {options.map((a) => `${capitalize(a)} +1`).join(", ")}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
+/** The background's fixed grants, so the player knows what they're picking. */
+function BackgroundGrants({
+  ruleset,
+  backgroundKey,
+}: {
+  ruleset: RulesetIndex;
+  backgroundKey: string;
+}) {
+  const bg = ruleset.get("background", backgroundKey);
+  if (!bg) return null;
+  const rows: [string, string][] = [];
+  for (const g of bg.grants) {
+    if (g.type === "feat") rows.push(["Origin feat", nameOf(ruleset, "feat", g.value)]);
+    else if (g.type === "skill")
+      rows.push(["Skill", nameOf(ruleset, "skill", g.value)]);
+    else if (g.type === "tool") rows.push(["Tool", nameOf(ruleset, "tool", g.value)]);
+    else if (g.type === "choice") rows.push([g.label, "you'll choose this next"]);
+  }
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border bg-muted/30 p-3 text-sm">
+      {rows.map(([label, value], i) => (
+        <div key={`${label}-${String(i)}`} className="contents">
+          <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Step2_Background({ state, dispatch, onNext, ruleset }: Props) {
+  const bg = ruleset.get("background", state.background);
   const isValid =
-    state.background.length > 0 &&
-    state.backgroundBonusPrimary.length > 0 &&
-    state.backgroundBonusSecondary.length > 0 &&
-    state.backgroundBonusPrimary !== state.backgroundBonusSecondary;
+    !!bg && isValidBackgroundSplit(state.backgroundAbilities, bg.abilityOptions);
 
   function set<K extends keyof WizardState>(field: K, value: WizardState[K]) {
     dispatch({ type: "SET_FIELD", field, value });
   }
 
-  function handleBackgroundChange(name: string) {
-    const found = BACKGROUNDS.find((b) => b.name === name);
-    set("background", name);
+  function handleBackgroundChange(key: string) {
+    const found = ruleset.get("background", key);
+    set("background", key);
     if (found) {
-      set("backgroundBonusPrimary", found.primaryOptions[0]);
-      const secondary = found.secondaryOptions.find((a) => a !== found.primaryOptions[0]);
-      set("backgroundBonusSecondary", secondary ?? found.secondaryOptions[1]);
+      const [a, b] = found.abilityOptions;
+      set("backgroundAbilities", { [a]: 2, [b]: 1 });
     }
   }
 
-  function handlePrimaryChange(ability: AbilityName) {
-    set("backgroundBonusPrimary", ability);
-    if (ability === state.backgroundBonusSecondary && secondaryOptions.length > 0) {
-      const next = secondaryOptions.find((a) => a !== ability);
-      if (next) set("backgroundBonusSecondary", next);
-    }
-  }
+  const alignment = ALIGNMENTS.find((a) => a.name === state.alignment);
 
   return (
     <div className="space-y-6">
@@ -81,130 +206,49 @@ export function Step2_Background({ state, dispatch, onNext }: Props) {
             <SelectValue placeholder="Choose a background" />
           </SelectTrigger>
           <SelectContent>
-            {BACKGROUNDS.map((b) => (
-              <SelectItem key={b.name} value={b.name}>
-                {b.name}
-              </SelectItem>
-            ))}
+            {[...ruleset.all("background")]
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map((b) => (
+                <SelectItem key={b.key} value={b.key}>
+                  {b.name}
+                </SelectItem>
+              ))}
           </SelectContent>
         </Select>
-        {bg && (
-          <p className="text-xs text-muted-foreground italic">{bg.description}</p>
-        )}
+        {bg && <p className="text-xs italic text-muted-foreground">{bg.summary}</p>}
       </div>
 
-      {/* SRD background detail card */}
-      {bg && (
-        <div className="rounded-lg border bg-muted/30 p-3 space-y-2 text-sm">
-          <div className="flex flex-wrap gap-1.5 items-center">
-            <span className="text-xs text-muted-foreground font-medium w-20 shrink-0">Ability Scores</span>
-            <div className="flex flex-wrap gap-1">
-              {(srdBg?.ability_scores ?? bg.primaryOptions.map(
-                (a) => ABILITY_LABELS[a]
-              )).map((a) => (
-                <Badge key={a} variant="secondary" className="text-xs">{a}</Badge>
-              ))}
-              {!srdBg && (
-                <span className="text-xs text-muted-foreground">(+2 and +1 choices below)</span>
-              )}
-            </div>
-          </div>
-
-          {srdBg?.feat && (
-            <div className="flex flex-wrap gap-1.5 items-start">
-              <span className="text-xs text-muted-foreground font-medium w-20 shrink-0 pt-0.5">Origin Feat</span>
-              <Badge variant="outline" className="text-xs font-normal">{srdBg.feat}</Badge>
-            </div>
-          )}
-
-          {srdBg?.skill_proficiencies && srdBg.skill_proficiencies.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 items-start">
-              <span className="text-xs text-muted-foreground font-medium w-20 shrink-0 pt-0.5">Skills</span>
-              <div className="flex flex-wrap gap-1">
-                {srdBg.skill_proficiencies.map((s) => (
-                  <Badge key={s} variant="secondary" className="text-xs">{s}</Badge>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {srdBg?.tool_proficiency && (
-            <div className="flex flex-wrap gap-1.5 items-start">
-              <span className="text-xs text-muted-foreground font-medium w-20 shrink-0 pt-0.5">Tool</span>
-              <span className="text-xs">{srdBg.tool_proficiency}</span>
-            </div>
-          )}
-
-          {srdBg?.equipment_description && (
-            <div className="flex flex-wrap gap-1.5 items-start">
-              <span className="text-xs text-muted-foreground font-medium w-20 shrink-0 pt-0.5">Equipment</span>
-              <span className="text-xs text-muted-foreground leading-relaxed">{srdBg.equipment_description}</span>
-            </div>
-          )}
-
-        </div>
-      )}
+      {bg && <BackgroundGrants ruleset={ruleset} backgroundKey={bg.key} />}
 
       {bg && (
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="char-bonus-primary">+2 Ability Score</Label>
-            <Select
-              value={state.backgroundBonusPrimary}
-              onValueChange={(v) => handlePrimaryChange(v as AbilityName)}
-            >
-              <SelectTrigger id="char-bonus-primary">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {primaryOptions.map((a) => (
-                  <SelectItem key={a} value={a}>
-                    {ABILITY_LABELS[a]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="char-bonus-secondary">+1 Ability Score</Label>
-            <Select
-              value={state.backgroundBonusSecondary}
-              onValueChange={(v) => set("backgroundBonusSecondary", v as AbilityName)}
-            >
-              <SelectTrigger id="char-bonus-secondary">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {secondaryOptions.map((a) => (
-                  <SelectItem key={a} value={a}>
-                    {ABILITY_LABELS[a]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <AbilitySplit
+          options={bg.abilityOptions}
+          value={state.backgroundAbilities}
+          onChange={(v) => set("backgroundAbilities", v)}
+        />
       )}
 
       <div className="space-y-2">
-        <Label htmlFor="char-alignment">Alignment <span className="text-muted-foreground">(optional)</span></Label>
+        <Label htmlFor="char-alignment">
+          Alignment <span className="text-muted-foreground">(optional)</span>
+        </Label>
         <Select value={state.alignment} onValueChange={(v) => set("alignment", v)}>
           <SelectTrigger id="char-alignment">
             <SelectValue placeholder="Choose alignment (optional)" />
           </SelectTrigger>
           <SelectContent>
             {ALIGNMENTS.map((a) => (
-              <SelectItem key={a.name} value={a.name}>{a.name}</SelectItem>
+              <SelectItem key={a.name} value={a.name}>
+                {a.name}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        {state.alignment && (() => {
-          const found = ALIGNMENTS.find((a) => a.name === state.alignment);
-          return found ? (
-            <p className="text-xs text-muted-foreground italic">{found.description}</p>
-          ) : null;
-        })()}
+        {alignment && (
+          <p className="text-xs italic text-muted-foreground">
+            {alignment.description}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">

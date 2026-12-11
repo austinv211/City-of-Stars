@@ -343,24 +343,28 @@ export function computeAttackRoll(
 
 // ── Wizard state ──────────────────────────────────────────────────────────────
 
+/**
+ * The creator's state. Species, class and background are ruleset content
+ * keys; every other pick lives in `decisions`, keyed by choice path, and is
+ * applied by the rules engine (decision 0003).
+ */
 export interface WizardState {
   step: 1 | 2 | 3 | 4 | 5 | 6;
   // Step 1
   name: string;
   species: string;
   characterClass: string;
-  subclass: string;
   // Step 2
   background: string;
-  backgroundBonusPrimary: AbilityName;
-  backgroundBonusSecondary: AbilityName;
+  /** +2/+1 or +1/+1/+1 over the background's three abilities. */
+  backgroundAbilities: Partial<Record<AbilityName, number>>;
   backstory: string;
   alignment: string;
   // Step 3
   abilityScoreMethod: AbilityScoreMethod;
   baseAbilityScores: AbilityScores;
   // Step 4
-  skillProficiencies: string[];
+  decisions: Record<string, string[]>;
   // Step 5
   portraitFile: File | null;
   portraitPreviewUrl: string | null;
@@ -382,15 +386,13 @@ export const INITIAL_WIZARD_STATE: WizardState = {
   name: "",
   species: "",
   characterClass: "",
-  subclass: "",
   background: "",
-  backgroundBonusPrimary: "strength",
-  backgroundBonusSecondary: "dexterity",
+  backgroundAbilities: {},
   backstory: "",
   alignment: "",
   abilityScoreMethod: "standard_array",
   baseAbilityScores: { ...BLANK_SCORES },
-  skillProficiencies: [],
+  decisions: {},
   portraitFile: null,
   portraitPreviewUrl: null,
 };
@@ -399,28 +401,59 @@ export type WizardAction =
   | { type: "SET_STEP"; step: WizardState["step"] }
   | { type: "SET_FIELD"; field: keyof WizardState; value: WizardState[keyof WizardState] }
   | { type: "SET_SCORE"; ability: AbilityName; value: number }
-  | { type: "TOGGLE_SKILL"; skill: string; max: number };
+  | { type: "SET_DECISION"; path: string; values: string[] };
+
+/** Picks under a species, class or background no longer apply once it changes. */
+const OWNER_PREFIX: Partial<Record<keyof WizardState, string>> = {
+  species: "species:",
+  characterClass: "class:",
+  background: "background:",
+};
+
+function withoutPrefix(decisions: WizardState["decisions"], prefix: string) {
+  return Object.fromEntries(Object.entries(decisions).filter(([path]) => !path.startsWith(prefix)));
+}
 
 export function wizardReducer(state: WizardState, action: WizardAction): WizardState {
   switch (action.type) {
     case "SET_STEP":
       return { ...state, step: action.step };
-    case "SET_FIELD":
-      return { ...state, [action.field]: action.value };
+    case "SET_FIELD": {
+      const prefix = OWNER_PREFIX[action.field];
+      const changed = prefix !== undefined && state[action.field] !== action.value;
+      return {
+        ...state,
+        [action.field]: action.value,
+        ...(changed && { decisions: withoutPrefix(state.decisions, prefix) }),
+      };
+    }
     case "SET_SCORE":
       return {
         ...state,
         baseAbilityScores: { ...state.baseAbilityScores, [action.ability]: action.value },
       };
-    case "TOGGLE_SKILL": {
-      const has = state.skillProficiencies.includes(action.skill);
-      if (has) {
-        return { ...state, skillProficiencies: state.skillProficiencies.filter((s) => s !== action.skill) };
-      }
-      if (state.skillProficiencies.length >= action.max) return state;
-      return { ...state, skillProficiencies: [...state.skillProficiencies, action.skill] };
+    case "SET_DECISION": {
+      const rest = Object.fromEntries(
+        Object.entries(state.decisions).filter(([path]) => path !== action.path),
+      );
+      return {
+        ...state,
+        decisions: action.values.length ? { ...rest, [action.path]: action.values } : rest,
+      };
     }
     default:
       return state;
   }
+}
+
+/** Base scores plus bonuses, e.g. a background's or the engine's totals. */
+export function withBonuses(
+  base: AbilityScores,
+  bonuses: Partial<Record<AbilityName, number>>,
+): AbilityScores {
+  const result = { ...base };
+  for (const [ability, bonus] of Object.entries(bonuses) as [AbilityName, number][]) {
+    result[ability] += bonus;
+  }
+  return result;
 }

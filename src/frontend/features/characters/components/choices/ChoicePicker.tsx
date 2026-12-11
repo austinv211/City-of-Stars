@@ -4,6 +4,7 @@ import { Button } from "@/core/components/ui/button";
 import { Input } from "@/core/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { ChoiceOption, ChoiceState } from "@/lib/ruleset/engine";
+import type { Ability } from "@/lib/ruleset/schema";
 
 /**
  * One choice from the build: pick `count` of its options (R2). Made choices
@@ -19,7 +20,7 @@ interface Props {
   onChange: (values: string[]) => void;
   disabled?: boolean;
   /** Current final scores, for ability increases: shown, and capped at 20. */
-  abilityTotals?: Partial<Record<string, number>>;
+  abilityTotals?: Partial<Record<Ability, number>>;
 }
 
 const SCORE_CAP = 20;
@@ -34,13 +35,13 @@ function AbilitySteppers({
   choice: ChoiceState;
   onChange: (values: string[]) => void;
   disabled?: boolean;
-  totals: Partial<Record<string, number>>;
+  totals: Partial<Record<Ability, number>>;
 }) {
   return (
     <div className="grid gap-1.5 sm:grid-cols-2">
       {choice.options.map((o) => {
         const times = choice.picked.filter((v) => v === o.value).length;
-        const total = totals[o.value] ?? 0;
+        const total = totals[o.value as Ability] ?? 0;
         const removeOne = () => {
           const i = choice.picked.lastIndexOf(o.value);
           onChange(choice.picked.filter((_, j) => j !== i));

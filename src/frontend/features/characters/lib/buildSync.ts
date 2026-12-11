@@ -46,7 +46,7 @@ export const EMPTY_HOLDINGS: CharacterHoldings = {
   fly: null,
 };
 
-type ListColumn =
+export type ListColumn =
   | "saving_throw_proficiencies"
   | "tool_proficiencies"
   | "armor_proficiencies"
@@ -54,7 +54,8 @@ type ListColumn =
   | "languages_known"
   | "damage_resistances";
 
-type StatColumn = "darkvision" | "speed" | "climb_speed" | "swim_speed" | "fly_speed";
+export type StatColumn =
+  "darkvision" | "speed" | "climb_speed" | "swim_speed" | "fly_speed";
 
 export interface FeatureRow {
   name: string;
@@ -275,63 +276,6 @@ export function planSync(
   };
 }
 
-export function isEmptySync(plan: SyncPlan): boolean {
-  return describeSync(plan).length === 0;
-}
-
-const LIST_LABELS: Record<ListColumn, string> = {
-  saving_throw_proficiencies: "Saving throw",
-  tool_proficiencies: "Tool",
-  armor_proficiencies: "Armor",
-  weapon_proficiencies: "Weapons",
-  languages_known: "Language",
-  damage_resistances: "Resistance",
-};
-const STAT_LABELS: Record<StatColumn, string> = {
-  darkvision: "Darkvision",
-  speed: "Speed",
-  climb_speed: "Climb speed",
-  swim_speed: "Swim speed",
-  fly_speed: "Fly speed",
-};
-
-/** One line per addition, for the sheet's "Apply missing grants" list. */
-export function describeSync(
-  plan: SyncPlan,
-  holdings: CharacterHoldings = EMPTY_HOLDINGS,
-): string[] {
-  const lines = [
-    ...plan.newSkills.map(
-      (s) => `Skill: ${s.skill}${s.expertise ? " (Expertise)" : ""}`,
-    ),
-    ...plan.newExpertise.map((s) => `Expertise: ${s}`),
-  ];
-  const before: Record<ListColumn, string[]> = {
-    saving_throw_proficiencies: holdings.saves,
-    tool_proficiencies: holdings.tools,
-    armor_proficiencies: holdings.armor,
-    weapon_proficiencies: holdings.weapons,
-    languages_known: holdings.languages,
-    damage_resistances: holdings.resistances,
-  };
-  for (const [column, values] of Object.entries(plan.lists) as [
-    ListColumn,
-    string[],
-  ][]) {
-    for (const v of values.slice(before[column].length))
-      lines.push(`${LIST_LABELS[column]}: ${capitalize(v)}`);
-  }
-  lines.push(
-    ...plan.features.map((f) => `Feature: ${f.name}`),
-    ...plan.spells.map((s) => `Spell: ${s.name}`),
-    ...plan.resources.map((r) => `Resource: ${r.name}`),
-    ...(Object.entries(plan.stats) as [StatColumn, number][]).map(
-      ([c, v]) => `${STAT_LABELS[c]}: ${String(v)} ft`,
-    ),
-  );
-  return lines;
-}
-
 // ── Apply ───────────────────────────────────────────────────────────────────
 
 /** Writes a plan. Each table is one request, so a failure leaves earlier ones applied. */
@@ -369,16 +313,14 @@ export async function applySync(characterId: string, plan: SyncPlan): Promise<vo
         .from("character_spells")
         .insert(plan.spells.map((s) => ({ ...s, character_id: characterId }))),
     plan.resources.length &&
-      supabase
-        .from("character_resources")
-        .insert(
-          plan.resources.map((r) => ({
-            character_id: characterId,
-            name: r.name,
-            max: r.max,
-            current: r.max,
-          })),
-        ),
+      supabase.from("character_resources").insert(
+        plan.resources.map((r) => ({
+          character_id: characterId,
+          name: r.name,
+          max: r.max,
+          current: r.max,
+        })),
+      ),
   ];
   for (const request of inserts) {
     if (!request) continue;
