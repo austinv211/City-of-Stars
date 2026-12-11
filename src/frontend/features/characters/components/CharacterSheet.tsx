@@ -562,6 +562,7 @@ export function CharacterSheet({
             onRefresh={onRefreshInventory}
             strengthScore={final.strength}
             size={character.size}
+            catalog={rules.catalog}
           />
         </CardContent>
       </Card>

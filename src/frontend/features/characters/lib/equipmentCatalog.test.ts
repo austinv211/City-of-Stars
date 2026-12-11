@@ -4,6 +4,7 @@ import { indexContent } from "@/lib/ruleset/engine";
 import {
   equipmentCatalog,
   findEquipment,
+  matchItem,
   parseWeight,
   searchEquipment,
 } from "./equipmentCatalog";
@@ -13,7 +14,7 @@ const catalog = equipmentCatalog(indexContent(loadRulesetFromDisk("dnd-2024").co
 describe("equipment catalog", () => {
   it("R4: holds every SRD weapon, armor and gear item", () => {
     const kinds = new Set(catalog.map((e) => e.kind));
-    expect(kinds).toEqual(new Set(["weapon", "armor", "gear"]));
+    expect(kinds).toEqual(new Set(["weapon", "armor", "gear", "tool"]));
     expect(catalog.length).toBeGreaterThan(140);
   });
 
@@ -44,5 +45,19 @@ describe("equipment catalog", () => {
     expect(names[0]).toBe("Spear");
     expect(searchEquipment(catalog, "  ")).toEqual([]);
     expect(searchEquipment(catalog, "pack").length).toBeGreaterThanOrEqual(7);
+  });
+
+  it("R4: starting-equipment names find their item, however the class words them", () => {
+    const weightOf = (name: string) => matchItem(catalog, name)?.weight;
+    expect(weightOf("Traveler's Clothes")).toBe(4);
+    expect(weightOf("Iron Pot")).toBe(10);
+    expect(weightOf("Book (prayers)")).toBe(5);
+    expect(weightOf("Thieves' Tools")).toBe(1);
+    expect(matchItem(catalog, "Arrow")?.name).toBe("Arrows (20)");
+    expect(matchItem(catalog, "Holy Symbol")?.name).toMatch(/^Holy Symbol \(/);
+    expect(matchItem(catalog, "Arcane Focus (Quarterstaff)")?.name).toBe(
+      "Arcane Focus (Staff)",
+    );
+    expect(matchItem(catalog, "Artisan's Tools (your chosen kind)")).toBeUndefined();
   });
 });

@@ -32,6 +32,13 @@ export const Weapon = Lookup.extend({
   cost: z.string(),
 });
 
+/** Tools: the SRD lists most with a weight and cost; variants only a cost. */
+export const Tool = Lookup.extend({
+  kind: z.literal("tool"),
+  weight: z.string().optional(),
+  cost: z.string().optional(),
+});
+
 export const Armor = z.object({
   kind: z.literal("armor"),
   key: ContentKey,

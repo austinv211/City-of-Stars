@@ -39,7 +39,7 @@ async function stored(id: string) {
   const items = must(
     await db
       .from("character_inventory")
-      .select("item_name, quantity, is_equipped")
+      .select("item_name, quantity, is_equipped, weight")
       .eq("character_id", id),
     "inventory",
   );
@@ -112,6 +112,8 @@ test("R1, R2: a Human Rogue gets Skillful, Versatile (Tough) and their backgroun
   expect(items.filter((i) => i.is_equipped).map((i) => i.item_name)).toEqual([
     "Leather Armor",
   ]);
+  // Starting items carry their SRD weight, so carrying capacity counts them.
+  expect(items.find((i) => i.item_name === "Leather Armor")?.weight).toBe(10);
   expect(character.build).toMatchObject({
     ruleset: "dnd-2024",
     selection: { species: "human", class: "rogue", background: "criminal", level: 1 },

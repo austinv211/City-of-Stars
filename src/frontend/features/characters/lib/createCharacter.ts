@@ -9,6 +9,7 @@ import { carriedColumns } from "./rebuildCharacter";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
 import { armoredAcBonus, startingArmor } from "./armorClass";
+import { equipmentCatalog, matchItem } from "./equipmentCatalog";
 
 /**
  * The steps of creating a character from the wizard, in order. The rules
@@ -171,7 +172,8 @@ export async function applyGrants(
 
 /**
  * Starting equipment from the picked A/B options, with its armor put on and
- * the AC that gives. Coins become one Gold Pieces line.
+ * the AC that gives. Each item gets its SRD weight and stats line, so
+ * carrying capacity counts it. Coins become one Gold Pieces line.
  */
 export async function applyEquipment(
   { state, built, ruleset }: NewCharacter,
@@ -197,13 +199,19 @@ export async function applyEquipment(
     .eq("id", charId);
   if (acError) throw acError;
   if (totals.size === 0) return;
+  const catalog = equipmentCatalog(ruleset);
   const { error } = await supabase.from("character_inventory").insert(
-    [...totals].map(([item_name, quantity]) => ({
-      character_id: charId,
-      item_name,
-      quantity,
-      is_equipped: equipped.includes(item_name),
-    })),
+    [...totals].map(([item_name, quantity]) => {
+      const item = matchItem(catalog, item_name);
+      return {
+        character_id: charId,
+        item_name,
+        quantity,
+        description: item?.summary ?? null,
+        weight: item?.weight ?? null,
+        is_equipped: equipped.includes(item_name),
+      };
+    }),
   );
   if (error) throw error;
 }

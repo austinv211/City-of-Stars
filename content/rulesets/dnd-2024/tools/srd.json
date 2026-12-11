@@ -5,6 +5,8 @@
     "name": "Alchemist's Supplies",
     "category": "artisan",
     "tags": [],
+    "weight": "8 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -17,6 +19,7 @@
     "name": "Bagpipes",
     "category": "musical",
     "tags": [],
+    "cost": "30 GP, 6 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -29,6 +32,8 @@
     "name": "Brewer's Supplies",
     "category": "artisan",
     "tags": [],
+    "weight": "9 lb.",
+    "cost": "20 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -41,6 +46,8 @@
     "name": "Calligrapher's Supplies",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -53,6 +60,8 @@
     "name": "Carpenter's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "6 lb.",
+    "cost": "8 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -65,6 +74,8 @@
     "name": "Cartographer's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "6 lb.",
+    "cost": "15 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -77,6 +88,8 @@
     "name": "Cobbler's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -89,6 +102,8 @@
     "name": "Cook's Utensils",
     "category": "artisan",
     "tags": [],
+    "weight": "8 lb.",
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -101,6 +116,7 @@
     "name": "Dice (gaming set)",
     "category": "gaming",
     "tags": [],
+    "cost": "1 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -113,6 +129,8 @@
     "name": "Disguise Kit",
     "category": "other",
     "tags": [],
+    "weight": "3 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -125,6 +143,7 @@
     "name": "Dragonchess (gaming set)",
     "category": "gaming",
     "tags": [],
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -137,6 +156,7 @@
     "name": "Drum",
     "category": "musical",
     "tags": [],
+    "cost": "6 GP, 3 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -149,6 +169,7 @@
     "name": "Dulcimer",
     "category": "musical",
     "tags": [],
+    "cost": "25 GP, 10 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -161,6 +182,7 @@
     "name": "Flute",
     "category": "musical",
     "tags": [],
+    "cost": "2 GP, 1 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -173,6 +195,8 @@
     "name": "Forgery Kit",
     "category": "other",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "15 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -185,6 +209,8 @@
     "name": "Glassblower's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "30 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -197,6 +223,8 @@
     "name": "Herbalism Kit",
     "category": "other",
     "tags": [],
+    "weight": "3 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -209,6 +237,7 @@
     "name": "Horn",
     "category": "musical",
     "tags": [],
+    "cost": "3 GP, 2 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -221,6 +250,8 @@
     "name": "Jeweler's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "2 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -233,6 +264,8 @@
     "name": "Leatherworker's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -245,6 +278,7 @@
     "name": "Lute",
     "category": "musical",
     "tags": [],
+    "cost": "35 GP, 2 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -257,6 +291,7 @@
     "name": "Lyre",
     "category": "musical",
     "tags": [],
+    "cost": "30 GP, 2 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -269,6 +304,8 @@
     "name": "Mason's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "8 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -281,6 +318,8 @@
     "name": "Navigator's Tools",
     "category": "other",
     "tags": [],
+    "weight": "2 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -293,6 +332,8 @@
     "name": "Painter's Supplies",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -305,6 +346,7 @@
     "name": "Pan flute",
     "category": "musical",
     "tags": [],
+    "cost": "12 GP, 2 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -317,6 +359,7 @@
     "name": "Playing cards (gaming set)",
     "category": "gaming",
     "tags": [],
+    "cost": "5 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -329,6 +372,8 @@
     "name": "Poisoner's Kit",
     "category": "other",
     "tags": [],
+    "weight": "2 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -341,6 +386,8 @@
     "name": "Potter's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "3 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -353,6 +400,7 @@
     "name": "Shawm",
     "category": "musical",
     "tags": [],
+    "cost": "2 GP, 1 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -365,6 +413,8 @@
     "name": "Smith's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "8 lb.",
+    "cost": "20 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -377,6 +427,8 @@
     "name": "Thieves' Tools",
     "category": "other",
     "tags": [],
+    "weight": "1 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -389,6 +441,7 @@
     "name": "Three-dragon ante (gaming set)",
     "category": "gaming",
     "tags": [],
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -401,6 +454,8 @@
     "name": "Tinker's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "10 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -413,6 +468,7 @@
     "name": "Viol",
     "category": "musical",
     "tags": [],
+    "cost": "30 GP, 1 lb.",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -425,6 +481,8 @@
     "name": "Weaver's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -437,6 +495,8 @@
     "name": "Woodcarver's Tools",
     "category": "artisan",
     "tags": [],
+    "weight": "5 lb.",
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],

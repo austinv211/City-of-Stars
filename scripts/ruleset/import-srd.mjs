@@ -230,16 +230,23 @@ function tools() {
   );
   const out = [];
   let category = "artisan";
-  for (const line of section.split("\n")) {
+  const lines = section.split("\n");
+  lines.forEach((line, i) => {
     if (line.startsWith("#### Other Tools")) category = "other";
-    const name = line.match(/^\*\*(.+?) \((?:[\d,]+ GP|Varies)\)\*\*$/)?.[1];
+    const heading = line.match(/^\*\*(.+?) \(([\d,]+ GP|Varies)\)\*\*$/);
+    const name = heading?.[1];
     if (name && name !== "Gaming Set" && name !== "Musical Instrument") {
+      // "**Ability:** Intelligence **Weight:** 8 lb." follows the heading.
+      const after = lines.slice(i + 1, i + 3).join(" ");
+      const weight = after.match(/\*\*Weight:\*\* ([^*]+?)\s*(?:\*\*|$)/)?.[1];
       out.push({
         kind: "tool",
         key: slug(name),
         name,
         category,
         tags: [],
+        ...(weight && { weight }),
+        cost: heading[2],
         source: SOURCE,
       });
     }
@@ -258,11 +265,12 @@ function tools() {
           name: label,
           category: variantCategory,
           tags: [],
+          ...(v.match(/\(([^)]+)\)/) && { cost: v.match(/\(([^)]+)\)/)[1] }),
           source: SOURCE,
         });
       }
     }
-  }
+  });
   return out;
 }
 
