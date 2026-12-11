@@ -8,7 +8,9 @@
   [0005](../decisions/0005-one-cantrip-list.md),
   [0006](../decisions/0006-pending-choices-on-the-sheet.md),
   [0007](../decisions/0007-full-phb-2024-coverage.md),
-  [0008](../decisions/0008-test-strategy-and-seeds.md)
+  [0008](../decisions/0008-test-strategy-and-seeds.md),
+  [0009](../decisions/0009-character-build-storage.md),
+  [0010](../decisions/0010-spell-picking-and-preparing.md)
 
 ## User story
 
