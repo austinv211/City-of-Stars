@@ -92,7 +92,11 @@ export interface BuiltCharacter {
   speed: number;
   /** Climb, swim and fly speeds. */
   speeds: Record<string, number>;
+  /** The class Hit Die size (8 for d8). */
+  hitDie: number;
+  /** Extra Hit Point maximum per character level (Dwarven Toughness, Tough). */
   hpPerLevel: number;
+  /** Flat Hit Point maximum increase. */
   hpBonus: number;
   pending: PendingChoice[];
   errors: string[];
@@ -118,6 +122,7 @@ export function emptyCharacter(): BuiltCharacter {
     senses: {},
     speed: 0,
     speeds: {},
+    hitDie: 0,
     hpPerLevel: 0,
     hpBonus: 0,
     pending: [],

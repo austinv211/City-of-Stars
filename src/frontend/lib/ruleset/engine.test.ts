@@ -219,11 +219,11 @@ describe("buildCharacter grouped and filtered choices", () => {
 });
 
 describe("buildCharacter hit points", () => {
-  it("R1: species HP per level stacks on the class hit die", () => {
-    expect(buildCharacter(ruleset, select({ species: "human" }), {}).hpPerLevel).toBe(
-      9,
-    );
-    expect(buildCharacter(ruleset, select(), {}).hpPerLevel).toBe(8);
+  it("R1: the class hit die and per-level HP bonuses are reported separately", () => {
+    const human = buildCharacter(ruleset, select({ species: "human" }), {});
+    expect([human.hitDie, human.hpPerLevel]).toEqual([8, 1]);
+    const elf = buildCharacter(ruleset, select(), {});
+    expect([elf.hitDie, elf.hpPerLevel]).toEqual([8, 0]);
   });
 });
 

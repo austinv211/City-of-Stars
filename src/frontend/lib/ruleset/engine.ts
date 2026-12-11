@@ -80,7 +80,7 @@ class Builder {
       );
     }
     if (cls) {
-      this.out.hpPerLevel += cls.hitDie;
+      this.out.hitDie = cls.hitDie;
       this.walk(cls.grants, `class:${cls.key}`, `Class: ${cls.name}`);
     }
     if (subclass)
