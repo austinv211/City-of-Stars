@@ -6,7 +6,7 @@
  * feats, non-SRD subclasses) are not touched; class choices come from
  * class-overlay.mjs.
  *
- *   node scripts/ruleset/import-srd.mjs
+ *   npm run ruleset:import   (also formats the output with Prettier)
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
