@@ -207,7 +207,7 @@ function OptionGrid({
       <div
         role={single ? "radiogroup" : "group"}
         aria-labelledby={labelledBy}
-        className="grid max-h-80 gap-1.5 overflow-y-auto sm:grid-cols-2"
+        className="grid gap-1.5 sm:grid-cols-2"
       >
         {visible.map((o) => (
           <OptionButton
@@ -237,10 +237,12 @@ function pickedSummary(choice: ChoiceState): string {
 
 export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Props) {
   const done = choice.remaining === 0;
-  const [expanded, setExpanded] = useState(!done);
+  // Open choices always show their options; a finished one collapses to a
+  // summary as soon as it's filled, unless the player reopened it (Change).
+  const [reopened, setReopened] = useState(false);
   const headingId = useId();
   const steppers = choice.choose === "ability" && choice.count > 1;
-  const open = expanded ? true : !done;
+  const open = reopened || !done;
 
   return (
     <section
@@ -290,7 +292,7 @@ export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Prop
                 variant="ghost"
                 size="sm"
                 className="h-11"
-                onClick={() => setExpanded(false)}
+                onClick={() => setReopened(false)}
               >
                 Done
               </Button>
@@ -304,7 +306,7 @@ export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Prop
             variant="ghost"
             size="sm"
             className="h-11 shrink-0"
-            onClick={() => setExpanded(true)}
+            onClick={() => setReopened(true)}
             aria-label={`Change ${choice.label}`}
             disabled={disabled}
           >

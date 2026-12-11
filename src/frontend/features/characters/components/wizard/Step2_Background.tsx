@@ -1,4 +1,5 @@
 import { Button } from "@/core/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Label } from "@/core/components/ui/label";
 import { Textarea } from "@/core/components/ui/textarea";
 import {
@@ -76,20 +77,24 @@ function AbilitySplit({
       <div
         role="radiogroup"
         aria-label="Increase split"
-        className="grid grid-cols-2 gap-2"
+        className="grid grid-cols-2 border border-border/60"
       >
         {(["2-1", "1-1-1"] as const).map((s) => (
-          <Button
+          <button
             key={s}
             type="button"
             role="radio"
             aria-checked={split === s}
-            variant={split === s ? "default" : "outline"}
-            className="h-11"
             onClick={() => setSplit(s)}
+            className={cn(
+              "h-11 text-sm font-medium transition-colors",
+              split === s
+                ? "bg-primary/15 text-primary"
+                : "text-muted-foreground hover:text-foreground",
+            )}
           >
             {s === "2-1" ? "+2 and +1" : "+1 to all three"}
-          </Button>
+          </button>
         ))}
       </div>
       {split === "2-1" ? (
