@@ -1,0 +1,62 @@
+{
+  "kind": "background",
+  "key": "acolyte",
+  "name": "Acolyte",
+  "summary": "Served in a temple, learning rites and calligraphy.",
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["intelligence", "wisdom", "charisma"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "magic-initiate-cleric"
+    },
+    {
+      "type": "skill",
+      "value": "insight"
+    },
+    {
+      "type": "skill",
+      "value": "religion"
+    },
+    {
+      "type": "tool",
+      "value": "calligraphers-supplies"
+    },
+    {
+      "type": "equipment",
+      "value": "Calligrapher's Supplies",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Book (prayers)",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Holy Symbol",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Parchment (sheet)",
+      "amount": 10
+    },
+    {
+      "type": "equipment",
+      "value": "Robe",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 8
+    }
+  ]
+}

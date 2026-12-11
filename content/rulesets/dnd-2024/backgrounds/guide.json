@@ -1,0 +1,73 @@
+{
+  "kind": "background",
+  "key": "guide",
+  "name": "Guide",
+  "summary": "Led travelers through the wilds.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["dexterity", "constitution", "wisdom"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "magic-initiate-druid"
+    },
+    {
+      "type": "skill",
+      "value": "stealth"
+    },
+    {
+      "type": "skill",
+      "value": "survival"
+    },
+    {
+      "type": "tool",
+      "value": "cartographers-tools"
+    },
+    {
+      "type": "equipment",
+      "value": "Shortbow",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Arrow",
+      "amount": 20
+    },
+    {
+      "type": "equipment",
+      "value": "Cartographer's Tools",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Bedroll",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Quiver",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Tent",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Traveler's Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 3
+    }
+  ]
+}

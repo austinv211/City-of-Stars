@@ -1,0 +1,61 @@
+{
+  "kind": "background",
+  "key": "noble",
+  "name": "Noble",
+  "summary": "Raised among wealth, etiquette and courtly games.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["strength", "intelligence", "charisma"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "skilled"
+    },
+    {
+      "type": "skill",
+      "value": "history"
+    },
+    {
+      "type": "skill",
+      "value": "persuasion"
+    },
+    {
+      "type": "choice",
+      "id": "tool",
+      "choose": "tool",
+      "count": 1,
+      "label": "Gaming Set",
+      "from": {
+        "tools": {
+          "category": "gaming"
+        }
+      }
+    },
+    {
+      "type": "equipment",
+      "value": "Gaming Set (your chosen kind)",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Fine Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Perfume",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 29
+    }
+  ]
+}

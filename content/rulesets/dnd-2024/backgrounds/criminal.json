@@ -1,0 +1,62 @@
+{
+  "kind": "background",
+  "key": "criminal",
+  "name": "Criminal",
+  "summary": "Survived by theft and stealth on the margins.",
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["dexterity", "constitution", "intelligence"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "alert"
+    },
+    {
+      "type": "skill",
+      "value": "sleight-of-hand"
+    },
+    {
+      "type": "skill",
+      "value": "stealth"
+    },
+    {
+      "type": "tool",
+      "value": "thieves-tools"
+    },
+    {
+      "type": "equipment",
+      "value": "Dagger",
+      "amount": 2
+    },
+    {
+      "type": "equipment",
+      "value": "Thieves' Tools",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Crowbar",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Pouch",
+      "amount": 2
+    },
+    {
+      "type": "equipment",
+      "value": "Traveler's Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 16
+    }
+  ]
+}

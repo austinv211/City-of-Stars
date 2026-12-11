@@ -1,0 +1,68 @@
+{
+  "kind": "background",
+  "key": "farmer",
+  "name": "Farmer",
+  "summary": "Worked the land and tended animals.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["strength", "constitution", "wisdom"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "tough"
+    },
+    {
+      "type": "skill",
+      "value": "animal-handling"
+    },
+    {
+      "type": "skill",
+      "value": "nature"
+    },
+    {
+      "type": "tool",
+      "value": "carpenters-tools"
+    },
+    {
+      "type": "equipment",
+      "value": "Sickle",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Carpenter's Tools",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Healer's Kit",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Iron Pot",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Shovel",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Traveler's Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 30
+    }
+  ]
+}

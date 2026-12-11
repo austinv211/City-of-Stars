@@ -1,0 +1,86 @@
+{
+  "kind": "background",
+  "key": "guard",
+  "name": "Guard",
+  "summary": "Stood watch on walls and gates.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["strength", "intelligence", "wisdom"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "alert"
+    },
+    {
+      "type": "skill",
+      "value": "athletics"
+    },
+    {
+      "type": "skill",
+      "value": "perception"
+    },
+    {
+      "type": "choice",
+      "id": "tool",
+      "choose": "tool",
+      "count": 1,
+      "label": "Gaming Set",
+      "from": {
+        "tools": {
+          "category": "gaming"
+        }
+      }
+    },
+    {
+      "type": "equipment",
+      "value": "Spear",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Light Crossbow",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Bolt",
+      "amount": 20
+    },
+    {
+      "type": "equipment",
+      "value": "Gaming Set (your chosen kind)",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Hooded Lantern",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Manacles",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Quiver",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Traveler's Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 12
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "background",
+  "key": "soldier",
+  "name": "Soldier",
+  "summary": "Trained for war and served in the ranks.",
+  "source": {
+    "book": "SRD 5.2",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["strength", "dexterity", "constitution"],
+  "goldInstead": 50,
+  "grants": [
+    {
+      "type": "feat",
+      "value": "savage-attacker"
+    },
+    {
+      "type": "skill",
+      "value": "athletics"
+    },
+    {
+      "type": "skill",
+      "value": "intimidation"
+    },
+    {
+      "type": "choice",
+      "id": "tool",
+      "choose": "tool",
+      "count": 1,
+      "label": "Gaming Set",
+      "from": {
+        "tools": {
+          "category": "gaming"
+        }
+      }
+    },
+    {
+      "type": "equipment",
+      "value": "Spear",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Shortbow",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Arrow",
+      "amount": 20
+    },
+    {
+      "type": "equipment",
+      "value": "Gaming Set (your chosen kind)",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Healer's Kit",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Quiver",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "Traveler's Clothes",
+      "amount": 1
+    },
+    {
+      "type": "equipment",
+      "value": "gp",
+      "amount": 14
+    }
+  ]
+}
