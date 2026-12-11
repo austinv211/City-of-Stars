@@ -1,20 +1,28 @@
 import { useMemo } from "react";
-import { characterPreparedOutsideLimit } from "../lib/preparedLimit";
+import { buildCharacter } from "@/lib/ruleset/engine";
+import { armoredAcBonus } from "../lib/armorClass";
+import { characterBuild } from "../lib/holdings";
+import { preparedOutsideLimit } from "../lib/preparedLimit";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
 
 const NONE = new Set<string>();
 
-/** What the rules engine says about a sheet, for the panels that read it. */
+/**
+ * What the rules engine says about a sheet, for the panels that read it.
+ * Characters the rules don't know get the neutral answers.
+ */
 export function useSheetRules(character: CharacterWithScores) {
   const { ruleset } = useRuleset();
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const build = ruleset ? characterBuild(ruleset, character) : null;
+    if (!ruleset || !build) return { preparedOutsideLimit: NONE, armoredAcBonus: 0 };
+    const built = buildCharacter(ruleset, build.selection, build.decisions);
+    return {
       /** Spells a rule keeps prepared, by lower-cased name. */
-      preparedOutsideLimit: ruleset
-        ? characterPreparedOutsideLimit(ruleset, character)
-        : NONE,
-    }),
-    [ruleset, character],
-  );
+      preparedOutsideLimit: preparedOutsideLimit(ruleset, built),
+      /** AC added while wearing armor (Defense). */
+      armoredAcBonus: armoredAcBonus(built),
+    };
+  }, [ruleset, character]);
 }

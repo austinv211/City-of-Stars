@@ -7,6 +7,8 @@ import type { AbilityName, AbilityScores, WizardState } from "../types/character
 import { applySync } from "./applySync";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
+import { armoredAcBonus, startingArmor } from "./armorClass";
+import type { ArmorItem } from "../data/rules2024";
 
 /**
  * The steps of creating a character from the wizard, in order. The rules
@@ -142,7 +144,6 @@ export async function applyScoresAndStats(
     .update({
       hp_max: hpMax,
       hp_current: hpMax,
-      ac: 10 + abilityModifier(final.dexterity),
       hit_dice_current: 1,
     })
     .eq("id", charId);
@@ -167,9 +168,12 @@ export async function applyGrants(
   await applySync(charId, planSync(built, ruleset, EMPTY_HOLDINGS));
 }
 
-/** Starting equipment from the picked A/B options; coins become one Gold Pieces line. */
+/**
+ * Starting equipment from the picked A/B options, with its armor put on and
+ * the AC that gives. Coins become one Gold Pieces line.
+ */
 export async function applyEquipment(
-  { built }: NewCharacter,
+  { state, built }: NewCharacter,
   charId: string,
 ): Promise<void> {
   const totals = new Map<string, number>();
@@ -177,12 +181,32 @@ export async function applyEquipment(
     const name = value === "gp" ? "Gold Pieces" : value;
     totals.set(name, (totals.get(name) ?? 0) + amount);
   }
+  const { data: table, error: armorError } = await supabase
+    .from("srd_armor")
+    .select("*")
+    .overrideTypes<ArmorItem[], { merge: false }>();
+  if (armorError) throw armorError;
+  const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
+  const { equipped, ac } = startingArmor(
+    [...totals.keys()],
+    table,
+    final,
+    state.characterClass,
+    armoredAcBonus(built),
+  );
+
+  const { error: acError } = await supabase
+    .from("characters")
+    .update({ ac })
+    .eq("id", charId);
+  if (acError) throw acError;
   if (totals.size === 0) return;
   const { error } = await supabase.from("character_inventory").insert(
     [...totals].map(([item_name, quantity]) => ({
       character_id: charId,
       item_name,
       quantity,
+      is_equipped: equipped.includes(item_name),
     })),
   );
   if (error) throw error;

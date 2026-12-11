@@ -27,7 +27,7 @@ import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
 import { LevelBadge } from "./LevelBadge";
 import { finalAbilityScores, deriveStats, abilityModifier, passiveScore } from "../types/character.types";
-import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus, computeArmorAC } from "../data/rules2024";
+import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus, computeArmorAC, armorKey } from "../data/rules2024";
 import type { ArmorItem } from "../data/rules2024";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
@@ -202,13 +202,12 @@ export function CharacterSheet({
   const acSug = suggestedAC(final, character.class);
 
   // AC from equipped armor: match equipped inventory items against srd_armor.
-  const normArmor = (s: string) => s.toLowerCase().replace(/\barmou?r\b/g, "").replace(/\s+/g, " ").trim();
-  const armorByName = new Map(armorRows.map((a) => [normArmor(a.name), a]));
+  const armorByName = new Map(armorRows.map((a) => [armorKey(a.name), a]));
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
-    .map((i) => armorByName.get(normArmor(i.item_name)))
+    .map((i) => armorByName.get(armorKey(i.item_name)))
     .filter((a): a is ArmorItem => !!a);
-  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class) : null;
+  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.armoredAcBonus) : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
   // whose category isn't in the character's armor proficiencies.

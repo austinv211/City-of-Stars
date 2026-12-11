@@ -118,7 +118,7 @@ export function carryingCapacity(strengthScore: number, size = "Medium"): number
 // Adds half proficiency bonus (round down) to ability checks that don't already
 // include proficiency, and to Initiative. Does NOT apply to saving throws.
 export function hasJackOfAllTrades(className: string, level: number): boolean {
-  return (className ?? "").toLowerCase() === "bard" && level >= 2;
+  return className.toLowerCase() === "bard" && level >= 2;
 }
 export function halfProficiencyBonus(proficiencyBonus: number): number {
   return Math.floor(proficiencyBonus / 2);
@@ -133,7 +133,7 @@ export interface AcSuggestion {
 export function suggestedAC(final: AbilityScores, className: string): AcSuggestion {
   const dex = abilityModifier(final.dexterity);
   const base = 10 + dex;
-  const cls = (className ?? "").toLowerCase();
+  const cls = className.toLowerCase();
   if (cls === "barbarian") {
     return { base, unarmoredLabel: "Barbarian Unarmored", unarmoredValue: 10 + dex + abilityModifier(final.constitution) };
   }
@@ -229,12 +229,18 @@ export interface ComputedAC {
   strengthShortfall: number; // >0 = STR below the armor's requirement (heavy armor: −10 ft speed)
 }
 
+/** Matches an inventory name to an srd_armor row ("Leather" = "Leather Armor"). */
+export const armorKey = (name: string) =>
+  name.toLowerCase().replace(/\barmou?r\b/g, "").replace(/\s+/g, " ").trim();
+
 // AC from equipped armor: body armor base + capped Dex, plus shield; falls back
 // to Unarmored Defense (10 + DEX, or Barbarian/Monk variants) when no body armor.
+// `armoredBonus` is added only while body armor is worn (the Defense style).
 export function computeArmorAC(
   equipped: ArmorItem[],
   final: AbilityScores,
   className: string,
+  armoredBonus = 0,
 ): ComputedAC {
   const dex = abilityModifier(final.dexterity);
   const body = equipped.find((a) => a.category !== "shield");
@@ -250,7 +256,7 @@ export function computeArmorAC(
     const dexPart = body.add_dex
       ? body.max_dex != null ? Math.min(dex, body.max_dex) : dex
       : 0;
-    base = body.base_ac + dexPart;
+    base = body.base_ac + dexPart + armoredBonus;
     label = body.name;
     stealth = body.stealth_disadvantage;
     if (body.strength_req > 0 && final.strength < body.strength_req) {
@@ -281,46 +287,28 @@ export interface AggregatedConditionEffects {
 }
 
 export function aggregateConditions(conditions: string[]): AggregatedConditionEffects {
-  let attackAdv = false;
-  let attackDis = false;
-  let abilityCheckDis = false;
-  let dexSaveDis = false;
-  let autoFail = false;
-  let incap = false;
-  const notes: { condition: string; note: string }[] = [];
-
   // `characters.conditions` is a text[] with no uniqueness constraint, and
   // the participant/character dual-write can land the same value twice. The
-  // boolean flags are idempotent, but the notes list is not -- without this
-  // the effects panel shows the same line more than once.
-  for (const c of new Set(conditions)) {
-    const e = CONDITION_EFFECTS[c];
-    if (!e) continue;
-    if (e.attackAdvantage) attackAdv = true;
-    if (e.attackDisadvantage) attackDis = true;
-    if (e.abilityCheckDisadvantage) abilityCheckDis = true;
-    if (e.dexSaveDisadvantage) dexSaveDis = true;
-    if (e.autoFailStrDexSaves) autoFail = true;
-    if (e.incapacitated) incap = true;
-    notes.push({ condition: c, note: e.note });
-  }
+  // flags don't care, but without the Set the notes would list a line twice.
+  const active = [...new Set(conditions)].flatMap((condition) => {
+    const effect = CONDITION_EFFECTS[condition] as ConditionRollEffect | undefined;
+    return effect ? [{ condition, effect }] : [];
+  });
+  const any = (flag: keyof ConditionRollEffect) => active.some(({ effect }) => !!effect[flag]);
 
   // 5e rule: advantage and disadvantage from any sources cancel to a flat roll.
-  const attackAdjust = attackAdv && attackDis
-    ? "none"
-    : attackAdv
-      ? "advantage"
-      : attackDis
-        ? "disadvantage"
-        : "none";
+  const adv = any("attackAdvantage");
+  const dis = any("attackDisadvantage");
+  let attackAdjust: AggregatedConditionEffects["attackAdjust"] = "none";
+  if (adv !== dis) attackAdjust = adv ? "advantage" : "disadvantage";
 
   return {
     attackAdjust,
-    abilityCheckDisadvantage: abilityCheckDis,
-    dexSaveDisadvantage: dexSaveDis,
-    autoFailStrDexSaves: autoFail,
-    incapacitated: incap,
-    notes,
+    abilityCheckDisadvantage: any("abilityCheckDisadvantage"),
+    dexSaveDisadvantage: any("dexSaveDisadvantage"),
+    autoFailStrDexSaves: any("autoFailStrDexSaves"),
+    incapacitated: any("incapacitated"),
+    notes: active.map(({ condition, effect }) => ({ condition, note: effect.note })),
   };
 }
 

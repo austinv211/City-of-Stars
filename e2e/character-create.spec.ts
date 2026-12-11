@@ -15,7 +15,7 @@ async function stored(id: string) {
     await db
       .from("characters")
       .select(
-        "name, class, species, background, level, status, build, hp_max, speed, darkvision, tool_proficiencies, saving_throw_proficiencies, damage_resistances, ability_scores(*)",
+        "name, class, species, background, level, status, build, hp_max, ac, speed, darkvision, tool_proficiencies, saving_throw_proficiencies, damage_resistances, ability_scores(*)",
       )
       .eq("id", id)
       .single(),
@@ -39,7 +39,7 @@ async function stored(id: string) {
   const items = must(
     await db
       .from("character_inventory")
-      .select("item_name, quantity")
+      .select("item_name, quantity, is_equipped")
       .eq("character_id", id),
     "inventory",
   );
@@ -84,6 +84,8 @@ test("R1, R2: a Human Rogue gets Skillful, Versatile (Tough) and their backgroun
     status: "draft",
     // d8 + Con 13 (+1) + Tough's 2 per level
     hp_max: 11,
+    // Leather Armor 11 + Dex 17 (+3), worn from the start.
+    ac: 14,
     speed: 30,
   });
   expect(character.saving_throw_proficiencies).toEqual(
@@ -107,7 +109,9 @@ test("R1, R2: a Human Rogue gets Skillful, Versatile (Tough) and their backgroun
   expect(features).toEqual(
     expect.arrayContaining(["Tough", "Alert", "Resourceful", "Sneak Attack"]),
   );
-  expect(items.length).toBeGreaterThan(0);
+  expect(items.filter((i) => i.is_equipped).map((i) => i.item_name)).toEqual([
+    "Leather Armor",
+  ]);
   expect(character.build).toMatchObject({
     ruleset: "dnd-2024",
     selection: { species: "human", class: "rogue", background: "criminal", level: 1 },
@@ -227,7 +231,7 @@ test("R4: going back to change class keeps species and background picks and asks
   ).not.toMatch(/class:wizard/);
 });
 
-test("R2: a Dragonborn Fighter picks ancestry, style and masteries", async ({
+test("R1, R2: a Dragonborn Fighter picks ancestry, style and masteries, and starts in armor", async ({
   openAs,
 }) => {
   const page = await openAs("player1");
@@ -245,7 +249,17 @@ test("R2: a Dragonborn Fighter picks ancestry, style and masteries", async ({
   await wizard.skipPortrait();
   await wizard.create();
 
-  const { character, features } = await stored(idFromUrl(page.url()));
+  const { character, features, items } = await stored(idFromUrl(page.url()));
   expect(character.damage_resistances).toContain("fire");
+  // Option A's Chain Mail is worn: 16, +1 for Defense.
+  expect(items.filter((i) => i.is_equipped).map((i) => i.item_name)).toEqual([
+    "Chain Mail",
+  ]);
+  expect(character.ac).toBe(17);
+  // The sheet works out the same AC, so it has nothing to offer instead.
+  await page.getByRole("button", { name: "Edit Character" }).click();
+  const fromArmor = page.getByText("AC from armor").locator("xpath=..");
+  await expect(fromArmor).toContainText("17");
+  await expect(fromArmor.getByRole("button", { name: "Use" })).toHaveCount(0);
   expect(features).toEqual(expect.arrayContaining(["Defense", "Breath Weapon (Fire)"]));
 });

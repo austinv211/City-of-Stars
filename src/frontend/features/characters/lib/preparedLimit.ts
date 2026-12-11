@@ -1,7 +1,4 @@
 import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
-import type { CharacterWithScores } from "../types/character.types";
-import { buildCharacter } from "@/lib/ruleset/engine";
-import { characterBuild } from "./holdings";
 
 /**
  * Lower-cased names of the spells a rule keeps prepared for the character
@@ -18,17 +15,4 @@ export function preparedOutsideLimit(
     .map((s) => ruleset.get("spell", s.key))
     .flatMap((spell) => (spell && spell.level > 0 ? [spell.name.toLowerCase()] : []));
   return new Set(names);
-}
-
-/** The same, for a character as stored; empty when the rules don't know it. */
-export function characterPreparedOutsideLimit(
-  ruleset: RulesetIndex,
-  character: CharacterWithScores,
-): Set<string> {
-  const build = characterBuild(ruleset, character);
-  if (!build) return new Set();
-  return preparedOutsideLimit(
-    ruleset,
-    buildCharacter(ruleset, build.selection, build.decisions),
-  );
 }
