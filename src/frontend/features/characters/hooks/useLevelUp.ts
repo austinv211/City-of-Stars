@@ -1,3 +1,4 @@
+import { errorMessage } from "@/lib/errorMessage";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { slotsForClass } from "./useSpellSlots";
@@ -120,7 +121,7 @@ export function useLevelUp(character: CharacterWithScores) {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(errorMessage(err));
       throw err;
     } finally {
       setLoading(false);

@@ -1,3 +1,4 @@
+import { errorMessage } from "@/lib/errorMessage";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/core/context/AuthContext";
@@ -45,7 +46,7 @@ export function useCharacterMutation() {
           /* best-effort */
         }
       }
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(errorMessage(err));
       throw err;
     } finally {
       setLoading(false);
