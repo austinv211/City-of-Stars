@@ -52,7 +52,10 @@ export async function loadHoldings(characterId: string): Promise<CharacterHoldin
       "skill, is_expertise",
     ),
     rows<{ name: string }>("character_features", "name"),
-    rows<{ name: string }>("character_spells", "name"),
+    rows<{ name: string; is_prepared: boolean }>(
+      "character_spells",
+      "name, is_prepared",
+    ),
     rows<CharacterHoldings["resources"][number]>("character_resources", "name, max"),
   ]);
   for (const r of [character, skills, features, spells, resources])
@@ -69,6 +72,7 @@ export async function loadHoldings(characterId: string): Promise<CharacterHoldin
     resistances: c.damage_resistances,
     features: (features.data ?? []).map((f) => f.name),
     spells: (spells.data ?? []).map((s) => s.name),
+    preparedSpells: (spells.data ?? []).filter((s) => s.is_prepared).map((s) => s.name),
     resources: resources.data ?? [],
     darkvision: c.darkvision,
     speed: c.speed,

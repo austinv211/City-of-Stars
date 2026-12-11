@@ -19,6 +19,8 @@ export interface CharacterHoldings {
   resistances: string[];
   features: string[];
   spells: string[];
+  /** Of `spells`, the ones marked prepared. */
+  preparedSpells: string[];
   resources: { name: string; max: number }[];
   darkvision: number | null;
   speed: number;
@@ -37,6 +39,7 @@ export const EMPTY_HOLDINGS: CharacterHoldings = {
   resistances: [],
   features: [],
   spells: [],
+  preparedSpells: [],
   resources: [],
   darkvision: null,
   speed: 0,
@@ -87,6 +90,11 @@ export interface SyncPlan {
   lists: Partial<Record<ListColumn, string[]>>;
   features: FeatureRow[];
   spells: SpellRow[];
+  /**
+   * Held spells a level-up prepares (decision 0010). Only level-ups set it,
+   * so "Apply missing grants" never undoes the player's own toggles.
+   */
+  prepare: string[];
   resources: { name: string; max: number }[];
   /** Held resources whose maximum grew (Rage 2 → 3); current rises by `gain`. */
   raisedResources: { name: string; max: number; gain: number }[];
@@ -214,8 +222,9 @@ function planSpells(
   ruleset: RulesetIndex,
 ): SpellRow[] {
   const have = lowerSet(holdings.spells);
+  const prepared = preparedKeys(built);
   const rows: SpellRow[] = [];
-  for (const { key, alwaysPrepared } of built.spells) {
+  for (const { key } of built.spells) {
     const spell = ruleset.get("spell", key);
     if (!spell || have.has(spell.name.toLowerCase())) continue;
     have.add(spell.name.toLowerCase());
@@ -223,7 +232,7 @@ function planSpells(
       name: spell.name,
       level: spell.level,
       school: capitalize(spell.school),
-      is_prepared: alwaysPrepared || spell.level === 0,
+      is_prepared: prepared.has(key) || spell.level === 0,
       is_ritual: spell.ritual,
       concentration: spell.concentration,
       casting_time: spell.castingTime,
@@ -269,6 +278,7 @@ export function planSync(
     lists: planLists(built, ruleset, holdings),
     features: planFeatures(built, holdings, ruleset),
     spells: planSpells(built, holdings, ruleset),
+    prepare: [],
     ...planResources(built, holdings),
     stats: planStats(built, holdings),
   };
@@ -307,6 +317,11 @@ function withPlan(holdings: CharacterHoldings, plan: SyncPlan): CharacterHolding
     resistances: plan.lists.damage_resistances ?? holdings.resistances,
     features: [...holdings.features, ...plan.features.map((f) => f.name)],
     spells: [...holdings.spells, ...plan.spells.map((s) => s.name)],
+    preparedSpells: [
+      ...holdings.preparedSpells,
+      ...plan.spells.filter((s) => s.is_prepared).map((s) => s.name),
+      ...plan.prepare,
+    ],
     resources: [...holdings.resources, ...plan.resources],
     darkvision: plan.stats.darkvision ?? holdings.darkvision,
     speed: plan.stats.speed ?? holdings.speed,
@@ -328,5 +343,19 @@ export function planLevelSync(
   holdings: CharacterHoldings,
 ): SyncPlan {
   const assumed = withPlan(holdings, planSync(before, ruleset, holdings));
-  return planSync(after, ruleset, assumed);
+  const plan = planSync(after, ruleset, assumed);
+  const wasPrepared = preparedKeys(before);
+  const held = lowerSet(assumed.spells);
+  const prepare = [...preparedKeys(after)]
+    .filter((key) => !wasPrepared.has(key))
+    .map((key) => ruleset.get("spell", key)?.name)
+    .filter(
+      (name): name is string => name !== undefined && held.has(name.toLowerCase()),
+    );
+  return { ...plan, prepare };
+}
+
+/** Spells the build prepares: any grant or pick of them that says so. */
+function preparedKeys(built: BuiltCharacter): Set<string> {
+  return new Set(built.spells.filter((s) => s.alwaysPrepared).map((s) => s.key));
 }

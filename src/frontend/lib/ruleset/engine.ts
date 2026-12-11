@@ -305,6 +305,7 @@ class Builder {
     "skill-or-expertise": (v, path, source) => this.skillOrExpertise(v, path, source),
     feat: (v, path) => this.addFeat(v, path, true),
     spell: (v, path, source, choice) => this.addSpell(v, source, choice.prepared, path),
+    "prepared-spell": (v, path, source) => this.addSpell(v, source, true, path),
     "weapon-mastery": (v) => this.addMastery(v),
     ability: (v) => this.addAbility(v as Ability, 1),
     option: (v, path, source, choice) => this.applyOption(choice, v, path, source),

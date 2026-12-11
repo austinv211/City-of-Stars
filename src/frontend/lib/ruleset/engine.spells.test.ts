@@ -69,4 +69,63 @@ describe("buildCharacter spell picks", () => {
     expect(options(b, "class:wizard/cantrips-1")).toContain("ray-of-frost");
     expect(options(b, "class:wizard/spells-1")).not.toContain("magic-missile");
   });
+
+  it("R2: a Wizard prepares four of its spellbook spells, and those are prepared", () => {
+    const book = [
+      "alarm",
+      "burning-hands",
+      "charm-person",
+      "color-spray",
+      "shield",
+      "sleep",
+    ];
+    const b = buildCharacter(ruleset, sageWizard, {
+      ...magicInitiate,
+      "class:wizard/spells-1": book,
+      "class:wizard/prepare-1": ["shield", "sleep", "alarm", "burning-hands"],
+    });
+    const prepare = b.choices.find((c) => c.path === "class:wizard/prepare-1");
+    expect(prepare).toMatchObject({ choose: "prepared-spell", count: 4, remaining: 0 });
+    expect(prepare?.options.map((o) => o.value).sort()).toEqual([...book].sort());
+    const prepared = (key: string) =>
+      b.spells.some((s) => s.key === key && s.alwaysPrepared);
+    expect(prepared("shield")).toBe(true);
+    expect(prepared("color-spray")).toBe(false);
+  });
+
+  it("R3: a spell prepared at an earlier level isn't offered to prepare again", () => {
+    const b = buildCharacter(
+      ruleset,
+      { ...sageWizard, level: 2 },
+      {
+        ...magicInitiate,
+        "class:wizard/spells-1": [
+          "alarm",
+          "burning-hands",
+          "charm-person",
+          "color-spray",
+          "shield",
+          "sleep",
+        ],
+        "class:wizard/prepare-1": ["shield", "sleep", "alarm", "burning-hands"],
+        "class:wizard/spells-2": ["grease", "jump"],
+      },
+    );
+    const next = options(b, "class:wizard/prepare-2");
+    expect(next).not.toContain("shield");
+    expect(next).toEqual(expect.arrayContaining(["charm-person", "grease"]));
+  });
+
+  it("R2: spell options carry their facts for the picker", () => {
+    const b = buildCharacter(ruleset, sageWizard, magicInitiate);
+    const fireBolt = b.choices
+      .find((c) => c.path === "class:wizard/cantrips-1")
+      ?.options.find((o) => o.value === "ray-of-frost");
+    expect(fireBolt?.spell).toMatchObject({
+      level: 0,
+      school: "evocation",
+      damage: "1d8 cold",
+    });
+    expect(fireBolt?.hint).not.toMatch(/[*_]/);
+  });
 });

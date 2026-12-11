@@ -50,6 +50,21 @@ export interface ChoiceOption {
   label: string;
   /** A short line on what picking it gives, when the content has one. */
   hint?: string;
+  /** For spell options: what the spell picker shows (decision 0010). */
+  spell?: SpellFacts;
+}
+
+export interface SpellFacts {
+  level: number;
+  school: string;
+  castingTime: string;
+  range: string;
+  concentration: boolean;
+  ritual: boolean;
+  /** "1d10 fire", for damage spells. */
+  damage?: string;
+  /** Markdown. */
+  summary: string;
 }
 
 export interface PendingChoice {

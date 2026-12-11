@@ -651,6 +651,215 @@
       },
       {
         "type": "choice",
+        "id": "prepare-1",
+        "choose": "prepared-spell",
+        "count": 4,
+        "level": 1,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-2",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 2,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-3",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 3,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-4",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 4,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-5",
+        "choose": "prepared-spell",
+        "count": 2,
+        "level": 5,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-6",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 6,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-7",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 7,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-8",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 8,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-9",
+        "choose": "prepared-spell",
+        "count": 2,
+        "level": 9,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-10",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 10,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-11",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 11,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-13",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 13,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-14",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 14,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-15",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 15,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-16",
+        "choose": "prepared-spell",
+        "count": 2,
+        "level": 16,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-17",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 17,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-18",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 18,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-19",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 19,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "prepare-20",
+        "choose": "prepared-spell",
+        "count": 1,
+        "level": 20,
+        "label": "Prepared spells",
+        "from": {
+          "picked": "spells"
+        }
+      },
+      {
+        "type": "choice",
         "id": "scholar",
         "choose": "expertise",
         "count": 1,

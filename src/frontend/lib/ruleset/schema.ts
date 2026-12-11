@@ -97,6 +97,11 @@ export const ChoiceFrom = z.union([
   /** Weapons carrying any of these tags, e.g. "simple", "martial-finesse", "melee". */
   z.object({ weapons: z.object({ tags: z.array(z.string()).min(1) }) }),
   z.object({ abilities: z.array(Ability).min(1) }),
+  /**
+   * What this source's own choices whose ids start with this prefix picked,
+   * e.g. "spells" for a Wizard's spellbook (decision 0010).
+   */
+  z.object({ picked: z.string() }),
 ]);
 export type ChoiceFrom = z.infer<typeof ChoiceFrom>;
 
@@ -107,6 +112,8 @@ export const CHOICE_TYPES = [
   "language",
   "feat",
   "spell",
+  /** Prepare spells another choice picked, e.g. from a Wizard's spellbook. */
+  "prepared-spell",
   "weapon-mastery",
   "ability",
   "option",

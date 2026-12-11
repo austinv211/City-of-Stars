@@ -35,6 +35,12 @@ export async function applySync(characterId: string, plan: SyncPlan): Promise<vo
       supabase
         .from("character_spells")
         .insert(plan.spells.map((s) => ({ ...s, character_id: characterId }))),
+    plan.prepare.length &&
+      supabase
+        .from("character_spells")
+        .update({ is_prepared: true })
+        .eq("character_id", characterId)
+        .in("name", plan.prepare),
     plan.resources.length &&
       supabase.from("character_resources").insert(
         plan.resources.map((r) => ({

@@ -103,6 +103,7 @@ export class ChoiceOptions {
     if ("abilities" in from)
       return from.abilities.map((a) => ({ value: a, label: capitalize(a) }));
     if ("feats" in from) return this.featOptions(from.feats.category, path);
+    if ("picked" in from) return this.preparableOptions(choice, path, from.picked);
     return this.spellOptions(from.spells);
   }
 
@@ -237,15 +238,54 @@ export class ChoiceOptions {
       (filter.maxLevel === undefined || s.level <= filter.maxLevel) &&
       (filter.school === undefined || filter.school.includes(s.school)) &&
       (filter.ritual === undefined || s.ritual === filter.ritual);
-    return this.ctx.ruleset
-      .all("spell")
-      .filter(matches)
-      .map((s) => ({
-        value: s.key,
-        label: s.name,
-        hint: `${s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`} ${s.school} · ${s.summary}`,
-      }));
+    return this.ctx.ruleset.all("spell").filter(matches).map(spellOption);
   }
+
+  /**
+   * Spells this source's `<prefix>-*` choices picked (a Wizard's spellbook),
+   * minus any another choice like this one already prepared earlier.
+   */
+  private preparableOptions(
+    choice: ChoiceGrant,
+    path: string,
+    prefix: string,
+  ): ChoiceOption[] {
+    const base = path.slice(0, path.lastIndexOf("/") + 1);
+    const pickedBy = (p: string) => (s: BuiltCharacter["spells"][number]) =>
+      s.pickedBy?.startsWith(p) === true;
+    const all = [...this.ctx.view.spells, ...this.ctx.current.spells];
+    const ownPrefix = `${base}${choice.id.replace(/-\d+$/, "")}-`;
+    const taken = new Set(
+      this.ctx.current.spells
+        .filter((s) => pickedBy(ownPrefix)(s) && s.pickedBy !== path)
+        .map((s) => s.key),
+    );
+    const keys = new Set(all.filter(pickedBy(`${base}${prefix}-`)).map((s) => s.key));
+    return [...keys]
+      .filter((k) => !taken.has(k))
+      .map((k) => this.ctx.ruleset.get("spell", k))
+      .filter((s): s is SpellContent => s !== undefined)
+      .map(spellOption);
+  }
+}
+
+function spellOption(s: SpellContent): ChoiceOption {
+  const level = s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`;
+  return {
+    value: s.key,
+    label: s.name,
+    hint: `${level} ${s.school}${s.ritual ? " · Ritual" : ""}`,
+    spell: {
+      level: s.level,
+      school: s.school,
+      castingTime: s.castingTime,
+      range: s.range,
+      concentration: s.concentration,
+      ritual: s.ritual,
+      damage: s.damage && `${s.damage.dice} ${s.damage.type}`,
+      summary: s.summary,
+    },
+  };
 }
 
 function capitalize(s: string): string {

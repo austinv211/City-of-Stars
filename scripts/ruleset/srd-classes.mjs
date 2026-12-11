@@ -266,6 +266,19 @@ function spellChoices(key, table, overlay) {
         ...(overlay.spellbook && { prepared: false }),
       })),
     );
+  // A spellbook holds more than the caster prepares: choose which (decision 0010).
+  if (overlay.spellbook)
+    grants.push(
+      ...increments(table.columns["Prepared Spells"], (level, count) => ({
+        type: "choice",
+        id: `prepare-${String(level)}`,
+        choose: "prepared-spell",
+        count,
+        level,
+        label: "Prepared spells",
+        from: { picked: "spells" },
+      })),
+    );
   return grants;
 }
 

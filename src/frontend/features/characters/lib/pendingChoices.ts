@@ -39,6 +39,8 @@ function heldLabels(choose: ChoiceState["choose"], h: CharacterHoldings): string
       return h.features;
     case "spell":
       return h.spells;
+    case "prepared-spell":
+      return h.preparedSpells;
     default:
       return [];
   }

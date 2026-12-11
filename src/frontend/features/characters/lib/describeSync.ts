@@ -58,6 +58,7 @@ export function describeSync(
   lines.push(
     ...plan.features.map((f) => `Feature: ${f.name}`),
     ...plan.spells.map((s) => `Spell: ${s.name}`),
+    ...plan.prepare.map((name) => `Prepared: ${name}`),
     ...plan.resources.map((r) => `Resource: ${r.name}`),
     ...plan.raisedResources.map(
       (r) => `${capitalize(r.name)}: ${String(r.max - r.gain)} → ${String(r.max)} uses`,
