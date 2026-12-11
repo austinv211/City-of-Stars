@@ -1,0 +1,236 @@
+[
+  {
+    "kind": "skill",
+    "key": "acrobatics",
+    "name": "Acrobatics",
+    "category": "skill",
+    "ability": "dexterity",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "animal-handling",
+    "name": "Animal Handling",
+    "category": "skill",
+    "ability": "wisdom",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "arcana",
+    "name": "Arcana",
+    "category": "skill",
+    "ability": "intelligence",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "athletics",
+    "name": "Athletics",
+    "category": "skill",
+    "ability": "strength",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "deception",
+    "name": "Deception",
+    "category": "skill",
+    "ability": "charisma",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "history",
+    "name": "History",
+    "category": "skill",
+    "ability": "intelligence",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "insight",
+    "name": "Insight",
+    "category": "skill",
+    "ability": "wisdom",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "intimidation",
+    "name": "Intimidation",
+    "category": "skill",
+    "ability": "charisma",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "investigation",
+    "name": "Investigation",
+    "category": "skill",
+    "ability": "intelligence",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "medicine",
+    "name": "Medicine",
+    "category": "skill",
+    "ability": "wisdom",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "nature",
+    "name": "Nature",
+    "category": "skill",
+    "ability": "intelligence",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "perception",
+    "name": "Perception",
+    "category": "skill",
+    "ability": "wisdom",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "performance",
+    "name": "Performance",
+    "category": "skill",
+    "ability": "charisma",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "persuasion",
+    "name": "Persuasion",
+    "category": "skill",
+    "ability": "charisma",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "religion",
+    "name": "Religion",
+    "category": "skill",
+    "ability": "intelligence",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "sleight-of-hand",
+    "name": "Sleight of Hand",
+    "category": "skill",
+    "ability": "dexterity",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "stealth",
+    "name": "Stealth",
+    "category": "skill",
+    "ability": "dexterity",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "skill",
+    "key": "survival",
+    "name": "Survival",
+    "category": "skill",
+    "ability": "wisdom",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  }
+]

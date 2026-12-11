@@ -1,0 +1,230 @@
+[
+  {
+    "kind": "language",
+    "key": "abyssal",
+    "name": "Abyssal",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "celestial",
+    "name": "Celestial",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "common",
+    "name": "Common",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "common-sign-language",
+    "name": "Common Sign Language",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "deep-speech",
+    "name": "Deep Speech",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "draconic",
+    "name": "Draconic",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "druidic",
+    "name": "Druidic",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "dwarvish",
+    "name": "Dwarvish",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "elvish",
+    "name": "Elvish",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "giant",
+    "name": "Giant",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "gnomish",
+    "name": "Gnomish",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "goblin",
+    "name": "Goblin",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "halfling",
+    "name": "Halfling",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "infernal",
+    "name": "Infernal",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "orc",
+    "name": "Orc",
+    "category": "standard",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "primordial",
+    "name": "Primordial",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "sylvan",
+    "name": "Sylvan",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "thieves-cant",
+    "name": "Thieves' Cant",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "language",
+    "key": "undercommon",
+    "name": "Undercommon",
+    "category": "rare",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2",
+      "urls": [],
+      "confidence": "srd"
+    }
+  }
+]
