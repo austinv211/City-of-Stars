@@ -221,7 +221,39 @@ describe("buildCharacter grouped and filtered choices", () => {
 
 describe("buildCharacter hit points", () => {
   it("R1: species HP per level stacks on the class hit die", () => {
-    expect(buildCharacter(ruleset, select({ species: "human" }), {}).hpPerLevel).toBe(9);
+    expect(buildCharacter(ruleset, select({ species: "human" }), {}).hpPerLevel).toBe(
+      9,
+    );
     expect(buildCharacter(ruleset, select(), {}).hpPerLevel).toBe(8);
+  });
+});
+
+describe("buildCharacter feat prerequisites", () => {
+  const featOptions = (selection: Selection) =>
+    buildCharacter(ruleset, selection, {})
+      .pending.find((p) => p.path === "class:rogue/asi-4")
+      ?.options.map((o) => o.value) ?? [];
+  const scores = (str: number, dex: number) => ({
+    strength: str,
+    dexterity: dex,
+    constitution: 10,
+    intelligence: 10,
+    wisdom: 10,
+    charisma: 10,
+  });
+
+  it("R3: a feat needing Str or Dex 13 is offered only once one reaches 13, background bonus included", () => {
+    expect(featOptions(select({ level: 4, baseScores: scores(10, 10) }))).not.toContain(
+      "grappler",
+    );
+    expect(featOptions(select({ level: 4, baseScores: scores(10, 11) }))).toContain(
+      "grappler",
+    );
+  });
+
+  it("R3: feats needing a feature or armor training wait until the character has it", () => {
+    const options = featOptions(select({ level: 4, baseScores: scores(10, 10) }));
+    expect(options).not.toContain("war-caster");
+    expect(options).not.toContain("heavy-armor-master");
   });
 });

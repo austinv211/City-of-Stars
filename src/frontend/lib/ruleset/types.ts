@@ -35,6 +35,11 @@ export interface Selection {
   level: number;
   /** +2/+1 or +1/+1/+1 over the background's three abilities. */
   backgroundAbilities: Partial<Record<Ability, number>>;
+  /**
+   * Ability scores before bonuses. Needed to check feat prerequisites such as
+   * "Strength 13+"; when absent those checks pass.
+   */
+  baseScores?: Partial<Record<Ability, number>>;
 }
 
 /** Choice path → picked values. Paths look like `species:elf/lineage`. */

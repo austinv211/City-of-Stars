@@ -1,4 +1,10 @@
-import type { ChoiceGrant, FeatContent, LookupContent, SpellContent } from "./schema";
+import type {
+  Ability,
+  ChoiceGrant,
+  FeatContent,
+  LookupContent,
+  SpellContent,
+} from "./schema";
 import type { BuiltCharacter, ChoiceOption, RulesetIndex } from "./types";
 
 /**
@@ -9,6 +15,7 @@ export interface OptionContext {
   ruleset: RulesetIndex;
   view: BuiltCharacter;
   level: number;
+  baseScores?: Partial<Record<Ability, number>>;
 }
 
 export class ChoiceOptions {
@@ -106,7 +113,25 @@ export class ChoiceOptions {
   }
 
   meetsPrerequisite(feat: FeatContent): boolean {
-    return (feat.prerequisite?.level ?? 0) <= this.ctx.level;
+    const p = feat.prerequisite;
+    if (!p) return true;
+    return (
+      (p.level ?? 0) <= this.ctx.level &&
+      this.meetsAbilities(p.abilities) &&
+      (p.features === undefined ||
+        this.ctx.view.features.some((f) => p.features?.includes(f.name))) &&
+      (p.armor === undefined || p.armor in this.ctx.view.armor)
+    );
+  }
+
+  /** Final score = base + every bonus granted so far; any listed one may qualify. */
+  private meetsAbilities(needs: { ability: Ability; min: number }[] | undefined) {
+    const base = this.ctx.baseScores;
+    if (!needs || !base) return true;
+    return needs.some(
+      ({ ability, min }) =>
+        (base[ability] ?? 0) + (this.ctx.view.abilityBonuses[ability] ?? 0) >= min,
+    );
   }
 
   spellOptions(filter: {

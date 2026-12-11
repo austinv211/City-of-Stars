@@ -220,10 +220,14 @@ export const Feat = z.object({
   prerequisite: z
     .object({
       level: z.number().int().optional(),
+      /** Any one of these scores reaching its minimum qualifies. */
       abilities: z
         .array(z.object({ ability: Ability, min: z.number().int() }))
         .optional(),
-      feature: z.string().optional(),
+      /** Any one of these feature names qualifies (e.g. Spellcasting, Pact Magic). */
+      features: z.array(z.string()).optional(),
+      /** Armor training needed: light, medium, heavy or shield. */
+      armor: z.string().optional(),
       text: z.string().optional(),
     })
     .optional(),

@@ -214,6 +214,7 @@ class Builder {
       ruleset: this.ruleset,
       view: this.view,
       level: this.selection.level,
+      baseScores: this.selection.baseScores,
     }).for(choice, path);
     const legal = new Set(options.map((o) => o.value));
     const picked: string[] = [];

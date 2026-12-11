@@ -1,6 +1,6 @@
 import type { ContentInput } from "./schema";
 
-/** Skills, tools, weapons and spells for the engine fixtures. */
+/** Skills, tools, weapons, spells and prerequisite feats for the engine fixtures. */
 
 export const src = { book: "test", urls: [], confidence: "srd" as const };
 
@@ -112,5 +112,44 @@ export const lookupFixtures: ContentInput[] = [
     range: "",
     components: ["V"],
     duration: "",
+  },
+  {
+    kind: "feat",
+    key: "grappler",
+    name: "Grappler",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    grants: [],
+    prerequisite: {
+      level: 4,
+      abilities: [
+        { ability: "strength", min: 13 },
+        { ability: "dexterity", min: 13 },
+      ],
+    },
+  },
+  {
+    kind: "feat",
+    key: "war-caster",
+    name: "War Caster",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    grants: [],
+    prerequisite: { level: 4, features: ["Spellcasting", "Pact Magic"] },
+  },
+  {
+    kind: "feat",
+    key: "heavy-armor-master",
+    name: "Heavy Armor Master",
+    summary: "",
+    source: src,
+    category: "general",
+    repeatable: false,
+    grants: [],
+    prerequisite: { level: 4, armor: "heavy" },
   },
 ];
