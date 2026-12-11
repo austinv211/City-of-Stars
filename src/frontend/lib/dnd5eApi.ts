@@ -498,19 +498,6 @@ export async function getSrdBackgrounds(): Promise<SrdBackground[]> {
   }
 }
 
-export async function getSrdBackground(name: string): Promise<SrdBackground | null> {
-  try {
-    const { data } = await supabase
-      .from("srd_backgrounds")
-      .select("*")
-      .ilike("name", name)
-      .maybeSingle();
-    return (data as SrdBackground) ?? null;
-  } catch {
-    return null;
-  }
-}
-
 // ── srd_feature_details ────────────────────────────────────────────────────
 
 export interface SrdFeatureDetail {
