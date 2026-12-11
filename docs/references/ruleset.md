@@ -77,9 +77,11 @@ reaches players only through that migration.
   the player sees and accepts them. It's also the only plan that marks
   held spells prepared (`SyncPlan.prepare`); `planSync` never does, so a
   Wizard's Long Rest swaps on the sheet aren't flagged as missing.
-- Once the rules know a character, the Features panel hides its old
-  name-based "Sync class & species", which would add look-alike duplicates
-  of what the build grants.
+- Builds are the only way grants reach a sheet. The old name-based
+  "Sync class & species" (and its level-up fallback) is gone: it added
+  look-alike duplicates of what the build grants, and every production
+  character resolves to the ruleset (checked 2026-12-11). Characters the
+  rules don't know get features through the Features panel's "Add".
 - Feat ability increases go into `ability_scores` base values; only the
   background's +2/+1 stays in the bonus columns, because every reader adds
   those back. A +1/+1/+1 split is folded into the base at creation.

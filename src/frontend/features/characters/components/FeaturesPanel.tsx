@@ -6,23 +6,14 @@ import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
 import { Textarea } from "@/core/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/core/components/ui/dialog";
-import { Plus, Trash2, ScrollText, Loader2, RefreshCw } from "lucide-react";
+import { Plus, Trash2, ScrollText } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { RichText } from "@/core/components/RichText";
 import type { CharacterFeature } from "../types/character.types";
-import { addMissingClassFeatures, addMissingSpeciesFeatures } from "../lib/classFeatures";
 
 interface Props {
   characterId: string;
-  className: string;
-  species: string;
-  level: number;
   canEdit: boolean;
-  /**
-   * The rules engine knows this character, so "Choices to make" adds what's
-   * missing; the old name-based sync would only add look-alike duplicates.
-   */
-  rulesKnown: boolean;
 }
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -32,12 +23,11 @@ const SOURCE_LABEL: Record<string, string> = {
 
 const BLANK = { name: "", level_gained: 1, description: "", choice: "" };
 
-export function FeaturesPanel({ characterId, className, species, level, canEdit, rulesKnown }: Props) {
+export function FeaturesPanel({ characterId, canEdit }: Props) {
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(BLANK);
   const [saving, setSaving] = useState(false);
-  const [syncing, setSyncing] = useState(false);
 
   const load = useCallback(async () => {
     const { data } = await supabase
@@ -57,14 +47,6 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit,
       .subscribe();
     return () => { void supabase.removeChannel(channel); };
   }, [characterId, load]);
-
-  async function syncFromClass() {
-    setSyncing(true);
-    await addMissingClassFeatures(characterId, className, level);
-    await addMissingSpeciesFeatures(characterId, species);
-    setSyncing(false);
-    await load();
-  }
 
   async function addFeature() {
     const name = form.name.trim();
@@ -105,12 +87,6 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit,
           </CardTitle>
           {canEdit && (
             <div className="flex gap-1.5">
-              {!rulesKnown && (
-                <Button variant="ghost" size="sm" className="h-7 text-xs" disabled={syncing} onClick={() => void syncFromClass()}>
-                  {syncing ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-1" />}
-                  Sync class &amp; species
-                </Button>
-              )}
               <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setOpen(true)}>
                 <Plus className="h-3 w-3 mr-1" /> Add
               </Button>
@@ -123,11 +99,6 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit,
           <div className="flex flex-col items-center gap-2 py-5 text-muted-foreground">
             <ScrollText className="h-7 w-7 opacity-40" />
             <p className="text-xs">No features yet</p>
-            {canEdit && !rulesKnown && (
-              <Button variant="outline" size="sm" className="h-7 text-xs" disabled={syncing} onClick={() => void syncFromClass()}>
-                Pull {className} &amp; {species} features from the ruleset
-              </Button>
-            )}
           </div>
         ) : (
           <div className="space-y-2.5">

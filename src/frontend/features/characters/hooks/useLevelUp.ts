@@ -5,7 +5,6 @@ import type { RulesetIndex } from "@/lib/ruleset/engine";
 import type { Ability } from "@/lib/ruleset/schema";
 import { applySync } from "../lib/applySync";
 import { planLevelSync } from "../lib/levelSync";
-import { addMissingClassFeatures } from "../lib/classFeatures";
 import { loadHoldings } from "../lib/holdings";
 import type { LevelUpBuilds } from "../lib/levelUp";
 import { syncSpellSlots } from "../lib/spellSlotSync";
@@ -77,8 +76,6 @@ export function useLevelUp(character: CharacterWithScores) {
             holdings,
           ),
         );
-      } else {
-        await addMissingClassFeatures(character.id, character.class, level);
       }
       await syncSpellSlots(
         character.id,

@@ -464,14 +464,7 @@ export function CharacterSheet({
       />
 
       {/* ── Class Features & Traits ── */}
-      <FeaturesPanel
-        characterId={character.id}
-        className={character.class}
-        species={character.species}
-        level={character.level}
-        canEdit={canEdit}
-        rulesKnown={rules.known}
-      />
+      <FeaturesPanel characterId={character.id} canEdit={canEdit} />
 
       {/* ── Class Resources ── */}
       <ResourcesPanel characterId={character.id} canEdit={canEdit} />
