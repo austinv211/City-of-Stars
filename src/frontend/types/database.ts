@@ -729,6 +729,7 @@ export type Database = {
           backstory: string | null
           blindsight: number | null
           bonds: string | null
+          build: Json | null
           burrow_speed: number | null
           campaign_id: string
           class: string
@@ -790,6 +791,7 @@ export type Database = {
           backstory?: string | null
           blindsight?: number | null
           bonds?: string | null
+          build?: Json | null
           burrow_speed?: number | null
           campaign_id: string
           class: string
@@ -851,6 +853,7 @@ export type Database = {
           backstory?: string | null
           blindsight?: number | null
           bonds?: string | null
+          build?: Json | null
           burrow_speed?: number | null
           campaign_id?: string
           class?: string
@@ -1454,6 +1457,30 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
+        }
+        Relationships: []
+      }
+      ruleset_content: {
+        Row: {
+          data: Json
+          key: string
+          kind: string
+          ruleset: string
+          source: Json
+        }
+        Insert: {
+          data: Json
+          key: string
+          kind: string
+          ruleset: string
+          source: Json
+        }
+        Update: {
+          data?: Json
+          key?: string
+          kind?: string
+          ruleset?: string
+          source?: Json
         }
         Relationships: []
       }
