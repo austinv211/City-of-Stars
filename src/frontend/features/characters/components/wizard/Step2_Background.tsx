@@ -12,6 +12,7 @@ import {
 import type { RulesetIndex } from "@/lib/ruleset/engine";
 import { ALIGNMENTS } from "../../data/dnd2024.constants";
 import { capitalize, nameOf } from "../../lib/grantLabels";
+import { suggestedSplit } from "../../lib/backgroundSplit";
 import type {
   WizardState,
   WizardAction,
@@ -49,10 +50,13 @@ function isValidBackgroundSplit(
 
 function AbilitySplit({
   options,
+  primaries,
   value,
   onChange,
 }: {
   options: readonly AbilityName[];
+  /** The class's main abilities, which the +2/+1 favours by default. */
+  primaries: readonly AbilityName[];
   value: WizardState["backgroundAbilities"];
   onChange: (next: WizardState["backgroundAbilities"]) => void;
 }) {
@@ -66,7 +70,7 @@ function AbilitySplit({
     onChange(
       next === "1-1-1"
         ? Object.fromEntries(options.map((a) => [a, 1]))
-        : { [options[0]]: 2, [options[1]]: 1 },
+        : suggestedSplit(options, primaries),
     );
   const setPair = (two: AbilityName, one: AbilityName | undefined) =>
     onChange(one && one !== two ? { [two]: 2, [one]: 1 } : { [two]: 2 });
@@ -168,7 +172,7 @@ function BackgroundGrants({
     else if (g.type === "skill")
       rows.push(["Skill", nameOf(ruleset, "skill", g.value)]);
     else if (g.type === "tool") rows.push(["Tool", nameOf(ruleset, "tool", g.value)]);
-    else if (g.type === "choice") rows.push([g.label, "you'll choose this next"]);
+    else if (g.type === "choice") rows.push([g.label, "You pick this in step 4, Choices"]);
   }
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border bg-muted/30 p-3 text-sm">
@@ -184,6 +188,7 @@ function BackgroundGrants({
 
 export function Step2_Background({ state, dispatch, onNext, ruleset }: Props) {
   const bg = ruleset.get("background", state.background);
+  const primaries = ruleset.get("class", state.characterClass)?.primaryAbilities ?? [];
   const isValid =
     !!bg && isValidBackgroundSplit(state.backgroundAbilities, bg.abilityOptions);
 
@@ -194,10 +199,7 @@ export function Step2_Background({ state, dispatch, onNext, ruleset }: Props) {
   function handleBackgroundChange(key: string) {
     const found = ruleset.get("background", key);
     set("background", key);
-    if (found) {
-      const [a, b] = found.abilityOptions;
-      set("backgroundAbilities", { [a]: 2, [b]: 1 });
-    }
+    if (found) set("backgroundAbilities", suggestedSplit(found.abilityOptions, primaries));
   }
 
   const alignment = ALIGNMENTS.find((a) => a.name === state.alignment);
@@ -228,6 +230,7 @@ export function Step2_Background({ state, dispatch, onNext, ruleset }: Props) {
       {bg && (
         <AbilitySplit
           options={bg.abilityOptions}
+          primaries={primaries}
           value={state.backgroundAbilities}
           onChange={(v) => set("backgroundAbilities", v)}
         />
