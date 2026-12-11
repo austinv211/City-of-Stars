@@ -232,7 +232,8 @@ export function skillBonus(
   proficiencies: readonly Pick<CharacterProficiency, "skill" | "is_expertise">[],
   halfProficiency = false
 ): number {
-  const ability = SKILL_ABILITIES[skill];
+  // Homebrew skills have no entry.
+  const ability = SKILL_ABILITIES[skill] as AbilityName | undefined;
   const abilityMod = ability ? abilityModifier(finalScores[ability]) : 0;
   const prof = proficiencies.find((p) => p.skill === skill);
   let profBonus = prof ? (prof.is_expertise ? proficiencyBonus * 2 : proficiencyBonus) : 0;
