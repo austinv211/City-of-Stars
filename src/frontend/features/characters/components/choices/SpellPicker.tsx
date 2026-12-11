@@ -16,7 +16,7 @@ import { SpellRow } from "./SpellRow";
 type SpellOption = ChoiceOption & { spell: SpellFacts };
 
 /** Rows shown before "Show more", so a long spell list starts short. */
-const PAGE = 12;
+const PAGE = 20;
 const SEARCH_THRESHOLD = 8;
 
 const isSpell = (o: ChoiceOption): o is SpellOption => o.spell !== undefined;
@@ -115,7 +115,15 @@ export function SpellPicker({
   const [expanded, setExpanded] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  const spells = useMemo(() => choice.options.filter(isSpell), [choice.options]);
+  const spells = useMemo(
+    () =>
+      choice.options
+        .filter(isSpell)
+        .sort(
+          (a, b) => a.spell.level - b.spell.level || a.label.localeCompare(b.label),
+        ),
+    [choice.options],
+  );
   const levels = useMemo(
     () => [...new Set(spells.map((s) => s.spell.level))].sort((a, b) => a - b),
     [spells],

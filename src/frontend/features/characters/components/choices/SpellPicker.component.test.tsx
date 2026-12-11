@@ -96,6 +96,25 @@ describe("SpellPicker", () => {
     expect(within(tray).getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("R4: spells run by level, then name; long casting times keep only the kind", () => {
+    render(
+      <Harness
+        options={[
+          spell("shield", "Shield", 1, {
+            castingTime: "Reaction, which you take when you are hit by an attack",
+          }),
+          spell("burning-hands", "Burning Hands", 1),
+          spell("light", "Light", 0),
+        ]}
+      />,
+    );
+    const names = screen
+      .getAllByRole("checkbox")
+      .map((el) => el.textContent.split(/(?=Cantrip|1st)/)[0]);
+    expect(names).toEqual(["Light", "Burning Hands", "Shield"]);
+    expect(row("Shield")).toHaveTextContent("Evocation · Reaction · 120 feet");
+  });
+
   it("R4: a level filter narrows the list", async () => {
     render(<Harness />);
     await userEvent.click(screen.getByRole("radio", { name: "1st" }));

@@ -63,14 +63,18 @@ export class CharacterWizardPage {
   /** Pick options (by their name) in the choice labelled `label`. */
   async pick(label: string, ...options: string[]) {
     const card = this.choiceCard(label);
+    const search = card.getByRole("searchbox").or(card.getByPlaceholder(/^Search /));
     for (const option of options) {
       const name = new RegExp(`^${escape(option)}`);
+      // Long lists start short: search for the option, as a player would.
+      if ((await search.count()) > 0) await search.first().fill(option);
       await card
         .getByRole("radio", { name })
         .or(card.getByRole("checkbox", { name }))
         .first()
         .click();
     }
+    if ((await search.count()) > 0) await search.first().fill("");
   }
 
   /** Fill every choice still open with its first options; the test doesn't care which. */

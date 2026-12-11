@@ -10,7 +10,9 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function facts(spell: SpellFacts): string {
   const level = spell.level === 0 ? "Cantrip" : `${levelName(spell.level)} level`;
-  return [level, capitalize(spell.school), spell.castingTime, spell.range].join(" · ");
+  // "Reaction, which you take when…": the trigger is in the description.
+  const casting = spell.castingTime.split(",")[0];
+  return [level, capitalize(spell.school), casting, spell.range].join(" · ");
 }
 
 function Badge({ children, tone }: { children: string; tone: "primary" | "muted" }) {
