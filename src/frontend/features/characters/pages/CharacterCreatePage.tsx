@@ -1,5 +1,5 @@
 import { useMemo, useReducer } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { WizardShell } from "../components/wizard/WizardShell";
 import { Step1_Identity } from "../components/wizard/Step1_Identity";
@@ -16,7 +16,16 @@ import { wizardSelection } from "../lib/createCharacter";
 import { wizardReducer, INITIAL_WIZARD_STATE } from "../types/character.types";
 import type { WizardState } from "../types/character.types";
 
+/**
+ * Keyed on `?from=`, so leaving a rebuild for a plain "new character" (or
+ * another rebuild) starts the creator over instead of keeping the old state.
+ */
 export default function CharacterCreatePage() {
+  const [params] = useSearchParams();
+  return <CharacterCreator key={params.get("from") ?? "new"} />;
+}
+
+function CharacterCreator() {
   const navigate = useNavigate();
   const [state, dispatch] = useReducer(wizardReducer, INITIAL_WIZARD_STATE);
   const { commitCharacter, loading, error } = useCharacterMutation();
