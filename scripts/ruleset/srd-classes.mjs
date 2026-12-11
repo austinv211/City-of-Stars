@@ -263,6 +263,7 @@ function spellChoices(key, table, overlay) {
           },
         },
         replaceable: true,
+        ...(overlay.spellbook && { prepared: false }),
       })),
     );
   return grants;

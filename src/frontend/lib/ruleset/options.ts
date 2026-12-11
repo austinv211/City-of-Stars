@@ -41,6 +41,8 @@ export class ChoiceOptions {
     const holdings = HOLDINGS[choice.choose as keyof typeof HOLDINGS] as
       readonly Holding[] | undefined;
     const options = this.candidates(choice, path, source);
+    if (choice.choose === "spell")
+      return options.filter((o) => !this.spellHeldElsewhere(o.value, path));
     if (!holdings) return options;
     return options.filter(
       (o) => !holdings.some((field) => this.heldElsewhere(field, o.value, source)),
@@ -60,6 +62,20 @@ export class ChoiceOptions {
       fixed?.sources.some((s) => elsewhere(s) && !fixed.pickedBy.includes(s)) ?? false;
     const earlier = this.ctx.current[field][key]?.sources.some(elsewhere) ?? false;
     return fixedElsewhere || earlier;
+  }
+
+  /**
+   * Known through a fixed grant (seen in the last pass) or a pick made
+   * earlier in this pass by another choice. Same earlier-wins rule as
+   * heldElsewhere, but by choice path: a class's cantrip choices at levels
+   * 1 and 4 share a source.
+   */
+  private spellHeldElsewhere(key: string, path: string) {
+    const fixed = this.ctx.view.spells.some((s) => s.key === key && !s.pickedBy);
+    const earlier = this.ctx.current.spells.some(
+      (s) => s.key === key && s.pickedBy !== undefined && s.pickedBy !== path,
+    );
+    return fixed || earlier;
   }
 
   private candidates(

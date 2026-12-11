@@ -42,11 +42,8 @@ export function buildCharacter(
   return view;
 }
 
-/**
- * What a pass hands the next one. Choices and their options are computed
- * from these grants, so when the grants stop changing the build is settled;
- * leaving the option lists out keeps the check cheap for big spell lists.
- */
+/** Choices derive from the grants, so stable grants mean a settled build;
+ *  skipping the option lists keeps this cheap for big spell lists. */
 function fingerprint(built: BuiltCharacter): string {
   const { choices: _choices, pending: _pending, ...grants } = built;
   return JSON.stringify(grants);
@@ -157,12 +154,7 @@ class Builder {
     skill: (g, source) => this.addSkill(g.value, source),
     expertise: (g, _s, path) => this.addExpertise(g.value, path),
     feat: (g, _s, path) => this.addFeat(g.value, path, false),
-    spell: (g, source) =>
-      this.out.spells.push({
-        key: g.value,
-        source,
-        alwaysPrepared: g.alwaysPrepared ?? true,
-      }),
+    spell: (g, source) => this.addSpell(g.value, source, g.alwaysPrepared),
     feature: (g, source) =>
       this.out.features.push({
         name: g.value,
@@ -312,12 +304,15 @@ class Builder {
     },
     "skill-or-expertise": (v, path, source) => this.skillOrExpertise(v, path, source),
     feat: (v, path) => this.addFeat(v, path, true),
-    spell: (v, _p, source) =>
-      this.out.spells.push({ key: v, source, alwaysPrepared: true }),
+    spell: (v, path, source, choice) => this.addSpell(v, source, choice.prepared, path),
     "weapon-mastery": (v) => this.addMastery(v),
     ability: (v) => this.addAbility(v as Ability, 1),
     option: (v, path, source, choice) => this.applyOption(choice, v, path, source),
   };
+
+  private addSpell(key: string, source: string, prepared?: boolean, pickedBy?: string) {
+    this.out.spells.push({ key, source, alwaysPrepared: prepared ?? true, pickedBy });
+  }
 
   private applyPick(choice: ChoiceGrant, value: string, path: string, source: string) {
     this.pickHandlers[choice.choose](value, path, source, choice);

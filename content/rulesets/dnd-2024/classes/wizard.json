@@ -323,7 +323,8 @@
             "maxLevel": 1
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -339,7 +340,8 @@
             "maxLevel": 1
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -355,7 +357,8 @@
             "maxLevel": 2
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -371,7 +374,8 @@
             "maxLevel": 2
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -387,7 +391,8 @@
             "maxLevel": 3
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -403,7 +408,8 @@
             "maxLevel": 3
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -419,7 +425,8 @@
             "maxLevel": 4
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -435,7 +442,8 @@
             "maxLevel": 4
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -451,7 +459,8 @@
             "maxLevel": 5
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -467,7 +476,8 @@
             "maxLevel": 5
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -483,7 +493,8 @@
             "maxLevel": 6
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -499,7 +510,8 @@
             "maxLevel": 6
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -515,7 +527,8 @@
             "maxLevel": 7
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -531,7 +544,8 @@
             "maxLevel": 7
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -547,7 +561,8 @@
             "maxLevel": 8
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -563,7 +578,8 @@
             "maxLevel": 8
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -579,7 +595,8 @@
             "maxLevel": 9
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -595,7 +612,8 @@
             "maxLevel": 9
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -611,7 +629,8 @@
             "maxLevel": 9
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",
@@ -627,7 +646,8 @@
             "maxLevel": 9
           }
         },
-        "replaceable": true
+        "replaceable": true,
+        "prepared": false
       },
       {
         "type": "choice",

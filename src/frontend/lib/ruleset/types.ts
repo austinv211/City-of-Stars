@@ -93,7 +93,8 @@ export interface BuiltCharacter {
   resistances: Record<string, Granted>;
   /** `via` is the choice path that picked it, or the parent path of a fixed grant. */
   feats: { key: string; name: string; source: string; via: string; picked: boolean }[];
-  spells: { key: string; source: string; alwaysPrepared: boolean }[];
+  /** `pickedBy` is the choice path for picked spells; fixed grants have none. */
+  spells: { key: string; source: string; alwaysPrepared: boolean; pickedBy?: string }[];
   features: { name: string; summary: string | null; source: string; level: number }[];
   equipment: { value: string; amount: number; source: string }[];
   resources: { name: string; max: number; source: string }[];

@@ -128,6 +128,11 @@ export interface ChoiceGrantInput {
   replaceable?: boolean;
   /** Choices sharing a group can't pick the same option twice (e.g. invocations). */
   group?: string;
+  /**
+   * Spell choices: do picks start prepared? Default true. A Wizard's
+   * spellbook holds more spells than the Wizard prepares.
+   */
+  prepared?: boolean;
 }
 
 export interface OptionInput {
@@ -176,6 +181,7 @@ export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
       options: z.array(Option).optional(),
       replaceable: z.boolean().optional(),
       group: z.string().optional(),
+      prepared: z.boolean().optional(),
     })
     .refine((c) => (c.choose === "option") === Boolean(c.options?.length), {
       message: "option choices need options; other choices must not have them",
