@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { buildCharacter } from "@/lib/ruleset/engine";
+import { ruleset, select } from "@/lib/ruleset/engine.test-helpers";
+import { describeSync, EMPTY_HOLDINGS, isEmptySync, planSync } from "./buildSync";
+
+/** What a build adds to a character's existing rows (decisions 0006, 0009). */
+
+const elfRogue = buildCharacter(ruleset, select(), {
+  "species:elf/keen-senses": ["insight"],
+  "species:elf/lineage": ["high-elf"],
+});
+
+describe("planSync", () => {
+  it("R1: a new character gets every fixed grant and pick", () => {
+    const plan = planSync(elfRogue, ruleset, EMPTY_HOLDINGS);
+    expect(plan.newSkills.map((s) => s.skill)).toEqual(
+      expect.arrayContaining(["stealth", "acrobatics", "insight"]),
+    );
+    expect(plan.lists.saving_throw_proficiencies).toEqual(["dexterity", "intelligence"]);
+    expect(plan.lists.tool_proficiencies).toEqual(["Thieves' Tools"]);
+    expect(plan.lists.weapon_proficiencies).toContain("Simple Weapons");
+    expect(plan.spells.map((s) => s.name)).toContain("Light");
+    expect(plan.features.map((f) => f.name)).toContain("Alert");
+    expect(plan.stats.darkvision).toBe(60);
+  });
+
+  it("R6: only what's missing is added, and nothing the player has is removed", () => {
+    const plan = planSync(elfRogue, ruleset, {
+      ...EMPTY_HOLDINGS,
+      skills: [{ skill: "Stealth", is_expertise: false }],
+      tools: ["thieves' tools", "Dice"],
+      saves: ["dexterity"],
+      darkvision: 120,
+    });
+    expect(plan.newSkills.map((s) => s.skill)).not.toContain("stealth");
+    expect(plan.lists.tool_proficiencies).toBeUndefined();
+    expect(plan.lists.saving_throw_proficiencies).toEqual(["dexterity", "intelligence"]);
+    expect(plan.stats.darkvision).toBeUndefined();
+  });
+
+  it("R6: Expertise gained on a skill the character has upgrades that row", () => {
+    const b = buildCharacter(ruleset, select(), { "class:rogue/expertise": ["stealth", "acrobatics"] });
+    const plan = planSync(b, ruleset, {
+      ...EMPTY_HOLDINGS,
+      skills: [{ skill: "stealth", is_expertise: false }],
+    });
+    expect(plan.newExpertise).toEqual(["stealth"]);
+    expect(plan.newSkills.find((s) => s.skill === "acrobatics")?.expertise).toBe(true);
+  });
+
+  it("R6: a fully applied build has nothing left to add", () => {
+    const applied = planSync(elfRogue, ruleset, EMPTY_HOLDINGS);
+    const holdings = {
+      ...EMPTY_HOLDINGS,
+      skills: applied.newSkills.map((s) => ({ skill: s.skill, is_expertise: s.expertise })),
+      saves: applied.lists.saving_throw_proficiencies ?? [],
+      tools: applied.lists.tool_proficiencies ?? [],
+      armor: applied.lists.armor_proficiencies ?? [],
+      weapons: applied.lists.weapon_proficiencies ?? [],
+      languages: applied.lists.languages_known ?? [],
+      resistances: applied.lists.damage_resistances ?? [],
+      features: applied.features.map((f) => f.name),
+      spells: applied.spells.map((s) => s.name),
+      resources: applied.resources.map((r) => r.name),
+      darkvision: 60,
+      speed: elfRogue.speed,
+    };
+    const again = planSync(elfRogue, ruleset, holdings);
+    expect(isEmptySync(again)).toBe(true);
+    expect(describeSync(again)).toEqual([]);
+  });
+});
