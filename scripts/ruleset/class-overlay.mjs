@@ -42,12 +42,6 @@ const spell = (value, level) => ({
   alwaysPrepared: true,
   ...(level > 1 && { level }),
 });
-const feature = (value, summary, level) => ({
-  type: "feature",
-  value,
-  summary,
-  ...(level > 1 && { level }),
-});
 const ability = (value, amount, level) => ({ type: "ability", value, amount, level });
 const speedBonus = (amount, level) => ({
   type: "speed",
@@ -81,7 +75,7 @@ const fightingStyleOrCantrips = (level, alternative, list) =>
   ]);
 
 /** Sorcerer Metamagic and Warlock invocations come from the SRD option lists. */
-const optionList = (blocks, group) =>
+const optionList = (blocks) =>
   blocks.map((b) => ({
     key: b.slug,
     name: b.name,
@@ -328,7 +322,7 @@ export const CLASS_OVERLAY = {
         label: "Metamagic",
         level,
         group: "metamagic",
-        options: optionList(metamagic, "metamagic"),
+        options: optionList(metamagic),
         replaceable: true,
       })),
   },
@@ -346,7 +340,7 @@ export const CLASS_OVERLAY = {
           label: "Eldritch Invocation",
           ...(level > 1 && { level }),
           group: "invocation",
-          options: optionList(invocations, "invocation"),
+          options: optionList(invocations),
           replaceable: true,
         })),
       ),
