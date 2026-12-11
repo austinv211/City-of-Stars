@@ -60,6 +60,14 @@ export interface PendingChoice {
   options: ChoiceOption[];
 }
 
+/** Every choice the build reached, made or not, so a picker can show and change it. */
+export interface ChoiceState extends PendingChoice {
+  /** Legal values picked so far, in order. */
+  picked: string[];
+  /** The offered options plus the picked ones, so the picker can show both. */
+  options: ChoiceOption[];
+}
+
 export interface Granted {
   sources: string[];
   /** The sources that are direct picks in a choice (the rest are fixed grants). */
@@ -101,6 +109,9 @@ export interface BuiltCharacter {
   hpPerLevel: number;
   /** Flat Hit Point maximum increase. */
   hpBonus: number;
+  /** Every choice reached, in walk order. */
+  choices: ChoiceState[];
+  /** The choices with picks still to make. */
   pending: PendingChoice[];
   errors: string[];
 }
@@ -128,6 +139,7 @@ export function emptyCharacter(): BuiltCharacter {
     hitDie: 0,
     hpPerLevel: 0,
     hpBonus: 0,
+    choices: [],
     pending: [],
     errors: [],
   };

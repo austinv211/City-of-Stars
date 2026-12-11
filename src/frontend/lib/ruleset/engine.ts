@@ -228,9 +228,8 @@ class Builder {
       level: this.selection.level,
       baseScores: this.selection.baseScores,
     };
-    const legal = new Set(
-      new ChoiceOptions(context).for(choice, path, source).map((o) => o.value),
-    );
+    const legalOptions = new ChoiceOptions(context).for(choice, path, source);
+    const legal = new Set(legalOptions.map((o) => o.value));
     const picked: string[] = [];
 
     for (const value of this.decisions[path] ?? []) {
@@ -243,22 +242,27 @@ class Builder {
       this.applyPick(choice, value, path, source);
     }
 
-    if (picked.length < choice.count) {
-      // Offer less than is legal: also leave out what later choices hold, so
-      // the picker never invites a clash.
-      const options = new ChoiceOptions({ ...context, current: this.view })
-        .for(choice, path, source)
-        .filter((o) => legal.has(o.value));
-      this.out.pending.push({
-        path,
-        label: choice.label,
-        source: parentSource,
-        choose: choice.choose,
-        count: choice.count,
-        remaining: choice.count - picked.length,
-        options,
-      });
-    }
+    // Offer less than is legal: also leave out what later choices hold, so
+    // the picker never invites a clash.
+    const offered = new ChoiceOptions({ ...context, current: this.view })
+      .for(choice, path, source)
+      .filter((o) => legal.has(o.value) && !picked.includes(o.value));
+    const pending = {
+      path,
+      label: choice.label,
+      source: parentSource,
+      choose: choice.choose,
+      count: choice.count,
+      remaining: choice.count - picked.length,
+      options: offered,
+    };
+    const pickedOptions = legalOptions.filter((o) => picked.includes(o.value));
+    this.out.choices.push({
+      ...pending,
+      picked,
+      options: [...pickedOptions, ...pending.options],
+    });
+    if (pending.remaining > 0) this.out.pending.push(pending);
   }
 
   private walkSpeed = { base: 0, bonus: 0 };
