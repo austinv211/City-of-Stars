@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { test, expect } from "./fixtures";
 import { admin, must } from "./support/admin";
 import { CharacterWizardPage } from "./pages/CharacterWizardPage";
@@ -147,6 +148,82 @@ test("R2: an Elf Wizard's lineage gives its spells and darkvision", async ({
   );
   expect(leveled).toHaveLength(7);
   expect(leveled.filter((s) => s.is_prepared)).toHaveLength(5);
+
+  // The sheet: Magic Initiate's spell is always prepared and outside the limit.
+  await expect(page.getByText("Prepared 4/4")).toBeVisible();
+  await expect(page.getByText(/over limit/)).toBeHidden();
+  await expect(page.getByText("Always prepared", { exact: true })).toHaveCount(1);
+  await expect(page.getByRole("region", { name: "Choices to make" })).toBeHidden();
+
+  // After a Long Rest: swap a prepared spell for one still in the book.
+  await page.getByRole("button", { name: "Edit Character" }).click();
+  const nameOf = async (sw: Locator) =>
+    ((await sw.getAttribute("aria-label")) ?? "").replace("Prepared: ", "");
+  const dropped = await nameOf(page.getByRole("switch", { checked: true }).first());
+  const added = await nameOf(page.getByRole("switch", { checked: false }).first());
+  await page.getByRole("switch", { name: `Prepared: ${dropped}` }).click();
+  await expect(page.getByText("Prepared 3/4")).toBeVisible();
+  await page.getByRole("switch", { name: `Prepared: ${added}` }).click();
+  await expect(page.getByText("Prepared 4/4")).toBeVisible();
+  await page.getByRole("button", { name: "Done Editing" }).click();
+  const swapped = must(
+    await admin()
+      .from("character_spells")
+      .select("name, is_prepared")
+      .eq("character_id", idFromUrl(page.url()))
+      .in("name", [dropped, added]),
+    "swapped spells",
+  );
+  expect(Object.fromEntries(swapped.map((r) => [r.name, r.is_prepared]))).toEqual({
+    [dropped]: false,
+    [added]: true,
+  });
+
+  // The swap is the player's call: nothing asks for the old spell back.
+  await page.reload();
+  await expect(page.getByText("Prepared 4/4")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Choices to make" })).toBeHidden();
+});
+
+test("R4: going back to change class keeps species and background picks and asks for the new class's", async ({
+  openAs,
+}) => {
+  const page = await openAs("player1");
+  const wizard = new CharacterWizardPage(page);
+
+  await wizard.goto();
+  await wizard.identity("Iri Vale", "Elf", "Wizard");
+  await wizard.background("Sage");
+  await wizard.standardArray({ STR: 8, DEX: 14, CON: 13, INT: 15, WIS: 12, CHA: 10 });
+  await wizard.pick("Elven Lineage", "Wood Elf");
+  await expect(wizard.choiceCard("Spellbook spells")).toBeVisible();
+
+  // Back to step 1 and switch to Cleric.
+  for (const step of [3, 2, 1]) {
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await wizard.expectStep(step);
+  }
+  await wizard.choose("Class", "Cleric");
+  await wizard.next("Background");
+  await wizard.next("Ability Scores");
+  await wizard.next("Choices");
+
+  await expect(wizard.choiceCard("Elven Lineage")).toContainText("Wood Elf");
+  await expect(wizard.choiceCard("Spellbook spells")).toHaveCount(0);
+  await expect(wizard.choiceCard("Divine Order")).toContainText("Choose 1");
+  await wizard.completeRemainingChoices();
+  await wizard.finishChoices();
+  await wizard.skipPortrait();
+  await wizard.create();
+
+  const { character, spells } = await stored(idFromUrl(page.url()));
+  expect(character).toMatchObject({ class: "Cleric", species: "Elf", speed: 35 });
+  expect(spells).toContain("Druidcraft");
+  expect(character.build).toMatchObject({ selection: { class: "cleric" } });
+  // None of the Wizard class's picks is stored (Sage's Magic Initiate (Wizard) is).
+  expect(
+    Object.keys((character.build as { decisions: object }).decisions).join(),
+  ).not.toMatch(/class:wizard/);
 });
 
 test("R2: a Dragonborn Fighter picks ancestry, style and masteries", async ({
