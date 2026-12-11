@@ -52,6 +52,7 @@ const raw: ContentInput[] = [
     sizes: ["Small", "Medium"],
     speed: 30,
     grants: [
+      { type: "hp-per-level", value: "test-toughness", amount: 1 },
       {
         type: "choice",
         id: "skillful",

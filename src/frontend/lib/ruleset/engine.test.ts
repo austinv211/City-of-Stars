@@ -218,3 +218,10 @@ describe("buildCharacter grouped and filtered choices", () => {
     ]);
   });
 });
+
+describe("buildCharacter hit points", () => {
+  it("R1: species HP per level stacks on the class hit die", () => {
+    expect(buildCharacter(ruleset, select({ species: "human" }), {}).hpPerLevel).toBe(9);
+    expect(buildCharacter(ruleset, select(), {}).hpPerLevel).toBe(8);
+  });
+});
