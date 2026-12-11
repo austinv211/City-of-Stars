@@ -135,8 +135,8 @@ test("R2: an Elf Wizard's lineage gives its spells and darkvision", async ({
   expect(spells).toContain("Prestidigitation");
   expect(spells).not.toContain("Misty Step");
 
-  // Six spellbook spells, none prepared yet (a level 1 Wizard prepares four),
-  // plus Sage's Magic Initiate spell, which is always prepared.
+  // Six spellbook spells, four of them prepared (decision 0010), plus Sage's
+  // Magic Initiate spell, which is always prepared.
   const leveled = must(
     await admin()
       .from("character_spells")
@@ -146,7 +146,7 @@ test("R2: an Elf Wizard's lineage gives its spells and darkvision", async ({
     "spells",
   );
   expect(leveled).toHaveLength(7);
-  expect(leveled.filter((s) => s.is_prepared)).toHaveLength(1);
+  expect(leveled.filter((s) => s.is_prepared)).toHaveLength(5);
 });
 
 test("R2: a Dragonborn Fighter picks ancestry, style and masteries", async ({

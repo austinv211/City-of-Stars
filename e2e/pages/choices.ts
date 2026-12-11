@@ -6,10 +6,11 @@ export async function fillOpenChoices(scope: Locator) {
   for (let guard = 0; guard < 40 && (await open.count()) > 0; guard++) {
     const card = open.first();
     await card
-      .locator(
-        "[role=radio]:not([disabled]), [role=checkbox][aria-checked=false]:not([disabled])",
+      // Options only: spell choices also have level-filter radios.
+      .locator("[data-option][aria-checked=false]:not([disabled])")
+      .or(
+        card.getByRole("button", { name: /^Increase / }).and(card.locator(":enabled")),
       )
-      .or(card.getByRole("button", { name: /^Increase / }).and(card.locator(":enabled")))
       .first()
       .click();
   }

@@ -5,6 +5,8 @@ import { Input } from "@/core/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { ChoiceOption, ChoiceState } from "@/lib/ruleset/engine";
 import type { Ability } from "@/lib/ruleset/schema";
+import { nextPicks, plainText } from "./picks";
+import { SpellPicker } from "./SpellPicker";
 
 /**
  * One choice from the build: pick `count` of its options (R2). Made choices
@@ -24,6 +26,7 @@ interface Props {
 }
 
 const SCORE_CAP = 20;
+const SPELL_CHOICES = new Set<ChoiceState["choose"]>(["spell", "prepared-spell"]);
 
 /** "+2 to one or +1 to two": each ability can be picked more than once. */
 function AbilitySteppers({
@@ -92,13 +95,6 @@ function AbilitySteppers({
   );
 }
 
-function nextPicks(choice: ChoiceState, value: string): string[] {
-  const { picked, count } = choice;
-  if (picked.includes(value)) return picked.filter((v) => v !== value);
-  if (count === 1) return [value];
-  return picked.length < count ? [...picked, value] : picked;
-}
-
 function statusText(choice: Pick<ChoiceState, "remaining" | "count">): string {
   if (choice.remaining === 0) return "Done";
   if (choice.remaining === choice.count) return `Choose ${String(choice.count)}`;
@@ -126,6 +122,7 @@ function OptionButton({
       type="button"
       role={single ? "radio" : "checkbox"}
       aria-checked={selected}
+      data-option
       disabled={blocked}
       onClick={onToggle}
       className={cn(
@@ -152,8 +149,8 @@ function OptionButton({
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{option.label}</span>
         {option.hint && (
-          <span className="line-clamp-2 block text-xs text-muted-foreground">
-            {option.hint}
+          <span className="line-clamp-2 text-xs text-muted-foreground">
+            {plainText(option.hint)}
           </span>
         )}
       </span>
@@ -277,6 +274,13 @@ export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Prop
               onChange={onChange}
               disabled={disabled}
               totals={abilityTotals ?? {}}
+            />
+          ) : SPELL_CHOICES.has(choice.choose) ? (
+            <SpellPicker
+              choice={choice}
+              onChange={onChange}
+              disabled={disabled}
+              labelledBy={headingId}
             />
           ) : (
             <OptionGrid
