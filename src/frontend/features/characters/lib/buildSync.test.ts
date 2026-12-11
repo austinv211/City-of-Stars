@@ -16,7 +16,10 @@ describe("planSync", () => {
     expect(plan.newSkills.map((s) => s.skill)).toEqual(
       expect.arrayContaining(["stealth", "acrobatics", "insight"]),
     );
-    expect(plan.lists.saving_throw_proficiencies).toEqual(["dexterity", "intelligence"]);
+    expect(plan.lists.saving_throw_proficiencies).toEqual([
+      "dexterity",
+      "intelligence",
+    ]);
     expect(plan.lists.tool_proficiencies).toEqual(["Thieves' Tools"]);
     expect(plan.lists.weapon_proficiencies).toContain("Simple Weapons");
     expect(plan.spells.map((s) => s.name)).toContain("Light");
@@ -34,12 +37,17 @@ describe("planSync", () => {
     });
     expect(plan.newSkills.map((s) => s.skill)).not.toContain("stealth");
     expect(plan.lists.tool_proficiencies).toBeUndefined();
-    expect(plan.lists.saving_throw_proficiencies).toEqual(["dexterity", "intelligence"]);
+    expect(plan.lists.saving_throw_proficiencies).toEqual([
+      "dexterity",
+      "intelligence",
+    ]);
     expect(plan.stats.darkvision).toBeUndefined();
   });
 
   it("R6: Expertise gained on a skill the character has upgrades that row", () => {
-    const b = buildCharacter(ruleset, select(), { "class:rogue/expertise": ["stealth", "acrobatics"] });
+    const b = buildCharacter(ruleset, select(), {
+      "class:rogue/expertise": ["stealth", "acrobatics"],
+    });
     const plan = planSync(b, ruleset, {
       ...EMPTY_HOLDINGS,
       skills: [{ skill: "stealth", is_expertise: false }],
@@ -52,7 +60,10 @@ describe("planSync", () => {
     const applied = planSync(elfRogue, ruleset, EMPTY_HOLDINGS);
     const holdings = {
       ...EMPTY_HOLDINGS,
-      skills: applied.newSkills.map((s) => ({ skill: s.skill, is_expertise: s.expertise })),
+      skills: applied.newSkills.map((s) => ({
+        skill: s.skill,
+        is_expertise: s.expertise,
+      })),
       saves: applied.lists.saving_throw_proficiencies ?? [],
       tools: applied.lists.tool_proficiencies ?? [],
       armor: applied.lists.armor_proficiencies ?? [],

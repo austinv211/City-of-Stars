@@ -256,11 +256,12 @@ class Builder {
       remaining: choice.count - picked.length,
       options: offered,
     };
-    const pickedOptions = legalOptions.filter((o) => picked.includes(o.value));
+    // Content order, so options don't jump around as they're picked.
+    const shown = new Set([...picked, ...offered.map((o) => o.value)]);
     this.out.choices.push({
       ...pending,
       picked,
-      options: [...pickedOptions, ...pending.options],
+      options: legalOptions.filter((o) => shown.has(o.value)),
     });
     if (pending.remaining > 0) this.out.pending.push(pending);
   }

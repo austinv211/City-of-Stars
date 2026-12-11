@@ -13,7 +13,10 @@ const cache = new Map<string, Promise<RulesetIndex>>();
 /** Comfortably above the 666 rows dnd-2024 has; PostgREST caps unranged reads. */
 const MAX_ROWS = 5000;
 
-async function fetchRuleset(client: SupabaseClient, ruleset: string): Promise<RulesetIndex> {
+async function fetchRuleset(
+  client: SupabaseClient,
+  ruleset: string,
+): Promise<RulesetIndex> {
   const { data, error } = await client
     .from("ruleset_content")
     .select("data")
@@ -21,11 +24,15 @@ async function fetchRuleset(client: SupabaseClient, ruleset: string): Promise<Ru
     .range(0, MAX_ROWS - 1);
   if (error) throw new Error(`Couldn't load the ${ruleset} rules: ${error.message}`);
   const rows = data as { data: unknown }[];
-  if (rows.length === 0) throw new Error(`The ${ruleset} rules aren't loaded in this database`);
+  if (rows.length === 0)
+    throw new Error(`The ${ruleset} rules aren't loaded in this database`);
   return indexContent(rows.map((r) => Content.parse(r.data)));
 }
 
-export function loadRuleset(client: SupabaseClient, ruleset: string): Promise<RulesetIndex> {
+export function loadRuleset(
+  client: SupabaseClient,
+  ruleset: string,
+): Promise<RulesetIndex> {
   let pending = cache.get(ruleset);
   if (!pending) {
     pending = fetchRuleset(client, ruleset);

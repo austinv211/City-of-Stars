@@ -50,7 +50,10 @@ function keyByName(
 ): string | null {
   if (!name) return null;
   const items: readonly { key: string; name: string }[] = ruleset.all(kind);
-  return items.find((c) => lower(c.name) === lower(name) || c.key === lower(name))?.key ?? null;
+  return (
+    items.find((c) => lower(c.name) === lower(name) || c.key === lower(name))?.key ??
+    null
+  );
 }
 
 /**
@@ -69,7 +72,8 @@ export function legacyBuild(ruleset: RulesetIndex, c: LegacyCharacter): Build | 
   const primary = Ability.safeParse(c.backgroundBonusPrimary);
   const secondary = Ability.safeParse(c.backgroundBonusSecondary);
   if (primary.success) backgroundAbilities[primary.data] = 2;
-  if (secondary.success && secondary.data !== primary.data) backgroundAbilities[secondary.data] = 1;
+  if (secondary.success && secondary.data !== primary.data)
+    backgroundAbilities[secondary.data] = 1;
 
   return {
     ruleset: DEFAULT_RULESET,
@@ -87,7 +91,13 @@ export function legacyBuild(ruleset: RulesetIndex, c: LegacyCharacter): Build | 
 }
 
 /** Set one choice's picks; an empty list removes the decision. */
-export function withDecision(decisions: Decisions, path: string, values: string[]): Decisions {
-  const rest = Object.fromEntries(Object.entries(decisions).filter(([p]) => p !== path));
+export function withDecision(
+  decisions: Decisions,
+  path: string,
+  values: string[],
+): Decisions {
+  const rest = Object.fromEntries(
+    Object.entries(decisions).filter(([p]) => p !== path),
+  );
   return values.length ? { ...rest, [path]: values } : rest;
 }

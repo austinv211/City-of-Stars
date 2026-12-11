@@ -106,7 +106,9 @@ describe("buildCharacter offered options", () => {
 
 describe("buildCharacter reports every choice for the pickers", () => {
   it("R4: a made choice keeps its pick and offers the rest, so it can be changed", () => {
-    const b = buildCharacter(ruleset, select(), { "class:rogue/skills": ["perception"] });
+    const b = buildCharacter(ruleset, select(), {
+      "class:rogue/skills": ["perception"],
+    });
     const skills = b.choices.find((c) => c.path === "class:rogue/skills");
     expect(skills?.picked).toEqual(["perception"]);
     expect(skills?.options.map((o) => o.value)).toEqual(["perception", "insight"]);
