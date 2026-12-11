@@ -16,9 +16,12 @@ export function useSheetRules(character: CharacterWithScores) {
   const { ruleset } = useRuleset();
   return useMemo(() => {
     const build = ruleset ? characterBuild(ruleset, character) : null;
-    if (!ruleset || !build) return { preparedOutsideLimit: NONE, armoredAcBonus: 0 };
+    const armor = ruleset?.all("armor") ?? [];
+    if (!ruleset || !build) return { armor, preparedOutsideLimit: NONE, armoredAcBonus: 0 };
     const built = buildCharacter(ruleset, build.selection, build.decisions);
     return {
+      /** 2024 armor, for the AC worked out from equipped items. */
+      armor,
       /** Spells a rule keeps prepared, by lower-cased name. */
       preparedOutsideLimit: preparedOutsideLimit(ruleset, built),
       /** AC added while wearing armor (Defense). */

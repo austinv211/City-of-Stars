@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ArmorItem } from "../data/rules2024";
+import type { ArmorItem } from "./armorClass";
 import type { AbilityScores } from "../types/character.types";
 import type { BuiltCharacter } from "@/lib/ruleset/engine";
 import { armoredAcBonus, startingArmor } from "./armorClass";
@@ -7,18 +7,17 @@ import { armoredAcBonus, startingArmor } from "./armorClass";
 const armor = (
   name: string,
   category: ArmorItem["category"],
-  base_ac: number,
-  add_dex: boolean,
-  max_dex: number | null,
+  baseAc: number,
+  addDex: boolean,
+  maxDex: number | null,
 ): ArmorItem => ({
   name,
   category,
-  base_ac,
-  add_dex,
-  max_dex,
-  strength_req: 0,
-  stealth_disadvantage: false,
-  weight: 0,
+  baseAc,
+  addDex,
+  maxDex,
+  strength: 0,
+  stealthDisadvantage: false,
 });
 const TABLE = [
   armor("Chain Mail", "heavy", 16, false, null),

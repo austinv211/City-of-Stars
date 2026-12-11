@@ -27,8 +27,8 @@ import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
 import { LevelBadge } from "./LevelBadge";
 import { finalAbilityScores, deriveStats, abilityModifier, passiveScore } from "../types/character.types";
-import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus, computeArmorAC, armorKey } from "../data/rules2024";
-import type { ArmorItem } from "../data/rules2024";
+import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus } from "../data/rules2024";
+import { computeArmorAC, armorKey } from "../lib/armorClass";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
 import { useSheetRules } from "../hooks/useSheetRules";
@@ -144,14 +144,6 @@ export function CharacterSheet({
   const [editingCurrency, setEditingCurrency] = useState(false);
   const [currencyDraft, setCurrencyDraft] = useState(String(character.currency_dollars));
   const [levelUpOpen, setLevelUpOpen] = useState(false);
-  const [armorRows, setArmorRows] = useState<ArmorItem[]>([]);
-
-  // Load the SRD armor table once so AC can be derived from equipped armor.
-  useEffect(() => {
-    supabase.from("srd_armor").select("*").then(({ data }) => {
-      if (data) setArmorRows(data as ArmorItem[]);
-    });
-  }, []);
 
   // Auto-open the wizard when level_up_pending becomes true for the owner.
   // Runs on mount (catches initial DB state) and on realtime updates.
@@ -201,12 +193,11 @@ export function CharacterSheet({
   // AC suggestion (base 10+DEX, plus Unarmored Defense for Barbarian/Monk).
   const acSug = suggestedAC(final, character.class);
 
-  // AC from equipped armor: match equipped inventory items against srd_armor.
-  const armorByName = new Map(armorRows.map((a) => [armorKey(a.name), a]));
+  // AC from equipped armor: match equipped inventory items against the ruleset.
+  const armorByName = new Map(rules.armor.map((a) => [armorKey(a.name), a]));
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
-    .map((i) => armorByName.get(armorKey(i.item_name)))
-    .filter((a): a is ArmorItem => !!a);
+    .flatMap((i) => armorByName.get(armorKey(i.item_name)) ?? []);
   const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.armoredAcBonus) : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
