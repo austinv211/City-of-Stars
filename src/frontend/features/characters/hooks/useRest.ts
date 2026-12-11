@@ -3,6 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { abilityModifier, finalAbilityScores } from "../types/character.types";
 import { CLASSES } from "../data/dnd2024.constants";
 import type { CharacterWithScores } from "../types/character.types";
+import { longRestChanges } from "../lib/rests";
 
 // Reset `current` to `max` for every resource whose recharge matches the rest type.
 // Done row-by-row because PostgREST can't set a column to another column's value.
@@ -32,29 +33,16 @@ export function useRest(
   const hitDie = classData?.hitDie ?? 8;
   const isWarlock = character.class.toLowerCase() === "warlock";
 
-  // 5e 2014: Long rest restores HP, half of total hit dice (min 1), all spell slots,
-  // death saves, and (homebrew) Will of the Void gauge.
   async function longRest(): Promise<void> {
     setResting(true);
-    const hitDiceRecovered = Math.max(1, Math.floor(character.level / 2));
-    const newHitDiceCurrent = Math.min(
-      character.level,
-      (character.hit_dice_current ?? 0) + hitDiceRecovered,
-    );
-    await supabase.from("characters").update({
-      hp_current: character.hp_max,
-      hit_dice_current: newHitDiceCurrent,
-      death_save_successes: 0,
-      death_save_failures: 0,
-      will_of_void: 0,
-    }).eq("id", character.id);
+    await supabase.from("characters").update(longRestChanges(character)).eq("id", character.id);
     // Restore every resource that recharges on a short or long rest.
     await restoreResources(character.id, ["short_rest", "long_rest"]);
     await onSlotsLongRest();
     setResting(false);
   }
 
-  // 5e 2014: Short rest — spend hit dice to heal. Warlocks also recover all spell slots.
+  // Short Rest: spend Hit Point Dice to heal. Warlocks also recover all spell slots.
   // Returns total HP healed.
   async function shortRest(diceToSpend: number): Promise<number> {
     if (diceToSpend <= 0) return 0;
@@ -79,7 +67,7 @@ export function useRest(
     // Restore short-rest resources.
     await restoreResources(character.id, ["short_rest"]);
 
-    // Warlocks recover all spell slots on short rest (PHB p. 107)
+    // Pact Magic slots come back on a Short Rest.
     if (isWarlock && onSlotsShortRest) {
       await onSlotsShortRest();
     }
