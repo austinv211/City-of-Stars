@@ -21,6 +21,7 @@ import { ResourcesPanel } from "./ResourcesPanel";
 import { FeaturesPanel } from "./FeaturesPanel";
 import { VoidPanel } from "./VoidPanel";
 import { LevelUpWizard } from "./levelup/LevelUpWizard";
+import { ChoicesPrompt } from "./ChoicesPrompt";
 import { PortraitUpload } from "./PortraitUpload";
 import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
@@ -307,6 +308,17 @@ export function CharacterSheet({
           </p>
         </div>
       </div>
+
+      {/* ── Choices the rules say are still open (decision 0006) ── */}
+      {isOwn && !character.level_up_pending && (
+        <ChoicesPrompt
+          character={character}
+          onChanged={() => {
+            onRefreshCharacter();
+            onRefreshSpells();
+          }}
+        />
+      )}
 
       {/* ── Derived Stats ── */}
       <DerivedStatsBar

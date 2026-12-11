@@ -1,4 +1,5 @@
 import type { ChoiceState, RulesetIndex } from "@/lib/ruleset/engine";
+import { subclassChoice } from "../../lib/subclassChoice";
 import type { Ability } from "@/lib/ruleset/schema";
 import { ChoiceList } from "../choices/ChoiceList";
 import { ChoicePicker } from "../choices/ChoicePicker";
@@ -17,30 +18,6 @@ interface Props {
   onChoice: (path: string, values: string[]) => void;
   abilityTotals: Partial<Record<Ability, number>>;
   slots: number[];
-}
-
-/** The subclass offered as a one-pick choice, so it looks like every other pick. */
-function subclassChoice(
-  ruleset: RulesetIndex,
-  classKey: string,
-  picked: string | null,
-): ChoiceState {
-  const cls = ruleset.get("class", classKey);
-  const options = ruleset
-    .all("subclass")
-    .filter((s) => s.class === classKey)
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map((s) => ({ value: s.key, label: s.name, hint: s.summary }));
-  return {
-    path: "subclass",
-    label: "Subclass",
-    source: `Class: ${cls?.name ?? classKey}`,
-    choose: "option",
-    count: 1,
-    remaining: picked ? 0 : 1,
-    picked: picked ? [picked] : [],
-    options,
-  };
 }
 
 /** Level-up step 1: the subclass, new features and the choices this level brings (R3). */

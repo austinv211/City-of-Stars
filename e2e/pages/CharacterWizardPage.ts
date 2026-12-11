@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { AppShell } from "./AppShell";
+import { fillOpenChoices } from "./choices";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -74,22 +75,7 @@ export class CharacterWizardPage {
 
   /** Fill every choice still open with its first options; the test doesn't care which. */
   async completeRemainingChoices() {
-    const open = this.page.locator("[data-choice-open='true']");
-    for (let guard = 0; guard < 40 && (await open.count()) > 0; guard++) {
-      const card = open.first();
-      const option = card
-        .locator(
-          "[role=radio]:not([disabled]), [role=checkbox][aria-checked=false]:not([disabled])",
-        )
-        .or(
-          card
-            .getByRole("button", { name: /^Increase / })
-            .and(card.locator(":enabled")),
-        )
-        .first();
-      await option.click();
-    }
-    await expect(open).toHaveCount(0);
+    await fillOpenChoices(this.page.locator("main"));
   }
 
   async finishChoices() {
