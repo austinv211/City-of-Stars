@@ -6,16 +6,19 @@ one engine over one body of content. Decisions 0002, 0003, 0005, 0006 and
 
 ## Where things live
 
-| What                               | Where                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------- |
-| Content (JSON, one file per thing) | `content/rulesets/dnd-2024/<kind>/`                                     |
-| Schema for every kind              | `src/frontend/lib/ruleset/schema.ts`                                    |
-| Engine                             | `src/frontend/lib/ruleset/engine.ts`, `options.ts`                      |
-| Stored builds, legacy fallback     | `src/frontend/lib/ruleset/build.ts`                                     |
-| Loading from the database          | `src/frontend/lib/ruleset/load.ts`                                      |
-| Writing a build to a character     | `features/characters/lib/buildSync.ts`, `applySync.ts`                  |
-| Level-up maths                     | `features/characters/lib/levelUp.ts`                                    |
-| Sheet prompt (decision 0006)       | `features/characters/lib/pendingChoices.ts`, `hooks/useSheetChoices.ts` |
+| What                               | Where                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| Content (JSON, one file per thing) | `content/rulesets/dnd-2024/<kind>/`                                      |
+| Schema for every kind              | `src/frontend/lib/ruleset/schema.ts`                                     |
+| Engine                             | `src/frontend/lib/ruleset/engine.ts`, `options.ts`                       |
+| Stored builds, legacy fallback     | `src/frontend/lib/ruleset/build.ts`                                      |
+| Loading from the database          | `src/frontend/lib/ruleset/load.ts`                                       |
+| Writing a build to a character     | `features/characters/lib/buildSync.ts`, `applySync.ts`                   |
+| What a level-up writes             | `features/characters/lib/levelSync.ts`                                   |
+| Level-up maths                     | `features/characters/lib/levelUp.ts`                                     |
+| Prepared-spell limit on the sheet  | `features/characters/lib/preparedLimit.ts`, `hooks/useSheetRules.ts`     |
+| Spell picker (decision 0010)       | `features/characters/components/choices/SpellPicker.tsx`, `SpellRow.tsx` |
+| Sheet prompt (decision 0006)       | `features/characters/lib/pendingChoices.ts`, `hooks/useSheetChoices.ts`  |
 
 ## Changing content
 
@@ -53,6 +56,15 @@ reaches players only through that migration.
   Stored decisions use these, so renaming a choice `id` orphans saved picks.
 - `decisionsOf(built)` keeps only the picks the build still reaches; store
   that, not the raw draft, so a changed feat leaves no stale sub-picks.
+- Spells (decision 0010). A grant or pick is prepared unless it says
+  `prepared: false` (a Wizard's spellbook). A `prepared-spell` choice has
+  `from: { picked: "spells" }`: its options are the spells the character
+  holds unprepared, and picking one marks it prepared. Each spell in
+  `built.spells` records `pickedBy`, the choice path that picked it.
+- Under 2024 rules, spells kept prepared by something other than the
+  class's own picks (a feat, lineage, Hunter's Mark) don't count toward the
+  Prepared Spells limit. `preparedOutsideLimit` finds them: always
+  prepared, and not picked by a `class:` path.
 - The engine doesn't enforce ability caps. The UI caps at 20, and
   level-up at 30 from level 19 (Epic Boons are the only feats then).
 
@@ -60,9 +72,14 @@ reaches players only through that migration.
 
 - Syncs are additive: nothing the player has is removed, and names compare
   case-insensitively against what's stored (display names, not keys).
-- Level-up uses `planLevelSync(before, after)`: only what the level adds.
-  Gaps from earlier levels belong to the sheet prompt, where the player
-  sees and accepts them.
+- Level-up uses `planLevelSync(before, after)` (`levelSync.ts`): only what
+  the level adds. Gaps from earlier levels belong to the sheet prompt, where
+  the player sees and accepts them. It's also the only plan that marks
+  held spells prepared (`SyncPlan.prepare`); `planSync` never does, so a
+  Wizard's Long Rest swaps on the sheet aren't flagged as missing.
+- Once the rules know a character, the Features panel hides its old
+  name-based "Sync class & species", which would add look-alike duplicates
+  of what the build grants.
 - Feat ability increases go into `ability_scores` base values; only the
   background's +2/+1 stays in the bonus columns, because every reader adds
   those back. A +1/+1/+1 split is folded into the base at creation.
@@ -77,3 +94,8 @@ reaches players only through that migration.
 - Conditional speeds (e.g. while not wearing heavy armour) apply always.
 - Some PHB subclasses and three spells are summarised from secondary
   sources; see the `source` notes in their files.
+- The build records a Wizard's first prepared picks only; later swaps live
+  on the sheet.
+- Characters made before builds don't know which feat gave a spell, so a
+  legacy Sage Wizard's Magic Initiate spell still counts toward the limit
+  until "Choices to make" stores a build.
