@@ -73,12 +73,32 @@ describe("planSync", () => {
       resistances: applied.lists.damage_resistances ?? [],
       features: applied.features.map((f) => f.name),
       spells: applied.spells.map((s) => s.name),
-      resources: applied.resources.map((r) => r.name),
+      resources: applied.resources,
       darkvision: 60,
       speed: elfRogue.speed,
     };
     const again = planSync(elfRogue, ruleset, holdings);
     expect(isEmptySync(again)).toBe(true);
     expect(describeSync(again)).toEqual([]);
+  });
+
+  it("R3: a resource that grows with level is raised, current included", () => {
+    const rager = {
+      ...elfRogue,
+      resources: [
+        { name: "Rage", max: 3, source: "Class: Barbarian" },
+        { name: "Second Wind", max: 2, source: "Class: Fighter" },
+      ],
+    };
+    const plan = planSync(rager, ruleset, {
+      ...EMPTY_HOLDINGS,
+      resources: [
+        { name: "rage", max: 2 },
+        { name: "Second Wind", max: 4 },
+      ],
+    });
+    expect(plan.raisedResources).toEqual([{ name: "rage", max: 3, gain: 1 }]);
+    expect(plan.resources).toEqual([]);
+    expect(describeSync(plan)).toContain("Rage: 2 → 3 uses");
   });
 });

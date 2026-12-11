@@ -86,6 +86,8 @@ export interface Character {
   // Edit-session lock
   editing_by: string | null;
   editing_since: string | null;
+  /** The rules-engine build (decision 0009); null for characters made before it. */
+  build: unknown;
 }
 
 export interface CharacterSpellSlot {

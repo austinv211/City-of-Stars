@@ -1,4 +1,3 @@
-import { supabase } from "@/lib/supabase";
 import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
 import { armorLabel, capitalize, nameOf, weaponLabel } from "./grantLabels";
 
@@ -20,7 +19,7 @@ export interface CharacterHoldings {
   resistances: string[];
   features: string[];
   spells: string[];
-  resources: string[];
+  resources: { name: string; max: number }[];
   darkvision: number | null;
   speed: number;
   climb: number | null;
@@ -89,6 +88,8 @@ export interface SyncPlan {
   features: FeatureRow[];
   spells: SpellRow[];
   resources: { name: string; max: number }[];
+  /** Held resources whose maximum grew (Rage 2 → 3); current rises by `gain`. */
+  raisedResources: { name: string; max: number; gain: number }[];
   stats: Partial<Record<StatColumn, number>>;
 }
 
@@ -263,68 +264,26 @@ export function planSync(
   ruleset: RulesetIndex,
   holdings: CharacterHoldings,
 ): SyncPlan {
-  const haveResources = lowerSet(holdings.resources);
   return {
     ...planSkills(built, ruleset, holdings),
     lists: planLists(built, ruleset, holdings),
     features: planFeatures(built, holdings, ruleset),
     spells: planSpells(built, holdings, ruleset),
-    resources: built.resources
-      .filter((r) => !haveResources.has(r.name.toLowerCase()))
-      .map((r) => ({ name: r.name, max: r.max })),
+    ...planResources(built, holdings),
     stats: planStats(built, holdings),
   };
 }
 
-// ── Apply ───────────────────────────────────────────────────────────────────
-
-/** Writes a plan. Each table is one request, so a failure leaves earlier ones applied. */
-export async function applySync(characterId: string, plan: SyncPlan): Promise<void> {
-  const columns = { ...plan.lists, ...plan.stats };
-  if (Object.keys(columns).length) {
-    const { error } = await supabase
-      .from("characters")
-      .update(columns)
-      .eq("id", characterId);
-    if (error) throw error;
+/** New resources, and held ones whose maximum grew. A higher hand-set max stays. */
+function planResources(built: BuiltCharacter, holdings: CharacterHoldings) {
+  const held = new Map(holdings.resources.map((r) => [r.name.toLowerCase(), r]));
+  const resources: SyncPlan["resources"] = [];
+  const raisedResources: SyncPlan["raisedResources"] = [];
+  for (const { name, max } of built.resources) {
+    const have = held.get(name.toLowerCase());
+    if (!have) resources.push({ name, max });
+    else if (max > have.max)
+      raisedResources.push({ name: have.name, max, gain: max - have.max });
   }
-  const inserts = [
-    plan.newSkills.length &&
-      supabase.from("character_proficiencies").insert(
-        plan.newSkills.map((s) => ({
-          character_id: characterId,
-          skill: s.skill,
-          source: s.source,
-          is_expertise: s.expertise,
-        })),
-      ),
-    plan.newExpertise.length &&
-      supabase
-        .from("character_proficiencies")
-        .update({ is_expertise: true })
-        .eq("character_id", characterId)
-        .in("skill", plan.newExpertise),
-    plan.features.length &&
-      supabase
-        .from("character_features")
-        .insert(plan.features.map((f) => ({ ...f, character_id: characterId }))),
-    plan.spells.length &&
-      supabase
-        .from("character_spells")
-        .insert(plan.spells.map((s) => ({ ...s, character_id: characterId }))),
-    plan.resources.length &&
-      supabase.from("character_resources").insert(
-        plan.resources.map((r) => ({
-          character_id: characterId,
-          name: r.name,
-          max: r.max,
-          current: r.max,
-        })),
-      ),
-  ];
-  for (const request of inserts) {
-    if (!request) continue;
-    const { error } = await request;
-    if (error) throw error;
-  }
+  return { resources, raisedResources };
 }

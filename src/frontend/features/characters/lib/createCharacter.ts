@@ -4,7 +4,8 @@ import { DEFAULT_RULESET, decisionsOf, type Build } from "@/lib/ruleset/build";
 import type { BuiltCharacter, RulesetIndex, Selection } from "@/lib/ruleset/engine";
 import { abilityModifier, withBonuses } from "../types/character.types";
 import type { AbilityName, AbilityScores, WizardState } from "../types/character.types";
-import { applySync, EMPTY_HOLDINGS, planSync } from "./buildSync";
+import { applySync } from "./applySync";
+import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
 
 /**
@@ -177,15 +178,13 @@ export async function applyEquipment(
     totals.set(name, (totals.get(name) ?? 0) + amount);
   }
   if (totals.size === 0) return;
-  const { error } = await supabase
-    .from("character_inventory")
-    .insert(
-      [...totals].map(([item_name, quantity]) => ({
-        character_id: charId,
-        item_name,
-        quantity,
-      })),
-    );
+  const { error } = await supabase.from("character_inventory").insert(
+    [...totals].map(([item_name, quantity]) => ({
+      character_id: charId,
+      item_name,
+      quantity,
+    })),
+  );
   if (error) throw error;
 }
 
