@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildCharacter } from "@/lib/ruleset/engine";
+import { buildCharacter, indexContent } from "@/lib/ruleset/engine";
+import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { ruleset, select } from "@/lib/ruleset/engine.test-helpers";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { planLevelSync } from "./levelSync";
@@ -114,5 +115,30 @@ describe("planSync", () => {
     expect(plan.features).toEqual([]);
     expect(plan.newExpertise).toEqual(["stealth", "acrobatics"]);
     expect(plan.newSkills).toEqual([]);
+  });
+});
+
+describe("planSync features", () => {
+  const full = indexContent(loadRulesetFromDisk("dnd-2024").content);
+
+  it("R4: a feat's own feature joins the feat's row instead of repeating it (Magic Initiate)", () => {
+    const sage = buildCharacter(
+      full,
+      {
+        species: "human",
+        background: "sage",
+        class: "wizard",
+        subclass: null,
+        level: 1,
+        backgroundAbilities: { intelligence: 2, constitution: 1 },
+      },
+      {},
+    );
+    const rows = planSync(sage, full, EMPTY_HOLDINGS).features.filter((f) =>
+      f.name.startsWith("Magic Initiate"),
+    );
+    expect(rows.map((f) => f.name)).toEqual(["Magic Initiate (Wizard)"]);
+    expect(rows[0].description).toMatch(/Two Wizard cantrips/);
+    expect(rows[0].description).toMatch(/once per Long Rest without a slot/);
   });
 });

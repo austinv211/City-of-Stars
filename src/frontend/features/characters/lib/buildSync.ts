@@ -181,24 +181,52 @@ function planLists(
   return lists;
 }
 
+/**
+ * A feat whose own feature shares its name (Magic Initiate (Wizard) and its
+ * "Magic Initiate" rule) reads as one feature: the feat's summary, then the rule.
+ */
+function featRow(
+  feat: BuiltCharacter["feats"][number],
+  ruleset: RulesetIndex,
+  own: BuiltCharacter["features"],
+): FeatureRow {
+  const lines = [
+    ruleset.get("feat", feat.key)?.summary,
+    ...own.map((f) => f.summary),
+  ].filter((line): line is string => !!line);
+  return {
+    name: feat.name,
+    description: lines.length ? lines.join("\n\n") : null,
+    source: "feat",
+    level_gained: 1,
+  };
+}
+
 function planFeatures(
   built: BuiltCharacter,
   holdings: CharacterHoldings,
   ruleset: RulesetIndex,
 ): FeatureRow[] {
+  const folded = new Set<BuiltCharacter["features"][number]>();
+  const ownFeatures = (feat: BuiltCharacter["feats"][number]) => {
+    const own = built.features.filter(
+      (f) =>
+        f.source === feat.source &&
+        feat.name.toLowerCase().startsWith(f.name.toLowerCase()),
+    );
+    own.forEach((f) => folded.add(f));
+    return own;
+  };
   const rows: FeatureRow[] = [
-    ...built.feats.map((f) => ({
-      name: f.name,
-      description: ruleset.get("feat", f.key)?.summary ?? null,
-      source: "feat",
-      level_gained: 1,
-    })),
-    ...built.features.map((f) => ({
-      name: f.name,
-      description: f.summary,
-      source: originOf(f.source),
-      level_gained: f.level,
-    })),
+    ...built.feats.map((f) => featRow(f, ruleset, ownFeatures(f))),
+    ...built.features
+      .filter((f) => !folded.has(f))
+      .map((f) => ({
+        name: f.name,
+        description: f.summary,
+        source: originOf(f.source),
+        level_gained: f.level,
+      })),
   ];
   const have = lowerSet(holdings.features);
   return rows.filter((r) => {
