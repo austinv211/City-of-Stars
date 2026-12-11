@@ -1,0 +1,296 @@
+import { z } from "zod";
+
+/**
+ * One schema for every kind of ruleset content (decision 0002). Content files
+ * under content/rulesets/ are validated against it in tests, and rows read
+ * from ruleset_content are parsed with it at runtime.
+ */
+
+export const ABILITIES = [
+  "strength",
+  "dexterity",
+  "constitution",
+  "intelligence",
+  "wisdom",
+  "charisma",
+] as const;
+export const Ability = z.enum(ABILITIES);
+export type Ability = z.infer<typeof Ability>;
+
+export const Source = z.object({
+  /** e.g. "SRD 5.2", "PHB 2024". */
+  book: z.string(),
+  section: z.string().optional(),
+  urls: z.array(z.string().url()).default([]),
+  /** "single" when only one source supports it (decision 0004). */
+  confidence: z.enum(["srd", "confirmed", "single"]),
+  notes: z.string().optional(),
+});
+export type Source = z.infer<typeof Source>;
+
+/** Things a character can simply have. */
+export const FIXED_GRANT_TYPES = [
+  "skill",
+  "expertise",
+  "save",
+  "tool",
+  "armor",
+  "weapon",
+  "language",
+  "feat",
+  "spell",
+  "feature",
+  "speed",
+  "size",
+  "sense",
+  "resistance",
+  "equipment",
+  "resource",
+  "weapon-mastery",
+  "ability",
+  "hp-per-level",
+] as const;
+
+const levelField = z.number().int().min(1).max(20).optional();
+
+export const FixedGrant = z.object({
+  type: z.enum(FIXED_GRANT_TYPES),
+  /** Skill/tool/feat/spell key, feature name, sense name, etc. */
+  value: z.string(),
+  /** Numeric payload: speed in feet, sense range, ability increase, resource max. */
+  amount: z.number().optional(),
+  /** Character level (or class level for class grants) it arrives at. Default 1. */
+  level: levelField,
+  /** For features: a short summary in our own words. */
+  summary: z.string().optional(),
+  /** For spells: always prepared, and the ability used to cast it. */
+  alwaysPrepared: z.boolean().optional(),
+});
+export type FixedGrant = z.infer<typeof FixedGrant>;
+
+/** What a choice picks from. Exactly one filter per choice. */
+export const ChoiceFrom = z.union([
+  z.object({ list: z.array(z.string()).min(1) }),
+  z.object({ skills: z.literal("any") }),
+  z.object({ proficientSkills: z.literal(true) }),
+  z.object({ tools: z.object({ category: z.string() }) }),
+  z.object({ languages: z.literal("any") }),
+  z.object({ feats: z.object({ category: z.string() }) }),
+  z.object({
+    spells: z.object({
+      list: z.string(),
+      level: z.number().int().min(0).max(9).optional(),
+      maxLevel: z.number().int().min(0).max(9).optional(),
+      school: z.array(z.string()).optional(),
+      ritual: z.boolean().optional(),
+    }),
+  }),
+  z.object({ weapons: z.object({ category: z.string() }) }),
+  z.object({ abilities: z.array(Ability).min(1) }),
+]);
+export type ChoiceFrom = z.infer<typeof ChoiceFrom>;
+
+export const CHOICE_TYPES = [
+  "skill",
+  "expertise",
+  "tool",
+  "language",
+  "feat",
+  "spell",
+  "weapon-mastery",
+  "ability",
+  "option",
+  "skill-or-tool",
+] as const;
+
+export interface ChoiceGrantInput {
+  type: "choice";
+  id: string;
+  choose: (typeof CHOICE_TYPES)[number];
+  count: number;
+  label: string;
+  level?: number;
+  from?: ChoiceFrom;
+  options?: OptionInput[];
+  /** May the same value be picked again at a later level (e.g. Expertise twice)? */
+  replaceable?: boolean;
+}
+
+export interface OptionInput {
+  key: string;
+  name: string;
+  summary?: string;
+  grants: GrantInput[];
+}
+
+export type GrantInput = FixedGrant | ChoiceGrantInput;
+
+export const Option: z.ZodType<OptionInput> = z.lazy(() =>
+  z.object({
+    key: z.string(),
+    name: z.string(),
+    summary: z.string().optional(),
+    grants: z.array(Grant),
+  }),
+);
+
+export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
+  z
+    .object({
+      type: z.literal("choice"),
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      choose: z.enum(CHOICE_TYPES),
+      count: z.number().int().min(1),
+      label: z.string(),
+      level: levelField,
+      from: ChoiceFrom.optional(),
+      options: z.array(Option).optional(),
+      replaceable: z.boolean().optional(),
+    })
+    .refine((c) => (c.choose === "option") === Boolean(c.options?.length), {
+      message: "option choices need options; other choices must not have them",
+    })
+    .refine((c) => c.choose === "option" || c.from !== undefined, {
+      message: "non-option choices need a `from` filter",
+    }),
+);
+
+export const Grant: z.ZodType<GrantInput> = z.lazy(() =>
+  z.union([ChoiceGrant, FixedGrant]),
+);
+export type Grant = GrantInput;
+export type ChoiceGrant = ChoiceGrantInput;
+export type Option = OptionInput;
+
+const base = {
+  key: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string(),
+  summary: z.string(),
+  source: Source,
+  grants: z.array(Grant).default([]),
+};
+
+export const Species = z.object({
+  ...base,
+  kind: z.literal("species"),
+  creatureType: z.string(),
+  sizes: z.array(z.enum(["Small", "Medium"])).min(1),
+  speed: z.number().int(),
+});
+
+export const Background = z.object({
+  ...base,
+  kind: z.literal("background"),
+  /** The three abilities a player spreads +2/+1 or +1/+1/+1 over. */
+  abilityOptions: z.array(Ability).length(3),
+  /** Equipment option B, in GP. Option A is the background's equipment grants. */
+  goldInstead: z.number().int(),
+});
+
+export const FEAT_CATEGORIES = [
+  "origin",
+  "general",
+  "fighting-style",
+  "epic-boon",
+] as const;
+
+export const Feat = z.object({
+  ...base,
+  kind: z.literal("feat"),
+  category: z.enum(FEAT_CATEGORIES),
+  prerequisite: z
+    .object({
+      level: z.number().int().optional(),
+      abilities: z
+        .array(z.object({ ability: Ability, min: z.number().int() }))
+        .optional(),
+      feature: z.string().optional(),
+      text: z.string().optional(),
+    })
+    .optional(),
+  repeatable: z.boolean().default(false),
+});
+
+const twenty = z.array(z.number().int().min(0)).length(20);
+
+export const Class = z.object({
+  ...base,
+  kind: z.literal("class"),
+  hitDie: z.number().int(),
+  primaryAbilities: z.array(Ability).min(1),
+  subclassLevel: z.number().int(),
+  spellcasting: z
+    .object({
+      ability: Ability,
+      list: z.string(),
+      /** "full" | "half" | "pact" decides the slot table. */
+      progression: z.enum(["full", "half", "pact"]),
+      cantripsKnown: twenty.optional(),
+      preparedSpells: twenty,
+    })
+    .optional(),
+});
+
+export const Subclass = z.object({
+  ...base,
+  kind: z.literal("subclass"),
+  class: z.string(),
+});
+
+export const Spell = z.object({
+  key: base.key,
+  name: z.string(),
+  summary: z.string(),
+  source: Source,
+  kind: z.literal("spell"),
+  level: z.number().int().min(0).max(9),
+  school: z.string(),
+  classes: z.array(z.string()).min(1),
+  ritual: z.boolean().default(false),
+  concentration: z.boolean().default(false),
+  castingTime: z.string(),
+  range: z.string(),
+  components: z.array(z.enum(["V", "S", "M"])),
+  duration: z.string(),
+  /** For damage spells: the base dice ("1d10"), its type, and how it attacks. */
+  damage: z
+    .object({
+      dice: z.string().regex(/^\d+d\d+$/),
+      type: z.string(),
+      delivery: z.union([z.enum(["melee", "ranged"]), z.object({ save: Ability })]),
+    })
+    .optional(),
+});
+
+export const Lookup = z.object({
+  key: base.key,
+  name: z.string(),
+  kind: z.enum(["tool", "language", "weapon", "skill"]),
+  category: z.string(),
+  source: Source,
+  /** Weapons: their mastery property. Skills: governing ability. */
+  mastery: z.string().optional(),
+  ability: Ability.optional(),
+});
+
+export const Content = z.discriminatedUnion("kind", [
+  Species,
+  Background,
+  Feat,
+  Class,
+  Subclass,
+  Spell,
+  Lookup.extend({ kind: z.literal("tool") }),
+  Lookup.extend({ kind: z.literal("language") }),
+  Lookup.extend({ kind: z.literal("weapon") }),
+  Lookup.extend({ kind: z.literal("skill") }),
+]);
+export type Content = z.infer<typeof Content>;
+export type ContentKind = Content["kind"];
+export type SpeciesContent = z.infer<typeof Species>;
+export type BackgroundContent = z.infer<typeof Background>;
+export type FeatContent = z.infer<typeof Feat>;
+export type ClassContent = z.infer<typeof Class>;
+export type SubclassContent = z.infer<typeof Subclass>;
+export type SpellContent = z.infer<typeof Spell>;
+export type LookupContent = z.infer<typeof Lookup>;

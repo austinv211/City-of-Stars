@@ -1,0 +1,112 @@
+import type { Ability, ChoiceGrant, Content, ContentKind } from "./schema";
+
+/** The content index and the engine's inputs and outputs (decision 0003). */
+
+// ── Index ───────────────────────────────────────────────────────────────────
+
+export interface RulesetIndex {
+  get<K extends ContentKind>(
+    kind: K,
+    key: string,
+  ): Extract<Content, { kind: K }> | undefined;
+  all<K extends ContentKind>(kind: K): Extract<Content, { kind: K }>[];
+}
+
+export function indexContent(items: readonly Content[]): RulesetIndex {
+  const byKind = new Map<string, Map<string, Content>>();
+  for (const item of items) {
+    const bucket = byKind.get(item.kind) ?? new Map<string, Content>();
+    bucket.set(item.key, item);
+    byKind.set(item.kind, bucket);
+  }
+  return {
+    get: (kind, key) => byKind.get(kind)?.get(key) as never,
+    all: (kind) => [...(byKind.get(kind)?.values() ?? [])] as never,
+  };
+}
+
+// ── Inputs and outputs ──────────────────────────────────────────────────────
+
+export interface Selection {
+  species: string;
+  background: string;
+  class: string;
+  subclass: string | null;
+  level: number;
+  /** +2/+1 or +1/+1/+1 over the background's three abilities. */
+  backgroundAbilities: Partial<Record<Ability, number>>;
+}
+
+/** Choice path → picked values. Paths look like `species:elf/lineage`. */
+export type Decisions = Record<string, string[]>;
+
+export interface ChoiceOption {
+  value: string;
+  label: string;
+}
+
+export interface PendingChoice {
+  path: string;
+  label: string;
+  source: string;
+  choose: ChoiceGrant["choose"];
+  count: number;
+  remaining: number;
+  options: ChoiceOption[];
+}
+
+export interface Granted {
+  sources: string[];
+}
+
+export interface SkillGrant extends Granted {
+  expertise: boolean;
+  /** Choice paths that made this skill expert. */
+  expertiseVia: string[];
+}
+
+export interface BuiltCharacter {
+  abilityBonuses: Partial<Record<Ability, number>>;
+  skills: Record<string, SkillGrant | undefined>;
+  saves: Record<string, Granted>;
+  tools: Record<string, Granted>;
+  armor: Record<string, Granted>;
+  weapons: Record<string, Granted>;
+  languages: Record<string, Granted>;
+  resistances: Record<string, Granted>;
+  feats: { key: string; name: string; source: string; via: string }[];
+  spells: { key: string; source: string; alwaysPrepared: boolean }[];
+  features: { name: string; summary: string | null; source: string; level: number }[];
+  equipment: { value: string; amount: number; source: string }[];
+  resources: { name: string; max: number; source: string }[];
+  weaponMasteries: Record<string, string>;
+  senses: Record<string, number>;
+  speed: number;
+  hpPerLevel: number;
+  pending: PendingChoice[];
+  errors: string[];
+}
+
+export function emptyCharacter(): BuiltCharacter {
+  return {
+    abilityBonuses: {},
+    skills: {},
+    saves: {},
+    tools: {},
+    armor: {},
+    weapons: {},
+    languages: {},
+    resistances: {},
+    feats: [],
+    spells: [],
+    features: [],
+    equipment: [],
+    resources: [],
+    weaponMasteries: {},
+    senses: {},
+    speed: 0,
+    hpPerLevel: 0,
+    pending: [],
+    errors: [],
+  };
+}

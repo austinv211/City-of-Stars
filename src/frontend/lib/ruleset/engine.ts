@@ -1,0 +1,289 @@
+import type { Ability, ChoiceGrant, FixedGrant, Grant } from "./schema";
+import {
+  emptyCharacter,
+  type BuiltCharacter,
+  type Decisions,
+  type Granted,
+  type RulesetIndex,
+  type Selection,
+} from "./types";
+import { ChoiceOptions } from "./options";
+
+export * from "./types";
+
+/**
+ * The rules engine (decision 0003): given what a character picked, work out
+ * everything they have and every choice they still owe. Pure — no I/O — so
+ * creation, level-up and the sheet's "Choices to make" all share it, and
+ * every rule is unit-testable.
+ */
+
+// ── Entry point ─────────────────────────────────────────────────────────────
+
+/**
+ * Some choices' options depend on the result (expertise needs proficiencies,
+ * a feat can't be taken twice), so build repeatedly, offering options from the
+ * previous pass, until nothing changes. Real content settles in 2–3 passes.
+ */
+export function buildCharacter(
+  ruleset: RulesetIndex,
+  selection: Selection,
+  decisions: Decisions,
+): BuiltCharacter {
+  let view = emptyCharacter();
+  for (let pass = 0; pass < 6; pass++) {
+    const next = new Builder(ruleset, selection, decisions, view).build();
+    if (JSON.stringify(next) === JSON.stringify(view)) return next;
+    view = next;
+  }
+  return view;
+}
+
+// ── Builder ─────────────────────────────────────────────────────────────────
+
+class Builder {
+  private readonly out = emptyCharacter();
+
+  constructor(
+    private readonly ruleset: RulesetIndex,
+    private readonly selection: Selection,
+    private readonly decisions: Decisions,
+    /** The previous pass, used to work out which options are legal. */
+    private readonly view: BuiltCharacter,
+  ) {}
+
+  build(): BuiltCharacter {
+    const { ruleset, selection } = this;
+    const species = ruleset.get("species", selection.species);
+    const background = ruleset.get("background", selection.background);
+    const cls = ruleset.get("class", selection.class);
+    const subclass = selection.subclass
+      ? ruleset.get("subclass", selection.subclass)
+      : undefined;
+
+    if (!species) this.error(`Unknown species "${selection.species}"`);
+    if (!background) this.error(`Unknown background "${selection.background}"`);
+    if (!cls) this.error(`Unknown class "${selection.class}"`);
+
+    if (species) {
+      this.out.speed = species.speed;
+      this.walk(species.grants, `species:${species.key}`, `Species: ${species.name}`);
+    }
+    if (background) {
+      this.checkBackgroundAbilities(background.abilityOptions);
+      this.walk(
+        background.grants,
+        `background:${background.key}`,
+        `Background: ${background.name}`,
+      );
+    }
+    if (cls) {
+      this.out.hpPerLevel = cls.hitDie;
+      this.walk(cls.grants, `class:${cls.key}`, `Class: ${cls.name}`);
+    }
+    if (subclass)
+      this.walk(
+        subclass.grants,
+        `subclass:${subclass.key}`,
+        `Subclass: ${subclass.name}`,
+      );
+    return this.out;
+  }
+
+  private error(message: string) {
+    this.out.errors.push(message);
+  }
+
+  private checkBackgroundAbilities(allowed: readonly Ability[]) {
+    const entries = Object.entries(this.selection.backgroundAbilities).filter(
+      ([, v]) => v !== 0,
+    );
+    const shape = entries
+      .map(([, v]) => v)
+      .sort()
+      .join(",");
+    const outside = entries.filter(([a]) => !allowed.includes(a as Ability));
+    if (outside.length > 0 || (shape !== "1,2" && shape !== "1,1,1")) {
+      this.error(
+        "Background ability increases must be +2/+1 or +1/+1/+1 among the background's abilities",
+      );
+      return;
+    }
+    for (const [ability, value] of entries) this.addAbility(ability as Ability, value);
+  }
+
+  private walk(grants: readonly Grant[], path: string, source: string) {
+    for (const grant of grants) {
+      if ((grant.level ?? 1) > this.selection.level) continue;
+      if (grant.type === "choice") this.choose(grant, path, source);
+      else this.apply(grant, source, path);
+    }
+  }
+
+  // ── Fixed grants ──────────────────────────────────────────────────────────
+
+  private apply(grant: FixedGrant, source: string, path: string) {
+    const listField = LIST_FIELDS[grant.type as keyof typeof LIST_FIELDS] as
+      ListField | undefined;
+    if (listField) {
+      addTo(this.out[listField], grant.value, source);
+      return;
+    }
+    this.fixedHandlers[
+      grant.type as Exclude<FixedGrant["type"], keyof typeof LIST_FIELDS>
+    ](grant, source, path);
+  }
+
+  /** Fixed grants that aren't a plain "add to a list" (see LIST_FIELDS). */
+  private readonly fixedHandlers: Record<
+    Exclude<FixedGrant["type"], keyof typeof LIST_FIELDS>,
+    (grant: FixedGrant, source: string, path: string) => void
+  > = {
+    skill: (g, source) => this.addSkill(g.value, source),
+    expertise: (g, _s, path) => this.addExpertise(g.value, path),
+    feat: (g, _s, path) => this.addFeat(g.value, path, path),
+    spell: (g, source) =>
+      this.out.spells.push({
+        key: g.value,
+        source,
+        alwaysPrepared: g.alwaysPrepared ?? true,
+      }),
+    feature: (g, source) =>
+      this.out.features.push({
+        name: g.value,
+        summary: g.summary ?? null,
+        source,
+        level: g.level ?? 1,
+      }),
+    speed: (g) => (this.out.speed = Math.max(this.out.speed, g.amount ?? 0)),
+    sense: (g) =>
+      (this.out.senses[g.value] = Math.max(
+        this.out.senses[g.value] ?? 0,
+        g.amount ?? 0,
+      )),
+    size: () => undefined,
+    equipment: (g, source) =>
+      this.out.equipment.push({ value: g.value, amount: g.amount ?? 1, source }),
+    resource: (g, source) =>
+      this.out.resources.push({ name: g.value, max: g.amount ?? 1, source }),
+    "weapon-mastery": (g) => this.addMastery(g.value),
+    ability: (g) => this.addAbility(g.value as Ability, g.amount ?? 1),
+    "hp-per-level": (g) => (this.out.hpPerLevel += g.amount ?? 0),
+  };
+
+  private addSkill(key: string, source: string) {
+    const skill = this.out.skills[key] ?? {
+      sources: [],
+      expertise: false,
+      expertiseVia: [],
+    };
+    skill.sources.push(source);
+    this.out.skills[key] = skill;
+  }
+
+  private addExpertise(key: string, via: string) {
+    const skill = this.out.skills[key];
+    if (!skill) return this.error(`Expertise in ${key} needs proficiency first`);
+    skill.expertise = true;
+    skill.expertiseVia.push(via);
+  }
+
+  private addAbility(ability: Ability, amount: number) {
+    this.out.abilityBonuses[ability] = (this.out.abilityBonuses[ability] ?? 0) + amount;
+  }
+
+  private addMastery(weaponKey: string) {
+    const weapon = this.ruleset.get("weapon", weaponKey);
+    if (weapon?.mastery) this.out.weaponMasteries[weaponKey] = weapon.mastery;
+  }
+
+  /** A feat's own grants and choices hang off `<via>:<feat key>`. */
+  private addFeat(key: string, via: string, parentPath: string) {
+    const feat = this.ruleset.get("feat", key);
+    if (!feat) return this.error(`Unknown feat "${key}"`);
+    this.out.feats.push({ key, name: feat.name, source: `Feat: ${feat.name}`, via });
+    this.walk(feat.grants, `${parentPath}:${key}`, `Feat: ${feat.name}`);
+  }
+
+  // ── Choices ───────────────────────────────────────────────────────────────
+
+  private choose(choice: ChoiceGrant, parentPath: string, parentSource: string) {
+    const path = `${parentPath}/${choice.id}`;
+    const source = `${parentSource} (${choice.label})`;
+    const options = new ChoiceOptions({
+      ruleset: this.ruleset,
+      view: this.view,
+      level: this.selection.level,
+    }).for(choice, path);
+    const legal = new Set(options.map((o) => o.value));
+    const picked: string[] = [];
+
+    for (const value of this.decisions[path] ?? []) {
+      const repeat = picked.includes(value) && choice.choose !== "ability";
+      if (!legal.has(value) || repeat || picked.length >= choice.count) {
+        this.error(`"${value}" isn't a legal pick for ${choice.label}`);
+        continue;
+      }
+      picked.push(value);
+      this.applyPick(choice, value, path, source);
+    }
+
+    if (picked.length < choice.count) {
+      this.out.pending.push({
+        path,
+        label: choice.label,
+        source: parentSource,
+        choose: choice.choose,
+        count: choice.count,
+        remaining: choice.count - picked.length,
+        options,
+      });
+    }
+  }
+
+  private applyPick(choice: ChoiceGrant, value: string, path: string, source: string) {
+    const out = this.out;
+    switch (choice.choose) {
+      case "skill":
+        return this.addSkill(value, source);
+      case "expertise":
+        return this.addExpertise(value, path);
+      case "tool":
+        return addTo(out.tools, value, source);
+      case "language":
+        return addTo(out.languages, value, source);
+      case "skill-or-tool":
+        return this.ruleset.get("skill", value)
+          ? this.addSkill(value, source)
+          : addTo(out.tools, value, source);
+      case "feat":
+        return this.addFeat(value, path, path);
+      case "spell":
+        return void out.spells.push({ key: value, source, alwaysPrepared: true });
+      case "weapon-mastery":
+        return this.addMastery(value);
+      case "ability":
+        return this.addAbility(value as Ability, 1);
+      case "option": {
+        const option = choice.options?.find((o) => o.key === value);
+        if (option)
+          this.walk(option.grants, `${path}:${value}`, `${source}: ${option.name}`);
+      }
+    }
+  }
+}
+
+/** Fixed grant types that just add to a list on the character. */
+const LIST_FIELDS = {
+  save: "saves",
+  tool: "tools",
+  armor: "armor",
+  weapon: "weapons",
+  language: "languages",
+  resistance: "resistances",
+} as const;
+type ListField = (typeof LIST_FIELDS)[keyof typeof LIST_FIELDS];
+
+function addTo(record: Record<string, Granted>, key: string, source: string) {
+  (record[key] ??= { sources: [] }).sources.push(source);
+}
