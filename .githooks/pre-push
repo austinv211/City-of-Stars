@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuse pushes to the protected branches. Work on feature/<slug> branches
+# and open a pull request instead (see AGENTS.md).
+#
+# Enabled by `make setup` / `.\dev.ps1 setup` (git config core.hooksPath .githooks).
+
+protected='^refs/heads/(master|main)$'
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if printf '%s\n' "$remote_ref" | grep -Eq "$protected"; then
+    echo "pre-push: refusing to push to ${remote_ref#refs/heads/}." >&2
+    echo "Push a feature branch and open a pull request instead." >&2
+    exit 1
+  fi
+done
+
+exit 0
