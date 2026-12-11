@@ -14,6 +14,8 @@ import type { BuiltCharacter, ChoiceOption, RulesetIndex } from "./types";
 export interface OptionContext {
   ruleset: RulesetIndex;
   view: BuiltCharacter;
+  /** What this build pass has applied so far, i.e. everything before this choice. */
+  current: BuiltCharacter;
   level: number;
   baseScores?: Partial<Record<Ability, number>>;
 }
@@ -26,6 +28,8 @@ const HOLDINGS = {
   "skill-or-tool": ["skills", "tools"],
 } as const;
 
+type Holding = "skills" | "tools" | "languages" | "saves";
+
 export class ChoiceOptions {
   constructor(private readonly ctx: OptionContext) {}
 
@@ -35,20 +39,27 @@ export class ChoiceOptions {
    */
   for(choice: ChoiceGrant, path: string, source: string): ChoiceOption[] {
     const holdings = HOLDINGS[choice.choose as keyof typeof HOLDINGS] as
-      readonly ("skills" | "tools" | "languages")[] | undefined;
+      readonly Holding[] | undefined;
     const options = this.candidates(choice, path, source);
     if (!holdings) return options;
     return options.filter(
-      (o) =>
-        !holdings.some((field) =>
-          this.heldElsewhere(this.ctx.view[field][o.value], source),
-        ),
+      (o) => !holdings.some((field) => this.heldElsewhere(field, o.value, source)),
     );
   }
 
-  /** Held through some grant other than this choice (or its options). */
-  private heldElsewhere(granted: { sources: string[] } | undefined, source: string) {
-    return granted?.sources.some((s) => !s.startsWith(source)) ?? false;
+  /**
+   * Held through something other than this choice: a fixed grant anywhere
+   * (seen in the last pass), or anything applied earlier in this pass. Picks
+   * made by later choices don't count, so of two clashing picks the earlier
+   * one stands and the later one is reported.
+   */
+  private heldElsewhere(field: Holding, key: string, source: string) {
+    const elsewhere = (s: string) => !s.startsWith(source);
+    const fixed = this.ctx.view[field][key];
+    const fixedElsewhere =
+      fixed?.sources.some((s) => elsewhere(s) && !fixed.pickedBy.includes(s)) ?? false;
+    const earlier = this.ctx.current[field][key]?.sources.some(elsewhere) ?? false;
+    return fixedElsewhere || earlier;
   }
 
   private candidates(
@@ -88,22 +99,27 @@ export class ChoiceOptions {
     path: string,
     source: string,
   ): ChoiceOption[] {
-    const groupPicks = this.ctx.view.optionPicks.filter(
-      (p) => choice.group !== undefined && p.group === choice.group,
-    );
+    const inGroup = (picks: BuiltCharacter["optionPicks"]) =>
+      picks.filter((p) => choice.group !== undefined && p.group === choice.group);
+    // Same rule as heldElsewhere: only earlier picks in this pass block an option.
     const takenElsewhere = new Set(
-      groupPicks.filter((p) => p.path !== path).map((p) => p.key),
+      inGroup(this.ctx.current.optionPicks)
+        .filter((p) => p.path !== path)
+        .map((p) => p.key),
     );
-    const picked = new Set(groupPicks.map((p) => p.key));
+    const picked = new Set(
+      [
+        ...inGroup(this.ctx.view.optionPicks),
+        ...inGroup(this.ctx.current.optionPicks),
+      ].map((p) => p.key),
+    );
     return (choice.options ?? [])
       .filter((o) => o.repeatable === true || !takenElsewhere.has(o.key))
       .filter((o) => (o.prerequisite?.level ?? 0) <= this.ctx.level)
       .filter((o) => (o.prerequisite?.options ?? []).every((k) => picked.has(k)))
       .filter((o) => {
         const save = o.prerequisite?.withoutSave;
-        return (
-          save === undefined || !this.heldElsewhere(this.ctx.view.saves[save], source)
-        );
+        return save === undefined || !this.heldElsewhere("saves", save, source);
       })
       .map((o) => ({ value: o.key, label: o.name }));
   }
@@ -149,8 +165,11 @@ export class ChoiceOptions {
 
   featOptions(category: string | string[], path: string): ChoiceOption[] {
     const categories = Array.isArray(category) ? category : [category];
+    // As with skills: fixed feats anywhere, or feats picked earlier in this pass.
     const takenElsewhere = new Set(
-      this.ctx.view.feats.filter((f) => f.via !== path).map((f) => f.key),
+      [...this.ctx.view.feats.filter((f) => !f.picked), ...this.ctx.current.feats]
+        .filter((f) => f.via !== path)
+        .map((f) => f.key),
     );
     return this.ctx.ruleset
       .all("feat")

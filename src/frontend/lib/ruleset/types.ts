@@ -62,6 +62,8 @@ export interface PendingChoice {
 
 export interface Granted {
   sources: string[];
+  /** The sources that are direct picks in a choice (the rest are fixed grants). */
+  pickedBy: string[];
 }
 
 export interface SkillGrant extends Granted {
@@ -79,7 +81,8 @@ export interface BuiltCharacter {
   weapons: Record<string, Granted>;
   languages: Record<string, Granted>;
   resistances: Record<string, Granted>;
-  feats: { key: string; name: string; source: string; via: string }[];
+  /** `via` is the choice path that picked it, or the parent path of a fixed grant. */
+  feats: { key: string; name: string; source: string; via: string; picked: boolean }[];
   spells: { key: string; source: string; alwaysPrepared: boolean }[];
   features: { name: string; summary: string | null; source: string; level: number }[];
   equipment: { value: string; amount: number; source: string }[];

@@ -179,15 +179,15 @@ const raw: ContentInput[] = [
         label: "Weapon Mastery",
         from: { weapons: { tags: ["simple", "martial-finesse", "martial-light"] } },
       },
-      {
-        type: "choice",
-        id: "asi-4",
-        choose: "feat",
+      ...[4, 8].map((level) => ({
+        type: "choice" as const,
+        id: `asi-${String(level)}`,
+        choose: "feat" as const,
         count: 1,
         label: "Feat",
-        level: 4,
+        level,
         from: { feats: { category: "general" } },
-      },
+      })),
     ],
   },
   {

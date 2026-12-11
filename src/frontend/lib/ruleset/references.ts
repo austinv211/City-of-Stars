@@ -31,6 +31,7 @@ const FIXED_REFS: Partial<Record<Grant["type"], ContentKind>> = {
 const CHOICE_REFS: Partial<Record<ChoiceGrant["choose"], ContentKind>> = {
   skill: "skill",
   expertise: "skill",
+  "skill-or-expertise": "skill",
   tool: "tool",
   language: "language",
   feat: "feat",

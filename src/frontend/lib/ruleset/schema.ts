@@ -248,6 +248,8 @@ const twenty = z.array(z.number().int().min(0)).length(20);
 export const Class = z.object({
   ...base,
   kind: z.literal("class"),
+  /** Class table columns other than features (Rages, Sneak Attack…), one value per level. */
+  columns: z.record(z.array(z.string()).length(20)).default({}),
   hitDie: z.number().int(),
   primaryAbilities: z.array(Ability).min(1),
   subclassLevel: z.number().int(),

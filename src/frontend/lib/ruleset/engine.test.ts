@@ -309,3 +309,52 @@ describe("buildCharacter ruleset-wide rules", () => {
     expect(pick?.options.map((o) => o.value)).toEqual(["elvish", "draconic"]);
   });
 });
+
+describe("buildCharacter conflicting picks", () => {
+  it("R3: when two choices pick the same skill, the earlier one keeps it and the later one reopens", () => {
+    const b = buildCharacter(ruleset, select({ species: "human" }), {
+      "species:human/skillful": ["perception"],
+      "class:rogue/skills": ["perception", "insight"],
+    });
+    expect(b.skills.perception?.sources).toEqual(["Species: Human (Skillful)"]);
+    expect(b.errors).toEqual(['"perception" isn\'t a legal pick for Skills']);
+    expect(b.pending.find((p) => p.path === "class:rogue/skills")?.remaining).toBe(1);
+  });
+});
+
+describe("buildCharacter conflicting option picks", () => {
+  it("R3: two invocation slots picking the same invocation keep the first and reopen the second", () => {
+    const b = buildCharacter(ruleset, select({ class: "warlock", level: 2 }), {
+      "class:warlock/invocations-1": ["armor-of-shadows"],
+      "class:warlock/invocations-2": ["armor-of-shadows"],
+    });
+    expect(b.optionPicks.map((p) => p.path)).toEqual(["class:warlock/invocations-1"]);
+    expect(b.errors).toEqual([
+      '"armor-of-shadows" isn\'t a legal pick for Eldritch Invocation',
+    ]);
+  });
+});
+
+describe("buildCharacter conflicting feat picks", () => {
+  it("R3: a non-repeatable feat picked at two ASI levels stays with the earlier level", () => {
+    const b = buildCharacter(ruleset, select({ level: 8 }), {
+      "class:rogue/asi-4": ["keen-mind"],
+      "class:rogue/asi-8": ["keen-mind"],
+    });
+    expect(b.feats.filter((f) => f.key === "keen-mind").map((f) => f.via)).toEqual([
+      "class:rogue/asi-4",
+    ]);
+    expect(b.errors).toEqual(['"keen-mind" isn\'t a legal pick for Feat']);
+  });
+});
+
+describe("buildCharacter offered options", () => {
+  it("R3: an earlier choice doesn't offer what a later choice already picked", () => {
+    const b = buildCharacter(ruleset, select({ species: "human" }), {
+      "class:rogue/skills": ["perception", "insight"],
+    });
+    const skillful = b.pending.find((p) => p.path === "species:human/skillful");
+    expect(skillful?.options.map((o) => o.value)).not.toContain("perception");
+    expect(skillful?.options.map((o) => o.value)).not.toContain("stealth");
+  });
+});

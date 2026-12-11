@@ -143,7 +143,7 @@ class Builder {
   > = {
     skill: (g, source) => this.addSkill(g.value, source),
     expertise: (g, _s, path) => this.addExpertise(g.value, path),
-    feat: (g, _s, path) => this.addFeat(g.value, path, path),
+    feat: (g, _s, path) => this.addFeat(g.value, path, false),
     spell: (g, source) =>
       this.out.spells.push({
         key: g.value,
@@ -174,13 +174,15 @@ class Builder {
     "hp-bonus": (g) => (this.out.hpBonus += g.amount ?? 0),
   };
 
-  private addSkill(key: string, source: string) {
+  private addSkill(key: string, source: string, picked = false) {
     const skill = this.out.skills[key] ?? {
       sources: [],
+      pickedBy: [],
       expertise: false,
       expertiseVia: [],
     };
     skill.sources.push(source);
+    if (picked) skill.pickedBy.push(source);
     this.out.skills[key] = skill;
   }
 
@@ -201,11 +203,17 @@ class Builder {
   }
 
   /** A feat's own grants and choices hang off `<via>:<feat key>`. */
-  private addFeat(key: string, via: string, parentPath: string) {
+  private addFeat(key: string, via: string, picked: boolean) {
     const feat = this.ruleset.get("feat", key);
     if (!feat) return this.error(`Unknown feat "${key}"`);
-    this.out.feats.push({ key, name: feat.name, source: `Feat: ${feat.name}`, via });
-    this.walk(feat.grants, `${parentPath}:${key}`, `Feat: ${feat.name}`);
+    this.out.feats.push({
+      key,
+      name: feat.name,
+      source: `Feat: ${feat.name}`,
+      via,
+      picked,
+    });
+    this.walk(feat.grants, `${via}:${key}`, `Feat: ${feat.name}`);
   }
 
   // ── Choices ───────────────────────────────────────────────────────────────
@@ -213,13 +221,16 @@ class Builder {
   private choose(choice: ChoiceGrant, parentPath: string, parentSource: string) {
     const path = `${parentPath}/${choice.id}`;
     const source = `${parentSource} (${choice.label})`;
-    const options = new ChoiceOptions({
+    const context = {
       ruleset: this.ruleset,
       view: this.view,
+      current: this.out,
       level: this.selection.level,
       baseScores: this.selection.baseScores,
-    }).for(choice, path, source);
-    const legal = new Set(options.map((o) => o.value));
+    };
+    const legal = new Set(
+      new ChoiceOptions(context).for(choice, path, source).map((o) => o.value),
+    );
     const picked: string[] = [];
 
     for (const value of this.decisions[path] ?? []) {
@@ -233,6 +244,11 @@ class Builder {
     }
 
     if (picked.length < choice.count) {
+      // Offer less than is legal: also leave out what later choices hold, so
+      // the picker never invites a clash.
+      const options = new ChoiceOptions({ ...context, current: this.view })
+        .for(choice, path, source)
+        .filter((o) => legal.has(o.value));
       this.out.pending.push({
         path,
         label: choice.label,
@@ -260,7 +276,7 @@ class Builder {
       (s) => s !== source,
     );
     if (proficientElsewhere) this.addExpertise(skill, path);
-    else this.addSkill(skill, source);
+    else this.addSkill(skill, source, true);
   }
 
   /** Choice type → how one picked value lands on the character. */
@@ -268,16 +284,16 @@ class Builder {
     ChoiceGrant["choose"],
     (value: string, path: string, source: string, choice: ChoiceGrant) => void
   > = {
-    skill: (v, _p, source) => this.addSkill(v, source),
+    skill: (v, _p, source) => this.addSkill(v, source, true),
     expertise: (v, path) => this.addExpertise(v, path),
-    tool: (v, _p, source) => addTo(this.out.tools, v, source),
-    language: (v, _p, source) => addTo(this.out.languages, v, source),
+    tool: (v, _p, source) => addTo(this.out.tools, v, source, true),
+    language: (v, _p, source) => addTo(this.out.languages, v, source, true),
     "skill-or-tool": (v, _p, source) => {
-      if (this.ruleset.get("skill", v)) this.addSkill(v, source);
-      else addTo(this.out.tools, v, source);
+      if (this.ruleset.get("skill", v)) this.addSkill(v, source, true);
+      else addTo(this.out.tools, v, source, true);
     },
     "skill-or-expertise": (v, path, source) => this.skillOrExpertise(v, path, source),
-    feat: (v, path) => this.addFeat(v, path, path),
+    feat: (v, path) => this.addFeat(v, path, true),
     spell: (v, _p, source) =>
       this.out.spells.push({ key: v, source, alwaysPrepared: true }),
     "weapon-mastery": (v) => this.addMastery(v),
@@ -314,6 +330,13 @@ const LIST_FIELDS = {
 } as const;
 type ListField = (typeof LIST_FIELDS)[keyof typeof LIST_FIELDS];
 
-function addTo(record: Record<string, Granted>, key: string, source: string) {
-  (record[key] ??= { sources: [] }).sources.push(source);
+function addTo(
+  record: Record<string, Granted>,
+  key: string,
+  source: string,
+  picked = false,
+) {
+  const granted = (record[key] ??= { sources: [], pickedBy: [] });
+  granted.sources.push(source);
+  if (picked) granted.pickedBy.push(source);
 }
