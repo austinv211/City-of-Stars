@@ -96,6 +96,6 @@ reaches players only through that migration.
   sources; see the `source` notes in their files.
 - The build records a Wizard's first prepared picks only; later swaps live
   on the sheet.
-- Characters made before builds don't know which feat gave a spell, so a
-  legacy Sage Wizard's Magic Initiate spell still counts toward the limit
-  until "Choices to make" stores a build.
+- Characters made before builds don't record which feat gave a spell, so a
+  legacy Sage Wizard's Magic Initiate spell counts toward the limit until a
+  build is stored for them (saving "Choices to make" does that).
