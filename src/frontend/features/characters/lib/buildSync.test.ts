@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { ruleset, select } from "@/lib/ruleset/engine.test-helpers";
-import { EMPTY_HOLDINGS, planSync } from "./buildSync";
+import { EMPTY_HOLDINGS, planLevelSync, planSync } from "./buildSync";
 import { describeSync, isEmptySync } from "./describeSync";
 
 /** What a build adds to a character's existing rows (decisions 0006, 0009). */
@@ -100,5 +100,18 @@ describe("planSync", () => {
     expect(plan.raisedResources).toEqual([{ name: "rage", max: 3, gain: 1 }]);
     expect(plan.resources).toEqual([]);
     expect(describeSync(plan)).toContain("Rage: 2 → 3 uses");
+  });
+
+  it("R3: a level-up adds only what the level brings, not older gaps", () => {
+    const level1 = buildCharacter(ruleset, select(), {});
+    const withExpertise = buildCharacter(ruleset, select(), {
+      "class:rogue/expertise": ["stealth", "acrobatics"],
+    });
+    // Nothing from the build is on the sheet yet (a character made before builds).
+    const plan = planLevelSync(level1, withExpertise, ruleset, EMPTY_HOLDINGS);
+    expect(plan.lists.saving_throw_proficiencies).toBeUndefined();
+    expect(plan.features).toEqual([]);
+    expect(plan.newExpertise).toEqual(["stealth", "acrobatics"]);
+    expect(plan.newSkills).toEqual([]);
   });
 });

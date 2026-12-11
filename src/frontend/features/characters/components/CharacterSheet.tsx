@@ -20,7 +20,7 @@ import { DefensesPanel } from "./DefensesPanel";
 import { ResourcesPanel } from "./ResourcesPanel";
 import { FeaturesPanel } from "./FeaturesPanel";
 import { VoidPanel } from "./VoidPanel";
-import { LevelUpWizard } from "./LevelUpWizard";
+import { LevelUpWizard } from "./levelup/LevelUpWizard";
 import { PortraitUpload } from "./PortraitUpload";
 import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";

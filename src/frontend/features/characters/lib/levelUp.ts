@@ -5,7 +5,7 @@ import type {
   Decisions,
   RulesetIndex,
 } from "@/lib/ruleset/engine";
-import type { Build } from "@/lib/ruleset/build";
+import { decisionsOf, type Build } from "@/lib/ruleset/build";
 import type { Ability } from "@/lib/ruleset/schema";
 import { abilityModifier } from "../types/character.types";
 
@@ -40,7 +40,8 @@ export function levelUpBuilds(
   return {
     before,
     after,
-    next: { ...build, selection: nextSelection, decisions: nextDecisions },
+    // Only picks the build still reaches, so a changed feat leaves no stale sub-picks.
+    next: { ...build, selection: nextSelection, decisions: decisionsOf(after) },
   };
 }
 
