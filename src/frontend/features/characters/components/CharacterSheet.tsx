@@ -31,6 +31,7 @@ import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrad
 import type { ArmorItem } from "../data/rules2024";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
+import { usePreparedOutsideLimit } from "../hooks/usePreparedOutsideLimit";
 import { supabase } from "@/lib/supabase";
 import type { AbilityScores, AbilityName, CharacterWithScores, CharacterInventoryItem, CharacterAttack, CharacterSpell } from "../types/character.types";
 
@@ -47,7 +48,7 @@ interface SavingThrowsCardProps {
 
 function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, canEdit, characterId, onRefresh }: SavingThrowsCardProps) {
   const [busy, setBusy] = useState(false);
-  const sign = (n: number) => (n >= 0 ? `+${n}` : String(n));
+  const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
 
   async function toggle(ability: string) {
     if (!canEdit || busy) return;
@@ -81,7 +82,7 @@ function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, c
                 size="sm"
                 variant="ghost"
                 disabled={!canEdit || busy}
-                onClick={() => toggle(ability)}
+                onClick={() => void toggle(ability)}
                 className={`h-8 text-xs px-3 border transition-colors ${
                   canEdit ? "cursor-pointer hover:border-primary/60" : "cursor-default"
                 } ${
@@ -178,9 +179,10 @@ export function CharacterSheet({
   const derived = deriveStats(final, character.level);
 
   // Spell stats
+  const preparedOutsideLimit = usePreparedOutsideLimit(character);
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
-    ? abilityModifier(final[spellAbility] ?? 10)
+    ? abilityModifier(final[spellAbility])
     : 0;
   const spellAttackMod = spellAbility ? derived.proficiencyBonus + spellAbilityMod : 0;
   const spellSaveDc = spellAbility ? 8 + derived.proficiencyBonus + spellAbilityMod : 0;
@@ -210,7 +212,7 @@ export function CharacterSheet({
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
   // whose category isn't in the character's armor proficiencies.
-  const armorProfs = (character.armor_proficiencies ?? []).map((p) => p.toLowerCase());
+  const armorProfs = character.armor_proficiencies.map((p) => p.toLowerCase());
   const bodyArmor = equippedArmor.find((a) => a.category !== "shield");
   const equippedShield = equippedArmor.find((a) => a.category === "shield");
   const armorNotProficient =
@@ -229,7 +231,7 @@ export function CharacterSheet({
   effectiveSpeed = Math.max(0, effectiveSpeed);
   const speedReasons = [
     overEncumbered ? "over capacity" : null,
-    exhaustSpeedPenalty < 0 ? `exhaustion ${exhaustSpeedPenalty} ft` : null,
+    exhaustSpeedPenalty < 0 ? `exhaustion ${String(exhaustSpeedPenalty)} ft` : null,
     armorStrPenalty < 0 ? "heavy armor STR −10 ft" : null,
   ].filter(Boolean).join(" · ");
 
@@ -343,7 +345,7 @@ export function CharacterSheet({
               AC from armor <span className="font-semibold text-foreground">{armorAC.ac}</span>
               <span className="text-muted-foreground/70">({armorAC.label})</span>
               {character.ac !== armorAC.ac && (
-                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => saveCharacterField({ ac: armorAC.ac })}>
+                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => void saveCharacterField({ ac: armorAC.ac })}>
                   Use
                 </Button>
               )}
@@ -356,7 +358,7 @@ export function CharacterSheet({
               Suggested AC <span className="font-semibold text-foreground">{acSug.base}</span>
               <span className="text-muted-foreground/70">(10 + DEX)</span>
               {character.ac !== acSug.base && (
-                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => saveCharacterField({ ac: acSug.base })}>
+                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => void saveCharacterField({ ac: acSug.base })}>
                   Use
                 </Button>
               )}
@@ -365,7 +367,10 @@ export function CharacterSheet({
                   <span className="text-muted-foreground/50">·</span>
                   {acSug.unarmoredLabel} <span className="font-semibold text-foreground">{acSug.unarmoredValue}</span>
                   {character.ac !== acSug.unarmoredValue && (
-                    <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => saveCharacterField({ ac: acSug.unarmoredValue! })}>
+                    <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => {
+                      const { unarmoredValue } = acSug;
+                      if (unarmoredValue != null) void saveCharacterField({ ac: unarmoredValue });
+                    }}>
                       Use
                     </Button>
                   )}
@@ -452,7 +457,7 @@ export function CharacterSheet({
       <SavingThrowsCard
         final={final}
         proficiencyBonus={derived.proficiencyBonus}
-        savingThrowProficiencies={character.saving_throw_proficiencies ?? []}
+        savingThrowProficiencies={character.saving_throw_proficiencies}
         canEdit={canEdit}
         characterId={character.id}
         onRefresh={onRefreshCharacter}
@@ -515,6 +520,7 @@ export function CharacterSheet({
             recover={recover}
             isOwn={canEdit}
             onRefresh={onRefreshSpells}
+            preparedOutsideLimit={preparedOutsideLimit}
           />
         </CardContent>
       </Card>
@@ -546,11 +552,11 @@ export function CharacterSheet({
                 className="w-32 h-8 text-sm"
                 autoFocus
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") saveCurrency();
+                  if (e.key === "Enter") void saveCurrency();
                   if (e.key === "Escape") setEditingCurrency(false);
                 }}
               />
-              <Button size="sm" onClick={saveCurrency}>Save</Button>
+              <Button size="sm" onClick={() => void saveCurrency()}>Save</Button>
               <Button size="sm" variant="outline" onClick={() => setEditingCurrency(false)}>Cancel</Button>
             </div>
           ) : (

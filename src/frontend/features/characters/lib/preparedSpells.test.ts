@@ -4,6 +4,7 @@ import { buildCharacter, indexContent, type Selection } from "@/lib/ruleset/engi
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { planLevelSync } from "./levelSync";
 import { inferDecisions } from "./pendingChoices";
+import { preparedOutsideLimit } from "./preparedLimit";
 
 /** Preparing a Wizard's spellbook spells, from creation to the sheet (decision 0010). */
 
@@ -90,5 +91,25 @@ describe("prepared spells", () => {
       expect(["magic-missile", "shield", "sleep", "alarm", "burning-hands"]).toContain(
         key,
       );
+  });
+
+  it("R4: a feat's spell doesn't count toward the Wizard's prepared limit; the four picks do", () => {
+    const outside = preparedOutsideLimit(
+      ruleset,
+      buildCharacter(ruleset, wizard, level1),
+    );
+    expect([...outside]).toEqual(["magic missile"]);
+  });
+
+  it("R4: a spell the class always has prepared doesn't count either (Ranger's Hunter's Mark)", () => {
+    const ranger = { ...wizard, class: "ranger", background: "soldier" };
+    const outside = preparedOutsideLimit(
+      ruleset,
+      buildCharacter(ruleset, ranger, {
+        "class:ranger/spells-1": ["cure-wounds", "ensnaring-strike"],
+      }),
+    );
+    expect(outside.has("hunter's mark")).toBe(true);
+    expect(outside.has("cure wounds")).toBe(false);
   });
 });

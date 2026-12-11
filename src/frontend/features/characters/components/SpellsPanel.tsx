@@ -11,6 +11,7 @@ import { Plus, Trash2, Wand2, Search, Loader2, Zap } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { searchSpells, getSpell, searchLocalSpells } from "@/lib/dnd5eApi";
 import { maxPreparedSpells } from "../data/dnd2024.constants";
+import { PreparedMark } from "./PreparedMark";
 import { RichText } from "@/core/components/RichText";
 import type { DndSpellSummary, SrdSpell } from "@/lib/dnd5eApi";
 import type { CharacterSpell, CharacterSpellSlot } from "../types/character.types";
@@ -28,6 +29,8 @@ interface Props {
   recover: (spellLevel: number) => Promise<void>;
   isOwn: boolean;
   onRefresh: () => void;
+  /** Lower-cased names kept prepared by a rule; they don't count toward the limit. */
+  preparedOutsideLimit: Set<string>;
 }
 
 const ABILITIES = ["intelligence", "wisdom", "charisma"];
@@ -77,14 +80,58 @@ const BLANK_DRAFT: SpellDraft = {
   damage_dice: "",
 };
 
+function SpellBadges({ spell, always }: { spell: CharacterSpell; always: boolean }) {
+  return (
+    <>
+      {always && (
+        <Badge variant="outline" className="text-xs px-1 py-0">Always prepared</Badge>
+      )}
+      {spell.concentration && (
+        <Badge variant="outline" className="text-xs px-1 py-0">Conc.</Badge>
+      )}
+      {spell.is_ritual && (
+        <Badge variant="outline" className="text-xs px-1 py-0">Ritual</Badge>
+      )}
+      {spell.attack_type && (
+        <Badge variant="secondary" className="text-xs px-1 py-0 capitalize">
+          {spell.attack_type}
+        </Badge>
+      )}
+      {spell.damage_type && (
+        <Badge variant="secondary" className="text-xs px-1 py-0 capitalize">
+          {spell.damage_type}
+        </Badge>
+      )}
+    </>
+  );
+}
+
+function SpellDetails({ spell }: { spell: CharacterSpell }) {
+  return (
+    <div className="mt-1.5 space-y-1 text-xs text-muted-foreground">
+      {spell.casting_time && <p>Cast: {spell.casting_time}</p>}
+      {spell.range_text && <p>Range: {spell.range_text}</p>}
+      {spell.components?.length ? <p>Components: {spell.components.join(", ")}</p> : null}
+      {spell.school && <p>School: {spell.school}</p>}
+      {spell.description && (
+        <RichText source="srd" size="xs" className="text-muted-foreground">
+          {spell.description}
+        </RichText>
+      )}
+    </div>
+  );
+}
+
 function SpellRow({
   spell,
   isOwn,
+  always = false,
   onDelete,
   onTogglePrepared,
 }: {
   spell: CharacterSpell;
   isOwn: boolean;
+  always?: boolean;
   onDelete: () => void;
   onTogglePrepared: () => void;
 }) {
@@ -93,13 +140,13 @@ function SpellRow({
   return (
     <div className="rounded-md border px-3 py-2 space-y-1">
       <div className="flex items-start gap-2">
-        {spell.level > 0 && isOwn && (
-          <button
-            onClick={onTogglePrepared}
-            title={spell.is_prepared ? "Prepared — click to unprepare" : "Unprepared"}
-            className={`mt-0.5 h-3 w-3 rounded-full shrink-0 border transition-colors ${
-              spell.is_prepared ? "bg-primary border-primary" : "border-muted-foreground"
-            }`}
+        {spell.level > 0 && (
+          <PreparedMark
+            name={spell.name}
+            prepared={spell.is_prepared}
+            always={always}
+            canToggle={isOwn}
+            onToggle={onTogglePrepared}
           />
         )}
         <div className="flex-1 min-w-0">
@@ -110,42 +157,16 @@ function SpellRow({
             >
               {spell.name}
             </button>
-            {spell.concentration && (
-              <Badge variant="outline" className="text-xs px-1 py-0">Conc.</Badge>
-            )}
-            {spell.is_ritual && (
-              <Badge variant="outline" className="text-xs px-1 py-0">Ritual</Badge>
-            )}
-            {spell.attack_type && (
-              <Badge variant="secondary" className="text-xs px-1 py-0 capitalize">
-                {spell.attack_type}
-              </Badge>
-            )}
-            {spell.damage_type && (
-              <Badge variant="secondary" className="text-xs px-1 py-0 capitalize">
-                {spell.damage_type}
-              </Badge>
-            )}
+            <SpellBadges spell={spell} always={always} />
           </div>
-          {expanded && (
-            <div className="mt-1.5 space-y-1 text-xs text-muted-foreground">
-              {spell.casting_time && <p>Cast: {spell.casting_time}</p>}
-              {spell.range_text && <p>Range: {spell.range_text}</p>}
-              {spell.components?.length && <p>Components: {spell.components.join(", ")}</p>}
-              {spell.school && <p>School: {spell.school}</p>}
-              {spell.description && (
-                <RichText source="srd" size="xs" className="text-muted-foreground">
-                  {spell.description}
-                </RichText>
-              )}
-            </div>
-          )}
+          {expanded && <SpellDetails spell={spell} />}
         </div>
         {isOwn && (
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
+            aria-label={`Remove ${spell.name}`}
+            className="-my-2 h-11 w-11 shrink-0 text-muted-foreground hover:text-destructive sm:my-0 sm:h-6 sm:w-6"
             onClick={onDelete}
           >
             <Trash2 className="h-3 w-3" />
@@ -169,6 +190,7 @@ export function SpellsPanel({
   recover,
   isOwn,
   onRefresh,
+  preparedOutsideLimit,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<SpellDraft>(BLANK_DRAFT);
@@ -193,7 +215,7 @@ export function SpellsPanel({
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
     if (!query.trim()) { setLocalResults([]); setApiResults([]); return; }
-    timer.current = setTimeout(async () => {
+    timer.current = setTimeout(() => void (async () => {
       setSearching(true);
       const local = await searchLocalSpells(query);
       if (local.length > 0) {
@@ -205,7 +227,7 @@ export function SpellsPanel({
         setApiResults(res.slice(0, 15));
       }
       setSearching(false);
-    }, 400);
+    })(), 400);
     return () => { if (timer.current) clearTimeout(timer.current); };
   }, [query]);
 
@@ -216,7 +238,7 @@ export function SpellsPanel({
   function pickLocalSpell(s: SrdSpell) {
     setDraft({
       name: s.name,
-      level: s.level ?? 0,
+      level: s.level,
       school: s.school ?? "",
       is_prepared: false,
       is_ritual: s.ritual,
@@ -314,7 +336,8 @@ export function SpellsPanel({
   const leveled = spells.filter((s) => s.level > 0);
   // Prepared-spell limit (2024): count prepared level-1+ spells against the class table.
   const preparedLimit = maxPreparedSpells(characterClass, level);
-  const preparedCount = leveled.filter((s) => s.is_prepared).length;
+  const isAlways = (s: CharacterSpell) => preparedOutsideLimit.has(s.name.toLowerCase());
+  const preparedCount = leveled.filter((s) => s.is_prepared && !isAlways(s)).length;
   const overPrepared = preparedLimit != null && preparedCount > preparedLimit;
   const preparedByLevel = SPELL_LEVELS.slice(1).reduce<Record<number, CharacterSpell[]>>(
     (acc, lvl) => {
@@ -352,7 +375,7 @@ export function SpellsPanel({
       </div>
 
       {/* Spellcasting stats */}
-      {(spellcastingAbility || isOwn) && (
+      {(Boolean(spellcastingAbility) || isOwn) && (
         <div className="flex items-center gap-4 text-sm flex-wrap">
           <div className="space-y-0.5">
             <p className="text-xs text-muted-foreground uppercase tracking-wide">Spellcasting Ability</p>
@@ -369,7 +392,7 @@ export function SpellsPanel({
                     ))}
                   </SelectContent>
                 </Select>
-                <Button size="sm" className="h-7 text-xs" onClick={saveAbility} disabled={abilitySaving}>
+                <Button size="sm" className="h-7 text-xs" onClick={() => void saveAbility()} disabled={abilitySaving}>
                   Save
                 </Button>
                 <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setEditingAbility(false)}>
@@ -394,7 +417,7 @@ export function SpellsPanel({
               <div className="space-y-0.5">
                 <p className="text-xs text-muted-foreground uppercase tracking-wide">Spell Attack</p>
                 <p className="font-bold text-lg">
-                  {spellAttackMod >= 0 ? `+${spellAttackMod}` : spellAttackMod}
+                  {spellAttackMod >= 0 ? `+${String(spellAttackMod)}` : spellAttackMod}
                 </p>
               </div>
             </>
@@ -424,8 +447,8 @@ export function SpellsPanel({
                     key={s.id}
                     spell={s}
                     isOwn={isOwn}
-                    onDelete={() => deleteSpell(s.id)}
-                    onTogglePrepared={() => togglePrepared(s)}
+                    onDelete={() => void deleteSpell(s.id)}
+                    onTogglePrepared={() => void togglePrepared(s)}
                   />
                 ))}
               </div>
@@ -453,7 +476,10 @@ export function SpellsPanel({
                           key={i}
                           type="button"
                           title={filled ? "Expend slot" : "Recover slot"}
-                          onClick={() => isOwn && (filled ? expend(lvl) : recover(lvl))}
+                          aria-label={`${filled ? "Expend" : "Recover"} a level ${String(lvl)} slot`}
+                          onClick={() => {
+                            if (isOwn) void (filled ? expend(lvl) : recover(lvl));
+                          }}
                           className={`w-3 h-3 rounded-full border transition-colors ${
                             filled
                               ? "bg-primary border-primary"
@@ -474,8 +500,9 @@ export function SpellsPanel({
                     key={s.id}
                     spell={s}
                     isOwn={isOwn}
-                    onDelete={() => deleteSpell(s.id)}
-                    onTogglePrepared={() => togglePrepared(s)}
+                    always={isAlways(s)}
+                    onDelete={() => void deleteSpell(s.id)}
+                    onTogglePrepared={() => void togglePrepared(s)}
                   />
                 ))}
               </div>
@@ -523,7 +550,7 @@ export function SpellsPanel({
                     >
                       <span className="text-sm font-medium">{s.name}</span>
                       <Badge variant="outline" className="text-xs">
-                        {s.level === 0 ? "Cantrip" : `Level ${s.level}`}
+                        {s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`}
                       </Badge>
                     </button>
                   ))}
@@ -531,11 +558,11 @@ export function SpellsPanel({
                     <button
                       key={s.index}
                       className="w-full text-left px-3 py-2 hover:bg-muted/50 flex items-center justify-between"
-                      onClick={() => pickApiSpell(s)}
+                      onClick={() => void pickApiSpell(s)}
                     >
                       <span className="text-sm font-medium">{s.name}</span>
                       <Badge variant="outline" className="text-xs">
-                        {s.level === 0 ? "Cantrip" : `Level ${s.level}`}
+                        {s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`}
                       </Badge>
                     </button>
                   ))}
@@ -595,7 +622,7 @@ export function SpellsPanel({
                     <SelectContent>
                       {SPELL_LEVELS.map((l) => (
                         <SelectItem key={l} value={String(l)}>
-                          {l === 0 ? "Cantrip" : `Level ${l}`}
+                          {l === 0 ? "Cantrip" : `Level ${String(l)}`}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -659,8 +686,9 @@ export function SpellsPanel({
               </div>
 
               <div className="flex flex-wrap gap-4">
-                <label className="flex items-center gap-2 text-sm">
+                <label htmlFor="spell-concentration" className="flex items-center gap-2 text-sm">
                   <input
+                    id="spell-concentration"
                     type="checkbox"
                     checked={draft.concentration}
                     onChange={(e) => set("concentration", e.target.checked)}
@@ -668,8 +696,9 @@ export function SpellsPanel({
                   />
                   Concentration
                 </label>
-                <label className="flex items-center gap-2 text-sm">
+                <label htmlFor="spell-is-ritual" className="flex items-center gap-2 text-sm">
                   <input
+                    id="spell-is-ritual"
                     type="checkbox"
                     checked={draft.is_ritual}
                     onChange={(e) => set("is_ritual", e.target.checked)}
@@ -678,8 +707,9 @@ export function SpellsPanel({
                   Ritual
                 </label>
                 {draft.level > 0 && (
-                  <label className="flex items-center gap-2 text-sm">
+                  <label htmlFor="spell-is-prepared" className="flex items-center gap-2 text-sm">
                     <input
+                      id="spell-is-prepared"
                       type="checkbox"
                       checked={draft.is_prepared}
                       onChange={(e) => set("is_prepared", e.target.checked)}
@@ -694,7 +724,7 @@ export function SpellsPanel({
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={saveSpell} disabled={saving || !draft.name.trim()}>
+            <Button onClick={() => void saveSpell()} disabled={saving || !draft.name.trim()}>
               {saving ? "Adding…" : "Add Spell"}
             </Button>
           </DialogFooter>
