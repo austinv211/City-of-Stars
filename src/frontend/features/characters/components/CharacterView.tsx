@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { ChevronLeft, Pencil, Lock, Check } from "lucide-react";
+import { ChevronLeft, Pencil, Lock, Check, RotateCcw } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
 import { Skeleton } from "@/core/components/ui/skeleton";
 import { ActiveSurges } from "@/core/components/wildmagic/ActiveSurges";
@@ -54,7 +54,21 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
           Back
         </Button>
 
-        <EditControls lock={lock} mayEdit={mayEdit} canForceUnlock={isDM} />
+        <div className="flex flex-wrap items-center gap-2">
+          {isOwn && !lock.isEditing && (
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-11 gap-1.5 sm:h-8"
+              title="Start character creation again, keeping name, pictures and story"
+              onClick={() => void navigate(`/characters/new?from=${character.id}`)}
+            >
+              <RotateCcw className="h-4 w-4" />
+              Rebuild
+            </Button>
+          )}
+          <EditControls lock={lock} mayEdit={mayEdit} canForceUnlock={isDM} />
+        </div>
       </div>
 
       <ActiveSurges characterId={character.id} canEnd={mayEdit} />
