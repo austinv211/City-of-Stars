@@ -18,6 +18,11 @@ interface Props {
   species: string;
   level: number;
   canEdit: boolean;
+  /**
+   * The rules engine knows this character, so "Choices to make" adds what's
+   * missing; the old name-based sync would only add look-alike duplicates.
+   */
+  rulesKnown: boolean;
 }
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -27,7 +32,7 @@ const SOURCE_LABEL: Record<string, string> = {
 
 const BLANK = { name: "", level_gained: 1, description: "", choice: "" };
 
-export function FeaturesPanel({ characterId, className, species, level, canEdit }: Props) {
+export function FeaturesPanel({ characterId, className, species, level, canEdit, rulesKnown }: Props) {
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(BLANK);
@@ -45,12 +50,12 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
   }, [characterId]);
 
   useEffect(() => {
-    load();
+    void load();
     const channel = supabase
       .channel(`character-features:${characterId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "character_features", filter: `character_id=eq.${characterId}` }, () => load())
+      .on("postgres_changes", { event: "*", schema: "public", table: "character_features", filter: `character_id=eq.${characterId}` }, () => void load())
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    return () => { void supabase.removeChannel(channel); };
   }, [characterId, load]);
 
   async function syncFromClass() {
@@ -58,7 +63,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
     await addMissingClassFeatures(characterId, className, level);
     await addMissingSpeciesFeatures(characterId, species);
     setSyncing(false);
-    load();
+    await load();
   }
 
   async function addFeature() {
@@ -77,12 +82,12 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
     setSaving(false);
     setOpen(false);
     setForm(BLANK);
-    load();
+    await load();
   }
 
   async function removeFeature(id: string) {
     await supabase.from("character_features").delete().eq("id", id);
-    load();
+    await load();
   }
 
   async function saveChoice(id: string, choice: string) {
@@ -100,10 +105,12 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           </CardTitle>
           {canEdit && (
             <div className="flex gap-1.5">
-              <Button variant="ghost" size="sm" className="h-7 text-xs" disabled={syncing} onClick={syncFromClass}>
-                {syncing ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-1" />}
-                Sync class &amp; species
-              </Button>
+              {!rulesKnown && (
+                <Button variant="ghost" size="sm" className="h-7 text-xs" disabled={syncing} onClick={() => void syncFromClass()}>
+                  {syncing ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-1" />}
+                  Sync class &amp; species
+                </Button>
+              )}
               <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setOpen(true)}>
                 <Plus className="h-3 w-3 mr-1" /> Add
               </Button>
@@ -116,8 +123,8 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           <div className="flex flex-col items-center gap-2 py-5 text-muted-foreground">
             <ScrollText className="h-7 w-7 opacity-40" />
             <p className="text-xs">No features yet</p>
-            {canEdit && (
-              <Button variant="outline" size="sm" className="h-7 text-xs" disabled={syncing} onClick={syncFromClass}>
+            {canEdit && !rulesKnown && (
+              <Button variant="outline" size="sm" className="h-7 text-xs" disabled={syncing} onClick={() => void syncFromClass()}>
                 Pull {className} &amp; {species} features from the ruleset
               </Button>
             )}
@@ -136,7 +143,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
                     <Button
                       variant="ghost" size="icon"
                       className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => removeFeature(f.id)}
+                      onClick={() => void removeFeature(f.id)}
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>
@@ -152,7 +159,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
                     defaultValue={f.choice ?? ""}
                     placeholder="choice / notes (e.g. Fighting Style: Defense)…"
                     className="h-7 text-xs mt-1.5"
-                    onBlur={(e) => { if (e.target.value !== (f.choice ?? "")) saveChoice(f.id, e.target.value.trim()); }}
+                    onBlur={(e) => { if (e.target.value !== (f.choice ?? "")) void saveChoice(f.id, e.target.value.trim()); }}
                   />
                 ) : f.choice ? (
                   <p className="text-xs mt-1"><span className="text-muted-foreground">Choice:</span> <span className="font-medium">{f.choice}</span></p>
@@ -190,7 +197,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={addFeature} disabled={saving || !form.name.trim()}>{saving ? "Adding…" : "Add"}</Button>
+            <Button onClick={() => void addFeature()} disabled={saving || !form.name.trim()}>{saving ? "Adding…" : "Add"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

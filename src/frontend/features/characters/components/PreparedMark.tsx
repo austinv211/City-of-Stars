@@ -8,6 +8,11 @@ interface Props {
   onToggle: () => void;
 }
 
+// 44px to tap on a phone; the dot itself stays small. Read-only marks in edit
+// mode take the same box so names line up.
+const TAP_BOX =
+  "-my-3 -ml-3 flex h-11 w-11 shrink-0 items-center justify-center sm:-my-1 sm:-ml-1 sm:h-6 sm:w-6";
+
 const dot = (filled: boolean) =>
   `block h-3 w-3 rounded-full border transition-colors ${
     filled ? "border-primary bg-primary" : "border-muted-foreground"
@@ -21,7 +26,7 @@ export function PreparedMark({ name, prepared, always, canToggle, onToggle }: Pr
   const label = always ? "Always prepared" : prepared ? "Prepared" : "Not prepared";
   if (always || !canToggle)
     return (
-      <span className="mt-1 shrink-0" title={label}>
+      <span className={canToggle ? TAP_BOX : "mt-1 shrink-0"} title={label}>
         <span aria-hidden className={dot(always || prepared)} />
         {/* The row's "Always prepared" badge already says it. */}
         {!always && <span className="sr-only">{label}</span>}
@@ -35,8 +40,7 @@ export function PreparedMark({ name, prepared, always, canToggle, onToggle }: Pr
       aria-label={`Prepared: ${name}`}
       title={prepared ? "Prepared, tap to unprepare" : "Not prepared, tap to prepare"}
       onClick={onToggle}
-      // 44px to tap on a phone; the dot itself stays small.
-      className="-my-3 -ml-3 flex h-11 w-11 shrink-0 items-center justify-center sm:-my-1 sm:-ml-1 sm:h-6 sm:w-6"
+      className={TAP_BOX}
     >
       <span className={dot(prepared)} />
     </button>

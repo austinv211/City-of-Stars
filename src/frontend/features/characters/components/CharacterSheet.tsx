@@ -31,7 +31,7 @@ import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrad
 import type { ArmorItem } from "../data/rules2024";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
-import { usePreparedOutsideLimit } from "../hooks/usePreparedOutsideLimit";
+import { useSheetRules } from "../hooks/useSheetRules";
 import { supabase } from "@/lib/supabase";
 import type { AbilityScores, AbilityName, CharacterWithScores, CharacterInventoryItem, CharacterAttack, CharacterSpell } from "../types/character.types";
 
@@ -179,7 +179,7 @@ export function CharacterSheet({
   const derived = deriveStats(final, character.level);
 
   // Spell stats
-  const preparedOutsideLimit = usePreparedOutsideLimit(character);
+  const rules = useSheetRules(character);
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
     ? abilityModifier(final[spellAbility])
@@ -470,6 +470,7 @@ export function CharacterSheet({
         species={character.species}
         level={character.level}
         canEdit={canEdit}
+        rulesKnown={rules.known}
       />
 
       {/* ── Class Resources ── */}
@@ -520,7 +521,7 @@ export function CharacterSheet({
             recover={recover}
             isOwn={canEdit}
             onRefresh={onRefreshSpells}
-            preparedOutsideLimit={preparedOutsideLimit}
+            preparedOutsideLimit={rules.preparedOutsideLimit}
           />
         </CardContent>
       </Card>

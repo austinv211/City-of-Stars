@@ -157,6 +157,9 @@ test("R2: an Elf Wizard's lineage gives its spells and darkvision", async ({
 
   // After a Long Rest: swap a prepared spell for one still in the book.
   await page.getByRole("button", { name: "Edit Character" }).click();
+  await expect(page.getByRole("button", { name: "Done Editing" })).toBeVisible();
+  // The rules know this character; the old name-based sync would add duplicates.
+  await expect(page.getByRole("button", { name: /Sync class/ })).toBeHidden();
   const nameOf = async (sw: Locator) =>
     ((await sw.getAttribute("aria-label")) ?? "").replace("Prepared: ", "");
   const dropped = await nameOf(page.getByRole("switch", { checked: true }).first());
