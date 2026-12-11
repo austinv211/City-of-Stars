@@ -8,7 +8,7 @@
 
     Targets:
       help          Show this help (default)
-      setup         Copy .env.example -> .env (if absent) and npm install
+      setup         Copy .env.example -> .env (if absent), npm install, enable git hooks
       install       npm install
       dev           Vite dev server only (http://localhost:1420)
       dev-multi     Vite dev server + two isolated browser windows for realtime testing
@@ -43,7 +43,7 @@ function Show-Help {
     Write-Host ""
 
     Write-Host "Setup" -ForegroundColor $bold
-    Write-Host ("  {0,-22} {1}" -f "setup", "Copy .env.example -> .env (if absent) and run npm install")
+    Write-Host ("  {0,-22} {1}" -f "setup", "Copy .env.example -> .env (if absent), npm install, enable git hooks")
     Write-Host ("  {0,-22} {1}" -f "install", "Install Node dependencies")
     Write-Host ""
 
@@ -79,6 +79,7 @@ function Invoke-Setup {
         Write-Host "Created .env - fill in your Supabase credentials before continuing." -ForegroundColor Yellow
     }
     npm install
+    git config core.hooksPath .githooks
 }
 
 function Invoke-Install { npm install }

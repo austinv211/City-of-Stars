@@ -10,9 +10,10 @@ help: ## Show this help
 ##@ Setup
 
 .PHONY: setup
-setup: ## Copy .env.example → .env (if absent) and install Node deps
+setup: ## Copy .env.example → .env (if absent), install Node deps, enable git hooks
 	@[ -f .env ] || (cp .env.example .env && echo "Created .env — fill in your Supabase credentials before continuing")
 	npm install
+	git config core.hooksPath .githooks
 
 .PHONY: install
 install: ## Install Node dependencies
