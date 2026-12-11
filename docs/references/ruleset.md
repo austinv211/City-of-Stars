@@ -82,6 +82,11 @@ reaches players only through that migration.
   look-alike duplicates of what the build grants, and every production
   character resolves to the ruleset (checked 2026-12-11). Characters the
   rules don't know get features through the Features panel's "Add".
+- Creation puts on the first body armor and shield in the starting gear
+  and saves the AC they give (`lib/armorClass.ts`). Armor stats come from
+  the `srd_armor` table, matched by `armorKey`. `armoredAcBonus(built)` (the
+  Defense style's +1) goes into `computeArmorAC` in both the creator and the
+  sheet's "AC from armor", so they never disagree.
 - Feat ability increases go into `ability_scores` base values; only the
   background's +2/+1 stays in the bonus columns, because every reader adds
   those back. A +1/+1/+1 split is folded into the base at creation.
@@ -98,6 +103,9 @@ reaches players only through that migration.
   sources; see the `source` notes in their files.
 - The build records a Wizard's first prepared picks only; later swaps live
   on the sheet.
+- Starting weapons go into the inventory but don't become attack rows:
+  the content has no damage dice, so the Attacks panel still looks them up
+  from dnd5eapi.co.
 - Characters made before builds don't record which feat gave a spell, so a
   legacy Sage Wizard's Magic Initiate spell counts toward the limit until a
   build is stored for them (saving "Choices to make" does that).
