@@ -39,7 +39,8 @@
     "tauri:android:dev": "cd src/tauri && tauri android dev",
     "tauri:android:build": "cd src/tauri && tauri android build",
     "tauri": "cd src/tauri && tauri",
-    "ruleset:import": "node scripts/ruleset/import-srd.mjs && prettier --write --log-level warn content/rulesets"
+    "ruleset:import": "node scripts/ruleset/import-srd.mjs && prettier --write --log-level warn content/rulesets",
+    "ruleset:sync": "tsx scripts/ruleset/sync.ts"
   },
   "dependencies": {
     "@3d-dice/dice-box": "^1.1.4",
