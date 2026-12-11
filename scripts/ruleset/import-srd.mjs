@@ -16,7 +16,7 @@ import { srdClasses } from "./srd-classes.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const RULES = path.join(ROOT, "docs/rules");
 const OUT = path.join(ROOT, "content/rulesets/dnd-2024");
-const SOURCE = { book: "SRD 5.2", urls: [], confidence: "srd" };
+const SOURCE = { book: "SRD 5.2.1", urls: [], confidence: "srd" };
 
 const slug = (s) =>
   s

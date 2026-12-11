@@ -5,7 +5,7 @@
     "name": "Boon of Combat Prowess",
     "summary": "+1 to any ability; turn a miss into a hit once per turn.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -46,7 +46,7 @@
     "name": "Boon of Dimensional Travel",
     "summary": "+1 to any ability; teleport 30 ft after attacking or casting.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -94,7 +94,7 @@
         "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
       ],
       "confidence": "single",
-      "notes": "Not in SRD 5.2 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
     },
     "category": "epic-boon",
     "repeatable": false,
@@ -231,7 +231,7 @@
     "name": "Boon of Fate",
     "summary": "+1 to any ability; nudge a D20 Test by 2d4.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -279,7 +279,7 @@
         "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
       ],
       "confidence": "single",
-      "notes": "Not in SRD 5.2 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
     },
     "category": "epic-boon",
     "repeatable": false,
@@ -322,7 +322,7 @@
     "name": "Boon of Irresistible Offense",
     "summary": "+1 Str or Dex; physical damage ignores Resistance; brutal natural 20s.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -363,7 +363,7 @@
         "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
       ],
       "confidence": "single",
-      "notes": "Not in SRD 5.2 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
     },
     "category": "epic-boon",
     "repeatable": false,
@@ -408,7 +408,7 @@
         "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
       ],
       "confidence": "single",
-      "notes": "Not in SRD 5.2 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
     },
     "category": "epic-boon",
     "repeatable": false,
@@ -530,7 +530,7 @@
         "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
       ],
       "confidence": "single",
-      "notes": "Not in SRD 5.2 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
     },
     "category": "epic-boon",
     "repeatable": false,
@@ -573,7 +573,7 @@
     "name": "Boon of Spell Recall",
     "summary": "+1 Int, Wis or Cha; level 1–4 slots sometimes aren't spent.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -608,7 +608,7 @@
     "name": "Boon of the Night Spirit",
     "summary": "+1 to any ability; vanish and resist damage in darkness.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -649,7 +649,7 @@
     "name": "Boon of Truesight",
     "summary": "+1 to any ability; Truesight 60 ft.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"

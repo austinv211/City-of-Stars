@@ -5,7 +5,7 @@
     "name": "Alert",
     "summary": "Add your Proficiency Bonus to Initiative, and swap Initiative with a willing ally.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -119,7 +119,7 @@
     "name": "Magic Initiate (Cleric)",
     "summary": "Two Cleric cantrips and one level 1 Cleric spell you can cast free once per Long Rest. Take it again for a different list.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -190,7 +190,7 @@
     "name": "Magic Initiate (Druid)",
     "summary": "Two Druid cantrips and one level 1 Druid spell you can cast free once per Long Rest. Take it again for a different list.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -261,7 +261,7 @@
     "name": "Magic Initiate (Wizard)",
     "summary": "Two Wizard cantrips and one level 1 Wizard spell you can cast free once per Long Rest. Take it again for a different list.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -366,7 +366,7 @@
     "name": "Savage Attacker",
     "summary": "Once per turn, roll a weapon's damage dice twice and use either.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -387,7 +387,7 @@
     "name": "Skilled",
     "summary": "Proficiency in any three skills or tools.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"

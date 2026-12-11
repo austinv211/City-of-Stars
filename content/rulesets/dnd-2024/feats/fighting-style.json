@@ -5,7 +5,7 @@
     "name": "Archery",
     "summary": "+2 to ranged weapon attack rolls.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -56,7 +56,7 @@
     "name": "Defense",
     "summary": "+1 AC while wearing armor.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -107,7 +107,7 @@
     "name": "Great Weapon Fighting",
     "summary": "Treat 1s and 2s as 3s on two-handed melee damage.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -210,7 +210,7 @@
     "name": "Two-Weapon Fighting",
     "summary": "Add your modifier to the Light-weapon extra attack.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"

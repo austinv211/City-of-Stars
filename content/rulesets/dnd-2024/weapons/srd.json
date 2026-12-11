@@ -7,7 +7,7 @@
     "mastery": "Topple",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -28,7 +28,7 @@
       "martial-loading"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -41,7 +41,7 @@
     "mastery": "Slow",
     "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -64,7 +64,7 @@
       "simple-thrown"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -85,7 +85,7 @@
       "simple-thrown"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -98,7 +98,7 @@
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -121,7 +121,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -142,7 +142,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -155,7 +155,7 @@
     "mastery": "Push",
     "tags": ["simple", "melee", "simple-melee", "two-handed", "simple-two-handed"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -176,7 +176,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -199,7 +199,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -222,7 +222,7 @@
       "martial-loading"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -243,7 +243,7 @@
       "simple-thrown"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -268,7 +268,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -281,7 +281,7 @@
     "mastery": "Slow",
     "tags": ["simple", "melee", "simple-melee", "thrown", "simple-thrown"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -304,7 +304,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -327,7 +327,7 @@
       "simple-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -348,7 +348,7 @@
       "simple-thrown"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -371,7 +371,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -384,7 +384,7 @@
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -397,7 +397,7 @@
     "mastery": "Sap",
     "tags": ["simple", "melee", "simple-melee"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -418,7 +418,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -431,7 +431,7 @@
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -454,7 +454,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -477,7 +477,7 @@
       "martial-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -498,7 +498,7 @@
       "martial-loading"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -511,7 +511,7 @@
     "mastery": "Topple",
     "tags": ["simple", "melee", "simple-melee", "versatile", "simple-versatile"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -524,7 +524,7 @@
     "mastery": "Vex",
     "tags": ["martial", "melee", "martial-melee", "finesse", "martial-finesse"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -545,7 +545,7 @@
       "martial-light"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -566,7 +566,7 @@
       "simple-two-handed"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -587,7 +587,7 @@
       "martial-light"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -600,7 +600,7 @@
     "mastery": "Nick",
     "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -613,7 +613,7 @@
     "mastery": "Slow",
     "tags": ["simple", "ranged", "simple-ranged", "ammunition", "simple-ammunition"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -634,7 +634,7 @@
       "simple-versatile"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -655,7 +655,7 @@
       "martial-versatile"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -668,7 +668,7 @@
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -681,7 +681,7 @@
     "mastery": "Push",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }
@@ -702,7 +702,7 @@
       "martial-reach"
     ],
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "urls": [],
       "confidence": "srd"
     }

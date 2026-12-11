@@ -18,7 +18,7 @@ export const Ability = z.enum(ABILITIES);
 export type Ability = z.infer<typeof Ability>;
 
 export const Source = z.object({
-  /** e.g. "SRD 5.2", "PHB 2024". */
+  /** e.g. "SRD 5.2.1", "PHB 2024". */
   book: z.string(),
   section: z.string().optional(),
   urls: z.array(z.string().url()).default([]),

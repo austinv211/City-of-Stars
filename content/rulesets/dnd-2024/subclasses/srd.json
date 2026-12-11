@@ -5,7 +5,7 @@
     "name": "Champion",
     "class": "fighter",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Fighter › Champion",
       "urls": [],
       "confidence": "srd"
@@ -69,7 +69,7 @@
     "name": "Circle of the Land",
     "class": "druid",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Druid › Circle of the Land",
       "urls": [],
       "confidence": "srd"
@@ -313,7 +313,7 @@
     "name": "College of Lore",
     "class": "bard",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Bard › College of Lore",
       "urls": [],
       "confidence": "srd"
@@ -378,7 +378,7 @@
     "name": "Draconic Sorcery",
     "class": "sorcerer",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Sorcerer › Draconic Sorcery",
       "urls": [],
       "confidence": "srd"
@@ -549,7 +549,7 @@
     "name": "Evoker",
     "class": "wizard",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Wizard › Evoker",
       "urls": [],
       "confidence": "srd"
@@ -722,7 +722,7 @@
     "name": "Fiend Patron",
     "class": "warlock",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Warlock › Fiend Patron",
       "urls": [],
       "confidence": "srd"
@@ -827,7 +827,7 @@
     "name": "Hunter",
     "class": "ranger",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Ranger › Hunter",
       "urls": [],
       "confidence": "srd"
@@ -914,7 +914,7 @@
     "name": "Life Domain",
     "class": "cleric",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Cleric › Life Domain",
       "urls": [],
       "confidence": "srd"
@@ -1019,7 +1019,7 @@
     "name": "Oath of Devotion",
     "class": "paladin",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Paladin › Oath of Devotion",
       "urls": [],
       "confidence": "srd"
@@ -1124,7 +1124,7 @@
     "name": "Path of the Berserker",
     "class": "barbarian",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Barbarian › Path of the Berserker",
       "urls": [],
       "confidence": "srd"
@@ -1163,7 +1163,7 @@
     "name": "Thief",
     "class": "rogue",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Rogue › Thief",
       "urls": [],
       "confidence": "srd"
@@ -1208,7 +1208,7 @@
     "name": "Warrior of the Open Hand",
     "class": "monk",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Classes › Monk › Warrior of the Open Hand",
       "urls": [],
       "confidence": "srd"

@@ -5,7 +5,7 @@
     "name": "Ability Score Improvement",
     "summary": "+2 to one ability or +1 to two (max 20).",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"
@@ -572,7 +572,7 @@
     "name": "Grappler",
     "summary": "+1 Str or Dex; grab on a punch, Advantage on the grappled, drag them freely.",
     "source": {
-      "book": "SRD 5.2",
+      "book": "SRD 5.2.1",
       "section": "Feats",
       "urls": [],
       "confidence": "srd"

@@ -6,7 +6,7 @@
 
 ## Context
 
-The SRD 5.2 (CC-BY-4.0, in `docs/rules/`) covers only part of the 2024
+The SRD 5.2.1 (CC-BY-4.0, in `docs/rules/`) covers only part of the 2024
 Player's Handbook. The rest has to come from somewhere citable, and has to
 be right.
 
@@ -14,7 +14,7 @@ be right.
 
 Sources, in order of authority:
 
-1. **SRD 5.2** (`docs/rules/`): authoritative for everything it contains.
+1. **SRD 5.2.1** (`docs/rules/`): authoritative for everything it contains.
    SRD entries are checked against it by test.
 2. **Publisher or licensed pages** for PHB-only mechanics: D&D Beyond
    (Wizards of the Coast) and Roll20's official D&D 2024 pages, e.g.

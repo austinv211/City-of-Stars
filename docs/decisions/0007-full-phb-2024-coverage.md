@@ -6,7 +6,7 @@
 
 ## Context
 
-The SRD 5.2 has 4 backgrounds, 9 species, 4 origin feats, 1 subclass per
+The SRD 5.2.1 has 4 backgrounds, 9 species, 4 origin feats, 1 subclass per
 class and part of the spell list. The app's pickers already list all 16
 backgrounds, 10 species and 4 subclasses per class, so most picks have no
 data behind them.

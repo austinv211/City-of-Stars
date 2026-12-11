@@ -361,7 +361,7 @@ function overlayContext(section, table, slug) {
   };
 }
 
-const SOURCE = (section) => ({ book: "SRD 5.2", section, urls: [], confidence: "srd" });
+const SOURCE = (section) => ({ book: "SRD 5.2.1", section, urls: [], confidence: "srd" });
 
 export function srdClasses(md, { slug, toolsByCategory }) {
   const classes = [];
