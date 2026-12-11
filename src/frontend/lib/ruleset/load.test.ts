@@ -13,9 +13,11 @@ function fakeClient(total: number) {
       source: { book: "t", confidence: "srd" },
     },
   }));
+  const filters: string[] = [];
   const query = {
     select: () => query,
-    eq: () => query,
+    eq: (col: string, value: string) => (filters.push(`${col}=${value}`), query),
+    neq: (col: string, value: string) => (filters.push(`${col}!=${value}`), query),
     order: () => query,
     range: (from: number, to: number) =>
       Promise.resolve({
@@ -23,12 +25,18 @@ function fakeClient(total: number) {
         error: null,
       }),
   };
-  return { from: () => query } as unknown as SupabaseClient;
+  return { client: { from: () => query } as unknown as SupabaseClient, filters };
 }
 
 describe("loadRuleset", () => {
   it("R9: reads every row past the server's 1000-row cap", async () => {
-    const ruleset = await loadRuleset(fakeClient(2345), "paged-test");
+    const ruleset = await loadRuleset(fakeClient(2345).client, "paged-test");
     expect(ruleset.all("language")).toHaveLength(2345);
+  });
+
+  it("R9: leaves the monsters out; only DM screens need them", async () => {
+    const fake = fakeClient(3);
+    await loadRuleset(fake.client, "no-monsters-test");
+    expect(fake.filters).toContain("kind!=monster");
   });
 });

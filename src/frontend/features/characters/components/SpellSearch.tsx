@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Badge } from "@/core/components/ui/badge";
 import { Input } from "@/core/components/ui/input";
 import type { SpellContent } from "@/lib/ruleset/schema";
-import { searchByName } from "../lib/equipmentCatalog";
+import { searchByName } from "@/lib/searchByName";
 import { draftFromSpell, type SpellDraft } from "../lib/spellDraft";
 
 interface Props {

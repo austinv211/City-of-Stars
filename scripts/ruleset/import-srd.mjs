@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generate SRD-derived ruleset content (decision 0002) from docs/rules/:
- * weapons, armor, gear, tools, spells, classes and SRD subclasses. Deterministic: rerunning with the same SRD
+ * weapons, armor, gear, tools, spells, monsters, classes and SRD subclasses. Deterministic: rerunning with the same SRD
  * produces identical files. Hand-authored kinds (species, backgrounds,
  * feats, non-SRD subclasses) are not touched; class choices come from
  * class-overlay.mjs.
@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { srdClasses } from "./srd-classes.mjs";
+import { srdMonsters } from "./srd-monsters.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const RULES = path.join(ROOT, "docs/rules");
@@ -425,6 +426,10 @@ write("tools", "srd.json", tools());
 write("armor", "srd.json", armor());
 write("gear", "srd.json", gear());
 write("spells", "srd.json", spells());
+write("monsters", "srd.json", [
+  ...srdMonsters(read("monsters-A-Z.md"), { slug, source: SOURCE }),
+  ...srdMonsters(read("animals.md"), { slug, source: SOURCE }),
+]);
 
 const toolsByCategory = {};
 for (const t of tools()) (toolsByCategory[t.category] ??= []).push(t.key);

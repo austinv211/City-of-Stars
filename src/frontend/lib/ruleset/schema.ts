@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { Ability, ContentKey, Source } from "./schema.shared";
 import { Armor, Gear, Lookup, Tool, Weapon } from "./schema.items";
+import { Monster } from "./schema.monsters";
 
 export * from "./schema.shared";
 export * from "./schema.items";
@@ -310,6 +311,7 @@ export const Content = z.discriminatedUnion("kind", [
   Weapon,
   Armor,
   Gear,
+  Monster,
   Lookup.extend({ kind: z.literal("skill") }),
 ]);
 export type Content = z.infer<typeof Content>;
@@ -320,6 +322,7 @@ export type WeaponContent = z.infer<typeof Weapon>;
 export type ToolContent = z.infer<typeof Tool>;
 export type ArmorContent = z.infer<typeof Armor>;
 export type GearContent = z.infer<typeof Gear>;
+export type { MonsterContent, MonsterAction } from "./schema.monsters";
 export type SpeciesContent = z.infer<typeof Species>;
 export type BackgroundContent = z.infer<typeof Background>;
 export type FeatContent = z.infer<typeof Feat>;

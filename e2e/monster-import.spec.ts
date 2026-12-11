@@ -1,36 +1,51 @@
 import { test, expect } from "./fixtures";
 import { admin, must } from "./support/admin";
-import { replaySrdApi } from "./support/srdApi";
 import { AppShell } from "./pages/AppShell";
 
 /**
- * The DM imports an SRD monster into the campaign's library: search, pick,
- * the form pre-fills, save. The SRD API is replayed from recordings.
+ * R9: the DM starts a library monster from a 2024 SRD stat block: search,
+ * pick, the form pre-fills, save. The stat blocks come from ruleset_content,
+ * so nothing leaves the local stack.
  */
-test("the DM imports a goblin from the SRD", async ({ openAs, campaign }) => {
+test("R9: the DM adds a 2024 Goblin Warrior to the library", async ({ openAs, campaign }) => {
   const page = await openAs("dm");
-  await replaySrdApi(page);
   await page.goto("/dm/monsters");
   await new AppShell(page).expectSignedIn();
 
   await page.getByRole("button", { name: "New Monster" }).click();
   const dialog = page.getByRole("dialog", { name: "New Monster" });
-  await dialog.getByLabel("Search the SRD for a monster").fill("goblin");
-  await dialog.getByRole("button", { name: "Goblin", exact: true }).click();
-  await expect(dialog.getByRole("button", { name: "Hobgoblin" })).toBeHidden();
+  await dialog.getByLabel("Search 2024 monsters").fill("goblin");
+  await dialog.getByRole("button", { name: /^Goblin Warrior/ }).click();
+  await expect(dialog.getByRole("button", { name: /^Goblin Boss/ })).toBeHidden();
+  // 2024 Initiative comes from the stat block, not from DEX alone.
+  await expect(dialog.getByLabel("Initiative")).toHaveValue("2");
+  await expect(dialog.getByLabel("Notes")).toHaveValue(/Stealth \+6/);
   await dialog.getByRole("button", { name: "Create Monster" }).click();
   await expect(dialog).toBeHidden();
 
   const goblin = must(
     await admin()
       .from("custom_monsters")
-      .select("name, hp, ac, cr, dex_score, actions")
+      .select("name, hp, ac, cr, xp, type, dex_score, default_initiative, actions")
       .eq("campaign_id", campaign.id)
-      .eq("name", "Goblin")
+      .eq("name", "Goblin Warrior")
       .single(),
     "imported goblin",
   );
-  expect(goblin).toMatchObject({ name: "Goblin", hp: 7, ac: 15, dex_score: 14 });
-  const actions = (goblin.actions ?? []) as { name: string }[];
-  expect(actions.map((a) => a.name)).toEqual(["Scimitar", "Shortbow"]);
+  expect(goblin).toMatchObject({
+    hp: 10,
+    ac: 15,
+    cr: "1/4",
+    xp: 50,
+    type: "fey",
+    dex_score: 15,
+    default_initiative: 2,
+  });
+  const actions = goblin.actions as { name: string; damage_dice?: string }[];
+  expect(actions.map((a) => a.name)).toEqual([
+    "Scimitar",
+    "Shortbow",
+    "Nimble Escape (Bonus Action)",
+  ]);
+  expect(actions[0]?.damage_dice).toBe("1d6+2");
 });
