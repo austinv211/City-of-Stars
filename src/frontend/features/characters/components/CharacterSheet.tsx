@@ -492,6 +492,7 @@ export function CharacterSheet({
             characterId={character.id}
             character={character}
             attacks={attacks}
+            spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}
           />

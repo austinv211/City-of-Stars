@@ -8,18 +8,22 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/core/components/ui/select";
 import { Plus, Trash2, Swords, Search, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { searchWeapons, getEquipment, getDamageCantrips, getSpell } from "@/lib/dnd5eApi";
-import type { DndEquipmentSummary, DndSpellSummary } from "@/lib/dnd5eApi";
+import { searchWeapons, getEquipment } from "@/lib/dnd5eApi";
+import type { DndEquipmentSummary } from "@/lib/dnd5eApi";
 import { abilityModifier, finalAbilityScores, deriveStats } from "../types/character.types";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { WEAPON_MASTERY, MASTERY_PROPERTIES, MASTERY_INFO } from "../data/rules2024";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/core/components/ui/tooltip";
-import type { CharacterAttack, CharacterWithScores } from "../types/character.types";
+import type { CharacterAttack, CharacterSpell, CharacterWithScores } from "../types/character.types";
+import { cantripAttacks } from "../lib/cantripAttacks";
+import { CantripAttackRows } from "./CantripAttackRows";
 
 interface Props {
   characterId: string;
   character?: CharacterWithScores;
   attacks: CharacterAttack[];
+  /** Known spells; damage cantrips among them show here (decision 0005). */
+  spells?: CharacterSpell[];
   isOwn: boolean;
   onRefresh: () => void;
 }
@@ -140,7 +144,7 @@ function WeaponSearch({ onSelect, meleeMod, meleeAbilityMod, rangedMod, rangedAb
               type="button"
               className="w-full px-3 py-2 text-left text-sm hover:bg-muted/60 transition-colors flex items-center justify-between gap-2"
               disabled={fetchingIdx === r.index}
-              onClick={() => pick(r)}
+              onClick={() => void pick(r)}
             >
               <span>{r.name}</span>
               {fetchingIdx === r.index && <Loader2 className="h-3 w-3 animate-spin shrink-0" />}
@@ -155,95 +159,15 @@ function WeaponSearch({ onSelect, meleeMod, meleeAbilityMod, rangedMod, rangedAb
   );
 }
 
-function CantripSearch({ onSelect, spellAttackMod }: { onSelect: (d: Partial<Draft>) => void; spellAttackMod: number }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<DndSpellSummary[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [fetchingIdx, setFetchingIdx] = useState<string | null>(null);
-  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (debounce.current) clearTimeout(debounce.current);
-    debounce.current = setTimeout(async () => {
-      setLoading(true);
-      const res = await getDamageCantrips(query);
-      setResults(res);
-      setLoading(false);
-    }, 350);
-    return () => { if (debounce.current) clearTimeout(debounce.current); };
-  }, [query]);
-
-  async function pick(item: DndSpellSummary) {
-    setFetchingIdx(item.index);
-    const spell = await getSpell(item.index);
-    setFetchingIdx(null);
-    if (!spell) { onSelect({ name: item.name, is_spell: true }); return; }
-
-    const dmgType = spell.damage?.damage_type?.name?.toLowerCase() ?? "force";
-    const normalizedType = DAMAGE_TYPES.includes(dmgType) ? dmgType : "force";
-
-    // Try to parse damage dice from damage_at_character_level[1] or [5]
-    const lvl1Dice = spell.damage?.damage_at_character_level?.["1"];
-    const { count, sides } = lvl1Dice ? parseDice(lvl1Dice) : { count: 1, sides: 10 };
-    const isRanged = spell.attack_type?.toUpperCase() === "RANGED";
-
-    onSelect({
-      name: item.name,
-      dice_count: count,
-      dice_sides: DICE_SIDES.includes(sides) ? sides : 6,
-      damage_type: normalizedType,
-      is_spell: true,
-      is_ranged: isRanged,
-      attack_modifier: spellAttackMod,
-    });
-  }
-
-  return (
-    <div className="space-y-3">
-      <div className="relative">
-        <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
-        <Input
-          className="pl-8 text-sm"
-          placeholder="Search damage cantrips (e.g. Fire Bolt…)"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        {loading && <Loader2 className="absolute right-2.5 top-2.5 h-3.5 w-3.5 animate-spin text-muted-foreground" />}
-      </div>
-      {results.length > 0 && (
-        <div className="border rounded-md divide-y max-h-48 overflow-y-auto">
-          {results.map((r) => (
-            <button
-              key={r.index}
-              type="button"
-              className="w-full px-3 py-2 text-left text-sm hover:bg-muted/60 transition-colors flex items-center justify-between gap-2"
-              disabled={fetchingIdx === r.index}
-              onClick={() => pick(r)}
-            >
-              <span>{r.name}</span>
-              {fetchingIdx === r.index && <Loader2 className="h-3 w-3 animate-spin shrink-0" />}
-            </button>
-          ))}
-        </div>
-      )}
-      {!loading && results.length === 0 && (
-        <p className="text-xs text-muted-foreground text-center py-2">
-          {query.trim() ? "No cantrips found" : "Type to search, or add manually in Custom tab"}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh }: Props) {
+export function AttacksPanel({ characterId, character, attacks, spells = [], isOwn, onRefresh }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Draft>(BLANK);
   const [saving, setSaving] = useState(false);
 
   // Pre-compute suggested attack/damage modifiers from character stats
-  const { meleeMod, meleeAbilityMod, rangedMod, rangedAbilityMod, spellAttackMod } = (() => {
+  const { meleeMod, meleeAbilityMod, rangedMod, rangedAbilityMod, spellAbilityMod, proficiencyBonus } = (() => {
     if (!character?.ability_scores) {
-      return { meleeMod: 0, meleeAbilityMod: 0, rangedMod: 0, rangedAbilityMod: 0, spellAttackMod: 0 };
+      return { meleeMod: 0, meleeAbilityMod: 0, rangedMod: 0, rangedAbilityMod: 0, spellAbilityMod: 0, proficiencyBonus: 2 };
     }
     const scores = character.ability_scores;
     const final = finalAbilityScores(scores, scores.background_bonus_primary, scores.background_bonus_secondary);
@@ -252,16 +176,26 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
     const dexMod = abilityModifier(final.dexterity);
     const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
     const spellAbilityMod = spellAbility
-      ? abilityModifier(final[spellAbility] ?? 10)
+      ? abilityModifier(final[spellAbility])
       : 0;
     return {
       meleeMod: strMod + proficiencyBonus,
       meleeAbilityMod: strMod,
       rangedMod: dexMod + proficiencyBonus,
       rangedAbilityMod: dexMod,
-      spellAttackMod: spellAbilityMod + proficiencyBonus,
+      spellAbilityMod,
+      proficiencyBonus,
     };
   })();
+
+  const cantrips = cantripAttacks(spells, {
+    level: character?.level ?? 1,
+    spellMod: spellAbilityMod,
+    proficiencyBonus,
+  });
+  // A stored spell row for a known cantrip is shown as the derived row instead.
+  const derived = new Set(cantrips.map((c) => c.name.toLowerCase()));
+  const stored = attacks.filter((a) => !(a.is_spell && derived.has(a.name.toLowerCase())));
 
   function set<K extends keyof Draft>(field: K, value: Draft[K]) {
     setDraft((d) => ({ ...d, [field]: value }));
@@ -303,8 +237,8 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
   }
 
   function formatAttack(a: CharacterAttack) {
-    const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
-    return `${a.dice_count}d${a.dice_sides}${sign(a.damage_modifier)} ${a.damage_type}`;
+    const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
+    return `${String(a.dice_count)}d${String(a.dice_sides)}${sign(a.damage_modifier)} ${a.damage_type}`;
   }
 
   const draftFilled = draft.name.trim().length > 0;
@@ -323,14 +257,15 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
         )}
       </div>
 
-      {attacks.length === 0 ? (
+      {stored.length === 0 && cantrips.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-6 text-muted-foreground">
           <Swords className="h-8 w-8 opacity-40" />
           <p className="text-xs">No attacks defined yet</p>
         </div>
       ) : (
         <div className="space-y-1">
-          {attacks.map((a) => (
+          <CantripAttackRows rows={cantrips} />
+          {stored.map((a) => (
             <div
               key={a.id}
               className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-muted/50"
@@ -362,7 +297,7 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
                   {a.versatile_sides ? <Badge variant="outline" className="text-xs">Versatile d{a.versatile_sides}</Badge> : null}
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  Hit: {a.attack_modifier >= 0 ? `+${a.attack_modifier}` : a.attack_modifier} · {formatAttack(a)}
+                  Hit: {a.attack_modifier >= 0 ? `+${String(a.attack_modifier)}` : a.attack_modifier} · {formatAttack(a)}
                 </span>
               </div>
               {isOwn && (
@@ -370,7 +305,7 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
                   variant="ghost"
                   size="icon"
                   className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
-                  onClick={() => removeAttack(a.id)}
+                  onClick={() => void removeAttack(a.id)}
                 >
                   <Trash2 className="h-3 w-3" />
                 </Button>
@@ -389,7 +324,6 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
           <Tabs defaultValue="weapon">
             <TabsList className="w-full">
               <TabsTrigger value="weapon" className="flex-1 text-xs">Weapons</TabsTrigger>
-              <TabsTrigger value="cantrip" className="flex-1 text-xs">Damage Cantrips</TabsTrigger>
               <TabsTrigger value="custom" className="flex-1 text-xs">Custom</TabsTrigger>
             </TabsList>
 
@@ -409,15 +343,6 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
               )}
             </TabsContent>
 
-            <TabsContent value="cantrip" className="space-y-3 pt-3">
-              <CantripSearch onSelect={applyApiResult} spellAttackMod={spellAttackMod} />
-              {draftFilled && (
-                <p className="text-xs text-muted-foreground">
-                  Selected: <span className="font-medium text-foreground">{draft.name}</span>
-                  {" — adjust modifiers below if needed"}
-                </p>
-              )}
-            </TabsContent>
 
             <TabsContent value="custom" className="pt-3">
               <div className="space-y-1.5">
@@ -564,7 +489,7 @@ export function AttacksPanel({ characterId, character, attacks, isOwn, onRefresh
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={addAttack} disabled={saving || !draftFilled}>
+            <Button onClick={() => void addAttack()} disabled={saving || !draftFilled}>
               {saving ? "Adding…" : "Add Attack"}
             </Button>
           </DialogFooter>

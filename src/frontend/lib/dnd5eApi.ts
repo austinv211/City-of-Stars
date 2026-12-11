@@ -258,14 +258,6 @@ export async function getSpell(index: string): Promise<DndSpell | null> {
   return apiFetch<DndSpell>(`/spells/${index}`);
 }
 
-export async function getDamageCantrips(query: string): Promise<DndSpellSummary[]> {
-  const path = query.trim()
-    ? `/spells?name=${encodeURIComponent(query.trim())}&level=0`
-    : `/spells?level=0`;
-  const data = await apiFetch<ListResponse<DndSpellSummary>>(path);
-  return (data?.results ?? []).filter((s) => s.level === 0);
-}
-
 // ── Languages ─────────────────────────────────────────────────────────────────
 
 export interface DndLanguage {
@@ -306,10 +298,6 @@ export interface DndClassLevel {
   };
 }
 
-export async function getClassLevel(classIndex: string, level: number): Promise<DndClassLevel | null> {
-  return apiFetch<DndClassLevel>(`/classes/${classIndex}/levels/${level}`);
-}
-
 export async function getClassLevels(classIndex: string): Promise<DndClassLevel[]> {
   const data = await apiFetch<DndClassLevel[]>(`/classes/${classIndex}/levels`);
   return data ?? [];
@@ -336,22 +324,11 @@ export interface DndFeat {
   desc: string[];
 }
 
-export async function getFeats(): Promise<{ index: string; name: string }[]> {
-  const data = await apiFetch<{ results: { index: string; name: string }[] }>("/feats");
-  return data?.results ?? [];
-}
-
 // ── Local SRD queries (Supabase DB — populated by scripts/parse-srd.mjs) ──────
 // These are preferred over the external API when available.
 
 import { supabase } from "@/lib/supabase";
 import { abilityModifier } from "./abilityScore";
-
-export interface SrdClassFeatureRow {
-  class_name: string;
-  level: number;
-  feature_name: string;
-}
 
 export interface SrdSpell {
   index: string;
@@ -381,27 +358,6 @@ export interface SrdFeat {
 
 /** Returns class features for a specific class + level from local SRD DB.
  *  Falls back gracefully to empty array if table not populated yet. */
-export async function getLocalClassFeatures(
-  className: string,
-  level: number
-): Promise<{ name: string; index: string }[]> {
-  try {
-    const { data, error } = await supabase
-      .from("srd_class_features")
-      .select("feature_name")
-      .eq("class_name", className)
-      .eq("level", level);
-    if (error || !data?.length) return [];
-    return data.map((r: { feature_name: string }) => ({
-      name: r.feature_name,
-      index: r.feature_name.toLowerCase().replace(/\s+/g, "-"),
-    }));
-  } catch {
-    return [];
-  }
-}
-
-/** Get a single SRD spell by exact index. Returns null if not found. */
 export async function getLocalSpell(index: string): Promise<SrdSpell | null> {
   try {
     const { data } = await supabase
