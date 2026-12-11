@@ -215,4 +215,34 @@ export const lookupFixtures: ContentInput[] = [
       { type: "hp-bonus", value: "fortitude", amount: 40 },
     ],
   },
+  ...[
+    ["common", "standard"],
+    ["elvish", "standard"],
+    ["draconic", "standard"],
+    ["abyssal", "rare"],
+  ].map(([key, category]) => ({
+    kind: "language" as const,
+    key,
+    name: key,
+    category,
+    source: src,
+  })),
+  {
+    kind: "rules",
+    key: "languages",
+    name: "Languages",
+    summary: "",
+    source: src,
+    grants: [
+      { type: "language", value: "common" },
+      {
+        type: "choice",
+        id: "standard",
+        choose: "language",
+        count: 2,
+        label: "Standard languages",
+        from: { languages: { category: "standard" } },
+      },
+    ],
+  },
 ];

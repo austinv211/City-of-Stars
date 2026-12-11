@@ -77,7 +77,9 @@ export const ChoiceFrom = z.union([
   z.object({ skills: z.literal("any") }),
   z.object({ proficientSkills: z.literal(true) }),
   z.object({ tools: z.object({ category: z.string() }) }),
-  z.object({ languages: z.literal("any") }),
+  z.object({
+    languages: z.union([z.literal("any"), z.object({ category: z.string() })]),
+  }),
   z.object({
     feats: z.object({ category: z.union([z.string(), z.array(z.string()).min(1)]) }),
   }),
@@ -211,8 +213,6 @@ export const Background = z.object({
   kind: z.literal("background"),
   /** The three abilities a player spreads +2/+1 or +1/+1/+1 over. */
   abilityOptions: z.array(Ability).length(3),
-  /** Equipment option B, in GP. Option A is the background's equipment grants. */
-  goldInstead: z.number().int(),
 });
 
 export const FEAT_CATEGORIES = [
@@ -307,7 +307,11 @@ export const Lookup = z.object({
   ability: Ability.optional(),
 });
 
+/** Rules every character follows whatever their origin, e.g. starting languages. */
+export const Rules = z.object({ ...base, kind: z.literal("rules") });
+
 export const Content = z.discriminatedUnion("kind", [
+  Rules,
   Species,
   Background,
   Feat,

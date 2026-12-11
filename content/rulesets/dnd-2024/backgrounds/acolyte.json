@@ -10,7 +10,6 @@
     "confidence": "srd"
   },
   "abilityOptions": ["intelligence", "wisdom", "charisma"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -29,34 +28,61 @@
       "value": "calligraphers-supplies"
     },
     {
-      "type": "equipment",
-      "value": "Calligrapher's Supplies",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Book (prayers)",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Holy Symbol",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Parchment (sheet)",
-      "amount": 10
-    },
-    {
-      "type": "equipment",
-      "value": "Robe",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 8
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Calligrapher's Supplies, Book (prayers), Holy Symbol, 10 × Parchment (sheet), Robe, 8 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Calligrapher's Supplies",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Book (prayers)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Holy Symbol",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Parchment (sheet)",
+              "amount": 10
+            },
+            {
+              "type": "equipment",
+              "value": "Robe",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

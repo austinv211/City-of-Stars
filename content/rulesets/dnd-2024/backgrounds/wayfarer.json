@@ -11,7 +11,6 @@
     "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
   },
   "abilityOptions": ["dexterity", "wisdom", "charisma"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -30,39 +29,66 @@
       "value": "thieves-tools"
     },
     {
-      "type": "equipment",
-      "value": "Dagger",
-      "amount": 2
-    },
-    {
-      "type": "equipment",
-      "value": "Thieves' Tools",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Gaming Set (any)",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Bedroll",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Pouch",
-      "amount": 2
-    },
-    {
-      "type": "equipment",
-      "value": "Traveler's Clothes",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 16
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "2 × Dagger, Thieves' Tools, Gaming Set (any), Bedroll, 2 × Pouch, Traveler's Clothes, 16 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Dagger",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Thieves' Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Gaming Set (any)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Bedroll",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Pouch",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 16
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

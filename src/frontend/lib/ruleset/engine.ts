@@ -65,6 +65,8 @@ class Builder {
     if (!background) this.error(`Unknown background "${selection.background}"`);
     if (!cls) this.error(`Unknown class "${selection.class}"`);
 
+    for (const rules of ruleset.all("rules"))
+      this.walk(rules.grants, `rules:${rules.key}`, rules.name);
     if (species) {
       this.addSpeed("walk", species.speed);
       this.walk(species.grants, `species:${species.key}`, `Species: ${species.name}`);

@@ -67,7 +67,11 @@ export class ChoiceOptions {
     if ("skills" in from) return this.lookups("skill");
     if ("proficientSkills" in from) return this.proficientSkillOptions(path);
     if ("tools" in from) return this.lookups("tool", from.tools.category);
-    if ("languages" in from) return this.lookups("language");
+    if ("languages" in from)
+      return this.lookups(
+        "language",
+        from.languages === "any" ? undefined : from.languages.category,
+      );
     if ("weapons" in from) return this.weaponOptions(from.weapons.tags);
     if ("abilities" in from)
       return from.abilities.map((a) => ({ value: a, label: capitalize(a) }));

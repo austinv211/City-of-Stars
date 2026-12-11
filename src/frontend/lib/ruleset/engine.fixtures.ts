@@ -78,7 +78,6 @@ const raw: ContentInput[] = [
     summary: "",
     source: src,
     abilityOptions: ["dexterity", "constitution", "intelligence"],
-    goldInstead: 50,
     grants: [
       { type: "skill", value: "stealth" },
       { type: "skill", value: "acrobatics" },

@@ -11,7 +11,6 @@
     "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
   },
   "abilityOptions": ["dexterity", "constitution", "charisma"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -30,24 +29,51 @@
       "value": "forgery-kit"
     },
     {
-      "type": "equipment",
-      "value": "Forgery Kit",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Costume",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Fine Clothes",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 15
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Forgery Kit, Costume, Fine Clothes, 15 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Forgery Kit",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Costume",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Fine Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 15
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

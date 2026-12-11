@@ -11,7 +11,6 @@
     "notes": "Not in SRD 5.2. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
   },
   "abilityOptions": ["strength", "dexterity", "charisma"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -38,34 +37,61 @@
       }
     },
     {
-      "type": "equipment",
-      "value": "Musical Instrument (your chosen kind)",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Costume",
-      "amount": 2
-    },
-    {
-      "type": "equipment",
-      "value": "Mirror",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Perfume",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Traveler's Clothes",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 11
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Musical Instrument (your chosen kind), 2 × Costume, Mirror, Perfume, Traveler's Clothes, 11 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Musical Instrument (your chosen kind)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Costume",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Mirror",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Perfume",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 11
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

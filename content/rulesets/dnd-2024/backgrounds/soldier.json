@@ -10,7 +10,6 @@
     "confidence": "srd"
   },
   "abilityOptions": ["strength", "dexterity", "constitution"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -37,44 +36,71 @@
       }
     },
     {
-      "type": "equipment",
-      "value": "Spear",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Shortbow",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Arrow",
-      "amount": 20
-    },
-    {
-      "type": "equipment",
-      "value": "Gaming Set (your chosen kind)",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Healer's Kit",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Quiver",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Traveler's Clothes",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 14
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Spear, Shortbow, 20 × Arrow, Gaming Set (your chosen kind), Healer's Kit, Quiver, Traveler's Clothes, 14 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Spear",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Shortbow",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Arrow",
+              "amount": 20
+            },
+            {
+              "type": "equipment",
+              "value": "Gaming Set (your chosen kind)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Healer's Kit",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Quiver",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 14
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

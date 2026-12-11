@@ -10,7 +10,6 @@
     "confidence": "srd"
   },
   "abilityOptions": ["dexterity", "constitution", "intelligence"],
-  "goldInstead": 50,
   "grants": [
     {
       "type": "feat",
@@ -29,34 +28,61 @@
       "value": "thieves-tools"
     },
     {
-      "type": "equipment",
-      "value": "Dagger",
-      "amount": 2
-    },
-    {
-      "type": "equipment",
-      "value": "Thieves' Tools",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Crowbar",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "Pouch",
-      "amount": 2
-    },
-    {
-      "type": "equipment",
-      "value": "Traveler's Clothes",
-      "amount": 1
-    },
-    {
-      "type": "equipment",
-      "value": "gp",
-      "amount": 16
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "2 × Dagger, Thieves' Tools, Crowbar, 2 × Pouch, Traveler's Clothes, 16 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Dagger",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Thieves' Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Crowbar",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Pouch",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 16
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

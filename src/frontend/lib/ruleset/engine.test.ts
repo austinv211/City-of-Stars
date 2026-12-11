@@ -299,3 +299,13 @@ describe("buildCharacter speed and hit points", () => {
     expect(b.hpBonus).toBe(40);
   });
 });
+
+describe("buildCharacter ruleset-wide rules", () => {
+  it("R1: every character knows Common and picks two other standard languages", () => {
+    const b = buildCharacter(ruleset, select(), {});
+    expect(b.languages.common?.sources).toEqual(["Languages"]);
+    const pick = b.pending.find((p) => p.path === "rules:languages/standard");
+    expect(pick?.remaining).toBe(2);
+    expect(pick?.options.map((o) => o.value)).toEqual(["elvish", "draconic"]);
+  });
+});
