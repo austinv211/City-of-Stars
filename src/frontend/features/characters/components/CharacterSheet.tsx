@@ -510,6 +510,7 @@ export function CharacterSheet({
             isOwn={canEdit}
             onRefresh={onRefreshSpells}
             preparedOutsideLimit={rules.preparedOutsideLimit}
+            ruleSpells={rules.spells}
           />
         </CardContent>
       </Card>

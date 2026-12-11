@@ -23,6 +23,8 @@ export function useSheetRules(character: CharacterWithScores | null) {
       weapons: ruleset?.all("weapon") ?? [],
       /** Weapons, armor and gear, for the item and attack pickers. */
       catalog: ruleset ? equipmentCatalog(ruleset) : [],
+      /** 2024 spells, for the spell picker. */
+      spells: ruleset?.all("spell") ?? [],
     };
     const build = ruleset && character ? characterBuild(ruleset, character) : null;
     if (!ruleset || !build) {

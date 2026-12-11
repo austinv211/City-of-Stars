@@ -1,4 +1,5 @@
 import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
+import type { SpellContent } from "@/lib/ruleset/schema";
 import { armorLabel, capitalize, nameOf, weaponLabel } from "./grantLabels";
 
 /**
@@ -256,23 +257,28 @@ function planSpells(
     const spell = ruleset.get("spell", key);
     if (!spell || have.has(spell.name.toLowerCase())) continue;
     have.add(spell.name.toLowerCase());
-    rows.push({
-      name: spell.name,
-      level: spell.level,
-      school: capitalize(spell.school),
-      is_prepared: prepared.has(key) || spell.level === 0,
-      is_ritual: spell.ritual,
-      concentration: spell.concentration,
-      casting_time: spell.castingTime,
-      range_text: spell.range,
-      components: spell.components,
-      description: spell.summary,
-      damage_dice: spell.damage?.dice ?? null,
-      damage_type: spell.damage?.type ?? null,
-      attack_type: attackTypeOf(spell.damage?.delivery),
-    });
+    rows.push(spellRow(spell, prepared.has(key) || spell.level === 0));
   }
   return rows;
+}
+
+/** A 2024 spell as a character_spells row. */
+export function spellRow(spell: SpellContent, isPrepared: boolean): SpellRow {
+  return {
+    name: spell.name,
+    level: spell.level,
+    school: capitalize(spell.school),
+    is_prepared: isPrepared,
+    is_ritual: spell.ritual,
+    concentration: spell.concentration,
+    casting_time: spell.castingTime,
+    range_text: spell.range,
+    components: spell.components,
+    description: spell.summary,
+    damage_dice: spell.damage?.dice ?? null,
+    damage_type: spell.damage?.type ?? null,
+    attack_type: attackTypeOf(spell.damage?.delivery),
+  };
 }
 
 /** Senses and speeds only ever rise: a higher value already there wins. */
