@@ -1,0 +1,79 @@
+# Ruleset content and the rules engine
+
+Character creation, level-up and the sheet's "Choices to make" all run on
+one engine over one body of content. Decisions 0002, 0003, 0005, 0006 and
+0009 are the source of truth; this file covers how to work with them.
+
+## Where things live
+
+| What                               | Where                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| Content (JSON, one file per thing) | `content/rulesets/dnd-2024/<kind>/`                                     |
+| Schema for every kind              | `src/frontend/lib/ruleset/schema.ts`                                    |
+| Engine                             | `src/frontend/lib/ruleset/engine.ts`, `options.ts`                      |
+| Stored builds, legacy fallback     | `src/frontend/lib/ruleset/build.ts`                                     |
+| Loading from the database          | `src/frontend/lib/ruleset/load.ts`                                      |
+| Writing a build to a character     | `features/characters/lib/buildSync.ts`, `applySync.ts`                  |
+| Level-up maths                     | `features/characters/lib/levelUp.ts`                                    |
+| Sheet prompt (decision 0006)       | `features/characters/lib/pendingChoices.ts`, `hooks/useSheetChoices.ts` |
+
+## Changing content
+
+1. SRD-derived kinds (weapons, tools, spells, classes, SRD subclasses) are
+   generated: edit `scripts/ruleset/import-srd.mjs` or
+   `class-overlay.mjs`, then `npm run ruleset:import`. Never hand-edit
+   their JSON; the next import overwrites it.
+2. Species, backgrounds, feats and non-SRD subclasses and spells are
+   hand-written. Every entry has a `source`; text is a summary in our own
+   words, never copied book text (decision 0004).
+3. `npm test` validates every file against the schema, checks references
+   resolve, and builds every combination at level 1 and every
+   class/subclass at levels 1–20.
+4. `npm run ruleset:sync` writes a new
+   `supabase/migrations/*_ruleset_dnd_2024_content.sql`. It's skipped when
+   the content hash hasn't changed. Prove it with `npm run db:reset`; the
+   developer pushes it to production.
+
+The app reads content only from `ruleset_content`, so a content change
+reaches players only through that migration.
+
+## Engine rules worth knowing
+
+- `buildCharacter(ruleset, selection, decisions)` repeats passes until the
+  grants stop changing. Options for a choice are computed from the previous
+  pass's grants, so the fixpoint check compares grants only (choices and
+  options are derived from them). Comparing the option lists too made a
+  level-20 caster take ~50 ms per build.
+- **Earlier wins.** When two picks claim the same thing (a skill from
+  Skillful and the class list), the one reached first keeps it; the later
+  pick becomes illegal and its choice reopens. Order: rules, species,
+  background, class, subclass.
+- Choice paths are stable keys: `class:fighter/asi-4`, and a feat's own
+  choices hang off the pick, `class:fighter/asi-4:ability-score-improvement/increase`.
+  Stored decisions use these, so renaming a choice `id` orphans saved picks.
+- `decisionsOf(built)` keeps only the picks the build still reaches; store
+  that, not the raw draft, so a changed feat leaves no stale sub-picks.
+- The engine doesn't enforce ability caps. The UI caps at 20, and
+  level-up at 30 from level 19 (Epic Boons are the only feats then).
+
+## Writing to characters
+
+- Syncs are additive: nothing the player has is removed, and names compare
+  case-insensitively against what's stored (display names, not keys).
+- Level-up uses `planLevelSync(before, after)`: only what the level adds.
+  Gaps from earlier levels belong to the sheet prompt, where the player
+  sees and accepts them.
+- Feat ability increases go into `ability_scores` base values; only the
+  background's +2/+1 stays in the bonus columns, because every reader adds
+  those back. A +1/+1/+1 split is folded into the base at creation.
+- Characters made before builds have `build = null`. `characterBuild`
+  rebuilds a selection from their names, and the sheet prompt infers their
+  existing picks from what the sheet holds. It never asks again about
+  starting equipment or ability increases.
+
+## Known gaps
+
+- Size for "Small or Medium" species defaults to Medium.
+- Conditional speeds (e.g. while not wearing heavy armour) apply always.
+- Some PHB subclasses and three spells are summarised from secondary
+  sources; see the `source` notes in their files.

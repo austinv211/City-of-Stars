@@ -86,6 +86,8 @@ If PowerShell blocks the script, run once:
 | `npm run knip:strict`         | Unused files and dependencies                                                                      |
 | `npm run types:coverage`      | Type coverage at 99.7% or more                                                                     |
 | `npm run quality`             | lint, `npm test`, `tsc` (app + e2e), knip, type coverage, dup                                      |
+| `npm run ruleset:import`      | Regenerate SRD-derived ruleset content from `docs/rules/` (see `docs/references/ruleset.md`)       |
+| `npm run ruleset:sync`        | Write the migration that loads `content/rulesets` into `ruleset_content`                           |
 
 ### Testing the Android UI
 
