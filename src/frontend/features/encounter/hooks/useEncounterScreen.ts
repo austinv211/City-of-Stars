@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { useMemo } from "react";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
 import { useCharacters } from "@/features/characters/hooks/useCharacters";
-import type { Character, CharacterAttack } from "@/features/characters/types/character.types";
+import { useCharacterDetails } from "@/features/characters/hooks/useCharacterDetails";
+import { useAttackList } from "@/features/characters/hooks/useAttackList";
+import type { Character } from "@/features/characters/types/character.types";
 import type { EncounterParticipant } from "../types/encounter.types";
 import { useDice } from "../context/DiceContext";
 import { deriveStage } from "../lib/encounterStage";
@@ -41,12 +42,23 @@ export function useEncounterScreen(playerMode: boolean) {
     () => withLabels(combat.participants, isDM),
     [combat.participants, isDM],
   );
-  const { ownCharacter, ownParticipant } = findOwn(isDM, user?.id, characters, participants);
+  const { ownCharacter, ownParticipant } = findOwn(
+    isDM,
+    user?.id,
+    characters,
+    participants,
+  );
   const ownParticipantId = ownParticipant?.id ?? null;
 
   const encounter = active.encounter;
   const stage = encounter
-    ? deriveStage({ isDM, encounter, participants, ownParticipantId, effects: effects.effects })
+    ? deriveStage({
+        isDM,
+        encounter,
+        participants,
+        ownParticipantId,
+        effects: effects.effects,
+      })
     : null;
   const selection = usePanelSelection({
     isDM,
@@ -64,7 +76,13 @@ export function useEncounterScreen(playerMode: boolean) {
   const { character: ownCharacterFull } = useCharacter(
     !isDM ? ownCharacter?.id : undefined,
   );
-  const attacks = useCharacterAttacks(panelParticipant?.character_id ?? null);
+  // The panel character's attacks, with a live row per carried weapon.
+  const panelDetails = useCharacterDetails(panelParticipant?.character_id ?? undefined);
+  const attacks = useAttackList(
+    panelCharacter ?? null,
+    panelDetails.attacks,
+    panelDetails.inventory,
+  );
 
   const rollDeathSave = useDeathSaveRoll(isDM, participants, combat.applyDeathSaveRoll);
 
@@ -98,7 +116,8 @@ export function useEncounterScreen(playerMode: boolean) {
     panelCharacter,
     attacks,
     /** DMs control anyone; players only their own combatant. */
-    canControlPanel: isDM || (!!panelParticipant && panelParticipant.id === ownParticipantId),
+    canControlPanel:
+      isDM || (!!panelParticipant && panelParticipant.id === ownParticipantId),
 
     targetId: targetParticipant?.id ?? null,
     target: targetParticipant ? targetInfo(isDM, targetParticipant) : null,
@@ -156,21 +175,4 @@ function findOwn(
     ? (participants.find((p) => p.character_id === ownCharacter.id) ?? null)
     : null;
   return { ownCharacter, ownParticipant };
-}
-
-/** The attacks on a character's sheet, for its action panel. */
-function useCharacterAttacks(characterId: string | null): CharacterAttack[] {
-  const [attacks, setAttacks] = useState<CharacterAttack[]>([]);
-  useEffect(() => {
-    if (!characterId) return;
-    void supabase
-      .from("character_attacks")
-      .select("*")
-      .eq("character_id", characterId)
-      .then(({ data }) => {
-        setAttacks((data as CharacterAttack[] | null) ?? []);
-      });
-  }, [characterId]);
-  // Derived rather than reset in the effect: no character, no attacks.
-  return characterId ? attacks : [];
 }

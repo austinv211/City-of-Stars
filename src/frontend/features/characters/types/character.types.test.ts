@@ -151,6 +151,16 @@ describe("computeAttackRoll", () => {
     ...over,
   });
 
+  it("R2: keeps a live weapon row's own numbers (proficiency, Archery already counted)", () => {
+    const r = computeAttackRoll(character(), {
+      ...attack(),
+      attack_modifier: 4,
+      damage_modifier: 4,
+      derived: true,
+    });
+    expect(r).toMatchObject({ attackMod: 4, damageMod: 4 });
+  });
+
   it("uses STR for a plain melee weapon", () => {
     const r = computeAttackRoll(character(), attack());
     expect(r.attackMod).toBe(7); // +4 STR + 3 proficiency

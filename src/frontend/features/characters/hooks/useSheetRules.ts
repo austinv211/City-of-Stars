@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { armoredAcBonus } from "../lib/armorClass";
+import { equipmentCatalog } from "../lib/equipmentCatalog";
 import { characterBuild } from "../lib/holdings";
 import { preparedOutsideLimit } from "../lib/preparedLimit";
 import type { CharacterWithScores } from "../types/character.types";
@@ -12,7 +13,7 @@ const NONE = new Set<string>();
  * What the rules engine says about a sheet, for the panels that read it.
  * Characters the rules don't know get the neutral answers.
  */
-export function useSheetRules(character: CharacterWithScores) {
+export function useSheetRules(character: CharacterWithScores | null) {
   const { ruleset } = useRuleset();
   return useMemo(() => {
     const content = {
@@ -20,8 +21,10 @@ export function useSheetRules(character: CharacterWithScores) {
       armor: ruleset?.all("armor") ?? [],
       /** 2024 weapons, for the attacks worked out from the inventory. */
       weapons: ruleset?.all("weapon") ?? [],
+      /** Weapons, armor and gear, for the item and attack pickers. */
+      catalog: ruleset ? equipmentCatalog(ruleset) : [],
     };
-    const build = ruleset ? characterBuild(ruleset, character) : null;
+    const build = ruleset && character ? characterBuild(ruleset, character) : null;
     if (!ruleset || !build) {
       return {
         ...content,

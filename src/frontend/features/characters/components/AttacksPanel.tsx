@@ -1,247 +1,157 @@
-import { useState, useEffect, useRef } from "react";
-import { Button } from "@/core/components/ui/button";
-import { Input } from "@/core/components/ui/input";
-import { Label } from "@/core/components/ui/label";
+import { useState } from "react";
+import { Plus, Swords, Trash2 } from "lucide-react";
 import { Badge } from "@/core/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/core/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/core/components/ui/select";
-import { Plus, Trash2, Swords, Search, Loader2 } from "lucide-react";
-import { supabase } from "@/lib/supabase";
-import { searchWeapons, getEquipment } from "@/lib/dnd5eApi";
-import type { DndEquipmentSummary } from "@/lib/dnd5eApi";
-import { abilityModifier, finalAbilityScores, deriveStats } from "../types/character.types";
+import { Button } from "@/core/components/ui/button";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
-import { WEAPON_MASTERY, MASTERY_PROPERTIES, MASTERY_INFO } from "../data/rules2024";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/core/components/ui/tooltip";
-import type { CharacterAttack, CharacterSpell, CharacterWithScores } from "../types/character.types";
 import { cantripAttacks } from "../lib/cantripAttacks";
+import type { EquipmentEntry } from "../lib/equipmentCatalog";
+import {
+  abilityModifier,
+  deriveStats,
+  finalAbilityScores,
+  type CharacterAttack,
+  type CharacterSpell,
+  type CharacterWithScores,
+} from "../types/character.types";
+import { useAttackActions } from "../hooks/useAttackActions";
+import { AddAttackDialog } from "./AddAttackDialog";
 import { CantripAttackRows } from "./CantripAttackRows";
+import { MasteryBadge } from "./MasteryBadge";
 
 interface Props {
   characterId: string;
   character?: CharacterWithScores;
+  /** Stored attacks plus a live row per carried weapon (decision 0013). */
   attacks: CharacterAttack[];
   /** Known spells; damage cantrips among them show here (decision 0005). */
   spells?: CharacterSpell[];
   isOwn: boolean;
   onRefresh: () => void;
+  /** 2024 equipment; the weapon picker searches its weapons. */
+  catalog: readonly EquipmentEntry[];
+  /** Puts a picked weapon in the inventory, where its attack comes from. */
+  onAddWeapon: (weapon: EquipmentEntry) => void;
 }
 
-const DAMAGE_TYPES = [
-  "slashing", "piercing", "bludgeoning", "fire", "cold", "lightning",
-  "poison", "acid", "psychic", "radiant", "necrotic", "thunder", "force",
-];
-const DICE_SIDES = [4, 6, 8, 10, 12];
+const signed = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
+const damageText = (a: CharacterAttack) =>
+  `${String(a.dice_count)}d${String(a.dice_sides)}${signed(a.damage_modifier)} ${a.damage_type}`;
 
-interface Draft {
-  name: string;
-  attack_modifier: number;
-  dice_count: number;
-  dice_sides: number;
-  damage_modifier: number;
-  damage_type: string;
-  is_ranged: boolean;
-  is_spell: boolean;
-  is_finesse: boolean;
-  is_thrown: boolean;
-  is_light: boolean;
-  mastery: string;
-  versatile_sides: number;
-  notes: string;
+/** Spell attack numbers for the derived cantrip rows. */
+function casterOf(character: CharacterWithScores | undefined) {
+  const scores = character?.ability_scores;
+  if (!character || !scores) return { level: 1, spellMod: 0, proficiencyBonus: 2 };
+  const final = finalAbilityScores(
+    scores,
+    scores.background_bonus_primary,
+    scores.background_bonus_secondary,
+  );
+  const ability = resolveSpellcastingAbility(
+    character.class,
+    character.spellcasting_ability,
+  );
+  return {
+    level: character.level,
+    spellMod: ability ? abilityModifier(final[ability]) : 0,
+    proficiencyBonus: deriveStats(final, character.level).proficiencyBonus,
+  };
 }
 
-const BLANK: Draft = {
-  name: "", attack_modifier: 0, dice_count: 1, dice_sides: 6,
-  damage_modifier: 0, damage_type: "slashing", is_ranged: false, is_spell: false, is_finesse: false,
-  is_thrown: false, is_light: false, mastery: "", versatile_sides: 0, notes: "",
-};
-
-function parseDice(dicePart: string): { count: number; sides: number } {
-  const m = /(\d+)d(\d+)/i.exec(dicePart);
-  return m ? { count: parseInt(m[1]), sides: parseInt(m[2]) } : { count: 1, sides: 6 };
-}
-
-function WeaponSearch({ onSelect, meleeMod, meleeAbilityMod, rangedMod, rangedAbilityMod }: {
-  onSelect: (d: Partial<Draft>) => void;
-  meleeMod: number;
-  meleeAbilityMod: number;
-  rangedMod: number;
-  rangedAbilityMod: number;
+function AttackRow({
+  attack,
+  onDelete,
+}: {
+  attack: CharacterAttack;
+  onDelete?: () => void;
 }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<DndEquipmentSummary[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [fetchingIdx, setFetchingIdx] = useState<string | null>(null);
-  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (!query.trim()) { setResults([]); return; }
-    if (debounce.current) clearTimeout(debounce.current);
-    debounce.current = setTimeout(async () => {
-      setLoading(true);
-      const res = await searchWeapons(query);
-      setResults(res);
-      setLoading(false);
-    }, 350);
-    return () => { if (debounce.current) clearTimeout(debounce.current); };
-  }, [query]);
-
-  async function pick(item: DndEquipmentSummary) {
-    setFetchingIdx(item.index);
-    const eq = await getEquipment(item.index);
-    setFetchingIdx(null);
-    if (!eq) { onSelect({ name: item.name }); return; }
-    const isRanged = eq.weapon_range?.toLowerCase() === "ranged";
-    const props = (eq.properties ?? []).map((p) => p.name?.toLowerCase() ?? "");
-    const isFinesse = props.includes("finesse");
-    const isThrown = props.includes("thrown");
-    const isLight = props.includes("light");
-    const mastery = WEAPON_MASTERY[item.name.toLowerCase()] ?? "";
-    const dmg = eq.damage;
-    const { count, sides } = dmg ? parseDice(dmg.damage_dice) : { count: 1, sides: 6 };
-    const versatileSides = eq.two_handed_damage ? parseDice(eq.two_handed_damage.damage_dice).sides : 0;
-    const damageType = dmg?.damage_type?.name?.toLowerCase() ?? "slashing";
-    // Finesse → better of STR/DEX. Thrown weapons use the melee (STR) modifier
-    // even at range, so only a non-thrown ranged weapon uses DEX.
-    const useRanged = isRanged && !isThrown;
-    const atkMod = isFinesse ? Math.max(meleeMod, rangedMod) : useRanged ? rangedMod : meleeMod;
-    const dmgMod = isFinesse ? Math.max(meleeAbilityMod, rangedAbilityMod) : useRanged ? rangedAbilityMod : meleeAbilityMod;
-    onSelect({
-      name: item.name,
-      dice_count: count,
-      dice_sides: sides,
-      damage_type: DAMAGE_TYPES.includes(damageType) ? damageType : "slashing",
-      is_ranged: isRanged,
-      is_spell: false,
-      is_finesse: isFinesse,
-      is_thrown: isThrown,
-      is_light: isLight,
-      mastery,
-      versatile_sides: versatileSides,
-      attack_modifier: atkMod,
-      damage_modifier: dmgMod,
-    });
-  }
-
   return (
-    <div className="space-y-3">
-      <div className="relative">
-        <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
-        <Input
-          className="pl-8 text-sm"
-          placeholder="Search weapons (e.g. Dagger, Longsword…)"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        {loading && <Loader2 className="absolute right-2.5 top-2.5 h-3.5 w-3.5 animate-spin text-muted-foreground" />}
-      </div>
-      {results.length > 0 && (
-        <div className="border rounded-md divide-y max-h-48 overflow-y-auto">
-          {results.map((r) => (
-            <button
-              key={r.index}
-              type="button"
-              className="w-full px-3 py-2 text-left text-sm hover:bg-muted/60 transition-colors flex items-center justify-between gap-2"
-              disabled={fetchingIdx === r.index}
-              onClick={() => void pick(r)}
+    <div
+      data-attack
+      className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-muted/50"
+    >
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm font-medium">{attack.name}</span>
+          {attack.derived && (
+            <Badge
+              variant="outline"
+              className="text-xs"
+              title="From your inventory; remove it there"
             >
-              <span>{r.name}</span>
-              {fetchingIdx === r.index && <Loader2 className="h-3 w-3 animate-spin shrink-0" />}
-            </button>
-          ))}
+              Carried
+            </Badge>
+          )}
+          {attack.is_spell && (
+            <Badge variant="secondary" className="text-xs">
+              Spell
+            </Badge>
+          )}
+          {attack.is_ranged && (
+            <Badge variant="outline" className="text-xs">
+              Ranged
+            </Badge>
+          )}
+          {attack.is_finesse && (
+            <Badge variant="outline" className="text-xs">
+              Finesse
+            </Badge>
+          )}
+          {attack.is_thrown && (
+            <Badge variant="outline" className="text-xs">
+              Thrown
+            </Badge>
+          )}
+          {attack.is_light && (
+            <Badge variant="outline" className="text-xs">
+              Light
+            </Badge>
+          )}
+          {attack.mastery && <MasteryBadge mastery={attack.mastery} />}
+          {attack.versatile_sides ? (
+            <Badge variant="outline" className="text-xs">
+              Versatile d{attack.versatile_sides}
+            </Badge>
+          ) : null}
         </div>
-      )}
-      {query.trim() && !loading && results.length === 0 && (
-        <p className="text-xs text-muted-foreground text-center py-2">No weapons found</p>
+        <span className="text-xs text-muted-foreground">
+          Hit: {signed(attack.attack_modifier)} · {damageText(attack)}
+        </span>
+      </div>
+      {onDelete && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={`Delete ${attack.name}`}
+          className="h-11 w-11 shrink-0 text-muted-foreground hover:text-destructive sm:h-6 sm:w-6"
+          onClick={onDelete}
+        >
+          <Trash2 className="h-3 w-3" />
+        </Button>
       )}
     </div>
   );
 }
 
-export function AttacksPanel({ characterId, character, attacks, spells = [], isOwn, onRefresh }: Props) {
+export function AttacksPanel({
+  characterId,
+  character,
+  attacks,
+  spells = [],
+  isOwn,
+  onRefresh,
+  catalog,
+  onAddWeapon,
+}: Props) {
   const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState<Draft>(BLANK);
-  const [saving, setSaving] = useState(false);
+  const { saving, addAttack, removeAttack } = useAttackActions(characterId, onRefresh);
 
-  // Pre-compute suggested attack/damage modifiers from character stats
-  const { meleeMod, meleeAbilityMod, rangedMod, rangedAbilityMod, spellAbilityMod, proficiencyBonus } = (() => {
-    if (!character?.ability_scores) {
-      return { meleeMod: 0, meleeAbilityMod: 0, rangedMod: 0, rangedAbilityMod: 0, spellAbilityMod: 0, proficiencyBonus: 2 };
-    }
-    const scores = character.ability_scores;
-    const final = finalAbilityScores(scores, scores.background_bonus_primary, scores.background_bonus_secondary);
-    const { proficiencyBonus } = deriveStats(final, character.level);
-    const strMod = abilityModifier(final.strength);
-    const dexMod = abilityModifier(final.dexterity);
-    const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
-    const spellAbilityMod = spellAbility
-      ? abilityModifier(final[spellAbility])
-      : 0;
-    return {
-      meleeMod: strMod + proficiencyBonus,
-      meleeAbilityMod: strMod,
-      rangedMod: dexMod + proficiencyBonus,
-      rangedAbilityMod: dexMod,
-      spellAbilityMod,
-      proficiencyBonus,
-    };
-  })();
-
-  const cantrips = cantripAttacks(spells, {
-    level: character?.level ?? 1,
-    spellMod: spellAbilityMod,
-    proficiencyBonus,
-  });
+  const cantrips = cantripAttacks(spells, casterOf(character));
   // A stored spell row for a known cantrip is shown as the derived row instead.
   const derived = new Set(cantrips.map((c) => c.name.toLowerCase()));
-  const stored = attacks.filter((a) => !(a.is_spell && derived.has(a.name.toLowerCase())));
-
-  function set<K extends keyof Draft>(field: K, value: Draft[K]) {
-    setDraft((d) => ({ ...d, [field]: value }));
-  }
-
-  function applyApiResult(partial: Partial<Draft>) {
-    setDraft((d) => ({ ...d, ...partial }));
-  }
-
-  async function addAttack() {
-    if (!draft.name.trim()) return;
-    setSaving(true);
-    await supabase.from("character_attacks").insert({
-      character_id: characterId,
-      name: draft.name.trim(),
-      attack_modifier: draft.attack_modifier,
-      dice_count: draft.dice_count,
-      dice_sides: draft.dice_sides,
-      damage_modifier: draft.damage_modifier,
-      damage_type: draft.damage_type,
-      is_ranged: draft.is_ranged,
-      is_spell: draft.is_spell,
-      is_finesse: draft.is_finesse,
-      is_thrown: draft.is_thrown,
-      is_light: draft.is_light,
-      mastery: draft.mastery || null,
-      versatile_sides: draft.versatile_sides || null,
-      notes: draft.notes || null,
-    });
-    setSaving(false);
-    setOpen(false);
-    setDraft(BLANK);
-    onRefresh();
-  }
-
-  async function removeAttack(id: string) {
-    await supabase.from("character_attacks").delete().eq("id", id);
-    onRefresh();
-  }
-
-  function formatAttack(a: CharacterAttack) {
-    const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
-    return `${String(a.dice_count)}d${String(a.dice_sides)}${sign(a.damage_modifier)} ${a.damage_type}`;
-  }
-
-  const draftFilled = draft.name.trim().length > 0;
+  const rows = attacks.filter(
+    (a) => !(a.is_spell && derived.has(a.name.toLowerCase())),
+  );
+  const weapons = catalog.filter((e) => e.kind === "weapon");
 
   return (
     <div className="space-y-3">
@@ -250,251 +160,41 @@ export function AttacksPanel({ characterId, character, attacks, spells = [], isO
           Weapons &amp; Damage Cantrips
         </h4>
         {isOwn && (
-          <Button variant="ghost" size="sm" onClick={() => { setDraft(BLANK); setOpen(true); }}>
-            <Plus className="h-3 w-3 mr-1" />
+          <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
+            <Plus className="mr-1 h-3 w-3" />
             Add
           </Button>
         )}
       </div>
 
-      {stored.length === 0 && cantrips.length === 0 ? (
+      {rows.length === 0 && cantrips.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-6 text-muted-foreground">
           <Swords className="h-8 w-8 opacity-40" />
-          <p className="text-xs">No attacks defined yet</p>
+          <p className="text-xs">
+            No attacks yet. Weapons in your inventory show here.
+          </p>
         </div>
       ) : (
         <div className="space-y-1">
           <CantripAttackRows rows={cantrips} />
-          {stored.map((a) => (
-            <div
+          {rows.map((a) => (
+            <AttackRow
               key={a.id}
-              className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-muted/50"
-            >
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-medium">{a.name}</span>
-                  {a.is_spell && <Badge variant="secondary" className="text-xs">Spell</Badge>}
-                  {a.is_ranged && <Badge variant="outline" className="text-xs">Ranged</Badge>}
-                  {a.is_finesse && <Badge variant="outline" className="text-xs">Finesse</Badge>}
-                  {a.is_thrown && <Badge variant="outline" className="text-xs">Thrown</Badge>}
-                  {a.is_light && <Badge variant="outline" className="text-xs">Light</Badge>}
-                  {a.mastery && (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Badge
-                          variant="secondary"
-                          className="text-xs cursor-help underline decoration-dotted decoration-muted-foreground/60 underline-offset-2"
-                        >
-                          {a.mastery}
-                        </Badge>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs text-xs leading-relaxed">
-                        <span className="font-semibold">{a.mastery}.</span>{" "}
-                        {MASTERY_INFO[a.mastery as keyof typeof MASTERY_INFO]}
-                      </TooltipContent>
-                    </Tooltip>
-                  )}
-                  {a.versatile_sides ? <Badge variant="outline" className="text-xs">Versatile d{a.versatile_sides}</Badge> : null}
-                </div>
-                <span className="text-xs text-muted-foreground">
-                  Hit: {a.attack_modifier >= 0 ? `+${String(a.attack_modifier)}` : a.attack_modifier} · {formatAttack(a)}
-                </span>
-              </div>
-              {isOwn && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
-                  onClick={() => void removeAttack(a.id)}
-                >
-                  <Trash2 className="h-3 w-3" />
-                </Button>
-              )}
-            </div>
+              attack={a}
+              onDelete={isOwn && !a.derived ? () => void removeAttack(a.id) : undefined}
+            />
           ))}
         </div>
       )}
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>Add Attack</DialogTitle>
-          </DialogHeader>
-
-          <Tabs defaultValue="weapon">
-            <TabsList className="w-full">
-              <TabsTrigger value="weapon" className="flex-1 text-xs">Weapons</TabsTrigger>
-              <TabsTrigger value="custom" className="flex-1 text-xs">Custom</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="weapon" className="space-y-3 pt-3">
-              <WeaponSearch
-                onSelect={applyApiResult}
-                meleeMod={meleeMod}
-                meleeAbilityMod={meleeAbilityMod}
-                rangedMod={rangedMod}
-                rangedAbilityMod={rangedAbilityMod}
-              />
-              {draftFilled && (
-                <p className="text-xs text-muted-foreground">
-                  Selected: <span className="font-medium text-foreground">{draft.name}</span>
-                  {" — adjust modifiers below if needed"}
-                </p>
-              )}
-            </TabsContent>
-
-
-            <TabsContent value="custom" className="pt-3">
-              <div className="space-y-1.5">
-                <Label>Attack Name</Label>
-                <Input
-                  value={draft.name}
-                  onChange={(e) => set("name", e.target.value)}
-                  placeholder="e.g. Pistol, Unarmed Strike"
-                />
-              </div>
-            </TabsContent>
-          </Tabs>
-
-          {/* Shared fields shown when name is filled */}
-          {draftFilled && (
-            <div className="space-y-4 border-t pt-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label>Attack Roll Modifier</Label>
-                  <Input
-                    type="number"
-                    value={draft.attack_modifier}
-                    onChange={(e) => set("attack_modifier", Number(e.target.value))}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Damage Type</Label>
-                  <Select value={draft.damage_type} onValueChange={(v) => set("damage_type", v)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {DAMAGE_TYPES.map((t) => (
-                        <SelectItem key={t} value={t} className="capitalize">{t}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                <div className="space-y-1.5">
-                  <Label>Dice Count</Label>
-                  <Input
-                    type="number"
-                    min={1}
-                    value={draft.dice_count}
-                    onChange={(e) => set("dice_count", Number(e.target.value))}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Dice Sides</Label>
-                  <Select value={String(draft.dice_sides)} onValueChange={(v) => set("dice_sides", Number(v))}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {DICE_SIDES.map((s) => (
-                        <SelectItem key={s} value={String(s)}>d{s}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Damage Bonus</Label>
-                  <Input
-                    type="number"
-                    value={draft.damage_modifier}
-                    onChange={(e) => set("damage_modifier", Number(e.target.value))}
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-4 flex-wrap">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="is_ranged"
-                    checked={draft.is_ranged}
-                    onChange={(e) => set("is_ranged", e.target.checked)}
-                    className="h-4 w-4"
-                  />
-                  <Label htmlFor="is_ranged">Ranged</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="is_spell"
-                    checked={draft.is_spell}
-                    onChange={(e) => set("is_spell", e.target.checked)}
-                    className="h-4 w-4"
-                  />
-                  <Label htmlFor="is_spell">Spell / Cantrip</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="is_finesse"
-                    checked={draft.is_finesse}
-                    onChange={(e) => set("is_finesse", e.target.checked)}
-                    className="h-4 w-4"
-                  />
-                  <Label htmlFor="is_finesse">Finesse</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="is_thrown"
-                    checked={draft.is_thrown}
-                    onChange={(e) => set("is_thrown", e.target.checked)}
-                    className="h-4 w-4"
-                  />
-                  <Label htmlFor="is_thrown">Thrown</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="is_light"
-                    checked={draft.is_light}
-                    onChange={(e) => set("is_light", e.target.checked)}
-                    className="h-4 w-4"
-                  />
-                  <Label htmlFor="is_light">Light (two-weapon)</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="mastery" className="whitespace-nowrap">Mastery</Label>
-                  <Select value={draft.mastery || "__none__"} onValueChange={(v) => set("mastery", v === "__none__" ? "" : v)}>
-                    <SelectTrigger className="h-8 w-32"><SelectValue placeholder="None" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="__none__">None</SelectItem>
-                      {MASTERY_PROPERTIES.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="versatile" className="whitespace-nowrap">Versatile 2H die</Label>
-                  <Select value={String(draft.versatile_sides)} onValueChange={(v) => set("versatile_sides", Number(v))}>
-                    <SelectTrigger className="h-8 w-24"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="0">None</SelectItem>
-                      {DICE_SIDES.map((s) => <SelectItem key={s} value={String(s)}>d{s}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={() => void addAttack()} disabled={saving || !draftFilled}>
-              {saving ? "Adding…" : "Add Attack"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <AddAttackDialog
+        open={open}
+        onOpenChange={setOpen}
+        weapons={weapons}
+        onAddWeapon={onAddWeapon}
+        saving={saving}
+        onAddAttack={(draft) => void addAttack(draft).then(() => setOpen(false))}
+      />
     </div>
   );
 }

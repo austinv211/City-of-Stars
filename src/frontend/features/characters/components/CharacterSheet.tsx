@@ -32,6 +32,8 @@ import { computeArmorAC, armorKey } from "../lib/armorClass";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
 import { useSheetRules } from "../hooks/useSheetRules";
+import { useAttackList } from "../hooks/useAttackList";
+import { addToInventory } from "../lib/inventoryItems";
 import { supabase } from "@/lib/supabase";
 import type { AbilityScores, AbilityName, CharacterWithScores, CharacterInventoryItem, CharacterAttack, CharacterSpell } from "../types/character.types";
 
@@ -172,6 +174,7 @@ export function CharacterSheet({
 
   // Spell stats
   const rules = useSheetRules(character);
+  const attackList = useAttackList(character, attacks, inventory);
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
     ? abilityModifier(final[spellAbility])
@@ -480,7 +483,9 @@ export function CharacterSheet({
           <AttacksPanel
             characterId={character.id}
             character={character}
-            attacks={attacks}
+            attacks={attackList}
+            catalog={rules.catalog}
+            onAddWeapon={(w) => void addToInventory(character.id, w).then(onRefreshInventory)}
             spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}

@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { indexContent } from "@/lib/ruleset/engine";
-import { weaponAttacks, type Wielder } from "./weaponAttacks";
+import {
+  asCharacterAttack,
+  weaponAttacks,
+  withWeaponAttacks,
+  type Wielder,
+} from "./weaponAttacks";
 
 const weapons = indexContent(loadRulesetFromDisk("dnd-2024").content).all("weapon");
 const fighter: Wielder = {
@@ -75,5 +80,37 @@ describe("weaponAttacks", () => {
     expect(
       rows(["javelins", "Javelin", "Rope", "Gold Pieces"]).map((r) => r.name),
     ).toEqual(["Javelin"]);
+  });
+});
+
+describe("as sheet attacks", () => {
+  it("R2: a live row becomes a read-only attack the encounter can roll", () => {
+    const [row] = rows(["Trident"]);
+    expect(asCharacterAttack(row, "c1")).toMatchObject({
+      id: "weapon:trident",
+      character_id: "c1",
+      name: "Trident",
+      attack_modifier: 5,
+      dice_count: 1,
+      dice_sides: 8,
+      damage_modifier: 3,
+      damage_type: "piercing",
+      is_thrown: true,
+      is_ranged: false,
+      versatile_sides: 10,
+      derived: true,
+    });
+  });
+
+  it("R2: a stored attack with a live row's name is hidden, others kept", () => {
+    const live = rows(["Longsword"]).map((r) => asCharacterAttack(r, "c1"));
+    const stored = [
+      { ...live[0], id: "s1", derived: false, name: "longsword" },
+      { ...live[0], id: "s2", derived: false, name: "Unarmed Strike" },
+    ];
+    expect(withWeaponAttacks(stored, live).map((a) => a.id)).toEqual([
+      "weapon:longsword",
+      "s2",
+    ]);
   });
 });

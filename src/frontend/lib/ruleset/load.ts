@@ -10,20 +10,27 @@ import { indexContent, type RulesetIndex } from "./types";
 
 const cache = new Map<string, Promise<RulesetIndex>>();
 
-/** Comfortably above the 666 rows dnd-2024 has; PostgREST caps unranged reads. */
-const MAX_ROWS = 5000;
+/** PostgREST returns at most `max_rows` (1000) a request, so read in pages that size. */
+const PAGE = 1000;
 
 async function fetchRuleset(
   client: SupabaseClient,
   ruleset: string,
 ): Promise<RulesetIndex> {
-  const { data, error } = await client
-    .from("ruleset_content")
-    .select("data")
-    .eq("ruleset", ruleset)
-    .range(0, MAX_ROWS - 1);
-  if (error) throw new Error(`Couldn't load the ${ruleset} rules: ${error.message}`);
-  const rows = data as { data: unknown }[];
+  const rows: { data: unknown }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await client
+      .from("ruleset_content")
+      .select("data")
+      .eq("ruleset", ruleset)
+      .order("kind")
+      .order("key")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error(`Couldn't load the ${ruleset} rules: ${error.message}`);
+    const page = data as { data: unknown }[];
+    rows.push(...page);
+    if (page.length < PAGE) break;
+  }
   if (rows.length === 0)
     throw new Error(`The ${ruleset} rules aren't loaded in this database`);
   return indexContent(rows.map((r) => Content.parse(r.data)));

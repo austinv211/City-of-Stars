@@ -16,6 +16,8 @@ import { HPAdjuster } from "./HPAdjuster";
 import { DamageHealControl } from "./DamageHealControl";
 import type { DamageResult } from "../hooks/useEncounterParticipants";
 import { useSpellSlots } from "@/features/characters/hooks/useSpellSlots";
+import { useCharacterDetails } from "@/features/characters/hooks/useCharacterDetails";
+import { useAttackList } from "@/features/characters/hooks/useAttackList";
 import {
   abilityModifier,
   finalAbilityScores,
@@ -93,7 +95,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 function SpellPopover({ spell }: { spell: CharacterSpell }) {
-  const levelLabel = spell.level === 0 ? "Cantrip" : `Level ${spell.level}`;
+  const levelLabel = spell.level === 0 ? "Cantrip" : `Level ${String(spell.level)}`;
   const hover = useHoverPopover();
   return (
     <Popover open={hover.open} onOpenChange={hover.setOpen}>
@@ -184,7 +186,7 @@ function SpellPopover({ spell }: { spell: CharacterSpell }) {
 }
 
 function AttackRow({ attack, character }: { attack: CharacterAttack; character: CharacterWithScores }) {
-  const sign = (n: number) => (n >= 0 ? `+${n}` : String(n));
+  const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
   const hover = useHoverPopover();
   const { attackMod, damageMod, diceCount } = computeAttackRoll(character, attack);
   return (
@@ -229,7 +231,7 @@ function AttackRow({ attack, character }: { attack: CharacterAttack; character: 
                   attack.is_finesse && "Finesse",
                   attack.is_thrown && "Thrown",
                   attack.is_light && "Light",
-                  attack.versatile_sides && `Versatile d${attack.versatile_sides}`,
+                  attack.versatile_sides && `Versatile d${String(attack.versatile_sides)}`,
                 ].filter(Boolean).join(", ")}
               </span>
             </>
@@ -266,7 +268,9 @@ interface Props {
 
 export function CharacterQuickRef({ character, participant, onApplyDamage, onHeal, onSetConcentration }: Props) {
   const [spells, setSpells] = useState<CharacterSpell[]>([]);
-  const [attacks, setAttacks] = useState<CharacterAttack[]>([]);
+  // Stored attacks plus a live row per carried weapon (decision 0013).
+  const details = useCharacterDetails(character.id);
+  const attacks = useAttackList(character, details.attacks, details.inventory);
   const [resources, setResources] = useState<CharacterResource[]>([]);
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
 
@@ -277,21 +281,14 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
       .eq("character_id", character.id)
       .order("level")
       .order("name")
-      .then(({ data }) => setSpells((data as CharacterSpell[]) ?? []));
-
-    supabase
-      .from("character_attacks")
-      .select("*")
-      .eq("character_id", character.id)
-      .order("name")
-      .then(({ data }) => setAttacks((data as CharacterAttack[]) ?? []));
+      .then(({ data }) => setSpells((data as CharacterSpell[] | null) ?? []));
 
     supabase
       .from("character_resources")
       .select("*")
       .eq("character_id", character.id)
       .order("sort_order")
-      .then(({ data }) => setResources((data as CharacterResource[]) ?? []));
+      .then(({ data }) => setResources((data as CharacterResource[] | null) ?? []));
 
     supabase
       .from("character_features")
@@ -299,7 +296,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
       .eq("character_id", character.id)
       .order("level_gained")
       .order("sort_order")
-      .then(({ data }) => setFeatures((data as CharacterFeature[]) ?? []));
+      .then(({ data }) => setFeatures((data as CharacterFeature[] | null) ?? []));
   }, [character.id]);
 
   const scores = character.ability_scores;
@@ -314,7 +311,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
   const joatBonus = joat ? halfProficiencyBonus(derived.proficiencyBonus) : 0;
   const initiativeMod = derived.initiative + joatBonus;
 
-  const conditions = participant.conditions ?? [];
+  const conditions = participant.conditions;
   const senses = [
     { label: "Darkvision", v: character.darkvision },
     { label: "Blindsight", v: character.blindsight },
@@ -332,8 +329,8 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
     { label: "Immunities", v: character.damage_immunities },
     { label: "Vulnerabilities", v: character.damage_vulnerabilities },
     { label: "Condition Immune", v: character.condition_immunities },
-  ].filter((d) => (d.v ?? []).length > 0);
-  const hasStatus = conditions.length > 0 || (participant.exhaustion ?? 0) > 0 || participant.heroic_inspiration || !!participant.concentrating_on;
+  ].filter((d) => d.v.length > 0);
+  const hasStatus = conditions.length > 0 || participant.exhaustion > 0 || participant.heroic_inspiration || !!participant.concentrating_on;
   const hasDefSenses = defenses.length > 0 || senses.length > 0 || movement.length > 0;
 
   const classData = CLASSES.find((c) => c.name === character.class);
@@ -349,7 +346,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
   const { slots, expend, recover } = useSpellSlots(character.id, character.class, character.level, character.subclass);
   const hasSpellSlots = slots.some((s) => s.slots_total > 0);
 
-  const sign = (n: number) => (n >= 0 ? `+${n}` : String(n));
+  const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
 
   const cantrips = spells.filter((s) => s.level === 0);
   const preparedSpells = spells.filter((s) => s.level > 0 && s.is_prepared);
@@ -419,7 +416,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
                 <span className="font-semibold text-secondary">Available</span>
               </div>
             )}
-            {(participant.exhaustion ?? 0) > 0 && (
+            {participant.exhaustion > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Exhaustion</span>
                 <span className="font-semibold text-destructive">
@@ -440,7 +437,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
                     <TooltipTrigger asChild>
                       <Badge variant="outline" className="text-[10px] border-destructive/40 text-destructive cursor-default">{c}</Badge>
                     </TooltipTrigger>
-                    <TooltipContent side="left" className="max-w-52 text-xs">{CONDITION_EFFECTS[c]?.note ?? c}</TooltipContent>
+                    <TooltipContent side="left" className="max-w-52 text-xs">{(CONDITION_EFFECTS[c] as { note: string } | undefined)?.note ?? c}</TooltipContent>
                   </Tooltip>
                 ))}
               </div>
@@ -455,7 +452,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
       <div className="grid grid-cols-4 gap-1 text-center">
         {[
           { label: "AC",   value: character.ac ?? "—", tip: "Armour Class — attacks must meet or beat this to hit." },
-          { label: "Spd",  value: character.speed ?? 30, tip: `Movement speed per turn in feet.` },
+          { label: "Spd",  value: character.speed, tip: `Movement speed per turn in feet.` },
           { label: "Init", value: sign(initiativeMod), tip: "Initiative bonus (DEX mod) rolled at start of combat." },
           { label: "Prof", value: sign(derived.proficiencyBonus), tip: "Proficiency bonus added to proficient skills, saves, and attacks." },
         ].map(({ label, value, tip }) => (
@@ -569,7 +566,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
             {defenses.map((d) => (
               <div key={d.label} className="flex items-start justify-between gap-2">
                 <span className="text-muted-foreground shrink-0">{d.label}</span>
-                <span className="font-medium text-right capitalize">{(d.v ?? []).join(", ")}</span>
+                <span className="font-medium text-right capitalize">{d.v.join(", ")}</span>
               </div>
             ))}
           </div>
@@ -651,7 +648,8 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
                         <button
                           key={i}
                           type="button"
-                          onClick={() => i < available ? expend(slot.spell_level) : recover(slot.spell_level)}
+                          aria-label={`Level ${String(slot.spell_level)} slot ${String(i + 1)}: ${i < available ? "available, tap to use" : "used, tap to recover"}`}
+                          onClick={() => void (i < available ? expend(slot.spell_level) : recover(slot.spell_level))}
                           className={cn(
                             "w-4 h-4 rounded-full border transition-colors",
                             i < available

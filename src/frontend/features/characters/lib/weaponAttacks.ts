@@ -1,4 +1,5 @@
 import type { WeaponContent } from "@/lib/ruleset/schema";
+import type { CharacterAttack } from "../types/character.types";
 
 /**
  * Decision 0013: every weapon in the inventory is an attack, worked out from
@@ -93,4 +94,48 @@ export function weaponAttacks(
     out.push(weaponAttack(weapon, wielder));
   }
   return out;
+}
+
+const sidesOf = (dice: string) => Number(/d(\d+)$/.exec(dice)?.[1] ?? 1);
+const countOf = (dice: string) => Number(/^(\d+)/.exec(dice)?.[1] ?? 1);
+
+/**
+ * A live row in the sheet's attack shape, so the encounter can roll it. Its
+ * numbers are already worked out (`derived`); there's no stored row to edit.
+ * A flat-damage weapon (Blowgun's "1") becomes 1d1.
+ */
+export function asCharacterAttack(
+  row: WeaponAttack,
+  characterId: string,
+): CharacterAttack {
+  const has = (property: string) =>
+    row.properties.some((p) => p.toLowerCase().startsWith(property));
+  return {
+    id: `weapon:${row.key}`,
+    character_id: characterId,
+    name: row.name,
+    attack_modifier: row.bonus,
+    dice_count: countOf(row.dice),
+    dice_sides: sidesOf(row.dice),
+    damage_modifier: row.damageMod,
+    damage_type: row.damageType,
+    is_ranged: has("ammunition"),
+    is_spell: false,
+    is_finesse: has("finesse"),
+    is_thrown: has("thrown"),
+    is_light: has("light"),
+    mastery: row.mastery ?? null,
+    versatile_sides: row.versatile ? sidesOf(row.versatile) : null,
+    notes: row.properties.join(", ") || null,
+    derived: true,
+  };
+}
+
+/** Live weapon rows first, then stored attacks they don't already cover. */
+export function withWeaponAttacks(
+  stored: readonly CharacterAttack[],
+  live: readonly CharacterAttack[],
+): CharacterAttack[] {
+  const covered = new Set(live.map((a) => a.name.toLowerCase()));
+  return [...live, ...stored.filter((a) => !covered.has(a.name.toLowerCase()))];
 }
