@@ -1,29 +1,37 @@
 # Ruleset content and the rules engine
 
 Character creation, level-up and the sheet's "Choices to make" all run on
-one engine over one body of content. Decisions 0002, 0003, 0005, 0006 and
-0009 are the source of truth; this file covers how to work with them.
+one engine over one body of content, and every rules lookup in the app
+(equipment, spells, languages, monsters) reads the same content. Decisions
+0002, 0003, 0005, 0006, 0009 and 0012–0014 are the source of truth; this
+file covers how to work with them.
 
 ## Where things live
 
-| What                               | Where                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------ |
-| Content (JSON, one file per thing) | `content/rulesets/dnd-2024/<kind>/`                                      |
-| Schema for every kind              | `src/frontend/lib/ruleset/schema.ts`                                     |
-| Engine                             | `src/frontend/lib/ruleset/engine.ts`, `options.ts`                       |
-| Stored builds, legacy fallback     | `src/frontend/lib/ruleset/build.ts`                                      |
-| Loading from the database          | `src/frontend/lib/ruleset/load.ts`                                       |
-| Writing a build to a character     | `features/characters/lib/buildSync.ts`, `applySync.ts`                   |
-| What a level-up writes             | `features/characters/lib/levelSync.ts`                                   |
-| Level-up maths                     | `features/characters/lib/levelUp.ts`                                     |
-| Prepared-spell limit on the sheet  | `features/characters/lib/preparedLimit.ts`, `hooks/useSheetRules.ts`     |
-| Spell picker (decision 0010)       | `features/characters/components/choices/SpellPicker.tsx`, `SpellRow.tsx` |
-| Sheet prompt (decision 0006)       | `features/characters/lib/pendingChoices.ts`, `hooks/useSheetChoices.ts`  |
+| What                               | Where                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| Content (JSON, one file per thing) | `content/rulesets/dnd-2024/<kind>/`                                              |
+| Schema for every kind              | `src/frontend/lib/ruleset/schema.ts` (+ `schema.items.ts`, `schema.monsters.ts`) |
+| Engine                             | `src/frontend/lib/ruleset/engine.ts`, `options.ts`                               |
+| Stored builds, legacy fallback     | `src/frontend/lib/ruleset/build.ts`                                              |
+| Loading from the database          | `src/frontend/lib/ruleset/load.ts`                                               |
+| Writing a build to a character     | `features/characters/lib/buildSync.ts`, `applySync.ts`                           |
+| What a level-up writes             | `features/characters/lib/levelSync.ts`                                           |
+| Level-up maths                     | `features/characters/lib/levelUp.ts`                                             |
+| Prepared-spell limit on the sheet  | `features/characters/lib/preparedLimit.ts`, `hooks/useSheetRules.ts`             |
+| Spell picker (decision 0010)       | `features/characters/components/choices/SpellPicker.tsx`, `SpellRow.tsx`         |
+| Sheet prompt (decision 0006)       | `features/characters/lib/pendingChoices.ts`, `hooks/useSheetChoices.ts`          |
+| Equipment search, item matching    | `features/characters/lib/equipmentCatalog.ts`                                    |
+| Weapon attacks (decision 0013)     | `features/characters/lib/weaponAttacks.ts`, `hooks/useAttackList.ts`             |
+| Armor Class from armor             | `features/characters/lib/armorClass.ts`                                          |
+| Monster library and picker rows    | `features/dm/lib/srdMonster.ts`, `components/MonsterSearch.tsx`                  |
+| SRD reference tables (Rules page)  | `src/frontend/lib/srdTables.ts`                                                  |
 
 ## Changing content
 
-1. SRD-derived kinds (weapons, tools, spells, classes, SRD subclasses) are
-   generated: edit `scripts/ruleset/import-srd.mjs` or
+1. SRD-derived kinds (weapons, armor, gear, tools, spells, monsters,
+   classes, SRD subclasses) are generated: edit
+   `scripts/ruleset/import-srd.mjs`, `srd-monsters.mjs` or
    `class-overlay.mjs`, then `npm run ruleset:import`. Never hand-edit
    their JSON; the next import overwrites it.
 2. Species, backgrounds, feats and non-SRD subclasses and spells are
@@ -38,7 +46,18 @@ one engine over one body of content. Decisions 0002, 0003, 0005, 0006 and
    developer pushes it to production.
 
 The app reads content only from `ruleset_content`, so a content change
-reaches players only through that migration.
+reaches players only through that migration. It never calls an outside
+rules site (decision 0012): `noOutsideRules.test.ts` checks the source and
+the e2e fixtures fail any test that makes such a request.
+
+## Loading
+
+- `loadRuleset` reads everything except monsters, once per session, in
+  pages of 1,000 rows: PostgREST's `max_rows` silently truncates a single
+  request, which once dropped the tail of the spell list.
+- `loadMonsters` reads only the 330 stat blocks, for the DM's monster
+  library and encounter picker. They're most of the content's size, so
+  players never download them.
 
 ## Engine rules worth knowing
 
@@ -84,12 +103,28 @@ reaches players only through that migration.
   rules don't know get features through the Features panel's "Add".
 - Creation puts on the first body armor and shield in the starting gear
   and saves the AC they give (`lib/armorClass.ts`). Armor stats come from
-  the `srd_armor` table, matched by `armorKey`. `armoredAcBonus(built)` (the
+  the `armor` content kind, matched by `armorKey`; `srd_armor` is no
+  longer read. `armoredAcBonus(built)` (the
   Defense style's +1) goes into `computeArmorAC` in both the creator and the
   sheet's "AC from armor", so they never disagree.
 - Feat ability increases go into `ability_scores` base values; only the
   background's +2/+1 stays in the bonus columns, because every reader adds
   those back. A +1/+1/+1 split is folded into the base at creation.
+- Starting items get their SRD weight and stats line. Classes word items
+  as you'd say them ("Traveler's Clothes", "Book (prayers)", "Arrow");
+  `matchItem` finds the SRD's "Clothes, Traveler's", "Book" and
+  "Arrows (20)". Placeholders ("Gaming Set (any)") get no weight.
+- Weapons aren't stored as attacks (decision 0013). Every weapon in the
+  inventory is worked out live from content and the current scores, so it
+  follows STR, DEX, proficiency and mastery. A stored attack with the same
+  name as a carried weapon is hidden (decision 0014 keeps old rows).
+  Live rows have `derived: true`; `computeAttackRoll` uses their numbers
+  as they are.
+- Library monsters are copies. A 2024 stat block is written whole into
+  `custom_monsters`; bonus actions and reactions join the actions with a
+  "(Bonus Action)" or "(Reaction)" suffix, and skills, gear,
+  vulnerabilities and other speeds go into the description. Type and size
+  are fitted to the library's pickers ("Fey (Goblinoid)" → fey).
 - Characters made before builds have `build = null`. `characterBuild`
   rebuilds a selection from their names, and the sheet prompt infers their
   existing picks from what the sheet holds. It never asks again about
@@ -103,9 +138,11 @@ reaches players only through that migration.
   sources; see the `source` notes in their files.
 - The build records a Wizard's first prepared picks only; later swaps live
   on the sheet.
-- Starting weapons go into the inventory but don't become attack rows:
-  the content has no damage dice, so the Attacks panel still looks them up
-  from dnd5eapi.co.
+- The SRD prints some monster table cells malformed ("10 +0", and
+  Will-o'-Wisp's STR as its modifier); the importer repairs them and
+  `content.monsters.test.ts` pins the results.
+- Library monsters have no column for vulnerabilities; encounter NPCs
+  added straight from the search keep them.
 - Characters made before builds don't record which feat gave a spell, so a
   legacy Sage Wizard's Magic Initiate spell counts toward the limit until a
   build is stored for them (saving "Choices to make" does that).
