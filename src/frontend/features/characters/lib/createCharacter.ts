@@ -5,6 +5,7 @@ import type { BuiltCharacter, RulesetIndex, Selection } from "@/lib/ruleset/engi
 import { abilityModifier, withBonuses } from "../types/character.types";
 import type { AbilityName, AbilityScores, WizardState } from "../types/character.types";
 import { applySync } from "./applySync";
+import { carriedColumns } from "./rebuildCharacter";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
 import { armoredAcBonus, startingArmor } from "./armorClass";
@@ -107,6 +108,7 @@ export async function insertCharacter(
       is_locked: activate,
       backstory: state.backstory || null,
       alignment: state.alignment || null,
+      ...carriedColumns(state),
       // "Small or Medium" species start Medium; the sheet can change it.
       size: species?.sizes.length === 1 ? species.sizes[0] : "Medium",
       build: build as unknown as Json,

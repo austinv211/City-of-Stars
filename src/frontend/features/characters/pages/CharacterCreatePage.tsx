@@ -1,5 +1,5 @@
 import { useMemo, useReducer } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { WizardShell } from "../components/wizard/WizardShell";
 import { Step1_Identity } from "../components/wizard/Step1_Identity";
@@ -10,15 +10,27 @@ import { Step5_Portrait } from "../components/wizard/Step5_Portrait";
 import { Step6_Review } from "../components/wizard/Step6_Review";
 import { useCharacterMutation } from "../hooks/useCharacterMutation";
 import { useRuleset } from "../hooks/useRuleset";
+import { useRebuildStart } from "../hooks/useRebuildStart";
+import { RebuildBanner } from "../components/wizard/RebuildBanner";
 import { wizardSelection } from "../lib/createCharacter";
 import { wizardReducer, INITIAL_WIZARD_STATE } from "../types/character.types";
 import type { WizardState } from "../types/character.types";
 
+/**
+ * Keyed on `?from=`, so leaving a rebuild for a plain "new character" (or
+ * another rebuild) starts the creator over instead of keeping the old state.
+ */
 export default function CharacterCreatePage() {
+  const [params] = useSearchParams();
+  return <CharacterCreator key={params.get("from") ?? "new"} />;
+}
+
+function CharacterCreator() {
   const navigate = useNavigate();
   const [state, dispatch] = useReducer(wizardReducer, INITIAL_WIZARD_STATE);
   const { commitCharacter, loading, error } = useCharacterMutation();
   const { ruleset, error: rulesError } = useRuleset();
+  const rebuild = useRebuildStart(dispatch);
 
   // Rebuilt on every pick: cheap, and keeps options and grants in step.
   const built = useMemo(
@@ -43,14 +55,15 @@ export default function CharacterCreatePage() {
     }
   }
 
-  if (!ruleset || !built) {
+  if (!ruleset || !built || rebuild.loading) {
     return (
       <WizardShell state={state} dispatch={dispatch}>
         <p
           role={rulesError ? "alert" : "status"}
           className="text-sm text-muted-foreground"
         >
-          {rulesError ?? "Loading the rules…"}
+          {rulesError ??
+            (rebuild.loading ? "Loading your character…" : "Loading the rules…")}
         </p>
       </WizardShell>
     );
@@ -59,6 +72,7 @@ export default function CharacterCreatePage() {
   const common = { state, dispatch, onNext: advance, ruleset };
   return (
     <WizardShell state={state} dispatch={dispatch}>
+      {state.rebuild && <RebuildBanner source={state.rebuild} />}
       {state.step === 1 && <Step1_Identity {...common} />}
       {state.step === 2 && <Step2_Background {...common} />}
       {state.step === 3 && <Step3_AbilityScores {...common} />}
