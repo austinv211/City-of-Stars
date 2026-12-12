@@ -44,6 +44,13 @@ function Row({
 export function MonsterSearch({ monsters, onPick, renderActions }: Props) {
   const [query, setQuery] = useState("");
   const results = monsters ? searchByName(monsters, query, 15) : [];
+  // Picking fills the form below; the list closes so it doesn't cover it.
+  const pick =
+    onPick &&
+    ((m: MonsterContent) => {
+      onPick(m);
+      setQuery("");
+    });
   return (
     <div className="space-y-2">
       <Input
@@ -69,7 +76,7 @@ export function MonsterSearch({ monsters, onPick, renderActions }: Props) {
               key={m.key}
               className="flex items-center gap-2 px-3 py-1.5 hover:bg-muted/50"
             >
-              <Row monster={m} onPick={onPick} />
+              <Row monster={m} onPick={pick} />
               {renderActions?.(m)}
             </li>
           ))}
