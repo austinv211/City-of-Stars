@@ -2,7 +2,7 @@
 
 - **Branch:** `feature/feature-choices` (from `origin/master`)
 - **Status:** Agreed
-- **Decisions:** [0015](../decisions/0015-feature-choices-in-the-row.md), [0016](../decisions/0016-any-pick-can-change.md), [0017](../decisions/0017-pinned-edit-bar.md), [0018](../decisions/0018-notes-only-on-custom-features.md)
+- **Decisions:** [0015](../decisions/0015-feature-choices-in-the-row.md), [0016](../decisions/0016-any-pick-can-change.md), [0017](../decisions/0017-pinned-edit-bar.md), [0018](../decisions/0018-notes-only-on-custom-features.md), [0019](../decisions/0019-effect-grants.md)
 
 ## User story
 
@@ -77,17 +77,27 @@ fix the numbers by hand.
   Prey, Defensive Tactics, Primal Companion, Elemental Affinity, Circle of the
   Land, Dragonborn ancestries, Resilient, and the spellcasting-ability picks.
 - **R13:** Every effect of every option that changes a number or a list on
-  the sheet is applied, not just described. An audit file
-  (`docs/references/choice-effects.md`) lists each option's effects and
-  marks each one as applied (and where), or as a table effect with no sheet
-  number (e.g. Riposte). A test checks every option appears in it. Known
-  gaps to close include:
-  - which ability lineage and Magic Initiate spells use;
-  - Agonizing Blast and Potent Spellcasting on cantrip damage;
-  - Elemental Affinity's Charisma bonus to damage;
-  - Thaumaturge's Wisdom bonus to Arcana and Religion checks;
-  - Dueling, Thrown Weapon Fighting and Pact of the Blade on weapon attacks;
-  - Devil's Sight.
+  the sheet is applied, not just described (decision 0019). An audit file
+  (`docs/references/choice-effects.md`) lists each option's and feat's
+  effects and marks each one as applied (and where), or as a table effect
+  with no sheet number (e.g. Riposte). A test checks every option appears in
+  it. Gaps found in the 2026-12-12 read-through:
+  - casting ability for lineage, Magic Initiate, Fey-Touched, Shadow-Touched
+    and Ritual Caster spells;
+  - spell damage: Potent Spellcasting, Agonizing Blast (on the cantrip the
+    player picks), Elemental Affinity;
+  - checks: Thaumaturge and Magician (Wis to two skills, min +1);
+  - weapons: Dueling, Thrown Weapon Fighting, Great Weapon Master (+PB on
+    Heavy weapons);
+  - initiative: Alert (+PB);
+  - AC: Medium Armor Master (Dex cap 3);
+  - speeds: Athlete and Panther (climb), Salmon (swim);
+  - senses: Devil's Sight, Witch Sight, Telepathic;
+  - Unarmed Strike: a live attack, with Unarmed Fighting and Tavern Brawler
+    dice;
+  - resources: Lucky and the Goliath ancestry (uses equal to PB);
+  - size: Small or Medium for species that allow both (creation always
+    wrote Medium).
 - **R8:** People who can't edit the character see the picks read-only.
 - **R10:** Finishing an edit doesn't depend on scrolling back up. While
   editing, a bar pinned to the screen (bottom on phones, top on desktop)
