@@ -68,6 +68,26 @@ fix the numbers by hand.
   change removes what only the old pick gave, adds what the new one gives,
   and reverses or applies the ability and HP changes. Hand-added rows are
   never removed.
+- **R12:** Every option says what picking it does. Each option in the
+  content has a summary in our own words, checked against SRD 5.2.1. The
+  picker shows it with the concrete result for this character, e.g.
+  "Resistance to Fire; Breath Weapon deals Fire damage" or "+1 STR (16 → 17)
+  and proficiency in Strength saves". A content test fails on an option
+  without a summary. Today 146 of 483 options have none: Maneuvers, Hunter's
+  Prey, Defensive Tactics, Primal Companion, Elemental Affinity, Circle of the
+  Land, Dragonborn ancestries, Resilient, and the spellcasting-ability picks.
+- **R13:** Every effect of every option that changes a number or a list on
+  the sheet is applied, not just described. An audit file
+  (`docs/references/choice-effects.md`) lists each option's effects and
+  marks each one as applied (and where), or as a table effect with no sheet
+  number (e.g. Riposte). A test checks every option appears in it. Known
+  gaps to close include:
+  - which ability lineage and Magic Initiate spells use;
+  - Agonizing Blast and Potent Spellcasting on cantrip damage;
+  - Elemental Affinity's Charisma bonus to damage;
+  - Thaumaturge's Wisdom bonus to Arcana and Religion checks;
+  - Dueling, Thrown Weapon Fighting and Pact of the Blade on weapon attacks;
+  - Devil's Sight.
 - **R8:** People who can't edit the character see the picks read-only.
 - **R10:** Finishing an edit doesn't depend on scrolling back up. While
   editing, a bar pinned to the screen (bottom on phones, top on desktop)
