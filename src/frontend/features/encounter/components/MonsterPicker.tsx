@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Input } from "@/core/components/ui/input";
 import { Textarea } from "@/core/components/ui/textarea";
 import { Button } from "@/core/components/ui/button";
@@ -7,10 +7,12 @@ import { Label } from "@/core/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/tabs";
 import { Separator } from "@/core/components/ui/separator";
 import { Loader2, Plus, Trash2, BookOpen, BookmarkPlus } from "lucide-react";
-import { supabase } from "@/lib/supabase";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { searchMonsters, getMonster, monsterToNpc, monsterToDbForm } from "@/lib/dnd5eApi";
-import type { DndMonsterSummary } from "@/lib/dnd5eApi";
+import { formatModifier } from "@/lib/abilityScore";
+import { MonsterSearch } from "@/features/dm/components/MonsterSearch";
+import { useSrdMonsters } from "@/features/dm/hooks/useSrdMonsters";
+import { monsterNpc } from "@/features/dm/lib/srdMonster";
+import { useMonsterLibrary, type QuickMonster } from "../hooks/useMonsterLibrary";
 import type { NpcDraft } from "@/features/dm/hooks/useEncounterManager";
 import type { MonsterAction, MonsterSpecialAbility } from "@/features/encounter/types/encounter.types";
 
@@ -35,6 +37,8 @@ export interface CustomMonster {
   portrait_url?: string | null;
 }
 
+const BLANK_MONSTER: QuickMonster = { name: "", hp: 10, ac: 12, default_initiative: 0, description: "" };
+
 interface Props {
   customMonsters: CustomMonster[];
   onSelect: (npc: NpcDraft) => void;
@@ -44,76 +48,21 @@ interface Props {
 export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Props) {
   const { campaign } = useCampaign();
 
-  // D&D API search
-  const [query, setQuery] = useState("");
-  const [apiResults, setApiResults] = useState<DndMonsterSummary[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [savingIdx, setSavingIdx] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { monsters: srdMonsters } = useSrdMonsters();
+  const library = useMonsterLibrary(campaign?.id, onLibraryChange);
 
   // Library filter
   const [libraryFilter, setLibraryFilter] = useState("");
 
   // Add custom monster form
   const [showAddForm, setShowAddForm] = useState(false);
-  const [newMonster, setNewMonster] = useState({ name: "", hp: 10, ac: 12, default_initiative: 0, description: "" });
-  const [addingSaving, setAddingSaving] = useState(false);
-
-  useEffect(() => {
-    if (timer.current) clearTimeout(timer.current);
-    if (!query.trim()) { setApiResults([]); return; }
-    timer.current = setTimeout(async () => {
-      setSearching(true);
-      const results = await searchMonsters(query);
-      setApiResults(results.slice(0, 15));
-      setSearching(false);
-    }, 400);
-    return () => { if (timer.current) clearTimeout(timer.current); };
-  }, [query]);
-
-  async function addToEncounterFromApi(summary: DndMonsterSummary) {
-    const m = await getMonster(summary.index);
-    if (!m) return;
-    onSelect(monsterToNpc(m));
-  }
-
-  async function saveToLibrary(summary: DndMonsterSummary) {
-    if (!campaign) return;
-    setSavingIdx(summary.index);
-    const m = await getMonster(summary.index);
-    if (m) {
-      // The full stat block, as the monster library's own import does. This
-      // used to save only name/hp/ac/initiative, so a monster bookmarked from
-      // here came back from the library as an empty shell.
-      await supabase.from("custom_monsters").insert({
-        campaign_id: campaign.id,
-        ...monsterToDbForm(m),
-      });
-      onLibraryChange();
-    }
-    setSavingIdx(null);
-  }
-
-  async function deleteFromLibrary(id: string) {
-    await supabase.from("custom_monsters").delete().eq("id", id);
-    onLibraryChange();
-  }
+  const [newMonster, setNewMonster] = useState<QuickMonster>(BLANK_MONSTER);
 
   async function addCustomMonster() {
-    if (!campaign || !newMonster.name.trim()) return;
-    setAddingSaving(true);
-    await supabase.from("custom_monsters").insert({
-      campaign_id: campaign.id,
-      name: newMonster.name.trim(),
-      hp: newMonster.hp,
-      ac: newMonster.ac,
-      default_initiative: newMonster.default_initiative,
-      description: newMonster.description.trim() || null,
-    });
-    setAddingSaving(false);
-    setNewMonster({ name: "", hp: 10, ac: 12, default_initiative: 0, description: "" });
+    if (!newMonster.name.trim()) return;
+    await library.addCustom(newMonster);
+    setNewMonster(BLANK_MONSTER);
     setShowAddForm(false);
-    onLibraryChange();
   }
 
   const filteredLibrary = libraryFilter.trim()
@@ -132,7 +81,7 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
             <Badge variant="secondary" className="ml-1.5 text-xs">{customMonsters.length}</Badge>
           )}
         </TabsTrigger>
-        <TabsTrigger value="dnd" className="flex-1">D&amp;D 5e SRD</TabsTrigger>
+        <TabsTrigger value="dnd" className="flex-1">2024 SRD</TabsTrigger>
       </TabsList>
 
       {/* ── Campaign Library Tab ─────────────────────────────────────────────── */}
@@ -165,7 +114,6 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
                 value={newMonster.name}
                 onChange={(e) => setNewMonster((m) => ({ ...m, name: e.target.value }))}
                 placeholder="Monster name"
-                autoFocus
               />
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -212,10 +160,10 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
             <div className="flex gap-2">
               <Button
                 size="sm"
-                onClick={addCustomMonster}
-                disabled={addingSaving || !newMonster.name.trim()}
+                onClick={() => void addCustomMonster()}
+                disabled={library.busy === "custom" || !newMonster.name.trim()}
               >
-                {addingSaving ? "Saving…" : "Save to Library"}
+                {library.busy === "custom" ? "Saving…" : "Save to Library"}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setShowAddForm(false)}>
                 Cancel
@@ -243,7 +191,7 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
                   <span className="text-sm font-medium">{m.name}</span>
                   <span className="text-xs text-muted-foreground ml-2">
                     HP {m.hp} · AC {m.ac}
-                    {m.default_initiative !== 0 && ` · Init ${m.default_initiative >= 0 ? "+" : ""}${m.default_initiative}`}
+                    {m.default_initiative !== 0 && ` · Init ${formatModifier(m.default_initiative)}`}
                   </span>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
@@ -280,7 +228,7 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
                     size="icon"
                     variant="ghost"
                     className="h-7 w-7 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteFromLibrary(m.id)}
+                    onClick={() => void library.remove(m.id)}
                     title="Remove from library"
                   >
                     <Trash2 className="h-3 w-3" />
@@ -294,66 +242,41 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
 
       {/* ── D&D 5e SRD Tab ──────────────────────────────────────────────────── */}
       <TabsContent value="dnd" className="space-y-3 mt-2">
-        <div className="relative">
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search monsters… (e.g. goblin, young dragon, ogre)"
-          />
-          {searching && (
-            <Loader2 className="absolute right-3 top-2.5 h-4 w-4 animate-spin text-muted-foreground" />
+        <MonsterSearch
+          monsters={srdMonsters}
+          renderActions={(m) => (
+            <div className="flex shrink-0 items-center gap-1">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-11 text-xs sm:h-7"
+                onClick={() => onSelect(monsterNpc(m))}
+                aria-label={`Add ${m.name} to the encounter`}
+              >
+                <Plus className="mr-1 h-3 w-3" />
+                Add
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-11 w-11 p-0 text-xs sm:h-7 sm:w-7"
+                disabled={library.busy === m.key}
+                onClick={() => void library.saveSrd(m)}
+                aria-label={`Save ${m.name} to the campaign library`}
+                title="Save to campaign library"
+              >
+                {library.busy === m.key ? (
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                ) : (
+                  <BookmarkPlus className="h-3 w-3" />
+                )}
+              </Button>
+            </div>
           )}
-        </div>
-
-        {apiResults.length > 0 && (
-          <div className="border rounded-md divide-y max-h-56 overflow-y-auto">
-            {apiResults.map((m) => {
-              const isLoading = savingIdx === m.index;
-              return (
-                <div
-                  key={m.index}
-                  className="flex items-center justify-between px-3 py-2 hover:bg-muted/50"
-                >
-                  <span className="text-sm font-medium">{m.name}</span>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 text-xs"
-                      disabled={isLoading}
-                      onClick={() => addToEncounterFromApi(m)}
-                      title="Add to encounter"
-                    >
-                      <Plus className="h-3 w-3 mr-1" />
-                      Add
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 text-xs"
-                      disabled={isLoading}
-                      onClick={() => saveToLibrary(m)}
-                      title="Save to campaign library"
-                    >
-                      {isLoading ? (
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                      ) : (
-                        <BookmarkPlus className="h-3 w-3" />
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {query && !searching && apiResults.length === 0 && (
-          <p className="text-xs text-muted-foreground text-center py-2">No results</p>
-        )}
+        />
 
         <p className="text-xs text-muted-foreground">
-          Data from D&D 5e SRD. Use{" "}
+          2024 SRD monsters. Use{" "}
           <BookmarkPlus className="h-3 w-3 inline" />{" "}
           to save a monster to your campaign library for quick reuse.
         </p>

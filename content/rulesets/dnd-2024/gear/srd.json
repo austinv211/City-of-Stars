@@ -1,0 +1,1302 @@
+[
+  {
+    "kind": "gear",
+    "key": "acid",
+    "name": "Acid",
+    "summary": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage.",
+    "weight": "1 lb.",
+    "cost": "25 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "alchemists-fire",
+    "name": "Alchemist's Fire",
+    "summary": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist's Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see \"Rules Glossary\").",
+    "weight": "1 lb.",
+    "cost": "50 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "antitoxin",
+    "name": "Antitoxin",
+    "summary": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour.",
+    "weight": "—",
+    "cost": "50 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arcane-focus-crystal",
+    "name": "Arcane Focus (Crystal)",
+    "summary": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.",
+    "weight": "1 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arcane-focus-orb",
+    "name": "Arcane Focus (Orb)",
+    "summary": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.",
+    "weight": "3 lb.",
+    "cost": "20 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arcane-focus-rod",
+    "name": "Arcane Focus (Rod)",
+    "summary": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.",
+    "weight": "2 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arcane-focus-staff",
+    "name": "Arcane Focus (Staff)",
+    "summary": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.",
+    "weight": "4 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arcane-focus-wand",
+    "name": "Arcane Focus (Wand)",
+    "summary": "An Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.",
+    "weight": "1 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "arrows-20",
+    "name": "Arrows (20)",
+    "summary": "Ammunition is required by a weapon that has the Ammunition property. A weapon's description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.",
+    "weight": "1 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "backpack",
+    "name": "Backpack",
+    "summary": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+    "weight": "5 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "ball-bearings",
+    "name": "Ball Bearings",
+    "summary": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings.",
+    "weight": "2 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "barrel",
+    "name": "Barrel",
+    "summary": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods.",
+    "weight": "70 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "basket",
+    "name": "Basket",
+    "summary": "A Basket holds up to 40 pounds within 2 cubic feet.",
+    "weight": "2 lb.",
+    "cost": "4 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bedroll",
+    "name": "Bedroll",
+    "summary": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see \"Gameplay Toolbox\").",
+    "weight": "7 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bell",
+    "name": "Bell",
+    "summary": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away.",
+    "weight": "—",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "blanket",
+    "name": "Blanket",
+    "summary": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see \"Gameplay Toolbox\").",
+    "weight": "3 lb.",
+    "cost": "5 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "block-and-tackle",
+    "name": "Block and Tackle",
+    "summary": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift.",
+    "weight": "5 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bolts-20",
+    "name": "Bolts (20)",
+    "summary": "Ammunition is required by a weapon that has the Ammunition property. A weapon's description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.",
+    "weight": "1½ lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "book",
+    "name": "Book",
+    "summary": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic.",
+    "weight": "5 lb.",
+    "cost": "25 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bottle-glass",
+    "name": "Bottle, Glass",
+    "summary": "A Glass Bottle holds up to 1½ pints.",
+    "weight": "2 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bucket",
+    "name": "Bucket",
+    "summary": "A Bucket holds up to half a cubic foot of contents.",
+    "weight": "2 lb.",
+    "cost": "5 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bullets-firearm-10",
+    "name": "Bullets, Firearm (10)",
+    "summary": "Ammunition is required by a weapon that has the Ammunition property. A weapon's description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.",
+    "weight": "2 lb.",
+    "cost": "3 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "bullets-sling-20",
+    "name": "Bullets, Sling (20)",
+    "summary": "Ammunition is required by a weapon that has the Ammunition property. A weapon's description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.",
+    "weight": "1½ lb.",
+    "cost": "4 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "burglars-pack",
+    "name": "Burglar's Pack",
+    "summary": "A Burglar's Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin.",
+    "weight": "42 lb.",
+    "cost": "16 GP",
+    "contents": [
+      "Backpack",
+      "Ball Bearings",
+      "Bell",
+      "10 Candles",
+      "Crowbar",
+      "Hooded Lantern",
+      "7 flasks of Oil",
+      "5 days of Rations",
+      "Rope",
+      "Tinderbox",
+      "Waterskin"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "caltrops",
+    "name": "Caltrops",
+    "summary": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops.",
+    "weight": "2 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "candle",
+    "name": "Candle",
+    "summary": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet.",
+    "weight": "—",
+    "cost": "1 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "case-crossbow-bolt",
+    "name": "Case, Crossbow Bolt",
+    "summary": "A Crossbow Bolt Case holds up to 20 Bolts.",
+    "weight": "1 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "case-map-or-scroll",
+    "name": "Case, Map or Scroll",
+    "summary": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment.",
+    "weight": "1 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "chain",
+    "name": "Chain",
+    "summary": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action.",
+    "weight": "10 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "chest",
+    "name": "Chest",
+    "summary": "A Chest holds up to 12 cubic feet of contents.",
+    "weight": "25 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "climbers-kit",
+    "name": "Climber's Kit",
+    "summary": "A Climber's Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber's Kit to anchor yourself; when you do, you can't fall more than 25 feet from the anchor point, and you can't move more than 25 feet from there without undoing the anchor as a Bonus Action.",
+    "weight": "12 lb.",
+    "cost": "25 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "clothes-fine",
+    "name": "Clothes, Fine",
+    "summary": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes.",
+    "weight": "6 lb.",
+    "cost": "15 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "clothes-travelers",
+    "name": "Clothes, Traveler's",
+    "summary": "Traveler's Clothes are resilient garments designed for travel in various environments.",
+    "weight": "4 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "component-pouch",
+    "name": "Component Pouch",
+    "summary": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells.",
+    "weight": "2 lb.",
+    "cost": "25 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "costume",
+    "name": "Costume",
+    "summary": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents.",
+    "weight": "4 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "crowbar",
+    "name": "Crowbar",
+    "summary": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar's leverage can be applied.",
+    "weight": "5 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "diplomats-pack",
+    "name": "Diplomat's Pack",
+    "summary": "A Diplomat's Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox.",
+    "weight": "39 lb.",
+    "cost": "39 GP",
+    "contents": [
+      "Chest",
+      "Fine Clothes",
+      "Ink",
+      "5 Ink Pens",
+      "Lamp",
+      "2 Map or Scroll Cases",
+      "4 flasks of Oil",
+      "5 sheets of Paper",
+      "5 sheets of Parchment",
+      "Perfume",
+      "Tinderbox"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "druidic-focus-sprig-of-mistletoe",
+    "name": "Druidic Focus (Sprig of mistletoe)",
+    "summary": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.",
+    "weight": "—",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "druidic-focus-wooden-staff",
+    "name": "Druidic Focus (Wooden staff)",
+    "summary": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.",
+    "weight": "4 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "druidic-focus-yew-wand",
+    "name": "Druidic Focus (Yew wand)",
+    "summary": "A Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.",
+    "weight": "1 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "dungeoneers-pack",
+    "name": "Dungeoneer's Pack",
+    "summary": "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
+    "weight": "55 lb.",
+    "cost": "12 GP",
+    "contents": [
+      "Backpack",
+      "Caltrops",
+      "Crowbar",
+      "2 flasks of Oil",
+      "10 days of Rations",
+      "Rope",
+      "Tinderbox",
+      "10 Torches",
+      "Waterskin"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "entertainers-pack",
+    "name": "Entertainer's Pack",
+    "summary": "An Entertainer's Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin.",
+    "weight": "58½ lb.",
+    "cost": "40 GP",
+    "contents": [
+      "Backpack",
+      "Bedroll",
+      "Bell",
+      "Bullseye Lantern",
+      "3 Costumes",
+      "Mirror",
+      "8 flasks of Oil",
+      "9 days of Rations",
+      "Tinderbox",
+      "Waterskin"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "explorers-pack",
+    "name": "Explorer's Pack",
+    "summary": "An Explorer's Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
+    "weight": "55 lb.",
+    "cost": "10 GP",
+    "contents": [
+      "Backpack",
+      "Bedroll",
+      "2 flasks of Oil",
+      "10 days of Rations",
+      "Rope",
+      "Tinderbox",
+      "10 Torches",
+      "Waterskin"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "flask",
+    "name": "Flask",
+    "summary": "A Flask holds up to 1 pint.",
+    "weight": "1 lb.",
+    "cost": "2 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "grappling-hook",
+    "name": "Grappling Hook",
+    "summary": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it.",
+    "weight": "4 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "healers-kit",
+    "name": "Healer's Kit",
+    "summary": "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check.",
+    "weight": "3 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "holy-symbol-amulet",
+    "name": "Holy Symbol (Amulet)",
+    "summary": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.",
+    "weight": "1 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "holy-symbol-emblem",
+    "name": "Holy Symbol (Emblem)",
+    "summary": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.",
+    "weight": "—",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "holy-symbol-reliquary",
+    "name": "Holy Symbol (Reliquary)",
+    "summary": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.",
+    "weight": "2 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "holy-water",
+    "name": "Holy Water",
+    "summary": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead.",
+    "weight": "1 lb.",
+    "cost": "25 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "hunting-trap",
+    "name": "Hunting Trap",
+    "summary": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center.",
+    "weight": "25 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "ink",
+    "name": "Ink",
+    "summary": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages.",
+    "weight": "—",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "ink-pen",
+    "name": "Ink Pen",
+    "summary": "Using Ink, an Ink Pen is used to write or draw.",
+    "weight": "—",
+    "cost": "2 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "jug",
+    "name": "Jug",
+    "summary": "A Jug holds up to 1 gallon.",
+    "weight": "4 lb.",
+    "cost": "2 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "ladder",
+    "name": "Ladder",
+    "summary": "A Ladder is 10 feet tall. You must climb to move up or down it.",
+    "weight": "25 lb.",
+    "cost": "1 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "lamp",
+    "name": "Lamp",
+    "summary": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet.",
+    "weight": "1 lb.",
+    "cost": "5 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "lantern-bullseye",
+    "name": "Lantern, Bullseye",
+    "summary": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet.",
+    "weight": "2 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "lantern-hooded",
+    "name": "Lantern, Hooded",
+    "summary": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again.",
+    "weight": "2 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "lock",
+    "name": "Lock",
+    "summary": "A Lock comes with a key. Without the key, a creature can use Thieves' Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check.",
+    "weight": "1 lb.",
+    "cost": "10 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "magnifying-glass",
+    "name": "Magnifying Glass",
+    "summary": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
+    "weight": "—",
+    "cost": "100 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "manacles",
+    "name": "Manacles",
+    "summary": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.",
+    "weight": "6 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "map",
+    "name": "Map",
+    "summary": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it.",
+    "weight": "—",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "mirror",
+    "name": "Mirror",
+    "summary": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal.",
+    "weight": "1/2 lb.",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "needles-50",
+    "name": "Needles (50)",
+    "summary": "Ammunition is required by a weapon that has the Ammunition property. A weapon's description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.",
+    "weight": "1 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "net",
+    "name": "Net",
+    "summary": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.",
+    "weight": "3 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "oil",
+    "name": "Oil",
+    "summary": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.",
+    "weight": "1 lb.",
+    "cost": "1 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "paper",
+    "name": "Paper",
+    "summary": "One sheet of Paper can hold about 250 handwritten words.",
+    "weight": "—",
+    "cost": "2 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "parchment",
+    "name": "Parchment",
+    "summary": "One sheet of Parchment can hold about 250 handwritten words.",
+    "weight": "—",
+    "cost": "1 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "perfume",
+    "name": "Perfume",
+    "summary": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself.",
+    "weight": "—",
+    "cost": "5 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "poison-basic",
+    "name": "Poison, Basic",
+    "summary": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first.",
+    "weight": "—",
+    "cost": "100 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "pole",
+    "name": "Pole",
+    "summary": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check.",
+    "weight": "7 lb.",
+    "cost": "5 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "pot-iron",
+    "name": "Pot, Iron",
+    "summary": "An Iron Pot holds up to 1 gallon.",
+    "weight": "10 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "potion-of-healing",
+    "name": "Potion of Healing",
+    "summary": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points.",
+    "weight": "1/2 lb.",
+    "cost": "50 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "pouch",
+    "name": "Pouch",
+    "summary": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot.",
+    "weight": "1 lb.",
+    "cost": "5 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "priests-pack",
+    "name": "Priest's Pack",
+    "summary": "A Priest's Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox.",
+    "weight": "29 lb.",
+    "cost": "33 GP",
+    "contents": [
+      "Backpack",
+      "Blanket",
+      "Holy Water",
+      "Lamp",
+      "7 days of Rations",
+      "Robe",
+      "Tinderbox"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "quiver",
+    "name": "Quiver",
+    "summary": "A Quiver holds up to 20 Arrows.",
+    "weight": "1 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "ram-portable",
+    "name": "Ram, Portable",
+    "summary": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check.",
+    "weight": "35 lb.",
+    "cost": "4 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "rations",
+    "name": "Rations",
+    "summary": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating.",
+    "weight": "2 lb.",
+    "cost": "5 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "robe",
+    "name": "Robe",
+    "summary": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols.",
+    "weight": "4 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "rope",
+    "name": "Rope",
+    "summary": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.",
+    "weight": "5 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "sack",
+    "name": "Sack",
+    "summary": "A Sack holds up to 30 pounds within 1 cubic foot.",
+    "weight": "1/2 lb.",
+    "cost": "1 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "scholars-pack",
+    "name": "Scholar's Pack",
+    "summary": "A Scholar's Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox.",
+    "weight": "22 lb.",
+    "cost": "40 GP",
+    "contents": [
+      "Backpack",
+      "Book",
+      "Ink",
+      "Ink Pen",
+      "Lamp",
+      "10 flasks of Oil",
+      "10 sheets of Parchment",
+      "Tinderbox"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "shovel",
+    "name": "Shovel",
+    "summary": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material.",
+    "weight": "5 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "signal-whistle",
+    "name": "Signal Whistle",
+    "summary": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away.",
+    "weight": "—",
+    "cost": "5 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "spell-scroll-cantrip",
+    "name": "Spell Scroll (Cantrip)",
+    "summary": "A _Spell Scroll_ (Cantrip) or _Spell Scroll_ (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.",
+    "weight": "—",
+    "cost": "30 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "spell-scroll-level-1",
+    "name": "Spell Scroll (Level 1)",
+    "summary": "A _Spell Scroll_ (Cantrip) or _Spell Scroll_ (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.",
+    "weight": "—",
+    "cost": "50 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "spikes-iron",
+    "name": "Spikes, Iron",
+    "summary": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike.",
+    "weight": "5 lb.",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "spyglass",
+    "name": "Spyglass",
+    "summary": "Objects viewed through a Spyglass are magnified to twice their size.",
+    "weight": "1 lb.",
+    "cost": "1,000 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "string",
+    "name": "String",
+    "summary": "String is 10 feet long. You can tie a knot in it as a Utilize action.",
+    "weight": "—",
+    "cost": "1 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "tent",
+    "name": "Tent",
+    "summary": "A Tent sleeps up to two Small or Medium creatures.",
+    "weight": "20 lb.",
+    "cost": "2 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "tinderbox",
+    "name": "Tinderbox",
+    "summary": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute.",
+    "weight": "1 lb.",
+    "cost": "5 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "torch",
+    "name": "Torch",
+    "summary": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage.",
+    "weight": "1 lb.",
+    "cost": "1 CP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "vial",
+    "name": "Vial",
+    "summary": "A Vial holds up to 4 ounces.",
+    "weight": "—",
+    "cost": "1 GP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "gear",
+    "key": "waterskin",
+    "name": "Waterskin",
+    "summary": "A Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration (see \"Rules Glossary\").",
+    "weight": "5 lb. (full)",
+    "cost": "2 SP",
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  }
+]

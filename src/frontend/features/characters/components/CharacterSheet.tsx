@@ -27,11 +27,13 @@ import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
 import { LevelBadge } from "./LevelBadge";
 import { finalAbilityScores, deriveStats, abilityModifier, passiveScore } from "../types/character.types";
-import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus, computeArmorAC, armorKey } from "../data/rules2024";
-import type { ArmorItem } from "../data/rules2024";
+import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus } from "../data/rules2024";
+import { computeArmorAC, armorKey } from "../lib/armorClass";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
 import { useSheetRules } from "../hooks/useSheetRules";
+import { useAttackList } from "../hooks/useAttackList";
+import { addToInventory } from "../lib/inventoryItems";
 import { supabase } from "@/lib/supabase";
 import type { AbilityScores, AbilityName, CharacterWithScores, CharacterInventoryItem, CharacterAttack, CharacterSpell } from "../types/character.types";
 
@@ -144,14 +146,6 @@ export function CharacterSheet({
   const [editingCurrency, setEditingCurrency] = useState(false);
   const [currencyDraft, setCurrencyDraft] = useState(String(character.currency_dollars));
   const [levelUpOpen, setLevelUpOpen] = useState(false);
-  const [armorRows, setArmorRows] = useState<ArmorItem[]>([]);
-
-  // Load the SRD armor table once so AC can be derived from equipped armor.
-  useEffect(() => {
-    supabase.from("srd_armor").select("*").then(({ data }) => {
-      if (data) setArmorRows(data as ArmorItem[]);
-    });
-  }, []);
 
   // Auto-open the wizard when level_up_pending becomes true for the owner.
   // Runs on mount (catches initial DB state) and on realtime updates.
@@ -180,6 +174,7 @@ export function CharacterSheet({
 
   // Spell stats
   const rules = useSheetRules(character);
+  const attackList = useAttackList(character, attacks, inventory);
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
     ? abilityModifier(final[spellAbility])
@@ -201,12 +196,11 @@ export function CharacterSheet({
   // AC suggestion (base 10+DEX, plus Unarmored Defense for Barbarian/Monk).
   const acSug = suggestedAC(final, character.class);
 
-  // AC from equipped armor: match equipped inventory items against srd_armor.
-  const armorByName = new Map(armorRows.map((a) => [armorKey(a.name), a]));
+  // AC from equipped armor: match equipped inventory items against the ruleset.
+  const armorByName = new Map(rules.armor.map((a) => [armorKey(a.name), a]));
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
-    .map((i) => armorByName.get(armorKey(i.item_name)))
-    .filter((a): a is ArmorItem => !!a);
+    .flatMap((i) => armorByName.get(armorKey(i.item_name)) ?? []);
   const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.armoredAcBonus) : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
@@ -473,6 +467,7 @@ export function CharacterSheet({
         character={character}
         isOwn={canEdit}
         onRefresh={onRefreshCharacter}
+        options={rules.proficiencyOptions}
       />
 
       {/* ── Defenses, Senses & Movement ── */}
@@ -489,7 +484,9 @@ export function CharacterSheet({
           <AttacksPanel
             characterId={character.id}
             character={character}
-            attacks={attacks}
+            attacks={attackList}
+            catalog={rules.catalog}
+            onAddWeapon={(w) => void addToInventory(character.id, w).then(onRefreshInventory)}
             spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}
@@ -514,6 +511,7 @@ export function CharacterSheet({
             isOwn={canEdit}
             onRefresh={onRefreshSpells}
             preparedOutsideLimit={rules.preparedOutsideLimit}
+            ruleSpells={rules.spells}
           />
         </CardContent>
       </Card>
@@ -543,6 +541,7 @@ export function CharacterSheet({
                 value={currencyDraft}
                 onChange={(e) => setCurrencyDraft(e.target.value)}
                 className="w-32 h-8 text-sm"
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- shown only after the player clicks to edit, so focus belongs here
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void saveCurrency();
@@ -566,6 +565,7 @@ export function CharacterSheet({
             onRefresh={onRefreshInventory}
             strengthScore={final.strength}
             size={character.size}
+            catalog={rules.catalog}
           />
         </CardContent>
       </Card>

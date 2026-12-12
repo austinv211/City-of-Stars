@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Button } from "@/core/components/ui/button";
 import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
@@ -7,13 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/t
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/core/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/core/components/ui/dialog";
 import { Separator } from "@/core/components/ui/separator";
-import { Plus, Trash2, Wand2, Search, Loader2, Zap } from "lucide-react";
+import { Plus, Trash2, Wand2, Search, Zap } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { searchSpells, getSpell, searchLocalSpells } from "@/lib/dnd5eApi";
 import { maxPreparedSpells } from "../data/dnd2024.constants";
 import { PreparedMark } from "./PreparedMark";
 import { RichText } from "@/core/components/RichText";
-import type { DndSpellSummary, SrdSpell } from "@/lib/dnd5eApi";
+import type { SpellContent } from "@/lib/ruleset/schema";
+import { BLANK_DRAFT, type SpellDraft } from "../lib/spellDraft";
+import { SpellSearch } from "./SpellSearch";
 import type { CharacterSpell, CharacterSpellSlot } from "../types/character.types";
 
 interface Props {
@@ -31,6 +32,8 @@ interface Props {
   onRefresh: () => void;
   /** Lower-cased names kept prepared by a rule; they don't count toward the limit. */
   preparedOutsideLimit: Set<string>;
+  /** The 2024 SRD spells to search (decision 0012). */
+  ruleSpells: readonly SpellContent[];
 }
 
 const ABILITIES = ["intelligence", "wisdom", "charisma"];
@@ -46,38 +49,6 @@ const LEVEL_LABELS: Record<number, string> = {
   7: "7th Level",
   8: "8th Level",
   9: "9th Level",
-};
-
-interface SpellDraft {
-  name: string;
-  level: number;
-  school: string;
-  is_prepared: boolean;
-  is_ritual: boolean;
-  concentration: boolean;
-  casting_time: string;
-  range_text: string;
-  components: string;
-  description: string;
-  damage_type: string;
-  attack_type: string;
-  damage_dice: string;
-}
-
-const BLANK_DRAFT: SpellDraft = {
-  name: "",
-  level: 0,
-  school: "",
-  is_prepared: false,
-  is_ritual: false,
-  concentration: false,
-  casting_time: "1 action",
-  range_text: "",
-  components: "",
-  description: "",
-  damage_type: "",
-  attack_type: "",
-  damage_dice: "",
 };
 
 function SpellBadges({ spell, always }: { spell: CharacterSpell; always: boolean }) {
@@ -191,94 +162,19 @@ export function SpellsPanel({
   isOwn,
   onRefresh,
   preparedOutsideLimit,
+  ruleSpells,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<SpellDraft>(BLANK_DRAFT);
   const [saving, setSaving] = useState(false);
-
-  // Search state — local SRD DB preferred, external API as fallback
-  const [query, setQuery] = useState("");
-  const [localResults, setLocalResults] = useState<SrdSpell[]>([]);
-  const [apiResults, setApiResults] = useState<DndSpellSummary[]>([]);
-  const [searching, setSearching] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Spellcasting ability edit state
   const [editingAbility, setEditingAbility] = useState(false);
   const [abilitySaving, setAbilitySaving] = useState(false);
   const [abilityDraft, setAbilityDraft] = useState(spellcastingAbility ?? "");
 
-  useEffect(() => {
-    if (!open) { setQuery(""); setLocalResults([]); setApiResults([]); }
-  }, [open]);
-
-  useEffect(() => {
-    if (timer.current) clearTimeout(timer.current);
-    if (!query.trim()) { setLocalResults([]); setApiResults([]); return; }
-    timer.current = setTimeout(() => void (async () => {
-      setSearching(true);
-      const local = await searchLocalSpells(query);
-      if (local.length > 0) {
-        setLocalResults(local.slice(0, 15));
-        setApiResults([]);
-      } else {
-        setLocalResults([]);
-        const res = await searchSpells(query);
-        setApiResults(res.slice(0, 15));
-      }
-      setSearching(false);
-    })(), 400);
-    return () => { if (timer.current) clearTimeout(timer.current); };
-  }, [query]);
-
   function set<K extends keyof SpellDraft>(field: K, value: SpellDraft[K]) {
     setDraft((d) => ({ ...d, [field]: value }));
-  }
-
-  function pickLocalSpell(s: SrdSpell) {
-    setDraft({
-      name: s.name,
-      level: s.level,
-      school: s.school ?? "",
-      is_prepared: false,
-      is_ritual: s.ritual,
-      concentration: s.concentration,
-      casting_time: s.casting_time ?? "",
-      range_text: s.range_text ?? "",
-      components: s.components?.join(", ") ?? "",
-      description: s.description ?? "",
-      damage_type: s.damage_type ?? "",
-      attack_type: s.attack_type ?? "",
-      damage_dice: s.damage_dice ?? "",
-    });
-    setQuery("");
-    setLocalResults([]);
-  }
-
-  async function pickApiSpell(summary: DndSpellSummary) {
-    const s = await getSpell(summary.index);
-    if (!s) return;
-    const baseDamageDice =
-      s.level === 0
-        ? (s.damage?.damage_at_character_level?.["1"] ?? "")
-        : (s.damage?.damage_at_slot_level?.[String(s.level)] ?? "");
-    setDraft({
-      name: s.name,
-      level: s.level,
-      school: s.school?.name ?? "",
-      is_prepared: false,
-      is_ritual: s.ritual,
-      concentration: s.concentration,
-      casting_time: s.casting_time,
-      range_text: s.range,
-      components: s.components?.join(", ") ?? "",
-      description: s.desc?.join("\n\n") ?? "",
-      damage_type: s.damage?.damage_type?.name ?? "",
-      attack_type: s.attack_type ?? "",
-      damage_dice: baseDamageDice,
-    });
-    setQuery("");
-    setApiResults([]);
   }
 
   async function saveSpell() {
@@ -522,52 +418,13 @@ export function SpellsPanel({
             <TabsList className="w-full">
               <TabsTrigger value="search" className="flex-1">
                 <Search className="h-3 w-3 mr-1.5" />
-                Search D&D
+                Search
               </TabsTrigger>
               <TabsTrigger value="custom" className="flex-1">Custom</TabsTrigger>
             </TabsList>
 
             <TabsContent value="search" className="space-y-3 mt-3">
-              <div className="relative">
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="e.g. Fire Bolt, Healing Word, Fireball…"
-                  autoFocus
-                />
-                {searching && (
-                  <Loader2 className="absolute right-3 top-2.5 h-4 w-4 animate-spin text-muted-foreground" />
-                )}
-              </div>
-
-              {(localResults.length > 0 || apiResults.length > 0) && (
-                <div className="border rounded-md divide-y max-h-52 overflow-y-auto">
-                  {localResults.map((s) => (
-                    <button
-                      key={s.index}
-                      className="w-full text-left px-3 py-2 hover:bg-muted/50 flex items-center justify-between"
-                      onClick={() => pickLocalSpell(s)}
-                    >
-                      <span className="text-sm font-medium">{s.name}</span>
-                      <Badge variant="outline" className="text-xs">
-                        {s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`}
-                      </Badge>
-                    </button>
-                  ))}
-                  {apiResults.map((s) => (
-                    <button
-                      key={s.index}
-                      className="w-full text-left px-3 py-2 hover:bg-muted/50 flex items-center justify-between"
-                      onClick={() => void pickApiSpell(s)}
-                    >
-                      <span className="text-sm font-medium">{s.name}</span>
-                      <Badge variant="outline" className="text-xs">
-                        {s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`}
-                      </Badge>
-                    </button>
-                  ))}
-                </div>
-              )}
+              <SpellSearch spells={ruleSpells} onPick={setDraft} />
 
               {draft.name && (
                 <div className="border rounded-md p-3 bg-muted/20 space-y-2">

@@ -51,6 +51,7 @@ function renderPanel(isOwn: boolean) {
       isOwn={isOwn}
       onRefresh={vi.fn()}
       preparedOutsideLimit={new Set(["magic missile"])}
+      ruleSpells={[]}
     />,
   );
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { CharacterAttack, CharacterInventoryItem, CharacterSpell } from "../types/character.types";
 
@@ -38,6 +38,9 @@ export function useCharacterDetails(characterId: string | undefined) {
   const [inventory, setInventory] = useState<CharacterInventoryItem[]>([]);
   const [attacks, setAttacks] = useState<CharacterAttack[]>([]);
   const [spells, setSpells] = useState<CharacterSpell[]>([]);
+  // The sheet and an encounter panel can watch the same character at once;
+  // each needs its own channel, or removing one would close the other.
+  const instance = useId();
 
   // Fire-and-forget: callers just ask for fresh rows after a save.
   const reloadInventory = useCallback(() => {
@@ -67,7 +70,7 @@ export function useCharacterDetails(characterId: string | undefined) {
 
     const filter = `character_id=eq.${characterId}`;
     const channel = supabase
-      .channel(`character-details:${characterId}`)
+      .channel(`character-details:${characterId}:${instance}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "character_inventory", filter }, loadInventory)
       .on("postgres_changes", { event: "*", schema: "public", table: "character_attacks", filter }, loadAttacks)
       .on("postgres_changes", { event: "*", schema: "public", table: "character_spells", filter }, loadSpells)
@@ -76,7 +79,7 @@ export function useCharacterDetails(characterId: string | undefined) {
       cancelled = true;
       void supabase.removeChannel(channel);
     };
-  }, [characterId]);
+  }, [characterId, instance]);
 
   return { inventory, attacks, spells, reloadInventory, reloadAttacks, reloadSpells };
 }

@@ -4,6 +4,9 @@ import type { ContentInput } from "./schema";
 
 export const src = { book: "test", urls: [], confidence: "srd" as const };
 
+/** Stats the engine fixtures don't look at. */
+const weaponStats = { damage: { dice: "1d6", type: "piercing" }, weight: "1 lb.", cost: "1 GP" };
+
 export const lookupFixtures: ContentInput[] = [
   ...[
     "stealth",
@@ -31,6 +34,7 @@ export const lookupFixtures: ContentInput[] = [
   { kind: "tool", key: "cards", name: "Cards", category: "gaming", source: src },
   {
     kind: "weapon",
+    ...weaponStats,
     key: "dagger",
     name: "Dagger",
     category: "simple",
@@ -40,6 +44,7 @@ export const lookupFixtures: ContentInput[] = [
   },
   {
     kind: "weapon",
+    ...weaponStats,
     key: "rapier",
     name: "Rapier",
     category: "martial",
@@ -49,6 +54,7 @@ export const lookupFixtures: ContentInput[] = [
   },
   {
     kind: "weapon",
+    ...weaponStats,
     key: "shortbow",
     name: "Shortbow",
     category: "simple",
@@ -58,6 +64,7 @@ export const lookupFixtures: ContentInput[] = [
   },
   {
     kind: "weapon",
+    ...weaponStats,
     key: "greataxe",
     name: "Greataxe",
     category: "martial",

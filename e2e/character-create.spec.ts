@@ -39,7 +39,7 @@ async function stored(id: string) {
   const items = must(
     await db
       .from("character_inventory")
-      .select("item_name, quantity, is_equipped")
+      .select("item_name, quantity, is_equipped, weight")
       .eq("character_id", id),
     "inventory",
   );
@@ -112,6 +112,8 @@ test("R1, R2: a Human Rogue gets Skillful, Versatile (Tough) and their backgroun
   expect(items.filter((i) => i.is_equipped).map((i) => i.item_name)).toEqual([
     "Leather Armor",
   ]);
+  // Starting items carry their SRD weight, so carrying capacity counts them.
+  expect(items.find((i) => i.item_name === "Leather Armor")?.weight).toBe(10);
   expect(character.build).toMatchObject({
     ruleset: "dnd-2024",
     selection: { species: "human", class: "rogue", background: "criminal", level: 1 },
@@ -262,4 +264,47 @@ test("R1, R2: a Dragonborn Fighter picks ancestry, style and masteries, and star
   await expect(fromArmor).toContainText("17");
   await expect(fromArmor.getByRole("button", { name: "Use" })).toHaveCount(0);
   expect(features).toEqual(expect.arrayContaining(["Defense", "Breath Weapon (Fire)"]));
+});
+
+test("R2: a new Fighter's carried weapons are live attacks that follow STR", async ({
+  openAs,
+}) => {
+  const page = await openAs("player1");
+  const wizard = new CharacterWizardPage(page);
+
+  await wizard.goto();
+  await wizard.identity("Bram Tallow", "Human", "Fighter");
+  await wizard.background("Soldier", "Strength", "Constitution");
+  await wizard.standardArray({ STR: 15, DEX: 13, CON: 14, INT: 8, WIS: 12, CHA: 10 });
+  await wizard.pick("Fighting Style", "Defense");
+  await wizard.pick("Weapon Mastery", "Greatsword", "Longsword", "Javelin");
+  await wizard.completeRemainingChoices();
+  await wizard.finishChoices();
+  await wizard.skipPortrait();
+  await wizard.create();
+  const id = idFromUrl(page.url());
+
+  // STR 15 + 2 from Soldier = 17 (+3), proficiency +2.
+  const attack = (name: string) =>
+    page.locator("[data-attack]").filter({ has: page.getByText(name, { exact: true }) });
+  await expect(attack("Greatsword")).toContainText("Hit: +5 · 2d6+3 slashing");
+  await expect(attack("Greatsword")).toContainText("Graze");
+  await expect(attack("Greatsword")).toContainText("Carried");
+  await expect(attack("Javelin")).toContainText("Hit: +5 · 1d6+3 piercing");
+  // Flail mastery wasn't picked, so it shows none.
+  await expect(attack("Flail")).not.toContainText("Sap");
+
+  // Nothing is stored per weapon: raise STR and the numbers follow. The
+  // table holds the base score; Soldier's +2 still applies (18 + 2 = 20).
+  must(
+    await admin()
+      .from("ability_scores")
+      .update({ strength: 18 })
+      .eq("character_id", id)
+      .select("character_id")
+      .single(),
+    "raise STR",
+  );
+  await page.reload();
+  await expect(attack("Greatsword")).toContainText("Hit: +7 · 2d6+5 slashing");
 });

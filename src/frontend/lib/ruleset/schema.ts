@@ -1,32 +1,16 @@
 import { z } from "zod";
+import { Ability, ContentKey, Source } from "./schema.shared";
+import { Armor, Gear, Lookup, Tool, Weapon } from "./schema.items";
+import { Monster } from "./schema.monsters";
+
+export * from "./schema.shared";
+export * from "./schema.items";
 
 /**
  * One schema for every kind of ruleset content (decision 0002). Content files
  * under content/rulesets/ are validated against it in tests, and rows read
  * from ruleset_content are parsed with it at runtime.
  */
-
-export const ABILITIES = [
-  "strength",
-  "dexterity",
-  "constitution",
-  "intelligence",
-  "wisdom",
-  "charisma",
-] as const;
-export const Ability = z.enum(ABILITIES);
-export type Ability = z.infer<typeof Ability>;
-
-export const Source = z.object({
-  /** e.g. "SRD 5.2.1", "PHB 2024". */
-  book: z.string(),
-  section: z.string().optional(),
-  urls: z.array(z.url()).default([]),
-  /** "single" when only one source supports it (decision 0004). */
-  confidence: z.enum(["srd", "confirmed", "single"]),
-  notes: z.string().optional(),
-});
-export type Source = z.infer<typeof Source>;
 
 /** Things a character can simply have. */
 export const FIXED_GRANT_TYPES = [
@@ -206,7 +190,7 @@ export type ChoiceGrant = ChoiceGrantInput;
 export type Option = OptionInput;
 
 const base = {
-  key: z.string().regex(/^[a-z0-9-]+$/),
+  key: ContentKey,
   name: z.string(),
   summary: z.string(),
   source: Source,
@@ -311,19 +295,6 @@ export const Spell = z.object({
     .optional(),
 });
 
-export const Lookup = z.object({
-  key: base.key,
-  name: z.string(),
-  kind: z.enum(["tool", "language", "weapon", "skill"]),
-  category: z.string(),
-  source: Source,
-  /** Weapons: their mastery property. Skills: governing ability. */
-  mastery: z.string().optional(),
-  /** Weapons: "simple", "martial", "melee", "ranged", plus property tags such as "martial-finesse". */
-  tags: z.array(z.string()).default([]),
-  ability: Ability.optional(),
-});
-
 /** Rules every character follows whatever their origin, e.g. starting languages. */
 export const Rules = z.object({ ...base, kind: z.literal("rules") });
 
@@ -335,15 +306,23 @@ export const Content = z.discriminatedUnion("kind", [
   Class,
   Subclass,
   Spell,
-  Lookup.extend({ kind: z.literal("tool") }),
+  Tool,
   Lookup.extend({ kind: z.literal("language") }),
-  Lookup.extend({ kind: z.literal("weapon") }),
+  Weapon,
+  Armor,
+  Gear,
+  Monster,
   Lookup.extend({ kind: z.literal("skill") }),
 ]);
 export type Content = z.infer<typeof Content>;
 /** Content as authored in files, before defaults are filled in. */
 export type ContentInput = z.input<typeof Content>;
 export type ContentKind = Content["kind"];
+export type WeaponContent = z.infer<typeof Weapon>;
+export type ToolContent = z.infer<typeof Tool>;
+export type ArmorContent = z.infer<typeof Armor>;
+export type GearContent = z.infer<typeof Gear>;
+export type { MonsterContent, MonsterAction } from "./schema.monsters";
 export type SpeciesContent = z.infer<typeof Species>;
 export type BackgroundContent = z.infer<typeof Background>;
 export type FeatContent = z.infer<typeof Feat>;

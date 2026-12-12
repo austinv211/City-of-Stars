@@ -20,23 +20,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/core/components/ui/select";
-import { Plus, Trash2, Loader2, Search, Camera, Skull } from "lucide-react";
+import { Plus, Trash2, Loader2, Camera, Skull } from "lucide-react";
 import { Skeleton } from "@/core/components/ui/skeleton";
 import { supabase } from "@/lib/supabase";
 import { uploadMonsterPortrait } from "@/features/encounter/lib/portraits";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
 import NoCampaignMessage from "@/features/dm/components/NoCampaignMessage";
-import { searchMonsters, getMonster, monsterToDbForm } from "@/lib/dnd5eApi";
-import type { DndMonsterSummary } from "@/lib/dnd5eApi";
+import { MonsterSearch } from "@/features/dm/components/MonsterSearch";
+import { useSrdMonsters } from "@/features/dm/hooks/useSrdMonsters";
+import { CREATURE_TYPES as TYPES, SIZES, monsterLibraryRow } from "@/features/dm/lib/srdMonster";
+import type { MonsterContent } from "@/lib/ruleset/schema";
+import type { Database } from "@/types/database";
 import type { MonsterAction, MonsterSpecialAbility } from "@/features/encounter/types/encounter.types";
-import { abilityModifier, formatScoreWithModifier } from "@/lib/abilityScore";
+import { abilityModifier, formatModifier, formatScoreWithModifier } from "@/lib/abilityScore";
 
-const SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
-const TYPES = [
-  "aberration", "beast", "celestial", "construct", "dragon", "elemental",
-  "fey", "fiend", "giant", "humanoid", "monstrosity", "ooze", "plant", "undead",
-];
 
 interface LegendaryAction {
   name: string;
@@ -67,6 +65,10 @@ interface MonsterForm {
   condition_immunities: string;
   senses: string;
   languages: string;
+  /** The stat block's Initiative; null follows DEX. */
+  initiative: number | null;
+  /** Skills, gear and anything else the form has no field for. */
+  description: string;
 }
 
 interface MonsterRecord extends MonsterForm {
@@ -98,6 +100,8 @@ const BLANK_FORM: MonsterForm = {
   condition_immunities: "",
   senses: "",
   languages: "",
+  initiative: null,
+  description: "",
 };
 
 function abilityMod(score: number) {
@@ -107,37 +111,55 @@ function modStr(score: number) {
   return formatScoreWithModifier(score);
 }
 
-function dbRowToForm(row: Record<string, unknown>): MonsterRecord {
+const SCORE_FIELDS = [
+  ["STR", "str_score"],
+  ["DEX", "dex_score"],
+  ["CON", "con_score"],
+  ["INT", "int_score"],
+  ["WIS", "wis_score"],
+  ["CHA", "cha_score"],
+] as const;
+
+function AbilityInput({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  const id = `monster-${label.toLowerCase()}`;
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id} className="text-xs">{label}</Label>
+      <Input
+        id={id}
+        type="number"
+        min={1}
+        max={30}
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value) || 10)}
+        className="text-center"
+      />
+      <p className="text-xs text-center text-muted-foreground">{modStr(value)}</p>
+    </div>
+  );
+}
+
+type MonsterRow = Database["public"]["Tables"]["custom_monsters"]["Row"];
+
+const joined = (list: string[]) => list.join(", ");
+
+function dbRowToForm(row: MonsterRow): MonsterRecord {
   return {
-    id: row.id as string,
-    portrait_url: (row.portrait_url as string | null) ?? null,
-    default_initiative: (row.default_initiative as number) ?? 0,
-    name: (row.name as string) ?? "",
-    size: (row.size as string) ?? "Medium",
-    type: (row.type as string) ?? "humanoid",
-    alignment: (row.alignment as string) ?? "",
-    hp: (row.hp as number) ?? 10,
-    ac: (row.ac as number) ?? 12,
-    speed: (row.speed as number) ?? 30,
-    cr: (row.cr as string) ?? "0",
-    xp: (row.xp as number) ?? 0,
-    str_score: (row.str_score as number) ?? 10,
-    dex_score: (row.dex_score as number) ?? 10,
-    con_score: (row.con_score as number) ?? 10,
-    int_score: (row.int_score as number) ?? 10,
-    wis_score: (row.wis_score as number) ?? 10,
-    cha_score: (row.cha_score as number) ?? 10,
-    special_abilities: (row.special_abilities as MonsterSpecialAbility[]) ?? [],
-    actions: (row.actions as MonsterAction[]) ?? [],
-    legendary_actions: (row.legendary_actions as LegendaryAction[]) ?? [],
-    damage_resistances: ((row.damage_resistances as string[]) ?? []).join(", "),
-    damage_immunities: ((row.damage_immunities as string[]) ?? []).join(", "),
-    condition_immunities: ((row.condition_immunities as string[]) ?? []).join(", "),
-    damage_resistances_arr: (row.damage_resistances as string[]) ?? [],
-    damage_immunities_arr: (row.damage_immunities as string[]) ?? [],
-    condition_immunities_arr: (row.condition_immunities as string[]) ?? [],
-    senses: (row.senses as string) ?? "",
-    languages: (row.languages as string) ?? "",
+    ...row,
+    alignment: row.alignment ?? "",
+    special_abilities: row.special_abilities as unknown as MonsterSpecialAbility[],
+    actions: row.actions as unknown as MonsterAction[],
+    legendary_actions: row.legendary_actions as unknown as LegendaryAction[],
+    damage_resistances: joined(row.damage_resistances),
+    damage_immunities: joined(row.damage_immunities),
+    condition_immunities: joined(row.condition_immunities),
+    damage_resistances_arr: row.damage_resistances,
+    damage_immunities_arr: row.damage_immunities,
+    condition_immunities_arr: row.condition_immunities,
+    senses: row.senses ?? "",
+    languages: row.languages ?? "",
+    initiative: row.default_initiative,
+    description: row.description ?? "",
   };
 }
 
@@ -158,12 +180,7 @@ export default function DmMonstersPage() {
   const [uploadingPortrait, setUploadingPortrait] = useState(false);
   const portraitInputRef = useRef<HTMLInputElement>(null);
 
-  // D&D API import
-  const [importQuery, setImportQuery] = useState("");
-  const [importResults, setImportResults] = useState<DndMonsterSummary[]>([]);
-  const [importSearching, setImportSearching] = useState(false);
-  const [importLoading, setImportLoading] = useState<string | null>(null);
-  const importTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { monsters: srdMonsters } = useSrdMonsters();
 
   // Library filter
   const [filter, setFilter] = useState("");
@@ -175,61 +192,28 @@ export default function DmMonstersPage() {
       .select("*")
       .eq("campaign_id", campaign.id)
       .order("name");
-    setMonsters((data ?? []).map((r) => dbRowToForm(r as Record<string, unknown>)));
+    setMonsters((data ?? []).map(dbRowToForm));
     setLoading(false);
   }
 
   useEffect(() => {
-    loadMonsters();
+    void loadMonsters();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reload per campaign
   }, [campaign?.id]);
 
-  // Debounced D&D API search
-  useEffect(() => {
-    if (importTimer.current) clearTimeout(importTimer.current);
-    if (!importQuery.trim()) { setImportResults([]); return; }
-    importTimer.current = setTimeout(async () => {
-      setImportSearching(true);
-      const results = await searchMonsters(importQuery);
-      setImportResults(results.slice(0, 15));
-      setImportSearching(false);
-    }, 400);
-    return () => { if (importTimer.current) clearTimeout(importTimer.current); };
-  }, [importQuery]);
-
-  async function importMonster(summary: DndMonsterSummary) {
-    setImportLoading(summary.index);
-    const m = await getMonster(summary.index);
-    if (m) {
-      const db = monsterToDbForm(m);
-      setForm({
-        name: db.name,
-        size: db.size,
-        type: db.type,
-        alignment: db.alignment ?? "",
-        hp: db.hp,
-        ac: db.ac,
-        speed: db.speed,
-        cr: db.cr,
-        xp: db.xp,
-        str_score: db.str_score,
-        dex_score: db.dex_score,
-        con_score: db.con_score,
-        int_score: db.int_score,
-        wis_score: db.wis_score,
-        cha_score: db.cha_score,
-        special_abilities: db.special_abilities,
-        actions: db.actions,
-        legendary_actions: db.legendary_actions,
-        damage_resistances: db.damage_resistances.join(", "),
-        damage_immunities: db.damage_immunities.join(", "),
-        condition_immunities: db.condition_immunities.join(", "),
-        senses: db.senses ?? "",
-        languages: db.languages ?? "",
-      });
-      setImportQuery("");
-      setImportResults([]);
-    }
-    setImportLoading(null);
+  /** Fill the form from a 2024 stat block; the DM can adjust it before saving. */
+  function importMonster(m: MonsterContent) {
+    const row = monsterLibraryRow(m);
+    setForm({
+      ...row,
+      damage_resistances: row.damage_resistances.join(", "),
+      damage_immunities: row.damage_immunities.join(", "),
+      condition_immunities: row.condition_immunities.join(", "),
+      senses: row.senses ?? "",
+      languages: row.languages ?? "",
+      initiative: row.default_initiative,
+      description: row.description ?? "",
+    });
   }
 
   function openCreate() {
@@ -237,8 +221,6 @@ export default function DmMonstersPage() {
     setForm({ ...BLANK_FORM });
     setPortraitFile(null);
     setPortraitPreview(null);
-    setImportQuery("");
-    setImportResults([]);
     setDialogOpen(true);
   }
 
@@ -255,11 +237,10 @@ export default function DmMonstersPage() {
       damage_immunities: m.damage_immunities,
       condition_immunities: m.condition_immunities,
       senses: m.senses, languages: m.languages,
+      initiative: m.initiative, description: m.description,
     });
     setPortraitFile(null);
     setPortraitPreview(m.portrait_url);
-    setImportQuery("");
-    setImportResults([]);
     setDialogOpen(true);
   }
 
@@ -286,7 +267,7 @@ export default function DmMonstersPage() {
       speed: form.speed,
       cr: form.cr,
       xp: form.xp,
-      default_initiative: dexMod,
+      default_initiative: form.initiative ?? dexMod,
       str_score: form.str_score,
       dex_score: form.dex_score,
       con_score: form.con_score,
@@ -307,9 +288,10 @@ export default function DmMonstersPage() {
         : [],
       senses: form.senses || null,
       languages: form.languages || null,
+      description: form.description.trim() || null,
     };
 
-    let monsterId: string;
+    let monsterId: string | undefined;
 
     if (editTarget) {
       await supabase.from("custom_monsters").update(payload).eq("id", editTarget.id);
@@ -319,7 +301,7 @@ export default function DmMonstersPage() {
         .from("custom_monsters")
         .insert(payload)
         .select("id")
-        .single();
+        .single<{ id: string }>();
       monsterId = data?.id;
     }
 
@@ -424,27 +406,6 @@ export default function DmMonstersPage() {
     );
   }
 
-  const AbilityInput = ({
-    label, scoreKey,
-  }: {
-    label: string;
-    scoreKey: keyof Pick<MonsterForm, "str_score" | "dex_score" | "con_score" | "int_score" | "wis_score" | "cha_score">;
-  }) => (
-    <div className="space-y-1">
-      <Label className="text-xs">{label}</Label>
-      <Input
-        type="number"
-        min={1}
-        max={30}
-        value={form[scoreKey]}
-        onChange={(e) => setFormField(scoreKey, parseInt(e.target.value) || 10)}
-        className="text-center"
-      />
-      <p className="text-xs text-center text-muted-foreground">
-        {modStr(form[scoreKey])}
-      </p>
-    </div>
-  );
 
   return (
     <div className="px-4 sm:px-6 py-8 space-y-6">
@@ -452,7 +413,7 @@ export default function DmMonstersPage() {
         <div>
           <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Monster Library</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Build and manage the campaign's monster roster. Import from D&amp;D 5e or create custom stat blocks.
+            Build and manage the campaign's monster roster. Start from a 2024 SRD stat block or build your own.
           </p>
         </div>
         <Button onClick={openCreate}>
@@ -513,7 +474,7 @@ export default function DmMonstersPage() {
                   size="icon"
                   variant="ghost"
                   className="shrink-0 h-7 w-7 text-muted-foreground hover:text-destructive"
-                  onClick={(e) => { e.stopPropagation(); handleDelete(m.id); }}
+                  onClick={(e) => { e.stopPropagation(); void handleDelete(m.id); }}
                   title="Delete"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -532,46 +493,12 @@ export default function DmMonstersPage() {
           </DialogHeader>
 
           <div className="space-y-5">
-            {/* ── D&D API import ── */}
+            {/* ── 2024 SRD import ── */}
             <div className="border rounded-lg p-3 space-y-2 bg-muted/20">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Import from D&amp;D 5e SRD
+                Start from a 2024 SRD monster
               </p>
-              <div className="relative">
-                <Input
-                  value={importQuery}
-                  onChange={(e) => setImportQuery(e.target.value)}
-                  placeholder="Search monsters… (e.g. goblin, beholder)"
-                  aria-label="Search the SRD for a monster"
-                />
-                {importSearching && (
-                  <Loader2 className="absolute right-3 top-2.5 h-4 w-4 animate-spin text-muted-foreground" />
-                )}
-              </div>
-              {importResults.length > 0 && (
-                <div className="border border-border divide-y divide-border max-h-40 overflow-y-auto">
-                  {importResults.map((r) => {
-                    const isLoading = importLoading === r.index;
-                    return (
-                      <Button
-                        key={r.index}
-                        variant="ghost"
-                        size="sm"
-                        className="w-full justify-between h-auto px-3 py-2 text-sm font-normal"
-                        onClick={() => importMonster(r)}
-                        disabled={isLoading}
-                      >
-                        <span>{r.name}</span>
-                        {isLoading ? (
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                        ) : (
-                          <Search className="h-3 w-3 text-muted-foreground" />
-                        )}
-                      </Button>
-                    );
-                  })}
-                </div>
-              )}
+              <MonsterSearch monsters={srdMonsters} onPick={importMonster} />
               <p className="text-xs text-muted-foreground">
                 Selecting a monster pre-fills all fields below. You can then customize and save.
               </p>
@@ -583,8 +510,7 @@ export default function DmMonstersPage() {
             <div className="flex items-start gap-4">
               <div className="relative group">
                 <div
-                  className="h-20 w-20 rounded-lg border-2 border-dashed border-border overflow-hidden bg-muted flex items-center justify-center text-2xl font-bold text-muted-foreground cursor-pointer"
-                  onClick={() => portraitInputRef.current?.click()}
+                  className="h-20 w-20 rounded-lg border-2 border-dashed border-border overflow-hidden bg-muted flex items-center justify-center text-2xl font-bold text-muted-foreground"
                 >
                   {portraitPreview ? (
                     <img src={portraitPreview} alt="portrait" className="h-full w-full object-cover" />
@@ -596,6 +522,7 @@ export default function DmMonstersPage() {
                   className="absolute inset-0 rounded-lg bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
                   onClick={() => portraitInputRef.current?.click()}
                   type="button"
+                  aria-label="Upload portrait"
                 >
                   <Camera className="h-5 w-5 text-white" />
                 </button>
@@ -614,7 +541,6 @@ export default function DmMonstersPage() {
                     value={form.name}
                     onChange={(e) => setFormField("name", e.target.value)}
                     placeholder="Monster name"
-                    autoFocus
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -641,7 +567,7 @@ export default function DmMonstersPage() {
             </div>
 
             {/* ── Basic stats ── */}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               <div className="space-y-1">
                 <Label className="text-xs">HP</Label>
                 <Input type="number" min={1} value={form.hp}
@@ -658,6 +584,13 @@ export default function DmMonstersPage() {
                 <Label className="text-xs">Speed</Label>
                 <Input type="number" min={0} value={form.speed}
                   onChange={(e) => setFormField("speed", parseInt(e.target.value) || 0)}
+                  className="text-center" />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="monster-initiative" className="text-xs">Initiative</Label>
+                <Input id="monster-initiative" type="number" value={form.initiative ?? ""}
+                  onChange={(e) => setFormField("initiative", e.target.value === "" ? null : parseInt(e.target.value) || 0)}
+                  placeholder={formatModifier(abilityMod(form.dex_score))}
                   className="text-center" />
               </div>
               <div className="space-y-1">
@@ -687,12 +620,14 @@ export default function DmMonstersPage() {
                 Ability Scores
               </p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                <AbilityInput label="STR" scoreKey="str_score" />
-                <AbilityInput label="DEX" scoreKey="dex_score" />
-                <AbilityInput label="CON" scoreKey="con_score" />
-                <AbilityInput label="INT" scoreKey="int_score" />
-                <AbilityInput label="WIS" scoreKey="wis_score" />
-                <AbilityInput label="CHA" scoreKey="cha_score" />
+                {SCORE_FIELDS.map(([label, key]) => (
+                  <AbilityInput
+                    key={key}
+                    label={label}
+                    value={form[key]}
+                    onChange={(v) => setFormField(key, v)}
+                  />
+                ))}
               </div>
             </div>
 
@@ -882,13 +817,23 @@ export default function DmMonstersPage() {
                   />
                 </div>
               </div>
+              <div className="space-y-1">
+                <Label htmlFor="monster-notes" className="text-xs">Notes</Label>
+                <Textarea
+                  id="monster-notes"
+                  value={form.description}
+                  onChange={(e) => setFormField("description", e.target.value)}
+                  placeholder="Skills, gear, other speeds…"
+                  rows={3}
+                />
+              </div>
             </div>
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
             <Button
-              onClick={handleSave}
+              onClick={() => void handleSave()}
               disabled={saving || !form.name.trim() || uploadingPortrait}
             >
               {saving || uploadingPortrait ? (

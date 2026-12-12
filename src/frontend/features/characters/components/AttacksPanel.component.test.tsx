@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { TooltipProvider } from "@/core/components/ui/tooltip";
 import { AttacksPanel } from "./AttacksPanel";
 import type { CharacterAttack, CharacterSpell } from "../types/character.types";
@@ -44,7 +45,46 @@ const storedFireBolt = {
   notes: null,
 } as unknown as CharacterAttack;
 
-function renderPanel(attacks: CharacterAttack[], spells: CharacterSpell[]) {
+const carriedTrident = {
+  ...storedFireBolt,
+  id: "weapon:trident",
+  name: "Trident",
+  attack_modifier: 5,
+  dice_sides: 8,
+  damage_modifier: 3,
+  damage_type: "piercing",
+  is_ranged: false,
+  is_spell: false,
+  is_thrown: true,
+  mastery: "Topple",
+  versatile_sides: 10,
+  derived: true,
+} as CharacterAttack;
+
+const catalog = [
+  {
+    kind: "weapon" as const,
+    key: "trident",
+    name: "Trident",
+    summary: "1d8 piercing",
+    weight: 4,
+    cost: "5 GP",
+  },
+  {
+    kind: "gear" as const,
+    key: "rope",
+    name: "Rope",
+    summary: "Rope",
+    weight: 5,
+    cost: "1 GP",
+  },
+];
+
+function renderPanel(
+  attacks: CharacterAttack[],
+  spells: CharacterSpell[],
+  over: Partial<Parameters<typeof AttacksPanel>[0]> = {},
+) {
   render(
     <TooltipProvider>
       <AttacksPanel
@@ -53,6 +93,9 @@ function renderPanel(attacks: CharacterAttack[], spells: CharacterSpell[]) {
         spells={spells}
         isOwn={false}
         onRefresh={vi.fn()}
+        catalog={catalog}
+        onAddWeapon={vi.fn()}
+        {...over}
       />
     </TooltipProvider>,
   );
@@ -89,5 +132,29 @@ describe("AttacksPanel", () => {
     );
     expect(screen.getAllByText("Fire Bolt")).toHaveLength(1);
     expect(screen.queryByText(/Hit: \+9/)).not.toBeInTheDocument();
+  });
+
+  it("R2: a carried weapon shows its worked-out attack and can't be deleted here", () => {
+    renderPanel([carriedTrident], [], { isOwn: true });
+    const row = screen.getByText("Trident").closest<HTMLElement>("[data-attack]");
+    if (!row) throw new Error("no attack row");
+    expect(within(row).getByText(/Hit: \+5 · 1d8\+3 piercing/)).toBeInTheDocument();
+    expect(within(row).getByText("Carried")).toBeInTheDocument();
+    expect(within(row).getByText("Versatile d10")).toBeInTheDocument();
+    expect(
+      within(row).queryByRole("button", { name: /Delete/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("R3: adding a weapon searches the 2024 weapons and puts it in the inventory", async () => {
+    const onAddWeapon = vi.fn();
+    renderPanel([], [], { isOwn: true, onAddWeapon });
+    await userEvent.click(screen.getByRole("button", { name: /Add/ }));
+    await userEvent.type(screen.getByRole("textbox", { name: "Search weapons" }), "tr");
+    expect(screen.queryByText("Rope")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Trident/ }));
+    expect(onAddWeapon).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "Trident" }),
+    );
   });
 });

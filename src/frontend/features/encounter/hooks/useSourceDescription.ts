@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { getRuleByTitle } from "@/lib/dnd5eApi";
+import { getRuleByTitle } from "@/lib/srdTables";
+import { DEFAULT_RULESET } from "@/lib/ruleset/build";
+import { loadRuleset } from "@/lib/ruleset/load";
 import { publicActionText } from "../lib/publicText";
 import type {
   EncounterParticipant,
@@ -19,6 +21,16 @@ function monsterText(actor: EncounterParticipant, source: RollSource): string | 
       : [actor.actions, actor.special_abilities];
   const found = lists.flatMap((l) => l ?? []).find((a) => a.name === source.name);
   return found?.desc ?? null;
+}
+
+/** A carried weapon has no stored row (decision 0013): describe it from the rules. */
+async function weaponText(name: string): Promise<string | null> {
+  const ruleset = await loadRuleset(supabase, DEFAULT_RULESET);
+  const weapon = ruleset.all("weapon").find((w) => w.name.toLowerCase() === name.toLowerCase());
+  if (!weapon) return null;
+  const parts = [`${weapon.damage.dice} ${weapon.damage.type}`, ...weapon.properties];
+  if (weapon.mastery) parts.push(`Mastery: ${weapon.mastery}`);
+  return parts.join(". ") + ".";
 }
 
 /** Text that needs a lookup: SRD spells and rules, or a weapon's notes. */
@@ -41,7 +53,7 @@ async function fetchText(actor: EncounterParticipant | null, source: RollSource)
       .eq("name", source.name)
       .limit(1)
       .maybeSingle();
-    return (data?.notes as string | null | undefined) ?? null;
+    return (data?.notes as string | null | undefined) ?? (await weaponText(source.name));
   }
   return null;
 }

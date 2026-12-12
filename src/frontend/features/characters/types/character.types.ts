@@ -162,6 +162,11 @@ export interface CharacterAttack {
   mastery: string | null;
   versatile_sides: number | null;
   notes: string | null;
+  /**
+   * Worked out from an inventory weapon (decision 0013), not stored: its
+   * numbers are current, and there's no row to edit or delete.
+   */
+  derived?: boolean;
 }
 
 export interface CharacterSpell {
@@ -194,7 +199,7 @@ export interface DerivedStats {
 }
 
 // Canonical implementation lives in lib/abilityScore.ts (lib cannot import
-// features, and lib/dnd5eApi.ts needs it). Imported for local use below and
+// features). Imported for local use below and
 // re-exported so the existing call sites across the sheet, encounter and
 // wizard keep working unchanged.
 export { abilityModifier };
@@ -307,10 +312,10 @@ export interface AttackRoll {
 // values stored on the attack when the character has no ability scores.
 export function computeAttackRoll(
   character: CharacterWithScores,
-  attack: Pick<CharacterAttack, "attack_modifier" | "damage_modifier" | "dice_count" | "is_ranged" | "is_spell" | "is_finesse" | "is_thrown">
+  attack: Pick<CharacterAttack, "attack_modifier" | "damage_modifier" | "dice_count" | "is_ranged" | "is_spell" | "is_finesse" | "is_thrown" | "derived">
 ): AttackRoll {
   const scores = character.ability_scores;
-  if (!scores) {
+  if (!scores || attack.derived) {
     return {
       attackMod: attack.attack_modifier,
       damageMod: attack.damage_modifier,

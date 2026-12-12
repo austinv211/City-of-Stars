@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generate SRD-derived ruleset content (decision 0002) from docs/rules/:
- * weapons, tools, spells, classes and SRD subclasses. Deterministic: rerunning with the same SRD
+ * weapons, armor, gear, tools, spells, monsters, classes and SRD subclasses. Deterministic: rerunning with the same SRD
  * produces identical files. Hand-authored kinds (species, backgrounds,
  * feats, non-SRD subclasses) are not touched; class choices come from
  * class-overlay.mjs.
@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { srdClasses } from "./srd-classes.mjs";
+import { srdMonsters } from "./srd-monsters.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const RULES = path.join(ROOT, "docs/rules");
@@ -57,7 +58,7 @@ function weapons() {
     }
     const cells = [...row.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1].trim());
     if (cells.length < 4) continue;
-    const [name, , properties, mastery] = cells;
+    const [name, damageCell, properties, mastery, weight, cost] = cells;
     const [category, reach] = group.split("-");
     const props =
       properties === "—"
@@ -70,6 +71,10 @@ function weapons() {
       ...props,
       ...props.map((p) => `${category}-${p}`),
     ];
+    const listed = properties === "—" ? [] : splitProperties(properties);
+    const [dice, type] = damageCell.split(" ");
+    const range = properties.match(/Range (\d+)\/(\d+)/);
+    const versatile = properties.match(/Versatile \((\d+d\d+)\)/);
     out.push({
       kind: "weapon",
       key: slug(name),
@@ -77,8 +82,141 @@ function weapons() {
       category: group,
       mastery,
       tags: [...new Set(tags)],
+      damage: { dice, type: type.toLowerCase() },
+      ...(versatile && { versatile: versatile[1] }),
+      ...(range && { range: { normal: Number(range[1]), long: Number(range[2]) } }),
+      properties: listed,
+      weight,
+      cost,
       source: SOURCE,
     });
+  }
+  return out;
+}
+
+/** Split "Ammunition (Range 80/320; Bolt), Loading" on commas outside brackets. */
+function splitProperties(text) {
+  return text.split(/,(?![^(]*\))/).map((p) => p.trim());
+}
+
+/** Rows of the first <table> after `marker`, as arrays of cell text. */
+function tableRows(md, marker) {
+  const start = md.indexOf(marker);
+  if (start < 0) throw new Error(`table "${marker}" not found`);
+  const table = md.slice(start, md.indexOf("</table>", start));
+  return table
+    .split("<tr>")
+    .slice(1)
+    .map((row) =>
+      [...row.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].map((m) => m[1].trim()),
+    );
+}
+
+// ── Armor ───────────────────────────────────────────────────────────────────
+
+function armor() {
+  const md = read("equipment.md");
+  const out = [];
+  let category = "";
+  for (const cells of tableRows(md, "**Armor**").slice(1)) {
+    const header = cells[0].match(/<em>(Light|Medium|Heavy) Armor|<em>Shield/);
+    if (header) {
+      category = (header[1] ?? "shield").toLowerCase();
+      continue;
+    }
+    if (cells.length < 6) continue;
+    const [name, ac, strength, stealth, weight, cost] = cells;
+    const acRule = ac.match(/^\+?(\d+)( \+ Dex modifier)?(?: \(max (\d+)\))?/);
+    if (!acRule) throw new Error(`armor AC "${ac}"`);
+    out.push({
+      kind: "armor",
+      key: slug(name),
+      name,
+      category,
+      baseAc: Number(acRule[1]),
+      addDex: !!acRule[2],
+      maxDex: acRule[3] ? Number(acRule[3]) : null,
+      strength: Number(strength.match(/\d+/)?.[0] ?? 0),
+      stealthDisadvantage: stealth === "Disadvantage",
+      weight,
+      cost,
+      source: SOURCE,
+    });
+  }
+  return out;
+}
+
+// ── Adventuring gear ────────────────────────────────────────────────────────
+
+/** Gear rows that stand for a family; each variant becomes its own item. */
+const variant = (cell) => cell.replace(/\s*\(.*\)$/, "");
+const GEAR_FAMILIES = {
+  Ammunition: {
+    table: "**Ammunition**",
+    name: (c) => `${c[0]} (${c[1]})`,
+    weight: (c) => c[3],
+    cost: (c) => c[4],
+  },
+  "Arcane Focus": {
+    table: "**Arcane Focuses**",
+    name: (c) => `Arcane Focus (${variant(c[0])})`,
+    weight: (c) => c[1],
+    cost: (c) => c[2],
+  },
+  "Druidic Focus": {
+    table: "**Druidic Focuses**",
+    name: (c) => `Druidic Focus (${variant(c[0])})`,
+    weight: (c) => c[1],
+    cost: (c) => c[2],
+  },
+  "Holy Symbol": {
+    table: "**Holy Symbols**",
+    name: (c) => `Holy Symbol (${variant(c[0])})`,
+    weight: (c) => c[1],
+    cost: (c) => c[2],
+  },
+};
+
+function gear() {
+  const md = read("equipment.md");
+  const section = md.slice(
+    md.indexOf("## Adventuring Gear"),
+    md.indexOf("## Mounts and Vehicles"),
+  );
+  // "#### Name (cost)" entries; the first paragraph is the summary.
+  const entries = new Map();
+  for (const m of section.matchAll(/^#### (.+?) \(([^)]*)\)\n\n(.+)$/gm))
+    entries.set(m[1], m[3].trim());
+
+  const item = (name, weight, cost, summary) => {
+    const pack = summary.match(/contains the following items: (.+?)\.?$/);
+    return {
+      kind: "gear",
+      key: slug(name),
+      name,
+      summary,
+      weight,
+      cost,
+      ...(pack && { contents: pack[1].replace(/, and /, ", ").split(", ") }),
+      source: SOURCE,
+    };
+  };
+
+  const out = [];
+  for (const cells of tableRows(section, "**Adventuring Gear**").slice(1)) {
+    if (cells.length < 3) continue;
+    const [name, weight, cost] = cells;
+    // "Spell Scroll (Cantrip)" is described under "Spell Scroll".
+    const summary = entries.get(name) ?? entries.get(variant(name)) ?? "";
+    const family = GEAR_FAMILIES[name];
+    if (!family) {
+      out.push(item(name, weight, cost, summary));
+      continue;
+    }
+    for (const c of tableRows(section, family.table).slice(1)) {
+      if (c.length >= 3)
+        out.push(item(family.name(c), family.weight(c), family.cost(c), summary));
+    }
   }
   return out;
 }
@@ -93,16 +231,23 @@ function tools() {
   );
   const out = [];
   let category = "artisan";
-  for (const line of section.split("\n")) {
+  const lines = section.split("\n");
+  lines.forEach((line, i) => {
     if (line.startsWith("#### Other Tools")) category = "other";
-    const name = line.match(/^\*\*(.+?) \((?:[\d,]+ GP|Varies)\)\*\*$/)?.[1];
+    const heading = line.match(/^\*\*(.+?) \(([\d,]+ GP|Varies)\)\*\*$/);
+    const name = heading?.[1];
     if (name && name !== "Gaming Set" && name !== "Musical Instrument") {
+      // "**Ability:** Intelligence **Weight:** 8 lb." follows the heading.
+      const after = lines.slice(i + 1, i + 3).join(" ");
+      const weight = after.match(/\*\*Weight:\*\* ([^*]+?)\s*(?:\*\*|$)/)?.[1];
       out.push({
         kind: "tool",
         key: slug(name),
         name,
         category,
         tags: [],
+        ...(weight && { weight }),
+        cost: heading[2],
         source: SOURCE,
       });
     }
@@ -121,11 +266,12 @@ function tools() {
           name: label,
           category: variantCategory,
           tags: [],
+          ...(v.match(/\(([^)]+)\)/) && { cost: v.match(/\(([^)]+)\)/)[1] }),
           source: SOURCE,
         });
       }
     }
-  }
+  });
   return out;
 }
 
@@ -277,7 +423,13 @@ write("skills", "srd.json", skills());
 write("languages", "srd.json", languages());
 write("weapons", "srd.json", weapons());
 write("tools", "srd.json", tools());
+write("armor", "srd.json", armor());
+write("gear", "srd.json", gear());
 write("spells", "srd.json", spells());
+write("monsters", "srd.json", [
+  ...srdMonsters(read("monsters-A-Z.md"), { slug, source: SOURCE }),
+  ...srdMonsters(read("animals.md"), { slug, source: SOURCE }),
+]);
 
 const toolsByCategory = {};
 for (const t of tools()) (toolsByCategory[t.category] ??= []).push(t.key);

@@ -120,7 +120,7 @@ export default tseslint.config(
 
       // Size & complexity. The real targets are ActionPanel.tsx (1251 lines),
       // DmMonstersPage.tsx (917), CharacterQuickRef.tsx (772),
-      // DmEncountersPage.tsx (736), dnd5eApi.ts (608), EncounterPage.tsx (558),
+      // DmEncountersPage.tsx (736), EncounterPage.tsx (558),
       // RulesLookup.tsx (509). Phase 3 clears the two encounter files.
       "max-lines": [
         "warn",

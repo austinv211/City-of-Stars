@@ -6,6 +6,14 @@
     "category": "martial-melee",
     "mastery": "Topple",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "damage": {
+      "dice": "1d8",
+      "type": "slashing"
+    },
+    "versatile": "1d10",
+    "properties": ["Versatile (1d10)"],
+    "weight": "4 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -27,6 +35,17 @@
       "martial-ammunition",
       "martial-loading"
     ],
+    "damage": {
+      "dice": "1",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 25,
+      "long": 100
+    },
+    "properties": ["Ammunition (Range 25/100; Needle)", "Loading"],
+    "weight": "1 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -40,6 +59,13 @@
     "category": "simple-melee",
     "mastery": "Slow",
     "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
+    "damage": {
+      "dice": "1d4",
+      "type": "bludgeoning"
+    },
+    "properties": ["Light"],
+    "weight": "2 lb.",
+    "cost": "1 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -63,6 +89,17 @@
       "simple-light",
       "simple-thrown"
     ],
+    "damage": {
+      "dice": "1d4",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Finesse", "Light", "Thrown (Range 20/60)"],
+    "weight": "1 lb.",
+    "cost": "2 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -84,6 +121,17 @@
       "simple-finesse",
       "simple-thrown"
     ],
+    "damage": {
+      "dice": "1d4",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Finesse", "Thrown (Range 20/60)"],
+    "weight": "1/4 lb.",
+    "cost": "5 CP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -97,6 +145,13 @@
     "category": "martial-melee",
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee"],
+    "damage": {
+      "dice": "1d8",
+      "type": "bludgeoning"
+    },
+    "properties": [],
+    "weight": "2 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -120,6 +175,13 @@
       "martial-reach",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "slashing"
+    },
+    "properties": ["Heavy", "Reach", "Two-Handed"],
+    "weight": "6 lb.",
+    "cost": "20 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -141,6 +203,13 @@
       "martial-heavy",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d12",
+      "type": "slashing"
+    },
+    "properties": ["Heavy", "Two-Handed"],
+    "weight": "7 lb.",
+    "cost": "30 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -154,6 +223,13 @@
     "category": "simple-melee",
     "mastery": "Push",
     "tags": ["simple", "melee", "simple-melee", "two-handed", "simple-two-handed"],
+    "damage": {
+      "dice": "1d8",
+      "type": "bludgeoning"
+    },
+    "properties": ["Two-Handed"],
+    "weight": "10 lb.",
+    "cost": "2 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -175,6 +251,13 @@
       "martial-heavy",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "2d6",
+      "type": "slashing"
+    },
+    "properties": ["Heavy", "Two-Handed"],
+    "weight": "6 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -198,6 +281,13 @@
       "martial-reach",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "slashing"
+    },
+    "properties": ["Heavy", "Reach", "Two-Handed"],
+    "weight": "6 lb.",
+    "cost": "20 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -221,6 +311,17 @@
       "martial-light",
       "martial-loading"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 30,
+      "long": 120
+    },
+    "properties": ["Ammunition (Range 30/120; Bolt)", "Light", "Loading"],
+    "weight": "3 lb.",
+    "cost": "75 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -242,6 +343,17 @@
       "simple-light",
       "simple-thrown"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "slashing"
+    },
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Light", "Thrown (Range 20/60)"],
+    "weight": "2 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -267,6 +379,22 @@
       "martial-loading",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 100,
+      "long": 400
+    },
+    "properties": [
+      "Ammunition (Range 100/400; Bolt)",
+      "Heavy",
+      "Loading",
+      "Two-Handed"
+    ],
+    "weight": "18 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -280,6 +408,17 @@
     "category": "simple-melee",
     "mastery": "Slow",
     "tags": ["simple", "melee", "simple-melee", "thrown", "simple-thrown"],
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 30,
+      "long": 120
+    },
+    "properties": ["Thrown (Range 30/120)"],
+    "weight": "2 lb.",
+    "cost": "5 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -303,6 +442,13 @@
       "martial-reach",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "piercing"
+    },
+    "properties": ["Heavy", "Reach", "Two-Handed (unless mounted)"],
+    "weight": "6 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -326,6 +472,17 @@
       "simple-loading",
       "simple-two-handed"
     ],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 80,
+      "long": 320
+    },
+    "properties": ["Ammunition (Range 80/320; Bolt)", "Loading", "Two-Handed"],
+    "weight": "5 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -347,6 +504,17 @@
       "simple-light",
       "simple-thrown"
     ],
+    "damage": {
+      "dice": "1d4",
+      "type": "bludgeoning"
+    },
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Light", "Thrown (Range 20/60)"],
+    "weight": "2 lb.",
+    "cost": "2 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -370,6 +538,17 @@
       "martial-heavy",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 150,
+      "long": 600
+    },
+    "properties": ["Ammunition (Range 150/600; Arrow)", "Heavy", "Two-Handed"],
+    "weight": "2 lb.",
+    "cost": "50 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -383,6 +562,14 @@
     "category": "martial-melee",
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "damage": {
+      "dice": "1d8",
+      "type": "slashing"
+    },
+    "versatile": "1d10",
+    "properties": ["Versatile (1d10)"],
+    "weight": "3 lb.",
+    "cost": "15 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -396,6 +583,13 @@
     "category": "simple-melee",
     "mastery": "Sap",
     "tags": ["simple", "melee", "simple-melee"],
+    "damage": {
+      "dice": "1d6",
+      "type": "bludgeoning"
+    },
+    "properties": [],
+    "weight": "4 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -417,6 +611,13 @@
       "martial-heavy",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "2d6",
+      "type": "bludgeoning"
+    },
+    "properties": ["Heavy", "Two-Handed"],
+    "weight": "10 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -430,6 +631,13 @@
     "category": "martial-melee",
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee"],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "properties": [],
+    "weight": "4 lb.",
+    "cost": "15 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -453,6 +661,17 @@
       "martial-loading",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d12",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 40,
+      "long": 120
+    },
+    "properties": ["Ammunition (Range 40/120; Bullet)", "Loading", "Two-Handed"],
+    "weight": "10 lb.",
+    "cost": "500 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -476,6 +695,13 @@
       "martial-reach",
       "martial-two-handed"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "piercing"
+    },
+    "properties": ["Heavy", "Reach", "Two-Handed"],
+    "weight": "18 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -497,6 +723,17 @@
       "martial-ammunition",
       "martial-loading"
     ],
+    "damage": {
+      "dice": "1d10",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 30,
+      "long": 90
+    },
+    "properties": ["Ammunition (Range 30/90; Bullet)", "Loading"],
+    "weight": "3 lb.",
+    "cost": "250 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -510,6 +747,14 @@
     "category": "simple-melee",
     "mastery": "Topple",
     "tags": ["simple", "melee", "simple-melee", "versatile", "simple-versatile"],
+    "damage": {
+      "dice": "1d6",
+      "type": "bludgeoning"
+    },
+    "versatile": "1d8",
+    "properties": ["Versatile (1d8)"],
+    "weight": "4 lb.",
+    "cost": "2 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -523,6 +768,13 @@
     "category": "martial-melee",
     "mastery": "Vex",
     "tags": ["martial", "melee", "martial-melee", "finesse", "martial-finesse"],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "properties": ["Finesse"],
+    "weight": "2 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -544,6 +796,13 @@
       "martial-finesse",
       "martial-light"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "slashing"
+    },
+    "properties": ["Finesse", "Light"],
+    "weight": "3 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -565,6 +824,17 @@
       "simple-ammunition",
       "simple-two-handed"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing"
+    },
+    "range": {
+      "normal": 80,
+      "long": 320
+    },
+    "properties": ["Ammunition (Range 80/320; Arrow)", "Two-Handed"],
+    "weight": "2 lb.",
+    "cost": "25 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -586,6 +856,13 @@
       "martial-finesse",
       "martial-light"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing"
+    },
+    "properties": ["Finesse", "Light"],
+    "weight": "2 lb.",
+    "cost": "10 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -599,6 +876,13 @@
     "category": "simple-melee",
     "mastery": "Nick",
     "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
+    "damage": {
+      "dice": "1d4",
+      "type": "slashing"
+    },
+    "properties": ["Light"],
+    "weight": "2 lb.",
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -612,6 +896,17 @@
     "category": "simple-ranged",
     "mastery": "Slow",
     "tags": ["simple", "ranged", "simple-ranged", "ammunition", "simple-ammunition"],
+    "damage": {
+      "dice": "1d4",
+      "type": "bludgeoning"
+    },
+    "range": {
+      "normal": 30,
+      "long": 120
+    },
+    "properties": ["Ammunition (Range 30/120; Bullet)"],
+    "weight": "—",
+    "cost": "1 SP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -633,6 +928,18 @@
       "simple-thrown",
       "simple-versatile"
     ],
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing"
+    },
+    "versatile": "1d8",
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Thrown (Range 20/60)", "Versatile (1d8)"],
+    "weight": "3 lb.",
+    "cost": "1 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -654,6 +961,18 @@
       "martial-thrown",
       "martial-versatile"
     ],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "versatile": "1d10",
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "properties": ["Thrown (Range 20/60)", "Versatile (1d10)"],
+    "weight": "4 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -667,6 +986,14 @@
     "category": "martial-melee",
     "mastery": "Sap",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "damage": {
+      "dice": "1d8",
+      "type": "piercing"
+    },
+    "versatile": "1d10",
+    "properties": ["Versatile (1d10)"],
+    "weight": "2 lb.",
+    "cost": "5 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -680,6 +1007,14 @@
     "category": "martial-melee",
     "mastery": "Push",
     "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "damage": {
+      "dice": "1d8",
+      "type": "bludgeoning"
+    },
+    "versatile": "1d10",
+    "properties": ["Versatile (1d10)"],
+    "weight": "5 lb.",
+    "cost": "15 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
@@ -701,6 +1036,13 @@
       "martial-finesse",
       "martial-reach"
     ],
+    "damage": {
+      "dice": "1d4",
+      "type": "slashing"
+    },
+    "properties": ["Finesse", "Reach"],
+    "weight": "3 lb.",
+    "cost": "2 GP",
     "source": {
       "book": "SRD 5.2.1",
       "urls": [],
