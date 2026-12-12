@@ -8,32 +8,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/core/components/ui/select";
-import { SPECIES_DATA, CLASSES } from "../../data/dnd2024.constants";
+import type { RulesetIndex } from "@/lib/ruleset/engine";
 import type { WizardState, WizardAction } from "../../types/character.types";
 
 interface Props {
   state: WizardState;
   dispatch: React.Dispatch<WizardAction>;
   onNext: () => void;
+  ruleset: RulesetIndex;
 }
 
-export function Step1_Identity({ state, dispatch, onNext }: Props) {
-  const selectedClass = CLASSES.find((c) => c.name === state.characterClass);
-  const selectedSpecies = SPECIES_DATA.find((s) => s.name === state.species);
-  const selectedSubclass = selectedClass?.subclasses.find((sc) => sc.name === state.subclass);
+const byName = <T extends { name: string }>(items: T[]) =>
+  [...items].sort((a, b) => a.name.localeCompare(b.name));
 
-  const isValid =
-    state.name.trim().length > 0 &&
-    state.species.length > 0 &&
-    state.characterClass.length > 0;
+export function Step1_Identity({ state, dispatch, onNext, ruleset }: Props) {
+  const species = ruleset.get("species", state.species);
+  const cls = ruleset.get("class", state.characterClass);
+  const isValid = state.name.trim().length > 0 && !!species && !!cls;
 
   function set(field: keyof WizardState, value: string) {
     dispatch({ type: "SET_FIELD", field, value });
-  }
-
-  function handleClassChange(value: string) {
-    set("characterClass", value);
-    dispatch({ type: "SET_FIELD", field: "subclass", value: "" });
   }
 
   return (
@@ -55,66 +49,55 @@ export function Step1_Identity({ state, dispatch, onNext }: Props) {
             <SelectValue placeholder="Choose a species" />
           </SelectTrigger>
           <SelectContent>
-            {SPECIES_DATA.map((s) => (
-              <SelectItem key={s.name} value={s.name}>
+            {byName(ruleset.all("species")).map((s) => (
+              <SelectItem key={s.key} value={s.key}>
                 {s.name}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        {selectedSpecies ? (
-          <p className="text-xs text-muted-foreground italic">{selectedSpecies.description}</p>
+        {species ? (
+          <p className="text-xs text-muted-foreground">
+            {species.creatureType} · {species.sizes.join(" or ")} · Speed{" "}
+            {species.speed} ft
+            <span className="block italic">{species.summary}</span>
+          </p>
         ) : (
           <p className="text-xs text-muted-foreground">
-            2024 rules: species grant no ability score increases
+            2024 rules: your ability increases come from your background, not your
+            species.
           </p>
         )}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="char-class">Class</Label>
-        <Select value={state.characterClass} onValueChange={handleClassChange}>
+        <Select
+          value={state.characterClass}
+          onValueChange={(v) => set("characterClass", v)}
+        >
           <SelectTrigger id="char-class">
             <SelectValue placeholder="Choose a class" />
           </SelectTrigger>
           <SelectContent>
-            {CLASSES.map((c) => (
-              <SelectItem key={c.name} value={c.name}>
+            {byName(ruleset.all("class")).map((c) => (
+              <SelectItem key={c.key} value={c.key}>
                 {c.name}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        {selectedClass && (
-          <div className="space-y-1">
-            <p className="text-xs text-muted-foreground">
-              Hit die: d{selectedClass.hitDie} · {selectedClass.skillCount} skill proficiencies
-            </p>
-            <p className="text-xs text-muted-foreground italic">{selectedClass.description}</p>
-          </div>
+        {cls && (
+          <p className="text-xs text-muted-foreground">
+            Hit die d{cls.hitDie} · Primary ability{" "}
+            {cls.primaryAbilities
+              .map((a) => a.charAt(0).toUpperCase() + a.slice(1))
+              .join(" or ")}{" "}
+            · Subclass at level {cls.subclassLevel}
+            <span className="block italic">{cls.summary}</span>
+          </p>
         )}
       </div>
-
-      {selectedClass && (
-        <div className="space-y-2">
-          <Label htmlFor="char-subclass">Subclass <span className="text-muted-foreground">(optional)</span></Label>
-          <Select value={state.subclass} onValueChange={(v) => set("subclass", v)}>
-            <SelectTrigger id="char-subclass">
-              <SelectValue placeholder="Choose a subclass (optional)" />
-            </SelectTrigger>
-            <SelectContent>
-              {selectedClass.subclasses.map((sc) => (
-                <SelectItem key={sc.name} value={sc.name}>
-                  {sc.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {selectedSubclass && (
-            <p className="text-xs text-muted-foreground italic">{selectedSubclass.description}</p>
-          )}
-        </div>
-      )}
 
       <Button className="w-full" disabled={!isValid} onClick={onNext}>
         Next: Background

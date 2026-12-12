@@ -18,7 +18,7 @@ import {
 } from "../../data/dnd2024.constants";
 import {
   STANDARD_ARRAY,
-  finalAbilityScores,
+  withBonuses,
 } from "../../types/character.types";
 import type { WizardState, WizardAction, AbilityName, AbilityScores } from "../../types/character.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
@@ -262,11 +262,7 @@ function RolledTab({ state, dispatch }: Pick<Props, "state" | "dispatch">) {
 // ── Score preview with background bonuses ─────────────────────────────────────
 
 function ScorePreview({ state }: { state: WizardState }) {
-  const final = finalAbilityScores(
-    state.baseAbilityScores,
-    state.backgroundBonusPrimary,
-    state.backgroundBonusSecondary
-  );
+  const final = withBonuses(state.baseAbilityScores, state.backgroundAbilities);
   return (
     <div className="rounded-lg border bg-muted/40 p-4">
       <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
@@ -333,7 +329,7 @@ export function Step3_AbilityScores({ state, dispatch, onNext }: Props) {
       <ScorePreview state={state} />
 
       <Button className="w-full" disabled={!canContinue} onClick={onNext}>
-        Next: Proficiencies
+        Next: Choices
       </Button>
     </div>
   );

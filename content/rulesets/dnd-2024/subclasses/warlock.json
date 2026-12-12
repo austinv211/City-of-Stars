@@ -1,0 +1,348 @@
+[
+  {
+    "kind": "subclass",
+    "key": "archfey-patron",
+    "name": "Archfey Patron",
+    "class": "warlock",
+    "summary": "Bargain with whimsical fey.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/warlock-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 warlock page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "calm-emotions",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "faerie-fire",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "misty-step",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "phantasmal-force",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "sleep",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "blink",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "plant-growth",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dominate-beast",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "greater-invisibility",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dominate-person",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "seeming",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Steps of the Fey",
+        "level": 3,
+        "summary": "Misty Step free Charisma-modifier times per Long Rest, with a Refreshing or Taunting effect."
+      },
+      {
+        "type": "feature",
+        "value": "Misty Escape",
+        "level": 6,
+        "summary": "Misty Step as a Reaction when damaged, with Disappearing or Dreadful effects."
+      },
+      {
+        "type": "feature",
+        "value": "Beguiling Defenses",
+        "level": 10,
+        "summary": "Immunity to Charmed; reflect damage as Psychic once per Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Bewitching Magic",
+        "level": 14,
+        "summary": "Misty Step free after an Enchantment or Illusion spell."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "celestial-patron",
+    "name": "Celestial Patron",
+    "class": "warlock",
+    "summary": "Call on the power of the heavens.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/warlock-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 warlock page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "aid",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "cure-wounds",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "guiding-bolt",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "lesser-restoration",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "light",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "sacred-flame",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "daylight",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "revivify",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "guardian-of-faith",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "wall-of-fire",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "greater-restoration",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-celestial",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Healing Light",
+        "level": 3,
+        "summary": "A pool of d6s (1 + Warlock level) to heal as a Bonus Action."
+      },
+      {
+        "type": "feature",
+        "value": "Radiant Soul",
+        "level": 6,
+        "summary": "Resistance to Radiant; add Charisma to one Radiant or Fire spell's damage."
+      },
+      {
+        "type": "resistance",
+        "value": "radiant",
+        "level": 6
+      },
+      {
+        "type": "feature",
+        "value": "Celestial Resilience",
+        "level": 10,
+        "summary": "Temporary HP for you and up to five allies after rests or Magical Cunning."
+      },
+      {
+        "type": "feature",
+        "value": "Searing Vengeance",
+        "level": 14,
+        "summary": "Revive an ally at half HP in a radiant burst, once per Long Rest."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "great-old-one-patron",
+    "name": "Great Old One Patron",
+    "class": "warlock",
+    "summary": "Unearth forbidden lore of ineffable beings.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/warlock-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 warlock page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "detect-thoughts",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dissonant-whispers",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "phantasmal-force",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hideous-laughter",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "clairvoyance",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hunger-of-hadar",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "confusion",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "summon-aberration",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "modify-memory",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "telekinesis",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Awakened Mind",
+        "level": 3,
+        "summary": "Form a telepathic bond with a creature."
+      },
+      {
+        "type": "feature",
+        "value": "Psychic Spells",
+        "level": 3,
+        "summary": "Warlock spell damage can be Psychic; Enchantment and Illusion spells need no Verbal or Somatic components."
+      },
+      {
+        "type": "feature",
+        "value": "Clairvoyant Combatant",
+        "level": 6,
+        "summary": "Through your bond, impose Disadvantage on its attacks and gain Advantage against it."
+      },
+      {
+        "type": "feature",
+        "value": "Eldritch Hex",
+        "level": 10,
+        "summary": "Hex always prepared; it also gives Disadvantage on a chosen ability's saves."
+      },
+      {
+        "type": "spell",
+        "value": "hex",
+        "level": 10,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Thought Shield",
+        "level": 10,
+        "summary": "Your thoughts can't be read; Resistance to Psychic damage, and you reflect it."
+      },
+      {
+        "type": "resistance",
+        "value": "psychic",
+        "level": 10
+      },
+      {
+        "type": "feature",
+        "value": "Create Thrall",
+        "level": 14,
+        "summary": "Summon Aberration lasts longer, gains Temporary HP and extra Psychic damage."
+      }
+    ]
+  }
+]

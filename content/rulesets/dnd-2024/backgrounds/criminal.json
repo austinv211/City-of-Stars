@@ -1,0 +1,88 @@
+{
+  "kind": "background",
+  "key": "criminal",
+  "name": "Criminal",
+  "summary": "Survived by theft and stealth on the margins.",
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["dexterity", "constitution", "intelligence"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "alert"
+    },
+    {
+      "type": "skill",
+      "value": "sleight-of-hand"
+    },
+    {
+      "type": "skill",
+      "value": "stealth"
+    },
+    {
+      "type": "tool",
+      "value": "thieves-tools"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "2 × Dagger, Thieves' Tools, Crowbar, 2 × Pouch, Traveler's Clothes, 16 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Dagger",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Thieves' Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Crowbar",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Pouch",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 16
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

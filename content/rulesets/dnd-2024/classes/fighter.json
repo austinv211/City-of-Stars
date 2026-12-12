@@ -1,0 +1,453 @@
+[
+  {
+    "kind": "class",
+    "key": "fighter",
+    "name": "Fighter",
+    "summary": "A master of all arms and armor.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Classes › Fighter",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "hitDie": 10,
+    "primaryAbilities": ["strength", "dexterity"],
+    "subclassLevel": 3,
+    "columns": {
+      "Second Wind": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "Weapon Mastery": [
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    "grants": [
+      {
+        "type": "save",
+        "value": "strength"
+      },
+      {
+        "type": "save",
+        "value": "constitution"
+      },
+      {
+        "type": "choice",
+        "id": "skills",
+        "choose": "skill",
+        "count": 2,
+        "label": "Skills",
+        "from": {
+          "list": [
+            "acrobatics",
+            "animal-handling",
+            "athletics",
+            "history",
+            "insight",
+            "intimidation",
+            "persuasion",
+            "perception",
+            "survival"
+          ]
+        }
+      },
+      {
+        "type": "weapon",
+        "value": "simple"
+      },
+      {
+        "type": "weapon",
+        "value": "martial"
+      },
+      {
+        "type": "armor",
+        "value": "light"
+      },
+      {
+        "type": "armor",
+        "value": "medium"
+      },
+      {
+        "type": "armor",
+        "value": "heavy"
+      },
+      {
+        "type": "armor",
+        "value": "shield"
+      },
+      {
+        "type": "choice",
+        "id": "equipment",
+        "choose": "option",
+        "count": 1,
+        "label": "Starting equipment",
+        "options": [
+          {
+            "key": "a",
+            "name": "Option A",
+            "summary": "Chain Mail, Greatsword, Flail, 8 Javelins, Dungeoneer's Pack, and 4 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "Chain Mail",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Greatsword",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Flail",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Javelin",
+                "amount": 8
+              },
+              {
+                "type": "equipment",
+                "value": "Dungeoneer's Pack",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 4
+              }
+            ]
+          },
+          {
+            "key": "b",
+            "name": "Option B",
+            "summary": "Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Dungeoneer's Pack, and 11 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "Studded Leather Armor",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Scimitar",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Shortsword",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Longbow",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Arrow",
+                "amount": 20
+              },
+              {
+                "type": "equipment",
+                "value": "Quiver",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "Dungeoneer's Pack",
+                "amount": 1
+              },
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 11
+              }
+            ]
+          },
+          {
+            "key": "c",
+            "name": "Option C",
+            "summary": "155 GP",
+            "grants": [
+              {
+                "type": "equipment",
+                "value": "gp",
+                "amount": 155
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Fighting Style",
+        "level": 1,
+        "summary": "You have honed your martial prowess and gain a Fighting Style feat of your choice (see \"Feats\"). Defense is recommended.\n\nWhenever you gain a Fighter level, you can replace the feat you chose with a different Fighting Style feat."
+      },
+      {
+        "type": "feature",
+        "value": "Second Wind",
+        "level": 1,
+        "summary": "You have a limited well of physical and mental stamina that you can draw on. As a Bonus Action, you can use it to regain Hit Points equal to 1d10 plus your Fighter level.\n\nYou can use this feature twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nWhen you reach certain Fighter levels, you gain more uses of this feature, as shown in the Second Wind column of the Fighter Features table."
+      },
+      {
+        "type": "feature",
+        "value": "Weapon Mastery",
+        "level": 1,
+        "summary": "Your training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\n\nWhen you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table."
+      },
+      {
+        "type": "feature",
+        "value": "Action Surge",
+        "level": 2,
+        "summary": "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action, except the Magic action.\n\nOnce you use this feature, you can't do so again until you finish a Short or Long Rest. Starting at level 17, you can use it twice before a rest but only once on a turn."
+      },
+      {
+        "type": "feature",
+        "value": "Tactical Mind",
+        "level": 2,
+        "summary": "You have a mind for tactics on and off the battlefield. When you fail an ability check, you can expend a use of your Second Wind to push yourself toward success. Rather than regaining Hit Points, you roll 1d10 and add the number rolled to the ability check, potentially turning it into a success. If the check still fails, this use of Second Wind isn't expended."
+      },
+      {
+        "type": "feature",
+        "value": "Extra Attack",
+        "level": 5,
+        "summary": "You can attack twice instead of once whenever you take the Attack action on your turn."
+      },
+      {
+        "type": "feature",
+        "value": "Tactical Shift",
+        "level": 5,
+        "summary": "Whenever you activate your Second Wind with a Bonus Action, you can move up to half your Speed without provoking Opportunity Attacks."
+      },
+      {
+        "type": "feature",
+        "value": "Indomitable",
+        "level": 9,
+        "summary": "If you fail a saving throw, you can reroll it with a bonus equal to your Fighter level. You must use the new roll, and you can't use this feature again until you finish a Long Rest.\n\nYou can use this feature twice before a Long Rest starting at level 13 and three times before a Long Rest starting at level 17."
+      },
+      {
+        "type": "feature",
+        "value": "Tactical Master",
+        "level": 9,
+        "summary": "When you attack with a weapon whose mastery property you can use, you can replace that property with the Push, Sap, or Slow property for that attack."
+      },
+      {
+        "type": "feature",
+        "value": "Two Extra Attacks",
+        "level": 11,
+        "summary": "You can attack three times instead of once whenever you take the Attack action on your turn."
+      },
+      {
+        "type": "feature",
+        "value": "Studied Attacks",
+        "level": 13,
+        "summary": "You study your opponents and learn from each attack you make. If you make an attack roll against a creature and miss, you have Advantage on your next attack roll against that creature before the end of your next turn."
+      },
+      {
+        "type": "feature",
+        "value": "Three Extra Attacks",
+        "level": 20,
+        "summary": "You can attack four times instead of once whenever you take the Attack action on your turn."
+      },
+      {
+        "type": "choice",
+        "id": "asi-4",
+        "choose": "feat",
+        "count": 1,
+        "level": 4,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-6",
+        "choose": "feat",
+        "count": 1,
+        "level": 6,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-8",
+        "choose": "feat",
+        "count": 1,
+        "level": 8,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-12",
+        "choose": "feat",
+        "count": 1,
+        "level": 12,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-14",
+        "choose": "feat",
+        "count": 1,
+        "level": 14,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "asi-16",
+        "choose": "feat",
+        "count": 1,
+        "level": 16,
+        "label": "Ability Score Improvement or feat",
+        "from": {
+          "feats": {
+            "category": ["general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "epic-boon",
+        "choose": "feat",
+        "count": 1,
+        "level": 19,
+        "label": "Epic Boon or feat",
+        "from": {
+          "feats": {
+            "category": ["epic-boon", "general", "origin", "fighting-style"]
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "mastery-1",
+        "choose": "weapon-mastery",
+        "count": 3,
+        "level": 1,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "mastery-4",
+        "choose": "weapon-mastery",
+        "count": 1,
+        "level": 4,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "mastery-10",
+        "choose": "weapon-mastery",
+        "count": 1,
+        "level": 10,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "mastery-16",
+        "choose": "weapon-mastery",
+        "count": 1,
+        "level": 16,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "fighting-style",
+        "choose": "feat",
+        "count": 1,
+        "label": "Fighting Style",
+        "from": {
+          "feats": {
+            "category": "fighting-style"
+          }
+        }
+      }
+    ]
+  }
+]

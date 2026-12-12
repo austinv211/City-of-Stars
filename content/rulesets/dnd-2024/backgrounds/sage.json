@@ -1,0 +1,88 @@
+{
+  "kind": "background",
+  "key": "sage",
+  "name": "Sage",
+  "summary": "Studied in libraries and halls of learning.",
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["constitution", "intelligence", "wisdom"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "magic-initiate-wizard"
+    },
+    {
+      "type": "skill",
+      "value": "arcana"
+    },
+    {
+      "type": "skill",
+      "value": "history"
+    },
+    {
+      "type": "tool",
+      "value": "calligraphers-supplies"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Quarterstaff, Calligrapher's Supplies, Book (history), 8 × Parchment (sheet), Robe, 8 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Quarterstaff",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Calligrapher's Supplies",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Book (history)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Parchment (sheet)",
+              "amount": 8
+            },
+            {
+              "type": "equipment",
+              "value": "Robe",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "kind": "subclass",
+    "key": "college-of-dance",
+    "name": "College of Dance",
+    "class": "bard",
+    "summary": "Move in harmony with the cosmos.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/bard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 bard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Dazzling Footwork",
+        "level": 3,
+        "summary": "Without armor or Shield: Unarmored Defense 10 + Dex + Cha, and Bardic-die Unarmed Strikes using Dexterity."
+      },
+      {
+        "type": "feature",
+        "value": "Inspiring Movement",
+        "level": 6,
+        "summary": "Reaction when an enemy ends its turn near you: you and an ally move half Speed without provoking."
+      },
+      {
+        "type": "feature",
+        "value": "Tandem Footwork",
+        "level": 6,
+        "summary": "Spend Bardic Inspiration when rolling Initiative to boost you and nearby allies."
+      },
+      {
+        "type": "feature",
+        "value": "Leading Evasion",
+        "level": 14,
+        "summary": "Evasion on Dexterity saves, shared with creatures within 5 ft."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "college-of-glamour",
+    "name": "College of Glamour",
+    "class": "bard",
+    "summary": "Weave beguiling Feywild magic.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/bard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 bard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Beguiling Magic",
+        "level": 3,
+        "summary": "Charm Person and Mirror Image always prepared; after an Enchantment or Illusion spell, Charm or Frighten a creature."
+      },
+      {
+        "type": "spell",
+        "value": "charm-person",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "mirror-image",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Mantle of Inspiration",
+        "level": 3,
+        "summary": "Bonus Action Bardic Inspiration: allies gain Temporary HP and move without provoking."
+      },
+      {
+        "type": "feature",
+        "value": "Mantle of Majesty",
+        "level": 6,
+        "summary": "Command always prepared; cast it free each turn while majestic for 1 minute."
+      },
+      {
+        "type": "spell",
+        "value": "command",
+        "level": 6,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Unbreakable Majesty",
+        "level": 14,
+        "summary": "Attackers must pass a Charisma save or their first attack each turn misses."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "college-of-valor",
+    "name": "College of Valor",
+    "class": "bard",
+    "summary": "Sing the deeds of ancient heroes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/bard-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 bard page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Combat Inspiration",
+        "level": 3,
+        "summary": "Bardic Inspiration can add to AC or to weapon damage."
+      },
+      {
+        "type": "feature",
+        "value": "Martial Training",
+        "level": 3,
+        "summary": "Martial weapons, Medium armor and Shield training; a weapon can be your Bard focus."
+      },
+      {
+        "type": "weapon",
+        "value": "martial",
+        "level": 3
+      },
+      {
+        "type": "armor",
+        "value": "medium",
+        "level": 3
+      },
+      {
+        "type": "armor",
+        "value": "shield",
+        "level": 3
+      },
+      {
+        "type": "feature",
+        "value": "Extra Attack",
+        "level": 6,
+        "summary": "Attack twice; one attack can be a cantrip."
+      },
+      {
+        "type": "feature",
+        "value": "Battle Magic",
+        "level": 14,
+        "summary": "After casting an action spell, make a weapon attack as a Bonus Action."
+      }
+    ]
+  }
+]

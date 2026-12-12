@@ -1,0 +1,37 @@
+{
+  "kind": "species",
+  "key": "halfling",
+  "name": "Halfling",
+  "summary": "Small, lucky and brave folk who slip past bigger creatures.",
+  "creatureType": "Humanoid",
+  "sizes": ["Small"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "feature",
+      "value": "Brave",
+      "summary": "Advantage on saves to avoid or end the Frightened condition."
+    },
+    {
+      "type": "feature",
+      "value": "Halfling Nimbleness",
+      "summary": "Move through the space of any creature a size larger than you."
+    },
+    {
+      "type": "feature",
+      "value": "Luck",
+      "summary": "Reroll a 1 on the d20 of a D20 Test; you must use the new roll."
+    },
+    {
+      "type": "feature",
+      "value": "Naturally Stealthy",
+      "summary": "Hide even when obscured only by a creature at least one size larger."
+    }
+  ]
+}

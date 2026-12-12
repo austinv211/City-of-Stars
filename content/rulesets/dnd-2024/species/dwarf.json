@@ -1,0 +1,46 @@
+{
+  "kind": "species",
+  "key": "dwarf",
+  "name": "Dwarf",
+  "summary": "Stout, hardy folk with deep darkvision, poison resistance and a feel for stone.",
+  "creatureType": "Humanoid",
+  "sizes": ["Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 120
+    },
+    {
+      "type": "resistance",
+      "value": "poison"
+    },
+    {
+      "type": "hp-per-level",
+      "value": "dwarven-toughness",
+      "amount": 1
+    },
+    {
+      "type": "feature",
+      "value": "Dwarven Resilience",
+      "summary": "Resistance to Poison damage; Advantage on saves to avoid or end the Poisoned condition."
+    },
+    {
+      "type": "feature",
+      "value": "Dwarven Toughness",
+      "summary": "Hit Point maximum +1, and +1 again every level."
+    },
+    {
+      "type": "feature",
+      "value": "Stonecunning",
+      "summary": "Bonus Action: Tremorsense 60 ft for 10 minutes while on or touching stone. Uses equal to PB per Long Rest."
+    }
+  ]
+}

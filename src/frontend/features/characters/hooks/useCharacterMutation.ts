@@ -1,16 +1,17 @@
+import { errorMessage } from "@/lib/errorMessage";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
 import {
-  applyProficiencies,
+  applyEquipment,
+  applyGrants,
   applyScoresAndStats,
-  applySpeciesTraits,
   finalizePortrait,
   insertCharacter,
   uploadTempPortrait,
+  type NewCharacter,
 } from "../lib/createCharacter";
-import type { WizardState } from "../types/character.types";
 
 /** The two pictures a character can have: round portrait, and full art. */
 export type CharacterImage = "portrait" | "art";
@@ -21,7 +22,8 @@ export function useCharacterMutation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function commitCharacter(state: WizardState): Promise<string> {
+  async function commitCharacter(character: NewCharacter): Promise<string> {
+    const { state } = character;
     if (!user || !campaign) throw new Error("Not authenticated");
     setLoading(true);
     setError(null);
@@ -29,10 +31,10 @@ export function useCharacterMutation() {
     let charId: string | null = null;
     try {
       const portraitUrl = await uploadTempPortrait(user.id, state.portraitFile);
-      charId = await insertCharacter(state, campaign.id, user.id, portraitUrl);
-      await applyScoresAndStats(state, charId);
-      await applyProficiencies(state, charId);
-      await applySpeciesTraits(state, charId);
+      charId = await insertCharacter(character, campaign.id, user.id, portraitUrl);
+      await applyScoresAndStats(character, charId);
+      await applyGrants(character, charId);
+      await applyEquipment(character, charId);
       await finalizePortrait(user.id, charId, state.portraitFile, portraitUrl);
       return charId;
     } catch (err) {
@@ -44,7 +46,7 @@ export function useCharacterMutation() {
           /* best-effort */
         }
       }
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(errorMessage(err));
       throw err;
     } finally {
       setLoading(false);

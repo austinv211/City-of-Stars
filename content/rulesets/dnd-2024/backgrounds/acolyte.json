@@ -1,0 +1,88 @@
+{
+  "kind": "background",
+  "key": "acolyte",
+  "name": "Acolyte",
+  "summary": "Served in a temple, learning rites and calligraphy.",
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Background Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "abilityOptions": ["intelligence", "wisdom", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "magic-initiate-cleric"
+    },
+    {
+      "type": "skill",
+      "value": "insight"
+    },
+    {
+      "type": "skill",
+      "value": "religion"
+    },
+    {
+      "type": "tool",
+      "value": "calligraphers-supplies"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Calligrapher's Supplies, Book (prayers), Holy Symbol, 10 × Parchment (sheet), Robe, 8 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Calligrapher's Supplies",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Book (prayers)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Holy Symbol",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Parchment (sheet)",
+              "amount": 10
+            },
+            {
+              "type": "equipment",
+              "value": "Robe",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+[
+  {
+    "kind": "feat",
+    "key": "boon-of-combat-prowess",
+    "name": "Boon of Combat Prowess",
+    "summary": "+1 to any ability; turn a miss into a hit once per turn.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Peerless Aim",
+        "summary": "When you miss with an attack roll, you can hit instead; once per turn."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-dimensional-travel",
+    "name": "Boon of Dimensional Travel",
+    "summary": "+1 to any ability; teleport 30 ft after attacking or casting.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Blink Steps",
+        "summary": "Right after the Attack or Magic action, teleport up to 30 ft to a space you can see."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-energy-resistance",
+    "name": "Boon of Energy Resistance",
+    "summary": "+1 to any ability; resistance to two damage types and redirect that energy.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats › Epic Boon Feats",
+      "urls": [
+        "https://arcaneeye.com/mechanic-overview/dnd-2024-epic-boon-feats/",
+        "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "resistances",
+        "choose": "option",
+        "count": 2,
+        "label": "Energy Resistances",
+        "options": [
+          {
+            "key": "acid",
+            "name": "Acid",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "acid"
+              }
+            ]
+          },
+          {
+            "key": "cold",
+            "name": "Cold",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "cold"
+              }
+            ]
+          },
+          {
+            "key": "fire",
+            "name": "Fire",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "fire"
+              }
+            ]
+          },
+          {
+            "key": "lightning",
+            "name": "Lightning",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "lightning"
+              }
+            ]
+          },
+          {
+            "key": "necrotic",
+            "name": "Necrotic",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "necrotic"
+              }
+            ]
+          },
+          {
+            "key": "poison",
+            "name": "Poison",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "poison"
+              }
+            ]
+          },
+          {
+            "key": "psychic",
+            "name": "Psychic",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "psychic"
+              }
+            ]
+          },
+          {
+            "key": "radiant",
+            "name": "Radiant",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "radiant"
+              }
+            ]
+          },
+          {
+            "key": "thunder",
+            "name": "Thunder",
+            "grants": [
+              {
+                "type": "resistance",
+                "value": "thunder"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Energy Redirection",
+        "summary": "When you take damage of a type you resist, use your Reaction to force a creature within 60 ft to make a Dex save or take 2d12 + Con mod of that type. You can change the resistances on a Long Rest."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-fate",
+    "name": "Boon of Fate",
+    "summary": "+1 to any ability; nudge a D20 Test by 2d4.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Improve Fate",
+        "summary": "When a creature within 60 ft succeeds or fails a D20 Test, add or subtract 2d4. Recharges on Initiative or a Short or Long Rest."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-fortitude",
+    "name": "Boon of Fortitude",
+    "summary": "+1 to any ability; +40 Hit Point maximum and better healing.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats › Epic Boon Feats",
+      "urls": [
+        "https://arcaneeye.com/mechanic-overview/dnd-2024-epic-boon-feats/",
+        "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "hp-bonus",
+        "value": "boon-of-fortitude",
+        "amount": 40
+      },
+      {
+        "type": "feature",
+        "value": "Fortified Health",
+        "summary": "Hit Point maximum +40. Once per turn when you regain HP, regain extra equal to your Con modifier."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-irresistible-offense",
+    "name": "Boon of Irresistible Offense",
+    "summary": "+1 Str or Dex; physical damage ignores Resistance; brutal natural 20s.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Irresistible Offense",
+        "summary": "Your Bludgeoning, Piercing and Slashing damage ignores Resistance. On a natural 20, deal extra damage equal to the ability score this feat raised."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-recovery",
+    "name": "Boon of Recovery",
+    "summary": "+1 to any ability; cheat death once and a pool of healing dice.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats › Epic Boon Feats",
+      "urls": [
+        "https://arcaneeye.com/mechanic-overview/dnd-2024-epic-boon-feats/",
+        "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Recovery",
+        "summary": "Once per Long Rest, drop to half your HP maximum instead of 0. A pool of ten d10s per Long Rest: Bonus Action to spend dice and regain that many HP."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-skill",
+    "name": "Boon of Skill",
+    "summary": "+1 to any ability; proficiency in every skill and Expertise in one.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats › Epic Boon Feats",
+      "urls": [
+        "https://arcaneeye.com/mechanic-overview/dnd-2024-epic-boon-feats/",
+        "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "skill",
+        "value": "acrobatics"
+      },
+      {
+        "type": "skill",
+        "value": "animal-handling"
+      },
+      {
+        "type": "skill",
+        "value": "arcana"
+      },
+      {
+        "type": "skill",
+        "value": "athletics"
+      },
+      {
+        "type": "skill",
+        "value": "deception"
+      },
+      {
+        "type": "skill",
+        "value": "history"
+      },
+      {
+        "type": "skill",
+        "value": "insight"
+      },
+      {
+        "type": "skill",
+        "value": "intimidation"
+      },
+      {
+        "type": "skill",
+        "value": "investigation"
+      },
+      {
+        "type": "skill",
+        "value": "medicine"
+      },
+      {
+        "type": "skill",
+        "value": "nature"
+      },
+      {
+        "type": "skill",
+        "value": "perception"
+      },
+      {
+        "type": "skill",
+        "value": "performance"
+      },
+      {
+        "type": "skill",
+        "value": "persuasion"
+      },
+      {
+        "type": "skill",
+        "value": "religion"
+      },
+      {
+        "type": "skill",
+        "value": "sleight-of-hand"
+      },
+      {
+        "type": "skill",
+        "value": "stealth"
+      },
+      {
+        "type": "skill",
+        "value": "survival"
+      },
+      {
+        "type": "choice",
+        "id": "expertise",
+        "choose": "expertise",
+        "count": 1,
+        "label": "Expertise",
+        "from": {
+          "proficientSkills": true
+        }
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-speed",
+    "name": "Boon of Speed",
+    "summary": "+1 to any ability; +30 ft Speed and slip away as a Bonus Action.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats › Epic Boon Feats",
+      "urls": [
+        "https://arcaneeye.com/mechanic-overview/dnd-2024-epic-boon-feats/",
+        "https://dungeonmister.com/guides/epic-boon-feats-in-dd-2024/"
+      ],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and not on aidedd (non-OGL). Mechanics summarised from guides that paraphrase the PHB."
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "speed",
+        "value": "walk-bonus",
+        "amount": 30
+      },
+      {
+        "type": "feature",
+        "value": "Boon of Speed",
+        "summary": "Speed +30 ft. Bonus Action: Disengage and end the Grappled condition on yourself."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-spell-recall",
+    "name": "Boon of Spell Recall",
+    "summary": "+1 Int, Wis or Cha; level 1–4 slots sometimes aren't spent.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Free Casting",
+        "summary": "When you cast with a level 1–4 slot, roll 1d4; on the slot's level the slot isn't expended."
+      }
+    ],
+    "prerequisite": {
+      "level": 19,
+      "features": ["Spellcasting", "Pact Magic"]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-the-night-spirit",
+    "name": "Boon of the Night Spirit",
+    "summary": "+1 to any ability; vanish and resist damage in darkness.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Night Spirit",
+        "summary": "In Dim Light or Darkness: Bonus Action to become Invisible until you act; Resistance to all damage but Psychic and Radiant."
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "boon-of-truesight",
+    "name": "Boon of Truesight",
+    "summary": "+1 to any ability; Truesight 60 ft.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "epic-boon",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase (max 30)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "sense",
+        "value": "truesight",
+        "amount": 60
+      }
+    ],
+    "prerequisite": {
+      "level": 19
+    }
+  }
+]

@@ -1,0 +1,258 @@
+[
+  {
+    "kind": "feat",
+    "key": "archery",
+    "name": "Archery",
+    "summary": "+2 to ranged weapon attack rolls.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Archery",
+        "summary": "+2 to attack rolls with Ranged weapons."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "blind-fighting",
+    "name": "Blind Fighting",
+    "summary": "Blindsight 10 ft.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "sense",
+        "value": "blindsight",
+        "amount": 10
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "defense",
+    "name": "Defense",
+    "summary": "+1 AC while wearing armor.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Defense",
+        "summary": "+1 AC while wearing Light, Medium or Heavy armor."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "dueling",
+    "name": "Dueling",
+    "summary": "+2 damage with a one-handed melee weapon and no other weapon.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Dueling",
+        "summary": "+2 damage with a melee weapon held in one hand when you hold no other weapon."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "great-weapon-fighting",
+    "name": "Great Weapon Fighting",
+    "summary": "Treat 1s and 2s as 3s on two-handed melee damage.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Great Weapon Fighting",
+        "summary": "With a Two-Handed or Versatile melee weapon held in two hands, treat 1 or 2 on a damage die as 3."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "interception",
+    "name": "Interception",
+    "summary": "Reaction: reduce damage to an ally within 5 ft by 1d10 + PB.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Interception",
+        "summary": "Holding a Shield or a Simple or Martial weapon, use your Reaction to reduce damage to a creature within 5 ft by 1d10 + PB."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "protection",
+    "name": "Protection",
+    "summary": "Reaction: impose Disadvantage on attacks against a nearby ally.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Protection",
+        "summary": "Holding a Shield, use your Reaction to give Disadvantage on an attack against a creature within 5 ft, and on attacks against it until your next turn."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "thrown-weapon-fighting",
+    "name": "Thrown Weapon Fighting",
+    "summary": "+2 damage with thrown weapons.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Thrown Weapon Fighting",
+        "summary": "+2 damage on ranged attacks with a Thrown weapon."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "two-weapon-fighting",
+    "name": "Two-Weapon Fighting",
+    "summary": "Add your modifier to the Light-weapon extra attack.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Two-Weapon Fighting",
+        "summary": "Add your ability modifier to the damage of the extra attack from a Light weapon."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "unarmed-fighting",
+    "name": "Unarmed Fighting",
+    "summary": "Unarmed Strikes deal 1d6 (1d8 with free hands) and hurt grappled foes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "fighting-style",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Unarmed Fighting",
+        "summary": "Unarmed Strikes deal 1d6 + Str (1d8 with no weapon or Shield). At the start of your turn, deal 1d4 Bludgeoning to one creature you're grappling."
+      }
+    ],
+    "prerequisite": {
+      "features": ["Fighting Style"],
+      "text": "Fighting Style feature"
+    }
+  }
+]

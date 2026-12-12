@@ -1,0 +1,446 @@
+[
+  {
+    "kind": "tool",
+    "key": "alchemists-supplies",
+    "name": "Alchemist's Supplies",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "bagpipes",
+    "name": "Bagpipes",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "brewers-supplies",
+    "name": "Brewer's Supplies",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "calligraphers-supplies",
+    "name": "Calligrapher's Supplies",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "carpenters-tools",
+    "name": "Carpenter's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "cartographers-tools",
+    "name": "Cartographer's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "cobblers-tools",
+    "name": "Cobbler's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "cooks-utensils",
+    "name": "Cook's Utensils",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "dice",
+    "name": "Dice (gaming set)",
+    "category": "gaming",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "disguise-kit",
+    "name": "Disguise Kit",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "dragonchess",
+    "name": "Dragonchess (gaming set)",
+    "category": "gaming",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "drum",
+    "name": "Drum",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "dulcimer",
+    "name": "Dulcimer",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "flute",
+    "name": "Flute",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "forgery-kit",
+    "name": "Forgery Kit",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "glassblowers-tools",
+    "name": "Glassblower's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "herbalism-kit",
+    "name": "Herbalism Kit",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "horn",
+    "name": "Horn",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "jewelers-tools",
+    "name": "Jeweler's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "leatherworkers-tools",
+    "name": "Leatherworker's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "lute",
+    "name": "Lute",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "lyre",
+    "name": "Lyre",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "masons-tools",
+    "name": "Mason's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "navigators-tools",
+    "name": "Navigator's Tools",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "painters-supplies",
+    "name": "Painter's Supplies",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "pan-flute",
+    "name": "Pan flute",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "playing-cards",
+    "name": "Playing cards (gaming set)",
+    "category": "gaming",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "poisoners-kit",
+    "name": "Poisoner's Kit",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "potters-tools",
+    "name": "Potter's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "shawm",
+    "name": "Shawm",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "smiths-tools",
+    "name": "Smith's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "thieves-tools",
+    "name": "Thieves' Tools",
+    "category": "other",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "three-dragon-ante",
+    "name": "Three-dragon ante (gaming set)",
+    "category": "gaming",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "tinkers-tools",
+    "name": "Tinker's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "viol",
+    "name": "Viol",
+    "category": "musical",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "weavers-tools",
+    "name": "Weaver's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "tool",
+    "key": "woodcarvers-tools",
+    "name": "Woodcarver's Tools",
+    "category": "artisan",
+    "tags": [],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  }
+]

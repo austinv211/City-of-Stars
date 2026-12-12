@@ -1,0 +1,371 @@
+[
+  {
+    "kind": "subclass",
+    "key": "arcane-trickster",
+    "name": "Arcane Trickster",
+    "class": "rogue",
+    "summary": "Enhance stealth with arcane spells.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/rogue-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 rogue page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Spellcasting",
+        "level": 3,
+        "summary": "Cast Wizard spells using Intelligence; you also know Mage Hand."
+      },
+      {
+        "type": "spell",
+        "value": "mage-hand",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "choice",
+        "id": "cantrips-3",
+        "choose": "spell",
+        "count": 2,
+        "label": "Cantrips",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 0
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-3",
+        "choose": "spell",
+        "count": 3,
+        "label": "Prepared spells",
+        "level": 3,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-4",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 4,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 1
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-7",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 7,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-8",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 8,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "cantrips-10",
+        "choose": "spell",
+        "count": 1,
+        "label": "Cantrips",
+        "level": 10,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 0
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-10",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 10,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-11",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 11,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 2
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-13",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 13,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-14",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 14,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-16",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 16,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 3
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-19",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 19,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "choice",
+        "id": "spells-20",
+        "choose": "spell",
+        "count": 1,
+        "label": "Prepared spells",
+        "level": 20,
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "minLevel": 1,
+            "maxLevel": 4
+          }
+        },
+        "replaceable": true
+      },
+      {
+        "type": "feature",
+        "value": "Mage Hand Legerdemain",
+        "level": 3,
+        "summary": "Invisible Mage Hand as a Bonus Action that can use Sleight of Hand."
+      },
+      {
+        "type": "feature",
+        "value": "Magical Ambush",
+        "level": 9,
+        "summary": "While Invisible, targets have Disadvantage on saves against your spells."
+      },
+      {
+        "type": "feature",
+        "value": "Versatile Trickster",
+        "level": 13,
+        "summary": "Your Trip Cunning Strike also trips a creature near your Mage Hand."
+      },
+      {
+        "type": "feature",
+        "value": "Spell Thief",
+        "level": 17,
+        "summary": "Reaction: steal a spell cast at you, once per Long Rest."
+      }
+    ],
+    "spellcasting": {
+      "ability": "intelligence",
+      "list": "wizard",
+      "progression": "third",
+      "cantripsKnown": [0, 0, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+      "preparedSpells": [
+        0, 0, 3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13
+      ]
+    }
+  },
+  {
+    "kind": "subclass",
+    "key": "assassin",
+    "name": "Assassin",
+    "class": "rogue",
+    "summary": "Practice the grim art of death.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/rogue-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 rogue page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Assassinate",
+        "level": 3,
+        "summary": "Advantage on Initiative and on attacks against creatures that haven't acted; first-round Sneak Attacks deal extra damage."
+      },
+      {
+        "type": "feature",
+        "value": "Assassin's Tools",
+        "level": 3,
+        "summary": "Disguise Kit and Poisoner's Kit."
+      },
+      {
+        "type": "tool",
+        "value": "disguise-kit",
+        "level": 3
+      },
+      {
+        "type": "tool",
+        "value": "poisoners-kit",
+        "level": 3
+      },
+      {
+        "type": "feature",
+        "value": "Infiltration Expertise",
+        "level": 9,
+        "summary": "Mimic speech and handwriting; Steady Aim no longer stops you moving."
+      },
+      {
+        "type": "feature",
+        "value": "Envenom Weapons",
+        "level": 13,
+        "summary": "Poison Cunning Strikes deal an extra 2d6 Poison that ignores Resistance."
+      },
+      {
+        "type": "feature",
+        "value": "Death Strike",
+        "level": 17,
+        "summary": "First-round Sneak Attack can double damage on a failed Constitution save."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "soulknife",
+    "name": "Soulknife",
+    "class": "rogue",
+    "summary": "Strike foes with psionic blades.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://wastedwizardgames.com/dnd/2024/classes/rogue/subclasses/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Psionic Power",
+        "level": 3,
+        "summary": "Psionic Energy Dice (four d6s, growing with level) for Psi-Bolstered Knack and Psychic Whispers."
+      },
+      {
+        "type": "feature",
+        "value": "Psychic Blades",
+        "level": 3,
+        "summary": "Manifest psychic blades (Finesse, Thrown, Vex) and throw a second as a Bonus Action."
+      },
+      {
+        "type": "feature",
+        "value": "Soul Blades",
+        "level": 9,
+        "summary": "Homing Strikes turn misses into hits; Psychic Teleportation moves you to your thrown blade."
+      },
+      {
+        "type": "feature",
+        "value": "Psychic Veil",
+        "level": 13,
+        "summary": "Become Invisible for 1 hour, once per Long Rest or by spending dice."
+      },
+      {
+        "type": "feature",
+        "value": "Rend Mind",
+        "level": 17,
+        "summary": "Sneak Attack with Psychic Blades can Stun on a failed Wisdom save."
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "kind": "species",
+  "key": "human",
+  "name": "Human",
+  "summary": "Adaptable and ambitious, gaining an extra skill and an extra Origin feat.",
+  "creatureType": "Humanoid",
+  "sizes": ["Small", "Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "feature",
+      "value": "Resourceful",
+      "summary": "Gain Heroic Inspiration whenever you finish a Long Rest."
+    },
+    {
+      "type": "choice",
+      "id": "skillful",
+      "choose": "skill",
+      "count": 1,
+      "label": "Skillful",
+      "from": {
+        "skills": "any"
+      }
+    },
+    {
+      "type": "choice",
+      "id": "versatile",
+      "choose": "feat",
+      "count": 1,
+      "label": "Versatile",
+      "from": {
+        "feats": {
+          "category": "origin"
+        }
+      }
+    }
+  ]
+}

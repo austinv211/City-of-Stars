@@ -1,0 +1,192 @@
+{
+  "kind": "species",
+  "key": "dragonborn",
+  "name": "Dragonborn",
+  "summary": "Humanoids descended from dragons, breathing their ancestor's element and resisting it.",
+  "creatureType": "Humanoid",
+  "sizes": ["Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "choice",
+      "id": "draconic-ancestry",
+      "choose": "option",
+      "count": 1,
+      "label": "Draconic Ancestry",
+      "options": [
+        {
+          "key": "black",
+          "name": "Black (Acid)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "acid"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Acid)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 acid damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "blue",
+          "name": "Blue (Lightning)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "lightning"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Lightning)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 lightning damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "brass",
+          "name": "Brass (Fire)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "fire"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Fire)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "bronze",
+          "name": "Bronze (Lightning)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "lightning"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Lightning)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 lightning damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "copper",
+          "name": "Copper (Acid)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "acid"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Acid)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 acid damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "gold",
+          "name": "Gold (Fire)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "fire"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Fire)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "green",
+          "name": "Green (Poison)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "poison"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Poison)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 poison damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "red",
+          "name": "Red (Fire)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "fire"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Fire)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "silver",
+          "name": "Silver (Cold)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "cold"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Cold)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 cold damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        },
+        {
+          "key": "white",
+          "name": "White (Cold)",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "cold"
+            },
+            {
+              "type": "feature",
+              "value": "Breath Weapon (Cold)",
+              "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 cold damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 60
+    },
+    {
+      "type": "feature",
+      "value": "Damage Resistance",
+      "summary": "Resistance to the damage type of your Draconic Ancestry."
+    },
+    {
+      "type": "feature",
+      "value": "Draconic Flight",
+      "summary": "Bonus Action: spectral wings give a Fly Speed equal to your Speed for 10 minutes. Once per Long Rest.",
+      "level": 5
+    }
+  ]
+}

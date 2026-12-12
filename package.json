@@ -22,7 +22,7 @@
     "e2e:users": "node --env-file=.env.e2e scripts/seed-test-users.mjs",
     "verify:responsive": "node --env-file=.env.e2e scripts/verify-responsive.mjs",
     "verify:android": "node --env-file=.env.e2e scripts/verify-android.mjs",
-    "lint": "eslint . --max-warnings 706",
+    "lint": "eslint . --max-warnings 615",
     "lint:fix": "eslint . --fix",
     "lint:report": "eslint . -f json -o lint-report.json",
     "format": "prettier --write .",
@@ -38,7 +38,9 @@
     "android:resources": "node scripts/apply-android-resources.mjs",
     "tauri:android:dev": "cd src/tauri && tauri android dev",
     "tauri:android:build": "cd src/tauri && tauri android build",
-    "tauri": "cd src/tauri && tauri"
+    "tauri": "cd src/tauri && tauri",
+    "ruleset:import": "node scripts/ruleset/import-srd.mjs && prettier --write --log-level warn content/rulesets",
+    "ruleset:sync": "tsx scripts/ruleset/sync.ts"
   },
   "dependencies": {
     "@3d-dice/dice-box": "^1.1.4",
@@ -85,7 +87,8 @@
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.5.4",
-    "tiptap-markdown": "^0.9.0"
+    "tiptap-markdown": "^0.9.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

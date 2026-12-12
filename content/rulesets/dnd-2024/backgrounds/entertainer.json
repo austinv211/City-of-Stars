@@ -1,0 +1,97 @@
+{
+  "kind": "background",
+  "key": "entertainer",
+  "name": "Entertainer",
+  "summary": "Performed for crowds with music, acrobatics and costume.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["strength", "dexterity", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "musician"
+    },
+    {
+      "type": "skill",
+      "value": "acrobatics"
+    },
+    {
+      "type": "skill",
+      "value": "performance"
+    },
+    {
+      "type": "choice",
+      "id": "tool",
+      "choose": "tool",
+      "count": 1,
+      "label": "Musical Instrument",
+      "from": {
+        "tools": {
+          "category": "musical"
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Musical Instrument (your chosen kind), 2 × Costume, Mirror, Perfume, Traveler's Clothes, 11 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Musical Instrument (your chosen kind)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Costume",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Mirror",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Perfume",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 11
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

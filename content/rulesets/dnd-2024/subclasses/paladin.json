@@ -1,0 +1,329 @@
+[
+  {
+    "kind": "subclass",
+    "key": "oath-of-glory",
+    "name": "Oath of Glory",
+    "class": "paladin",
+    "summary": "Strive for the heights of heroism.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/paladin-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 paladin page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "guiding-bolt",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "heroism",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "enhance-ability",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "magic-weapon",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "haste",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "protection-from-energy",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "compulsion",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "freedom-of-movement",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "legend-lore",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "yolandes-regal-presence",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Inspiring Smite",
+        "level": 3,
+        "summary": "After Divine Smite, Channel Divinity to share 2d8 + Paladin level Temporary HP."
+      },
+      {
+        "type": "feature",
+        "value": "Peerless Athlete",
+        "level": 3,
+        "summary": "Channel Divinity: Advantage on Athletics and Acrobatics and longer jumps for 1 hour."
+      },
+      {
+        "type": "feature",
+        "value": "Aura of Alacrity",
+        "level": 7,
+        "summary": "+10 ft Speed; allies entering your aura also gain it."
+      },
+      {
+        "type": "speed",
+        "value": "walk-bonus",
+        "amount": 10,
+        "level": 7
+      },
+      {
+        "type": "feature",
+        "value": "Glorious Defense",
+        "level": 15,
+        "summary": "Reaction: add Charisma to a creature's AC and strike back if the attack misses."
+      },
+      {
+        "type": "feature",
+        "value": "Living Legend",
+        "level": 20,
+        "summary": "For 1 minute: Advantage on Charisma checks, reroll saves, turn misses into hits."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "oath-of-the-ancients",
+    "name": "Oath of the Ancients",
+    "class": "paladin",
+    "summary": "Preserve life and light in the world.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/paladin-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 paladin page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "ensnaring-strike",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "speak-with-animals",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "misty-step",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "moonbeam",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "plant-growth",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "protection-from-energy",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "ice-storm",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "stoneskin",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "commune-with-nature",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "tree-stride",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Nature's Wrath",
+        "level": 3,
+        "summary": "Channel Divinity: spectral vines Restrain nearby creatures on a failed Strength save."
+      },
+      {
+        "type": "feature",
+        "value": "Aura of Warding",
+        "level": 7,
+        "summary": "You and allies in your aura resist Necrotic, Psychic and Radiant damage."
+      },
+      {
+        "type": "resistance",
+        "value": "necrotic",
+        "level": 7
+      },
+      {
+        "type": "resistance",
+        "value": "psychic",
+        "level": 7
+      },
+      {
+        "type": "resistance",
+        "value": "radiant",
+        "level": 7
+      },
+      {
+        "type": "feature",
+        "value": "Undying Sentinel",
+        "level": 15,
+        "summary": "Drop to 1 HP instead of 0 and heal 3 × Paladin level, once per Long Rest; you don't age magically."
+      },
+      {
+        "type": "feature",
+        "value": "Elder Champion",
+        "level": 20,
+        "summary": "For 1 minute: regenerate, cast faster, and weaken foes' saves."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "oath-of-vengeance",
+    "name": "Oath of Vengeance",
+    "class": "paladin",
+    "summary": "Punish evildoers at any cost.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/paladin-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 paladin page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "bane",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hunters-mark",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hold-person",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "misty-step",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "haste",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "protection-from-energy",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "banishment",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "dimension-door",
+        "level": 13,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hold-monster",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "scrying",
+        "level": 17,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Vow of Enmity",
+        "level": 3,
+        "summary": "Channel Divinity: Advantage on attacks against one creature for 1 minute."
+      },
+      {
+        "type": "feature",
+        "value": "Relentless Avenger",
+        "level": 7,
+        "summary": "Opportunity Attack hits stop the target and let you move."
+      },
+      {
+        "type": "feature",
+        "value": "Soul of Vengeance",
+        "level": 15,
+        "summary": "Reaction attack when your Vow target attacks."
+      },
+      {
+        "type": "feature",
+        "value": "Avenging Angel",
+        "level": 20,
+        "summary": "Fly 60 ft and frighten foes for 10 minutes."
+      }
+    ]
+  }
+]

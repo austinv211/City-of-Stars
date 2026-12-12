@@ -1,0 +1,236 @@
+[
+  {
+    "kind": "subclass",
+    "key": "circle-of-the-moon",
+    "name": "Circle of the Moon",
+    "class": "druid",
+    "summary": "Draw on lunar magic to transform.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/druid-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 druid page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Circle Forms",
+        "level": 3,
+        "summary": "Wild Shape into CR up to level ÷ 3; AC at least 13 + Wisdom; Temporary HP equal to 3 × Druid level."
+      },
+      {
+        "type": "spell",
+        "value": "cure-wounds",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "moonbeam",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "starry-wisp",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "conjure-animals",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "fount-of-moonlight",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "mass-cure-wounds",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Improved Circle Forms",
+        "level": 6,
+        "summary": "Wild Shape attacks may deal Radiant; add Wisdom to Constitution saves."
+      },
+      {
+        "type": "feature",
+        "value": "Moonlight Step",
+        "level": 10,
+        "summary": "Bonus Action teleport 30 ft with Advantage on your next attack."
+      },
+      {
+        "type": "feature",
+        "value": "Lunar Form",
+        "level": 14,
+        "summary": "+2d10 Radiant once per turn in Wild Shape; bring an ally on Moonlight Step."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "circle-of-the-sea",
+    "name": "Circle of the Sea",
+    "class": "druid",
+    "summary": "Become one with tides and storms.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/druid-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 druid page."
+    },
+    "grants": [
+      {
+        "type": "spell",
+        "value": "fog-cloud",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "gust-of-wind",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "ray-of-frost",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "thunderwave",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "lightning-bolt",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "water-breathing",
+        "level": 5,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "control-water",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "ice-storm",
+        "level": 7,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "conjure-elemental",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "hold-monster",
+        "level": 9,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Wrath of the Sea",
+        "level": 3,
+        "summary": "Wild Shape use: a 5-ft aura of sea spray that deals Cold damage and pushes."
+      },
+      {
+        "type": "feature",
+        "value": "Aquatic Affinity",
+        "level": 6,
+        "summary": "Wrath reaches 10 ft; Swim Speed equal to your Speed."
+      },
+      {
+        "type": "feature",
+        "value": "Stormborn",
+        "level": 10,
+        "summary": "While Wrath is active: fly at your Speed and resist Cold, Lightning and Thunder."
+      },
+      {
+        "type": "feature",
+        "value": "Oceanic Gift",
+        "level": 14,
+        "summary": "Center Wrath of the Sea on an ally."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "circle-of-the-stars",
+    "name": "Circle of the Stars",
+    "class": "druid",
+    "summary": "Harness secrets hidden in constellations.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://wastedwizardgames.com/dnd/2024/classes/druid/subclasses/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Star Map",
+        "level": 3,
+        "summary": "A star chart focus; Guidance and Guiding Bolt always prepared, Guiding Bolt free Wisdom-modifier times per Long Rest."
+      },
+      {
+        "type": "spell",
+        "value": "guidance",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "guiding-bolt",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Starry Form",
+        "level": 3,
+        "summary": "Wild Shape use: become a constellation — Archer (radiant bolt), Chalice (extra healing) or Dragon (steady concentration)."
+      },
+      {
+        "type": "feature",
+        "value": "Cosmic Omen",
+        "level": 6,
+        "summary": "After a Long Rest, roll for Weal or Woe and add or subtract 1d6 from nearby d20 Tests."
+      },
+      {
+        "type": "feature",
+        "value": "Twinkling Constellations",
+        "level": 10,
+        "summary": "Archer and Chalice dice become 2d8; Dragon grants flight; switch constellations each turn."
+      },
+      {
+        "type": "feature",
+        "value": "Full of Stars",
+        "level": 14,
+        "summary": "In Starry Form, Resistance to Bludgeoning, Piercing and Slashing damage."
+      }
+    ]
+  }
+]

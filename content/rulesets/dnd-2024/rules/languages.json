@@ -1,0 +1,23 @@
+{
+  "kind": "rules",
+  "key": "languages",
+  "name": "Languages",
+  "summary": "Every character knows Common plus two standard languages.",
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Creation › Step 2: Choose Languages",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    { "type": "language", "value": "common" },
+    {
+      "type": "choice",
+      "id": "standard",
+      "choose": "language",
+      "count": 2,
+      "label": "Standard languages",
+      "from": { "languages": { "category": "standard" } }
+    }
+  ]
+}

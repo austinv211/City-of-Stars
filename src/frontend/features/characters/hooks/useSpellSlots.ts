@@ -3,8 +3,6 @@ import { supabase } from "@/lib/supabase";
 import type { CharacterSpellSlot } from "../types/character.types";
 import { slotsForClass } from "../data/spellSlots";
 
-export { slotsForClass } from "../data/spellSlots";
-
 export function useSpellSlots(characterId: string, characterClass: string, level: number, subclass?: string | null) {
   const [slots, setSlots] = useState<CharacterSpellSlot[]>([]);
   const [loading, setLoading] = useState(true);

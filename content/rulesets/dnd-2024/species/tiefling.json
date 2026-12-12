@@ -1,0 +1,149 @@
+{
+  "kind": "species",
+  "key": "tiefling",
+  "name": "Tiefling",
+  "summary": "Bearers of a fiendish legacy that grants resistance and innate spells.",
+  "creatureType": "Humanoid",
+  "sizes": ["Small", "Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 60
+    },
+    {
+      "type": "choice",
+      "id": "legacy",
+      "choose": "option",
+      "count": 1,
+      "label": "Fiendish Legacy",
+      "options": [
+        {
+          "key": "abyssal",
+          "name": "Abyssal",
+          "summary": "Poison resistance; Poison Spray, then Ray of Sickness (3) and Hold Person (5).",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "poison"
+            },
+            {
+              "type": "spell",
+              "value": "poison-spray",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "ray-of-sickness",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "hold-person",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        },
+        {
+          "key": "chthonic",
+          "name": "Chthonic",
+          "summary": "Necrotic resistance; Chill Touch, then False Life (3) and Ray of Enfeeblement (5).",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "necrotic"
+            },
+            {
+              "type": "spell",
+              "value": "chill-touch",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "false-life",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "ray-of-enfeeblement",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        },
+        {
+          "key": "infernal",
+          "name": "Infernal",
+          "summary": "Fire resistance; Fire Bolt, then Hellish Rebuke (3) and Darkness (5).",
+          "grants": [
+            {
+              "type": "resistance",
+              "value": "fire"
+            },
+            {
+              "type": "spell",
+              "value": "fire-bolt",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "hellish-rebuke",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "darkness",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "spellcasting-ability",
+      "choose": "option",
+      "count": 1,
+      "label": "Legacy spellcasting ability",
+      "options": [
+        {
+          "key": "intelligence",
+          "name": "Intelligence",
+          "grants": []
+        },
+        {
+          "key": "wisdom",
+          "name": "Wisdom",
+          "grants": []
+        },
+        {
+          "key": "charisma",
+          "name": "Charisma",
+          "grants": []
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "value": "Otherworldly Presence",
+      "summary": "You know Thaumaturgy, cast with your Fiendish Legacy ability."
+    },
+    {
+      "type": "spell",
+      "value": "thaumaturgy",
+      "alwaysPrepared": true
+    }
+  ]
+}

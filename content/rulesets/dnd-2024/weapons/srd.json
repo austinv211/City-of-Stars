@@ -1,0 +1,710 @@
+[
+  {
+    "kind": "weapon",
+    "key": "battleaxe",
+    "name": "Battleaxe",
+    "category": "martial-melee",
+    "mastery": "Topple",
+    "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "blowgun",
+    "name": "Blowgun",
+    "category": "martial-ranged",
+    "mastery": "Vex",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "loading",
+      "martial-ammunition",
+      "martial-loading"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "club",
+    "name": "Club",
+    "category": "simple-melee",
+    "mastery": "Slow",
+    "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "dagger",
+    "name": "Dagger",
+    "category": "simple-melee",
+    "mastery": "Nick",
+    "tags": [
+      "simple",
+      "melee",
+      "simple-melee",
+      "finesse",
+      "light",
+      "thrown",
+      "simple-finesse",
+      "simple-light",
+      "simple-thrown"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "dart",
+    "name": "Dart",
+    "category": "simple-ranged",
+    "mastery": "Vex",
+    "tags": [
+      "simple",
+      "ranged",
+      "simple-ranged",
+      "finesse",
+      "thrown",
+      "simple-finesse",
+      "simple-thrown"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "flail",
+    "name": "Flail",
+    "category": "martial-melee",
+    "mastery": "Sap",
+    "tags": ["martial", "melee", "martial-melee"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "glaive",
+    "name": "Glaive",
+    "category": "martial-melee",
+    "mastery": "Graze",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "reach",
+      "two-handed",
+      "martial-heavy",
+      "martial-reach",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "greataxe",
+    "name": "Greataxe",
+    "category": "martial-melee",
+    "mastery": "Cleave",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "two-handed",
+      "martial-heavy",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "greatclub",
+    "name": "Greatclub",
+    "category": "simple-melee",
+    "mastery": "Push",
+    "tags": ["simple", "melee", "simple-melee", "two-handed", "simple-two-handed"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "greatsword",
+    "name": "Greatsword",
+    "category": "martial-melee",
+    "mastery": "Graze",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "two-handed",
+      "martial-heavy",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "halberd",
+    "name": "Halberd",
+    "category": "martial-melee",
+    "mastery": "Cleave",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "reach",
+      "two-handed",
+      "martial-heavy",
+      "martial-reach",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "hand-crossbow",
+    "name": "Hand Crossbow",
+    "category": "martial-ranged",
+    "mastery": "Vex",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "light",
+      "loading",
+      "martial-ammunition",
+      "martial-light",
+      "martial-loading"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "handaxe",
+    "name": "Handaxe",
+    "category": "simple-melee",
+    "mastery": "Vex",
+    "tags": [
+      "simple",
+      "melee",
+      "simple-melee",
+      "light",
+      "thrown",
+      "simple-light",
+      "simple-thrown"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "heavy-crossbow",
+    "name": "Heavy Crossbow",
+    "category": "martial-ranged",
+    "mastery": "Push",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "heavy",
+      "loading",
+      "two-handed",
+      "martial-ammunition",
+      "martial-heavy",
+      "martial-loading",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "javelin",
+    "name": "Javelin",
+    "category": "simple-melee",
+    "mastery": "Slow",
+    "tags": ["simple", "melee", "simple-melee", "thrown", "simple-thrown"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "lance",
+    "name": "Lance",
+    "category": "martial-melee",
+    "mastery": "Topple",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "reach",
+      "two-handed",
+      "martial-heavy",
+      "martial-reach",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "light-crossbow",
+    "name": "Light Crossbow",
+    "category": "simple-ranged",
+    "mastery": "Slow",
+    "tags": [
+      "simple",
+      "ranged",
+      "simple-ranged",
+      "ammunition",
+      "loading",
+      "two-handed",
+      "simple-ammunition",
+      "simple-loading",
+      "simple-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "light-hammer",
+    "name": "Light Hammer",
+    "category": "simple-melee",
+    "mastery": "Nick",
+    "tags": [
+      "simple",
+      "melee",
+      "simple-melee",
+      "light",
+      "thrown",
+      "simple-light",
+      "simple-thrown"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "longbow",
+    "name": "Longbow",
+    "category": "martial-ranged",
+    "mastery": "Slow",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "heavy",
+      "two-handed",
+      "martial-ammunition",
+      "martial-heavy",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "longsword",
+    "name": "Longsword",
+    "category": "martial-melee",
+    "mastery": "Sap",
+    "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "mace",
+    "name": "Mace",
+    "category": "simple-melee",
+    "mastery": "Sap",
+    "tags": ["simple", "melee", "simple-melee"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "maul",
+    "name": "Maul",
+    "category": "martial-melee",
+    "mastery": "Topple",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "two-handed",
+      "martial-heavy",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "morningstar",
+    "name": "Morningstar",
+    "category": "martial-melee",
+    "mastery": "Sap",
+    "tags": ["martial", "melee", "martial-melee"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "musket",
+    "name": "Musket",
+    "category": "martial-ranged",
+    "mastery": "Slow",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "loading",
+      "two-handed",
+      "martial-ammunition",
+      "martial-loading",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "pike",
+    "name": "Pike",
+    "category": "martial-melee",
+    "mastery": "Push",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "heavy",
+      "reach",
+      "two-handed",
+      "martial-heavy",
+      "martial-reach",
+      "martial-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "pistol",
+    "name": "Pistol",
+    "category": "martial-ranged",
+    "mastery": "Vex",
+    "tags": [
+      "martial",
+      "ranged",
+      "martial-ranged",
+      "ammunition",
+      "loading",
+      "martial-ammunition",
+      "martial-loading"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "quarterstaff",
+    "name": "Quarterstaff",
+    "category": "simple-melee",
+    "mastery": "Topple",
+    "tags": ["simple", "melee", "simple-melee", "versatile", "simple-versatile"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "rapier",
+    "name": "Rapier",
+    "category": "martial-melee",
+    "mastery": "Vex",
+    "tags": ["martial", "melee", "martial-melee", "finesse", "martial-finesse"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "scimitar",
+    "name": "Scimitar",
+    "category": "martial-melee",
+    "mastery": "Nick",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "finesse",
+      "light",
+      "martial-finesse",
+      "martial-light"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "shortbow",
+    "name": "Shortbow",
+    "category": "simple-ranged",
+    "mastery": "Vex",
+    "tags": [
+      "simple",
+      "ranged",
+      "simple-ranged",
+      "ammunition",
+      "two-handed",
+      "simple-ammunition",
+      "simple-two-handed"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "shortsword",
+    "name": "Shortsword",
+    "category": "martial-melee",
+    "mastery": "Vex",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "finesse",
+      "light",
+      "martial-finesse",
+      "martial-light"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "sickle",
+    "name": "Sickle",
+    "category": "simple-melee",
+    "mastery": "Nick",
+    "tags": ["simple", "melee", "simple-melee", "light", "simple-light"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "sling",
+    "name": "Sling",
+    "category": "simple-ranged",
+    "mastery": "Slow",
+    "tags": ["simple", "ranged", "simple-ranged", "ammunition", "simple-ammunition"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "spear",
+    "name": "Spear",
+    "category": "simple-melee",
+    "mastery": "Sap",
+    "tags": [
+      "simple",
+      "melee",
+      "simple-melee",
+      "thrown",
+      "versatile",
+      "simple-thrown",
+      "simple-versatile"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "trident",
+    "name": "Trident",
+    "category": "martial-melee",
+    "mastery": "Topple",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "thrown",
+      "versatile",
+      "martial-thrown",
+      "martial-versatile"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "war-pick",
+    "name": "War Pick",
+    "category": "martial-melee",
+    "mastery": "Sap",
+    "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "warhammer",
+    "name": "Warhammer",
+    "category": "martial-melee",
+    "mastery": "Push",
+    "tags": ["martial", "melee", "martial-melee", "versatile", "martial-versatile"],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  },
+  {
+    "kind": "weapon",
+    "key": "whip",
+    "name": "Whip",
+    "category": "martial-melee",
+    "mastery": "Slow",
+    "tags": [
+      "martial",
+      "melee",
+      "martial-melee",
+      "finesse",
+      "reach",
+      "martial-finesse",
+      "martial-reach"
+    ],
+    "source": {
+      "book": "SRD 5.2.1",
+      "urls": [],
+      "confidence": "srd"
+    }
+  }
+]

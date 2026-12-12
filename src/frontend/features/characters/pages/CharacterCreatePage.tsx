@@ -1,13 +1,16 @@
-import { useReducer } from "react";
+import { useMemo, useReducer } from "react";
 import { useNavigate } from "react-router";
+import { buildCharacter } from "@/lib/ruleset/engine";
 import { WizardShell } from "../components/wizard/WizardShell";
 import { Step1_Identity } from "../components/wizard/Step1_Identity";
 import { Step2_Background } from "../components/wizard/Step2_Background";
 import { Step3_AbilityScores } from "../components/wizard/Step3_AbilityScores";
-import { Step4_Proficiencies } from "../components/wizard/Step4_Proficiencies";
+import { Step4_Choices } from "../components/wizard/Step4_Choices";
 import { Step5_Portrait } from "../components/wizard/Step5_Portrait";
 import { Step6_Review } from "../components/wizard/Step6_Review";
 import { useCharacterMutation } from "../hooks/useCharacterMutation";
+import { useRuleset } from "../hooks/useRuleset";
+import { wizardSelection } from "../lib/createCharacter";
 import { wizardReducer, INITIAL_WIZARD_STATE } from "../types/character.types";
 import type { WizardState } from "../types/character.types";
 
@@ -15,6 +18,14 @@ export default function CharacterCreatePage() {
   const navigate = useNavigate();
   const [state, dispatch] = useReducer(wizardReducer, INITIAL_WIZARD_STATE);
   const { commitCharacter, loading, error } = useCharacterMutation();
+  const { ruleset, error: rulesError } = useRuleset();
+
+  // Rebuilt on every pick: cheap, and keeps options and grants in step.
+  const built = useMemo(
+    () =>
+      ruleset ? buildCharacter(ruleset, wizardSelection(state), state.decisions) : null,
+    [ruleset, state],
+  );
 
   function advance() {
     if (state.step < 6) {
@@ -23,33 +34,45 @@ export default function CharacterCreatePage() {
   }
 
   async function handleCommit() {
+    if (!ruleset || !built) return;
     try {
-      const id = await commitCharacter(state);
-      navigate(`/characters/${id}`);
+      const id = await commitCharacter({ state, ruleset, built });
+      void navigate(`/characters/${id}`);
     } catch {
       // error is already set in the hook
     }
   }
 
+  if (!ruleset || !built) {
+    return (
+      <WizardShell state={state} dispatch={dispatch}>
+        <p
+          role={rulesError ? "alert" : "status"}
+          className="text-sm text-muted-foreground"
+        >
+          {rulesError ?? "Loading the rules…"}
+        </p>
+      </WizardShell>
+    );
+  }
+
+  const common = { state, dispatch, onNext: advance, ruleset };
   return (
     <WizardShell state={state} dispatch={dispatch}>
-      {state.step === 1 && (
-        <Step1_Identity state={state} dispatch={dispatch} onNext={advance} />
-      )}
-      {state.step === 2 && (
-        <Step2_Background state={state} dispatch={dispatch} onNext={advance} />
-      )}
-      {state.step === 3 && (
-        <Step3_AbilityScores state={state} dispatch={dispatch} onNext={advance} />
-      )}
-      {state.step === 4 && (
-        <Step4_Proficiencies state={state} dispatch={dispatch} onNext={advance} />
-      )}
-      {state.step === 5 && (
-        <Step5_Portrait state={state} dispatch={dispatch} onNext={advance} />
-      )}
+      {state.step === 1 && <Step1_Identity {...common} />}
+      {state.step === 2 && <Step2_Background {...common} />}
+      {state.step === 3 && <Step3_AbilityScores {...common} />}
+      {state.step === 4 && <Step4_Choices {...common} built={built} />}
+      {state.step === 5 && <Step5_Portrait {...common} />}
       {state.step === 6 && (
-        <Step6_Review state={state} onCommit={handleCommit} loading={loading} error={error} />
+        <Step6_Review
+          state={state}
+          ruleset={ruleset}
+          built={built}
+          onCommit={() => void handleCommit()}
+          loading={loading}
+          error={error}
+        />
       )}
     </WizardShell>
   );

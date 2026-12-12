@@ -1,0 +1,162 @@
+{
+  "kind": "species",
+  "key": "elf",
+  "name": "Elf",
+  "summary": "Long-lived, fey-touched people whose lineage grants innate magic.",
+  "creatureType": "Humanoid",
+  "sizes": ["Medium"],
+  "speed": 30,
+  "source": {
+    "book": "SRD 5.2.1",
+    "section": "Character Origins › Species Descriptions",
+    "urls": [],
+    "confidence": "srd"
+  },
+  "grants": [
+    {
+      "type": "sense",
+      "value": "darkvision",
+      "amount": 60
+    },
+    {
+      "type": "choice",
+      "id": "lineage",
+      "choose": "option",
+      "count": 1,
+      "label": "Elven Lineage",
+      "options": [
+        {
+          "key": "drow",
+          "name": "Drow",
+          "summary": "Darkvision 120 ft; Dancing Lights, then Faerie Fire (level 3) and Darkness (level 5).",
+          "grants": [
+            {
+              "type": "sense",
+              "value": "darkvision",
+              "amount": 120
+            },
+            {
+              "type": "spell",
+              "value": "dancing-lights",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "faerie-fire",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "darkness",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        },
+        {
+          "key": "high-elf",
+          "name": "High Elf",
+          "summary": "Prestidigitation (swappable for another Wizard cantrip on a Long Rest), then Detect Magic (3) and Misty Step (5).",
+          "grants": [
+            {
+              "type": "spell",
+              "value": "prestidigitation",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "detect-magic",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "misty-step",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        },
+        {
+          "key": "wood-elf",
+          "name": "Wood Elf",
+          "summary": "Speed 35 ft; Druidcraft, then Longstrider (3) and Pass without Trace (5).",
+          "grants": [
+            {
+              "type": "speed",
+              "value": "walk",
+              "amount": 35
+            },
+            {
+              "type": "spell",
+              "value": "druidcraft",
+              "alwaysPrepared": true
+            },
+            {
+              "type": "spell",
+              "value": "longstrider",
+              "alwaysPrepared": true,
+              "level": 3
+            },
+            {
+              "type": "spell",
+              "value": "pass-without-trace",
+              "alwaysPrepared": true,
+              "level": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "spellcasting-ability",
+      "choose": "option",
+      "count": 1,
+      "label": "Lineage spellcasting ability",
+      "options": [
+        {
+          "key": "intelligence",
+          "name": "Intelligence",
+          "grants": []
+        },
+        {
+          "key": "wisdom",
+          "name": "Wisdom",
+          "grants": []
+        },
+        {
+          "key": "charisma",
+          "name": "Charisma",
+          "grants": []
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "keen-senses",
+      "choose": "skill",
+      "count": 1,
+      "label": "Keen Senses",
+      "from": {
+        "list": ["insight", "perception", "survival"]
+      }
+    },
+    {
+      "type": "feature",
+      "value": "Fey Ancestry",
+      "summary": "Advantage on saves to avoid or end the Charmed condition."
+    },
+    {
+      "type": "feature",
+      "value": "Trance",
+      "summary": "No need to sleep; magic can't put you to sleep; a Long Rest takes 4 hours of trance."
+    },
+    {
+      "type": "feature",
+      "value": "Elven Lineage spells",
+      "summary": "Lineage spells are always prepared; cast each level 1+ one once per Long Rest without a slot, or with slots."
+    }
+  ]
+}

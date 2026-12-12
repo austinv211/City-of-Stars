@@ -1,0 +1,84 @@
+{
+  "kind": "background",
+  "key": "sailor",
+  "name": "Sailor",
+  "summary": "Crewed ships and brawled in port taverns.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["strength", "dexterity", "wisdom"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "tavern-brawler"
+    },
+    {
+      "type": "skill",
+      "value": "acrobatics"
+    },
+    {
+      "type": "skill",
+      "value": "perception"
+    },
+    {
+      "type": "tool",
+      "value": "navigators-tools"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Dagger, Navigator's Tools, Rope, Traveler's Clothes, 20 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Dagger",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Navigator's Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Rope",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 20
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "background",
+  "key": "wayfarer",
+  "name": "Wayfarer",
+  "summary": "Grew up on the streets, getting by on luck and wits.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["dexterity", "wisdom", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "lucky"
+    },
+    {
+      "type": "skill",
+      "value": "insight"
+    },
+    {
+      "type": "skill",
+      "value": "stealth"
+    },
+    {
+      "type": "tool",
+      "value": "thieves-tools"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "2 × Dagger, Thieves' Tools, Gaming Set (any), Bedroll, 2 × Pouch, Traveler's Clothes, 16 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Dagger",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Thieves' Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Gaming Set (any)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Bedroll",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Pouch",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 16
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

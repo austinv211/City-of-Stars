@@ -1,0 +1,1228 @@
+[
+  {
+    "kind": "spell",
+    "key": "arcane-gate",
+    "name": "Arcane Gate",
+    "summary": "Link two portals within range; creatures stepping into one exit the other.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/arcane-gate"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and its description isn't published online (non-OGL); level, school, classes and casting details are from aidedd, the summary from the PHB and should be checked against the book."
+    },
+    "level": 6,
+    "school": "conjuration",
+    "classes": ["sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "500 feet",
+    "components": ["V", "S"],
+    "duration": "Up to 10 minutes"
+  },
+  {
+    "kind": "spell",
+    "key": "arcane-vigor",
+    "name": "Arcane Vigor",
+    "summary": "Spend one or two Hit Dice to heal, adding your spellcasting modifier; more dice at higher levels.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/arcane-vigor"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "abjuration",
+    "classes": ["sorcerer", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V", "S"],
+    "duration": "Instantaneous"
+  },
+  {
+    "kind": "spell",
+    "key": "armor-of-agathys",
+    "name": "Armor of Agathys",
+    "summary": "Gain 5 Temporary HP; while they last, melee attackers that hit you take 5 Cold damage (more at higher levels).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/armor-of-agathys"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "abjuration",
+    "classes": ["warlock"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V", "S", "M"],
+    "duration": "1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "arms-of-hadar",
+    "name": "Arms of Hadar",
+    "summary": "Tendrils hit creatures in a 10-ft Emanation; on a failed Strength save they take Necrotic damage and lose Reactions.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/arms-of-hadar"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "conjuration",
+    "classes": ["warlock"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "S"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "2d6",
+      "type": "necrotic",
+      "delivery": {
+        "save": "strength"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "aura-of-purity",
+    "name": "Aura of Purity",
+    "summary": "30-ft aura: Poison Resistance and Advantage on saves against several conditions for you and allies.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/aura-of-purity"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "abjuration",
+    "classes": ["cleric", "paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Up to 10 minutes"
+  },
+  {
+    "kind": "spell",
+    "key": "aura-of-vitality",
+    "name": "Aura of Vitality",
+    "summary": "30-ft aura; as a Bonus Action each turn, heal one creature in it 2d6 HP.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/aura-of-vitality"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "abjuration",
+    "classes": ["cleric", "druid", "paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "banishing-smite",
+    "name": "Banishing Smite",
+    "summary": "After a melee hit, deal an extra 5d10 Force; a target at 50 HP or fewer is banished on a failed Charisma save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/banishing-smite"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "conjuration",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "beast-sense",
+    "name": "Beast Sense",
+    "summary": "Perceive through a willing Beast's senses.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/beast-sense"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "divination",
+    "classes": ["druid", "ranger"],
+    "ritual": true,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Touch",
+    "components": ["S"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "blade-ward",
+    "name": "Blade Ward",
+    "summary": "Attackers subtract 1d4 from attack rolls against you.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/blade-ward"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "abjuration",
+    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "S"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "blinding-smite",
+    "name": "Blinding Smite",
+    "summary": "After a melee hit, deal an extra 3d8 Radiant and Blind the target until it succeeds on a Constitution save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/blinding-smite"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "evocation",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "circle-of-power",
+    "name": "Circle of Power",
+    "summary": "30-ft aura: Advantage on saves against spells and magical effects; successful half-damage saves take none.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/circle-of-power"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "abjuration",
+    "classes": ["cleric", "paladin", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Up to 10 minutes"
+  },
+  {
+    "kind": "spell",
+    "key": "cloud-of-daggers",
+    "name": "Cloud of Daggers",
+    "summary": "Spinning daggers fill a 5-ft Cube, dealing 4d4 Slashing to creatures entering or ending a turn there; you can move it.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/cloud-of-daggers"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "conjuration",
+    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "60 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "compelled-duel",
+    "name": "Compelled Duel",
+    "summary": "On a failed Wisdom save the target has Disadvantage attacking others and can't willingly move far from you.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/compelled-duel"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "enchantment",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Bonus Action",
+    "range": "30 feet",
+    "components": ["V"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "conjure-barrage",
+    "name": "Conjure Barrage",
+    "summary": "Spectral weapons fill a 60-ft Cone; Force damage on a failed Dexterity save, half on a success.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/conjure-barrage"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "conjuration",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "S", "M"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "5d8",
+      "type": "force",
+      "delivery": {
+        "save": "dexterity"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "conjure-volley",
+    "name": "Conjure Volley",
+    "summary": "A rain of spectral weapons hits a 40-ft-radius Cylinder; Dexterity save for half.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/conjure-volley"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "conjuration",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "150 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "8d8",
+      "type": "force",
+      "delivery": {
+        "save": "dexterity"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "cordon-of-arrows",
+    "name": "Cordon of Arrows",
+    "summary": "Planted ammunition fires at creatures that come within 30 ft (Dexterity save or 2d4 Piercing).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/cordon-of-arrows"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "transmutation",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Touch",
+    "components": ["V", "S", "M"],
+    "duration": "8 hours"
+  },
+  {
+    "kind": "spell",
+    "key": "crown-of-madness",
+    "name": "Crown of Madness",
+    "summary": "A Humanoid failing a Wisdom save is Charmed and must attack a creature you choose; it saves again each turn.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/crown-of-madness"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "enchantment",
+    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "120 feet",
+    "components": ["V", "S"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "crusaders-mantle",
+    "name": "Crusader's Mantle",
+    "summary": "30-ft aura: weapon hits by you and allies deal an extra 1d4 Radiant.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/crusaders-mantle"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "evocation",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "destructive-wave",
+    "name": "Destructive Wave",
+    "summary": "A 30-ft Emanation deals Thunder plus 5d6 Radiant or Necrotic and knocks Prone on a failed Constitution save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/destructive-wave"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "evocation",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "5d6",
+      "type": "thunder",
+      "delivery": {
+        "save": "constitution"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "feign-death",
+    "name": "Feign Death",
+    "summary": "A willing creature appears dead, resisting all damage but Psychic.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/feign-death"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "necromancy",
+    "classes": ["bard", "cleric", "druid", "wizard"],
+    "ritual": true,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Touch",
+    "components": ["V", "S", "M"],
+    "duration": "1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "fount-of-moonlight",
+    "name": "Fount of Moonlight",
+    "summary": "Radiant Resistance and +2d6 Radiant on melee hits; a Reaction can Blind a creature that damages you.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/fount-of-moonlight"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "evocation",
+    "classes": ["bard", "druid"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "S"],
+    "duration": "Up to 10 minutes"
+  },
+  {
+    "kind": "spell",
+    "key": "friends",
+    "name": "Friends",
+    "summary": "A creature failing a Wisdom save is Charmed by you; it knows it was charmed.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/friends"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "enchantment",
+    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "10 feet",
+    "components": ["S", "M"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "grasping-vine",
+    "name": "Grasping Vine",
+    "summary": "A vine lashes a creature, pulling and Grappling it; repeat as a Bonus Action.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/grasping-vine"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "conjuration",
+    "classes": ["druid", "ranger"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Bonus Action",
+    "range": "60 feet",
+    "components": ["V", "S"],
+    "duration": "Up to 1 minute",
+    "damage": {
+      "dice": "4d8",
+      "type": "bludgeoning",
+      "delivery": "melee"
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "hail-of-thorns",
+    "name": "Hail of Thorns",
+    "summary": "After a ranged hit, thorns burst around the target; Dexterity save for half.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/hail-of-thorns"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "conjuration",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "1d10",
+      "type": "piercing",
+      "delivery": {
+        "save": "dexterity"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "hunger-of-hadar",
+    "name": "Hunger of Hadar",
+    "summary": "A 20-ft Sphere of magical darkness deals Cold damage and Acid damage to those inside.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/hunger-of-hadar"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "conjuration",
+    "classes": ["warlock"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "150 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "jallarzis-storm-of-radiance",
+    "name": "Jallarzi's Storm of Radiance",
+    "summary": "A storm Blinds and Deafens creatures in a Cylinder and deals Radiant and Thunder damage.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/jallarzis-storm-of-radiance"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "evocation",
+    "classes": ["warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "120 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute",
+    "damage": {
+      "dice": "2d10",
+      "type": "radiant",
+      "delivery": {
+        "save": "constitution"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "lightning-arrow",
+    "name": "Lightning Arrow",
+    "summary": "Your next ranged attack becomes a bolt of 4d8 Lightning that also bursts for 2d8 within 10 ft.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/lightning-arrow"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "transmutation",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V", "S"],
+    "duration": "Instantaneous"
+  },
+  {
+    "kind": "spell",
+    "key": "mind-sliver",
+    "name": "Mind Sliver",
+    "summary": "On a failed Intelligence save the target takes Psychic damage and subtracts 1d4 from its next save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/mind-sliver"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "enchantment",
+    "classes": ["sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "60 feet",
+    "components": ["V"],
+    "duration": "1 round",
+    "damage": {
+      "dice": "1d6",
+      "type": "psychic",
+      "delivery": {
+        "save": "intelligence"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "power-word-fortify",
+    "name": "Power Word Fortify",
+    "summary": "Divide 120 Temporary Hit Points among up to six creatures you can see.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/power-word-fortify"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and its description isn't published online (non-OGL); level, school, classes and casting details are from aidedd, the summary from the PHB and should be checked against the book."
+    },
+    "level": 7,
+    "school": "enchantment",
+    "classes": ["bard", "cleric"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "60 feet",
+    "components": ["V"],
+    "duration": "Instantaneous"
+  },
+  {
+    "kind": "spell",
+    "key": "staggering-smite",
+    "name": "Staggering Smite",
+    "summary": "After a melee hit, deal an extra 4d6 Psychic; on a failed Wisdom save the target is Stunned until your next turn ends.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/staggering-smite"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "enchantment",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Instantaneous"
+  },
+  {
+    "kind": "spell",
+    "key": "steel-wind-strike",
+    "name": "Steel Wind Strike",
+    "summary": "Attack up to five creatures with spectral blades, then teleport next to one of them.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/steel-wind-strike"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "conjuration",
+    "classes": ["ranger", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "30 feet",
+    "components": ["S", "M"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "6d10",
+      "type": "force",
+      "delivery": "melee"
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "summon-aberration",
+    "name": "Summon Aberration",
+    "summary": "Summon an Aberrant Spirit (Beholderkin, Mind Flayer or Slaad).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-aberration"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "conjuration",
+    "classes": ["warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-beast",
+    "name": "Summon Beast",
+    "summary": "Summon a Bestial Spirit (Air, Land or Water).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-beast"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 2,
+    "school": "conjuration",
+    "classes": ["druid", "ranger"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-celestial",
+    "name": "Summon Celestial",
+    "summary": "Summon a Celestial Spirit (Avenger or Defender).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-celestial"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "conjuration",
+    "classes": ["cleric", "paladin"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-construct",
+    "name": "Summon Construct",
+    "summary": "Summon a Construct Spirit (Clay, Metal or Stone).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-construct"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "conjuration",
+    "classes": ["wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-elemental",
+    "name": "Summon Elemental",
+    "summary": "Summon an Elemental Spirit (Air, Earth, Fire or Water).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-elemental"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 4,
+    "school": "conjuration",
+    "classes": ["druid", "ranger", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-fey",
+    "name": "Summon Fey",
+    "summary": "Summon a Fey Spirit (Fuming, Mirthful or Tricksy).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-fey"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "conjuration",
+    "classes": ["druid", "ranger", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-fiend",
+    "name": "Summon Fiend",
+    "summary": "Summon a Fiendish Spirit (Demon, Devil or Yugoloth).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-fiend"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 6,
+    "school": "conjuration",
+    "classes": ["warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "summon-undead",
+    "name": "Summon Undead",
+    "summary": "Summon an Undead Spirit (Ghostly, Putrid or Skeletal).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/summon-undead"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 3,
+    "school": "necromancy",
+    "classes": ["warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "90 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 hour"
+  },
+  {
+    "kind": "spell",
+    "key": "swift-quiver",
+    "name": "Swift Quiver",
+    "summary": "Make two attacks with a bow or crossbow as a Bonus Action each turn, with endless ammunition.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/swift-quiver"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "transmutation",
+    "classes": ["ranger"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "synaptic-static",
+    "name": "Synaptic Static",
+    "summary": "A psychic burst in a 20-ft Sphere; failed saves also muddle thoughts (−1d6 to attacks and checks).",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/synaptic-static"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "enchantment",
+    "classes": ["bard", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "120 feet",
+    "components": ["V", "S"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "8d6",
+      "type": "psychic",
+      "delivery": {
+        "save": "intelligence"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "tashas-bubbling-cauldron",
+    "name": "Tasha's Bubbling Cauldron",
+    "summary": "Conjure a cauldron that produces Common or Uncommon potions.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/tashas-bubbling-cauldron"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 6,
+    "school": "conjuration",
+    "classes": ["warlock", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "5 feet",
+    "components": ["V", "S", "M"],
+    "duration": "10 minutes"
+  },
+  {
+    "kind": "spell",
+    "key": "telepathy",
+    "name": "Telepathy",
+    "summary": "Create a telepathic link with a familiar willing creature on the same plane.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/telepathy"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1 and its description isn't published online (non-OGL); level, school, classes and casting details are from aidedd, the summary from the PHB and should be checked against the book."
+    },
+    "level": 8,
+    "school": "divination",
+    "classes": ["wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Unlimited",
+    "components": ["V", "S", "M"],
+    "duration": "24 hours"
+  },
+  {
+    "kind": "spell",
+    "key": "thorn-whip",
+    "name": "Thorn Whip",
+    "summary": "A thorny vine strikes and pulls a Large or smaller creature 10 ft closer.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/thorn-whip"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "transmutation",
+    "classes": ["druid"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "30 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "1d6",
+      "type": "piercing",
+      "delivery": "melee"
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "thunderclap",
+    "name": "Thunderclap",
+    "summary": "Each creature in a 5-ft Emanation takes Thunder damage on a failed Constitution save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/thunderclap"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "evocation",
+    "classes": ["bard", "druid", "sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["S"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "1d6",
+      "type": "thunder",
+      "delivery": {
+        "save": "constitution"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "thunderous-smite",
+    "name": "Thunderous Smite",
+    "summary": "After a melee hit, deal an extra 2d6 Thunder; a failed Strength save pushes the target 10 ft and knocks it Prone.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/thunderous-smite"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "evocation",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "Instantaneous"
+  },
+  {
+    "kind": "spell",
+    "key": "toll-the-dead",
+    "name": "Toll the Dead",
+    "summary": "A failed Wisdom save deals Necrotic damage; 1d12 instead if the target is missing any HP.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/toll-the-dead"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "necromancy",
+    "classes": ["cleric", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "60 feet",
+    "components": ["V", "S"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "1d8",
+      "type": "necrotic",
+      "delivery": {
+        "save": "wisdom"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "witch-bolt",
+    "name": "Witch Bolt",
+    "summary": "A lightning arc hits the target; on later turns a Bonus Action deals 1d12 Lightning automatically.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/witch-bolt"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "evocation",
+    "classes": ["sorcerer", "warlock", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "60 feet",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute",
+    "damage": {
+      "dice": "2d12",
+      "type": "lightning",
+      "delivery": "ranged"
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "word-of-radiance",
+    "name": "Word of Radiance",
+    "summary": "Chosen creatures in a 5-ft Emanation take Radiant damage on a failed Constitution save.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/word-of-radiance"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 0,
+    "school": "evocation",
+    "classes": ["cleric"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "M"],
+    "duration": "Instantaneous",
+    "damage": {
+      "dice": "1d6",
+      "type": "radiant",
+      "delivery": {
+        "save": "constitution"
+      }
+    }
+  },
+  {
+    "kind": "spell",
+    "key": "wrathful-smite",
+    "name": "Wrathful Smite",
+    "summary": "After a melee hit, deal an extra 1d6 Necrotic; a failed Wisdom save leaves the target Frightened.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/wrathful-smite"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 1,
+    "school": "necromancy",
+    "classes": ["paladin"],
+    "ritual": false,
+    "concentration": false,
+    "castingTime": "Bonus Action",
+    "range": "Self",
+    "components": ["V"],
+    "duration": "1 minute"
+  },
+  {
+    "kind": "spell",
+    "key": "yolandes-regal-presence",
+    "name": "Yolande's Regal Presence",
+    "summary": "A 10-ft aura of majesty; failed Wisdom saves take Psychic damage and are knocked Prone and pushed.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 7: Spells",
+      "urls": ["https://www.aidedd.org/spell/yolandes-regal-presence"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics summarised in our own words from aidedd's 2024 spell page."
+    },
+    "level": 5,
+    "school": "enchantment",
+    "classes": ["bard", "wizard"],
+    "ritual": false,
+    "concentration": true,
+    "castingTime": "Action",
+    "range": "Self",
+    "components": ["V", "S", "M"],
+    "duration": "Up to 1 minute",
+    "damage": {
+      "dice": "4d6",
+      "type": "psychic",
+      "delivery": {
+        "save": "wisdom"
+      }
+    }
+  }
+]

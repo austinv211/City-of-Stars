@@ -1,0 +1,79 @@
+{
+  "kind": "background",
+  "key": "charlatan",
+  "name": "Charlatan",
+  "summary": "Made a living from cons, forgeries and false identities.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["dexterity", "constitution", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "skilled"
+    },
+    {
+      "type": "skill",
+      "value": "deception"
+    },
+    {
+      "type": "skill",
+      "value": "sleight-of-hand"
+    },
+    {
+      "type": "tool",
+      "value": "forgery-kit"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Forgery Kit, Costume, Fine Clothes, 15 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Forgery Kit",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Costume",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Fine Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 15
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

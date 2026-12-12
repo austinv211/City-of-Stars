@@ -1,0 +1,99 @@
+{
+  "kind": "background",
+  "key": "hermit",
+  "name": "Hermit",
+  "summary": "Lived apart in contemplation and herb lore.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["constitution", "wisdom", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "healer"
+    },
+    {
+      "type": "skill",
+      "value": "medicine"
+    },
+    {
+      "type": "skill",
+      "value": "religion"
+    },
+    {
+      "type": "tool",
+      "value": "herbalism-kit"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Quarterstaff, Herbalism Kit, Bedroll, Book (philosophy), Lamp, 3 × Oil (flask), Traveler's Clothes, 16 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Quarterstaff",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Herbalism Kit",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Bedroll",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Book (philosophy)",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Lamp",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Oil (flask)",
+              "amount": 3
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 16
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

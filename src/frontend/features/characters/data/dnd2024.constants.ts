@@ -222,32 +222,6 @@ export const CLASSES: ClassData[] = [
 ];
 
 // ── Backgrounds ───────────────────────────────────────────────────────────────
-export interface BackgroundData {
-  name: string;
-  description: string;
-  primaryOptions: AbilityName[];
-  secondaryOptions: AbilityName[];
-}
-
-export const BACKGROUNDS: BackgroundData[] = [
-  { name: "Acolyte", description: "You spent your early years in service to a temple, learning sacred rites and the ways of divine magic.", primaryOptions: ["intelligence", "wisdom", "charisma"], secondaryOptions: ["intelligence", "wisdom", "charisma"] },
-  { name: "Artisan", description: "You trained in a craft guild, learning to work with your hands and build connections through commerce.", primaryOptions: ["strength", "dexterity", "intelligence"], secondaryOptions: ["strength", "dexterity", "intelligence"] },
-  { name: "Charlatan", description: "You thrived by passing yourself off as something you're not, mastering the art of deception and manipulation.", primaryOptions: ["dexterity", "constitution", "charisma"], secondaryOptions: ["dexterity", "constitution", "charisma"] },
-  { name: "Criminal", description: "You have a history of breaking the law and surviving on the streets through cunning and calculated risk.", primaryOptions: ["dexterity", "constitution", "intelligence"], secondaryOptions: ["dexterity", "constitution", "intelligence"] },
-  { name: "Entertainer", description: "You've traveled as a performer, honing your skill at song, dance, or storytelling to move and delight audiences.", primaryOptions: ["strength", "dexterity", "charisma"], secondaryOptions: ["strength", "dexterity", "charisma"] },
-  { name: "Farmer", description: "You grew up working the land, learning patience, hard work, and the rhythms of nature that sustain life.", primaryOptions: ["strength", "constitution", "wisdom"], secondaryOptions: ["strength", "constitution", "wisdom"] },
-  { name: "Guard", description: "You protected people or places, developing a watchful eye and the discipline to stand firm under pressure.", primaryOptions: ["strength", "intelligence", "wisdom"], secondaryOptions: ["strength", "intelligence", "wisdom"] },
-  { name: "Guide", description: "You led travelers through dangerous terrain, mastering navigation, survival, and reading the land.", primaryOptions: ["dexterity", "constitution", "wisdom"], secondaryOptions: ["dexterity", "constitution", "wisdom"] },
-  { name: "Hermit", description: "You spent years in isolated contemplation, emerging with deep insight and perhaps a revelation others have yet to understand.", primaryOptions: ["constitution", "intelligence", "wisdom"], secondaryOptions: ["constitution", "intelligence", "wisdom"] },
-  { name: "Merchant", description: "You built a livelihood through trade and negotiation, developing an eye for value and a network of contacts.", primaryOptions: ["constitution", "intelligence", "charisma"], secondaryOptions: ["constitution", "intelligence", "charisma"] },
-  { name: "Noble", description: "You were raised in a family of privilege and power, trained in courtly etiquette and the weight of responsibility.", primaryOptions: ["strength", "intelligence", "charisma"], secondaryOptions: ["strength", "intelligence", "charisma"] },
-  { name: "Sage", description: "You devoted yourself to research and scholarship, accumulating vast knowledge in a chosen field of arcane or historical study.", primaryOptions: ["constitution", "intelligence", "wisdom"], secondaryOptions: ["constitution", "intelligence", "wisdom"] },
-  { name: "Sailor", description: "You made your living on the open water, learning to handle ships, read weather, and survive the unpredictable sea.", primaryOptions: ["strength", "dexterity", "wisdom"], secondaryOptions: ["strength", "dexterity", "wisdom"] },
-  { name: "Scribe", description: "You copied texts and managed records, developing meticulous attention to detail and deep familiarity with written knowledge.", primaryOptions: ["dexterity", "intelligence", "wisdom"], secondaryOptions: ["dexterity", "intelligence", "wisdom"] },
-  { name: "Soldier", description: "You served in an organized military force, training for war and experiencing the camaraderie and horror of the battlefield.", primaryOptions: ["strength", "dexterity", "constitution"], secondaryOptions: ["strength", "dexterity", "constitution"] },
-  { name: "Wayfarer", description: "You wandered from place to place without a permanent home, surviving by your wits and adapting to whatever came next.", primaryOptions: ["dexterity", "wisdom", "charisma"], secondaryOptions: ["dexterity", "wisdom", "charisma"] },
-];
-
 // ── Skills ────────────────────────────────────────────────────────────────────
 export interface SkillData {
   name: string;

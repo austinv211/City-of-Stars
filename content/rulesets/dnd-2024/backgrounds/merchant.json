@@ -1,0 +1,79 @@
+{
+  "kind": "background",
+  "key": "merchant",
+  "name": "Merchant",
+  "summary": "Traded goods along roads and sea lanes.",
+  "source": {
+    "book": "PHB 2024",
+    "section": "Chapter 4: Background Descriptions",
+    "urls": ["https://pages.roll20.net/dnd/2024-backgrounds"],
+    "confidence": "confirmed",
+    "notes": "Not in SRD 5.2.1. Roll20's official D&D page lists these mechanics; option B (50 GP) follows the SRD's rule for every background."
+  },
+  "abilityOptions": ["constitution", "intelligence", "charisma"],
+  "grants": [
+    {
+      "type": "feat",
+      "value": "lucky"
+    },
+    {
+      "type": "skill",
+      "value": "animal-handling"
+    },
+    {
+      "type": "skill",
+      "value": "persuasion"
+    },
+    {
+      "type": "tool",
+      "value": "navigators-tools"
+    },
+    {
+      "type": "choice",
+      "id": "equipment",
+      "choose": "option",
+      "count": 1,
+      "label": "Starting equipment",
+      "options": [
+        {
+          "key": "a",
+          "name": "Equipment",
+          "summary": "Navigator's Tools, 2 × Pouch, Traveler's Clothes, 22 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "Navigator's Tools",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "Pouch",
+              "amount": 2
+            },
+            {
+              "type": "equipment",
+              "value": "Traveler's Clothes",
+              "amount": 1
+            },
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 22
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "name": "50 GP",
+          "grants": [
+            {
+              "type": "equipment",
+              "value": "gp",
+              "amount": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

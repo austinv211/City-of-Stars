@@ -1,0 +1,289 @@
+#!/usr/bin/env node
+/**
+ * Generate SRD-derived ruleset content (decision 0002) from docs/rules/:
+ * weapons, tools, spells, classes and SRD subclasses. Deterministic: rerunning with the same SRD
+ * produces identical files. Hand-authored kinds (species, backgrounds,
+ * feats, non-SRD subclasses) are not touched; class choices come from
+ * class-overlay.mjs.
+ *
+ *   npm run ruleset:import   (also formats the output with Prettier)
+ */
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { srdClasses } from "./srd-classes.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const RULES = path.join(ROOT, "docs/rules");
+const OUT = path.join(ROOT, "content/rulesets/dnd-2024");
+const SOURCE = { book: "SRD 5.2.1", urls: [], confidence: "srd" };
+
+const slug = (s) =>
+  s
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** SRD files are CRLF with a BOM; normalize so line regexes behave. */
+const read = (file) =>
+  readFileSync(path.join(RULES, file), "utf8")
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n");
+
+function write(kind, file, items) {
+  const dir = path.join(OUT, kind);
+  mkdirSync(dir, { recursive: true });
+  const sorted = [...items].sort((a, b) => a.key.localeCompare(b.key));
+  writeFileSync(path.join(dir, file), JSON.stringify(sorted, null, 2) + "\n");
+  console.log(`${kind}/${file}: ${sorted.length}`);
+}
+
+// ── Weapons ─────────────────────────────────────────────────────────────────
+
+function weapons() {
+  const md = read("equipment.md");
+  const table = md.slice(
+    md.indexOf("<th>Mastery</th>"),
+    md.indexOf("</table>", md.indexOf("<th>Mastery</th>")),
+  );
+  const out = [];
+  let group = "";
+  for (const row of table.split("<tr>").slice(1)) {
+    const header = row.match(/<em>(Simple|Martial) (Melee|Ranged) Weapons<\/em>/);
+    if (header) {
+      group = `${header[1].toLowerCase()}-${header[2].toLowerCase()}`;
+      continue;
+    }
+    const cells = [...row.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1].trim());
+    if (cells.length < 4) continue;
+    const [name, , properties, mastery] = cells;
+    const [category, reach] = group.split("-");
+    const props =
+      properties === "—"
+        ? []
+        : properties.split(",").map((p) => slug(p.replace(/\(.*\)/, "")));
+    const tags = [
+      category,
+      reach,
+      group,
+      ...props,
+      ...props.map((p) => `${category}-${p}`),
+    ];
+    out.push({
+      kind: "weapon",
+      key: slug(name),
+      name,
+      category: group,
+      mastery,
+      tags: [...new Set(tags)],
+      source: SOURCE,
+    });
+  }
+  return out;
+}
+
+// ── Tools ───────────────────────────────────────────────────────────────────
+
+function tools() {
+  const md = read("equipment.md");
+  const section = md.slice(
+    md.indexOf("#### Artisan's Tools"),
+    md.indexOf("\n### ", md.indexOf("#### Other Tools")),
+  );
+  const out = [];
+  let category = "artisan";
+  for (const line of section.split("\n")) {
+    if (line.startsWith("#### Other Tools")) category = "other";
+    const name = line.match(/^\*\*(.+?) \((?:[\d,]+ GP|Varies)\)\*\*$/)?.[1];
+    if (name && name !== "Gaming Set" && name !== "Musical Instrument") {
+      out.push({
+        kind: "tool",
+        key: slug(name),
+        name,
+        category,
+        tags: [],
+        source: SOURCE,
+      });
+    }
+    const variants = line.match(/^\*\*Variants:\*\* (.+)$/)?.[1];
+    if (variants) {
+      const variantCategory = /dragonchess|playing cards/i.test(variants)
+        ? "gaming"
+        : "musical";
+      for (const v of variants.split(/,(?![^(]*\))/)) {
+        const vName = v.replace(/\(.*?\)/g, "").trim();
+        const title = vName.charAt(0).toUpperCase() + vName.slice(1);
+        const label = variantCategory === "gaming" ? `${title} (gaming set)` : title;
+        out.push({
+          kind: "tool",
+          key: slug(vName),
+          name: label,
+          category: variantCategory,
+          tags: [],
+          source: SOURCE,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+// ── Spells ──────────────────────────────────────────────────────────────────
+
+function field(body, name) {
+  return body.match(new RegExp(`\\*\\*${name}:\\*\\* (.+)`))?.[1].trim() ?? "";
+}
+
+/** The base damage and how it's delivered, for spells that deal damage. */
+function damageOf(text) {
+  const hit = text.match(
+    /(?:takes?|taking|deals?|dealing) (\d+d\d+)(?: plus \d+d\d+ \w+)?(?: \+ [^ ]+)? (\w+ damage|damage of a type you choose)/,
+  );
+  if (!hit) return undefined;
+  const attack = text.match(/make an? (melee|ranged) spell attack/i);
+  const save = text.match(
+    /(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw/,
+  );
+  if (!attack && !save) return undefined;
+  const delivery = attack ? attack[1].toLowerCase() : { save: save[1].toLowerCase() };
+  const type = hit[2].startsWith("damage of")
+    ? "chosen"
+    : hit[2].split(" ")[0].toLowerCase();
+  return { dice: hit[1], type, delivery };
+}
+
+function spells() {
+  const md = read("spells.md");
+  const start = md.indexOf("## Spell Descriptions");
+  const blocks = md
+    .slice(start)
+    .split(/\n#### /)
+    .slice(1);
+  const out = [];
+  for (const block of blocks) {
+    const [nameLine, ...rest] = block.split("\n");
+    const body = rest.join("\n");
+    const header = body.match(/^_(?:Level (\d) (\w+)|(\w+) Cantrip) \(([^)]+)\)_/m);
+    if (!header) continue;
+    const level = header[1] ? Number(header[1]) : 0;
+    const school = (header[2] ?? header[3]).toLowerCase();
+    const castingTime = field(body, "Casting Time");
+    const duration = field(body, "Duration");
+    const text = body.split(/\*\*Duration:\*\*.*\n/)[1]?.trim() ?? "";
+    const spell = {
+      kind: "spell",
+      key: slug(nameLine),
+      name: nameLine.trim(),
+      summary: text,
+      source: SOURCE,
+      level,
+      school,
+      classes: header[4].split(",").map((c) => slug(c)),
+      ritual: /Ritual/.test(castingTime),
+      concentration: /^Concentration/.test(duration),
+      castingTime: castingTime.replace(/ or Ritual$/, ""),
+      range: field(body, "Range"),
+      components: [...new Set(field(body, "Components").match(/\b[VSM]\b/g) ?? [])],
+      duration,
+    };
+    const damage = damageOf(text);
+    if (damage) spell.damage = damage;
+    out.push(spell);
+  }
+  return out;
+}
+
+// ── Skills and languages ────────────────────────────────────────────────────
+// Short, stable lists: transcribed from the SRD's skill table
+// (playing-the-game.md) and the Standard/Rare Languages tables
+// (character-creation.md, "Choose Languages").
+
+const SKILLS = {
+  Acrobatics: "dexterity",
+  "Animal Handling": "wisdom",
+  Arcana: "intelligence",
+  Athletics: "strength",
+  Deception: "charisma",
+  History: "intelligence",
+  Insight: "wisdom",
+  Intimidation: "charisma",
+  Investigation: "intelligence",
+  Medicine: "wisdom",
+  Nature: "intelligence",
+  Perception: "wisdom",
+  Performance: "charisma",
+  Persuasion: "charisma",
+  Religion: "intelligence",
+  "Sleight of Hand": "dexterity",
+  Stealth: "dexterity",
+  Survival: "wisdom",
+};
+const STANDARD_LANGUAGES = [
+  "Common",
+  "Common Sign Language",
+  "Draconic",
+  "Dwarvish",
+  "Elvish",
+  "Giant",
+  "Gnomish",
+  "Goblin",
+  "Halfling",
+  "Orc",
+];
+const RARE_LANGUAGES = [
+  "Abyssal",
+  "Celestial",
+  "Deep Speech",
+  "Druidic",
+  "Infernal",
+  "Primordial",
+  "Sylvan",
+  "Thieves' Cant",
+  "Undercommon",
+];
+
+const skills = () =>
+  Object.entries(SKILLS).map(([name, ability]) => ({
+    kind: "skill",
+    key: slug(name),
+    name,
+    category: "skill",
+    ability,
+    tags: [],
+    source: SOURCE,
+  }));
+
+const languages = () => [
+  ...STANDARD_LANGUAGES.map((name) => ({
+    kind: "language",
+    key: slug(name),
+    name,
+    category: "standard",
+    tags: [],
+    source: SOURCE,
+  })),
+  ...RARE_LANGUAGES.map((name) => ({
+    kind: "language",
+    key: slug(name),
+    name,
+    category: "rare",
+    tags: [],
+    source: SOURCE,
+  })),
+];
+
+write("skills", "srd.json", skills());
+write("languages", "srd.json", languages());
+write("weapons", "srd.json", weapons());
+write("tools", "srd.json", tools());
+write("spells", "srd.json", spells());
+
+const toolsByCategory = {};
+for (const t of tools()) (toolsByCategory[t.category] ??= []).push(t.key);
+const { classes, subclasses } = srdClasses(read("classes.md"), {
+  slug,
+  toolsByCategory,
+});
+for (const c of classes) write("classes", `${c.key}.json`, [c]);
+write("subclasses", "srd.json", subclasses);

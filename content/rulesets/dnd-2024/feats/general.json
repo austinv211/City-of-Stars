@@ -1,0 +1,2095 @@
+[
+  {
+    "kind": "feat",
+    "key": "ability-score-improvement",
+    "name": "Ability Score Improvement",
+    "summary": "+2 to one ability or +1 to two (max 20).",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "general",
+    "repeatable": true,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "increase",
+        "choose": "ability",
+        "count": 2,
+        "label": "Ability increases (pick one twice for +2)",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "actor",
+    "name": "Actor",
+    "summary": "+1 Cha; excel at disguise and mimicry.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["charisma"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Impersonation",
+        "summary": "Advantage on Deception and Performance checks to pass as someone else while disguised."
+      },
+      {
+        "type": "feature",
+        "value": "Mimicry",
+        "summary": "Mimic sounds and voices you've heard; a listener sees through it with a Wisdom (Insight) check against DC 8 + Cha mod + PB."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "charisma",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "athlete",
+    "name": "Athlete",
+    "summary": "+1 Str or Dex; climb speed, quick stand and running jumps.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Athlete",
+        "summary": "Climb Speed equal to your Speed; standing from Prone costs 5 ft; running jumps need only 5 ft of movement."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "charger",
+    "name": "Charger",
+    "summary": "+1 Str or Dex; faster Dash and a charging strike.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Charger",
+        "summary": "Dash increases your Speed by 10 ft for that action. After moving 10+ ft straight toward a target, a melee hit deals +1d8 damage or pushes it 10 ft (once per turn)."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "chef",
+    "name": "Chef",
+    "summary": "+1 Con or Wis; Cook's Utensils, restorative meals and treats.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["constitution", "wisdom"]
+        }
+      },
+      {
+        "type": "tool",
+        "value": "cooks-utensils"
+      },
+      {
+        "type": "feature",
+        "value": "Chef",
+        "summary": "Short Rest meals add 1d8 HP when creatures spend Hit Dice; after a Long Rest, bake treats (PB count) that give Temporary HP equal to PB as a Bonus Action."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "crossbow-expert",
+    "name": "Crossbow Expert",
+    "summary": "+1 Dex; ignore Loading, fire in melee, add damage to Light extra attacks.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Crossbow Expert",
+        "summary": "Ignore Loading on crossbows; no Disadvantage for ranged attacks within 5 ft; add your ability modifier to the extra attack from a Light crossbow."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "crusher",
+    "name": "Crusher",
+    "summary": "+1 Str or Con; push with bludgeoning hits; crits open the target up.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "constitution"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Crusher",
+        "summary": "Once per turn, a Bludgeoning hit can push the target 5 ft. A Bludgeoning critical hit gives attacks against the target Advantage until your next turn."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "defensive-duelist",
+    "name": "Defensive Duelist",
+    "summary": "+1 Dex; parry with a Finesse weapon.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Parry",
+        "summary": "Holding a Finesse weapon, use your Reaction when hit by a melee attack to add your PB to AC until the start of your next turn."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "dual-wielder",
+    "name": "Dual Wielder",
+    "summary": "+1 Str or Dex; two-weapon fighting with any non-Two-Handed melee weapons.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Dual Wielder",
+        "summary": "The Light-weapon extra attack works with any one-handed melee weapon that isn't Two-Handed; draw or stow two weapons at once."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "durable",
+    "name": "Durable",
+    "summary": "+1 Con; Advantage on Death Saves and a Bonus Action Hit Die.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["constitution"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Durable",
+        "summary": "Advantage on Death Saving Throws. As a Bonus Action, spend a Hit Die and regain HP."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "elemental-adept",
+    "name": "Elemental Adept",
+    "summary": "+1 Int, Wis or Cha; your spells push through one damage type's resistance.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": true,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "energy",
+        "choose": "option",
+        "count": 1,
+        "label": "Energy Mastery",
+        "group": "elemental-adept",
+        "options": [
+          {
+            "key": "acid",
+            "name": "Acid",
+            "grants": [
+              {
+                "type": "feature",
+                "value": "Energy Mastery (Acid)",
+                "summary": "Your spells ignore Resistance to Acid damage, and treat 1s on their Acid damage dice as 2s."
+              }
+            ]
+          },
+          {
+            "key": "cold",
+            "name": "Cold",
+            "grants": [
+              {
+                "type": "feature",
+                "value": "Energy Mastery (Cold)",
+                "summary": "Your spells ignore Resistance to Cold damage, and treat 1s on their Cold damage dice as 2s."
+              }
+            ]
+          },
+          {
+            "key": "fire",
+            "name": "Fire",
+            "grants": [
+              {
+                "type": "feature",
+                "value": "Energy Mastery (Fire)",
+                "summary": "Your spells ignore Resistance to Fire damage, and treat 1s on their Fire damage dice as 2s."
+              }
+            ]
+          },
+          {
+            "key": "lightning",
+            "name": "Lightning",
+            "grants": [
+              {
+                "type": "feature",
+                "value": "Energy Mastery (Lightning)",
+                "summary": "Your spells ignore Resistance to Lightning damage, and treat 1s on their Lightning damage dice as 2s."
+              }
+            ]
+          },
+          {
+            "key": "thunder",
+            "name": "Thunder",
+            "grants": [
+              {
+                "type": "feature",
+                "value": "Energy Mastery (Thunder)",
+                "summary": "Your spells ignore Resistance to Thunder damage, and treat 1s on their Thunder damage dice as 2s."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "features": ["Spellcasting", "Pact Magic"]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "fey-touched",
+    "name": "Fey-Touched",
+    "summary": "+1 Int, Wis or Cha; Misty Step plus a level 1 Divination or Enchantment spell.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "spell",
+        "value": "misty-step",
+        "alwaysPrepared": true
+      },
+      {
+        "type": "choice",
+        "id": "spell",
+        "choose": "spell",
+        "count": 1,
+        "label": "Fey Magic",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "school": ["divination", "enchantment"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Fey Magic",
+        "summary": "Cast Misty Step and the chosen spell once each per Long Rest without a slot, using the ability raised by this feat."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "grappler",
+    "name": "Grappler",
+    "summary": "+1 Str or Dex; grab on a punch, Advantage on the grappled, drag them freely.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Punch and Grab",
+        "summary": "Once per turn, an Unarmed Strike hit in the Attack action can use both the Damage and Grapple options."
+      },
+      {
+        "type": "feature",
+        "value": "Attack Advantage",
+        "summary": "Advantage on attacks against a creature you have Grappled."
+      },
+      {
+        "type": "feature",
+        "value": "Fast Wrestler",
+        "summary": "No extra movement to move a creature you've Grappled if it's your size or smaller."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "great-weapon-master",
+    "name": "Great Weapon Master",
+    "summary": "+1 Str; Heavy weapon hits add PB damage; crits and kills give a bonus attack.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Great Weapon Master",
+        "summary": "Heavy weapon hits in the Attack action add your PB to damage. After a critical hit or reducing a creature to 0 HP with a melee weapon, make one attack as a Bonus Action."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "heavily-armored",
+    "name": "Heavily Armored",
+    "summary": "+1 Con or Str; Heavy armor training.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["constitution", "strength"]
+        }
+      },
+      {
+        "type": "armor",
+        "value": "heavy"
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "armor": "medium"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "heavy-armor-master",
+    "name": "Heavy Armor Master",
+    "summary": "+1 Con or Str; shrug off Bludgeoning, Piercing and Slashing damage in Heavy armor.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["constitution", "strength"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Damage Reduction",
+        "summary": "In Heavy armor, Bludgeoning, Piercing and Slashing damage you take is reduced by your PB."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "armor": "heavy"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "inspiring-leader",
+    "name": "Inspiring Leader",
+    "summary": "+1 Wis or Cha; rally up to six allies with Temporary HP after a rest.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Bolstering Performance",
+        "summary": "After a Short or Long Rest, up to six creatures within 30 ft gain Temporary HP equal to your level + the modifier raised by this feat."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "wisdom",
+          "min": 13
+        },
+        {
+          "ability": "charisma",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "keen-mind",
+    "name": "Keen Mind",
+    "summary": "+1 Int; a lore skill (or Expertise in it) and a quick Study.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence"]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "lore",
+        "choose": "skill-or-expertise",
+        "count": 1,
+        "label": "Lore Knowledge",
+        "from": {
+          "list": ["arcana", "history", "investigation", "nature", "religion"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Quick Study",
+        "summary": "Take the Study action as a Bonus Action."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "intelligence",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "lightly-armored",
+    "name": "Lightly Armored",
+    "summary": "+1 Str or Dex; Light armor and Shield training.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "armor",
+        "value": "light"
+      },
+      {
+        "type": "armor",
+        "value": "shield"
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "mage-slayer",
+    "name": "Mage Slayer",
+    "summary": "+1 Str or Dex; break concentration and shrug off mental saves.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Mage Slayer",
+        "summary": "Creatures you damage have Disadvantage on Concentration saves. Once per Short or Long Rest, turn a failed Int, Wis or Cha save into a success."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "martial-weapon-training",
+    "name": "Martial Weapon Training",
+    "summary": "+1 Str or Dex; Martial weapon proficiency.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "weapon",
+        "value": "martial"
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "medium-armor-master",
+    "name": "Medium Armor Master",
+    "summary": "+1 Str or Dex; add up to +3 Dex to AC in Medium armor.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Dexterous Wearer",
+        "summary": "In Medium armor, add up to 3 (not 2) to AC if your Dexterity is 16 or higher."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "armor": "medium"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "moderately-armored",
+    "name": "Moderately Armored",
+    "summary": "+1 Str or Dex; Medium armor training.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "armor",
+        "value": "medium"
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "armor": "light"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "mounted-combatant",
+    "name": "Mounted Combatant",
+    "summary": "+1 Str, Dex or Wis; fight and protect your mount.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity", "wisdom"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Mounted Combatant",
+        "summary": "While mounted: Advantage on attacks against unmounted creatures within 5 ft that are smaller than your mount; your mount takes no damage on a successful Dex save (half on a fail); redirect attacks aimed at your mount to you."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "observant",
+    "name": "Observant",
+    "summary": "+1 Int or Wis; an awareness skill (or Expertise in it) and a quick Search.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom"]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "observer",
+        "choose": "skill-or-expertise",
+        "count": 1,
+        "label": "Keen Observer",
+        "from": {
+          "list": ["insight", "investigation", "perception"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Quick Search",
+        "summary": "Take the Search action as a Bonus Action."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "intelligence",
+          "min": 13
+        },
+        {
+          "ability": "wisdom",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "piercer",
+    "name": "Piercer",
+    "summary": "+1 Str or Dex; reroll a Piercing damage die; bigger Piercing crits.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Piercer",
+        "summary": "Once per turn, reroll one Piercing damage die. A Piercing critical hit rolls one extra damage die."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "poisoner",
+    "name": "Poisoner",
+    "summary": "+1 Dex or Int; Poisoner's Kit and potent poisons.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity", "intelligence"]
+        }
+      },
+      {
+        "type": "tool",
+        "value": "poisoners-kit"
+      },
+      {
+        "type": "feature",
+        "value": "Potent Poison",
+        "summary": "Your Poison damage ignores Resistance. Brew doses (PB per hour, 50 GP of materials) that deal 2d8 Poison damage on a failed Con save."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "polearm-master",
+    "name": "Polearm Master",
+    "summary": "+1 Str or Dex; butt-end Bonus Action attack and reactive strikes.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Polearm Master",
+        "summary": "With a Quarterstaff, Spear or Heavy Reach weapon: Bonus Action attack with the other end (1d4 Bludgeoning); Reaction attack when a creature enters your reach."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "resilient",
+    "name": "Resilient",
+    "summary": "+1 to an ability you lack the saving throw for, and that saving throw.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "option",
+        "count": 1,
+        "label": "Resilient ability",
+        "options": [
+          {
+            "key": "strength",
+            "name": "Strength",
+            "prerequisite": {
+              "withoutSave": "strength"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "strength",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "strength"
+              }
+            ]
+          },
+          {
+            "key": "dexterity",
+            "name": "Dexterity",
+            "prerequisite": {
+              "withoutSave": "dexterity"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "dexterity",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "dexterity"
+              }
+            ]
+          },
+          {
+            "key": "constitution",
+            "name": "Constitution",
+            "prerequisite": {
+              "withoutSave": "constitution"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "constitution",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "constitution"
+              }
+            ]
+          },
+          {
+            "key": "intelligence",
+            "name": "Intelligence",
+            "prerequisite": {
+              "withoutSave": "intelligence"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "intelligence",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "intelligence"
+              }
+            ]
+          },
+          {
+            "key": "wisdom",
+            "name": "Wisdom",
+            "prerequisite": {
+              "withoutSave": "wisdom"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "wisdom",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "wisdom"
+              }
+            ]
+          },
+          {
+            "key": "charisma",
+            "name": "Charisma",
+            "prerequisite": {
+              "withoutSave": "charisma"
+            },
+            "grants": [
+              {
+                "type": "ability",
+                "value": "charisma",
+                "amount": 1
+              },
+              {
+                "type": "save",
+                "value": "charisma"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "ritual-caster",
+    "name": "Ritual Caster",
+    "summary": "+1 Int, Wis or Cha; level 1 ritual spells (one per point of PB) and a quick ritual.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "rituals",
+        "choose": "spell",
+        "count": 2,
+        "label": "Ritual Spells",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "ritual": true
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "rituals-5",
+        "choose": "spell",
+        "count": 1,
+        "level": 5,
+        "label": "Ritual Spell (Proficiency Bonus increase)",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "ritual": true
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "rituals-9",
+        "choose": "spell",
+        "count": 1,
+        "level": 9,
+        "label": "Ritual Spell (Proficiency Bonus increase)",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "ritual": true
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "rituals-13",
+        "choose": "spell",
+        "count": 1,
+        "level": 13,
+        "label": "Ritual Spell (Proficiency Bonus increase)",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "ritual": true
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "rituals-17",
+        "choose": "spell",
+        "count": 1,
+        "level": 17,
+        "label": "Ritual Spell (Proficiency Bonus increase)",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "ritual": true
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Quick Ritual",
+        "summary": "Once per Long Rest, cast a prepared Ritual spell at its normal casting time without a slot."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "intelligence",
+          "min": 13
+        },
+        {
+          "ability": "wisdom",
+          "min": 13
+        },
+        {
+          "ability": "charisma",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "sentinel",
+    "name": "Sentinel",
+    "summary": "+1 Str or Dex; lock enemies down with Opportunity Attacks.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Sentinel",
+        "summary": "Opportunity Attacks against creatures that Disengage or that hit an ally within 5 ft; a hit reduces the target's Speed to 0 for the turn."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "strength",
+          "min": 13
+        },
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "shadow-touched",
+    "name": "Shadow-Touched",
+    "summary": "+1 Int, Wis or Cha; Invisibility plus a level 1 Illusion or Necromancy spell.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "spell",
+        "value": "invisibility",
+        "alwaysPrepared": true
+      },
+      {
+        "type": "choice",
+        "id": "spell",
+        "choose": "spell",
+        "count": 1,
+        "label": "Shadow Magic",
+        "from": {
+          "spells": {
+            "list": [
+              "bard",
+              "cleric",
+              "druid",
+              "paladin",
+              "ranger",
+              "sorcerer",
+              "warlock",
+              "wizard"
+            ],
+            "level": 1,
+            "school": ["illusion", "necromancy"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Shadow Magic",
+        "summary": "Cast Invisibility and the chosen spell once each per Long Rest without a slot, using the ability raised by this feat."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "sharpshooter",
+    "name": "Sharpshooter",
+    "summary": "+1 Dex; ignore cover, fire in melee and at long range.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Sharpshooter",
+        "summary": "Ranged weapon attacks ignore Half and Three-Quarters Cover, have no Disadvantage within 5 ft of enemies or at long range."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "shield-master",
+    "name": "Shield Master",
+    "summary": "+1 Str; shield bash and interpose your shield against area effects.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Shield Master",
+        "summary": "Once per turn, a melee hit lets you shield-bash: push 5 ft or knock Prone (Str save). Reaction: take no damage on a successful Dex save against an effect."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "armor": "shield"
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "skill-expert",
+    "name": "Skill Expert",
+    "summary": "+1 to any ability; a skill and Expertise in one.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "skill",
+        "choose": "skill",
+        "count": 1,
+        "label": "Skill Proficiency",
+        "from": {
+          "skills": "any"
+        }
+      },
+      {
+        "type": "choice",
+        "id": "expertise",
+        "choose": "expertise",
+        "count": 1,
+        "label": "Expertise",
+        "from": {
+          "proficientSkills": true
+        }
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "skulker",
+    "name": "Skulker",
+    "summary": "+1 Dex; Blindsight 10 ft and better hiding.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity"]
+        }
+      },
+      {
+        "type": "sense",
+        "value": "blindsight",
+        "amount": 10
+      },
+      {
+        "type": "feature",
+        "value": "Skulker",
+        "summary": "Blindsight 10 ft; Advantage on Stealth checks during combat; missing with an attack while Hidden doesn't reveal you."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "dexterity",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "slasher",
+    "name": "Slasher",
+    "summary": "+1 Str or Dex; Slashing hits slow; crits hamper attacks.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Slasher",
+        "summary": "Once per turn, a Slashing hit reduces the target's Speed by 10 ft. A Slashing critical hit gives the target Disadvantage on attacks until your next turn."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "speedy",
+    "name": "Speedy",
+    "summary": "+1 Dex or Con; +10 ft Speed and nimble movement.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["dexterity", "constitution"]
+        }
+      },
+      {
+        "type": "speed",
+        "value": "walk-bonus",
+        "amount": 10
+      },
+      {
+        "type": "feature",
+        "value": "Speedy",
+        "summary": "Speed +10 ft; Dash ignores Difficult Terrain; Opportunity Attacks against you have Disadvantage."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "abilities": [
+        {
+          "ability": "dexterity",
+          "min": 13
+        },
+        {
+          "ability": "constitution",
+          "min": 13
+        }
+      ]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "spell-sniper",
+    "name": "Spell Sniper",
+    "summary": "+1 Int, Wis or Cha; spell attacks ignore cover and reach further.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Spell Sniper",
+        "summary": "Spell attacks ignore Half and Three-Quarters Cover, have no Disadvantage within 5 ft, and attack spells with a range of 10+ ft gain 60 ft range."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "features": ["Spellcasting", "Pact Magic"]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "telekinetic",
+    "name": "Telekinetic",
+    "summary": "+1 Int, Wis or Cha; invisible Mage Hand and a telekinetic shove.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "spell",
+        "value": "mage-hand",
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Telekinetic",
+        "summary": "Your Mage Hand is invisible with +30 ft range. Bonus Action: shove a creature within 30 ft 5 ft (Str save)."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "telepathic",
+    "name": "Telepathic",
+    "summary": "+1 Int, Wis or Cha; speak mind to mind and cast Detect Thoughts.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "spell",
+        "value": "detect-thoughts",
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Telepathic",
+        "summary": "Speak telepathically to a creature within 60 ft. Cast Detect Thoughts once per Long Rest without a slot."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "war-caster",
+    "name": "War Caster",
+    "summary": "+1 Int, Wis or Cha; hold concentration and cast as an Opportunity Attack.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["intelligence", "wisdom", "charisma"]
+        }
+      },
+      {
+        "type": "feature",
+        "value": "War Caster",
+        "summary": "Advantage on Concentration saves; cast a one-target spell as an Opportunity Attack; Somatic components with your hands full."
+      }
+    ],
+    "prerequisite": {
+      "level": 4,
+      "features": ["Spellcasting", "Pact Magic"]
+    }
+  },
+  {
+    "kind": "feat",
+    "key": "weapon-master",
+    "name": "Weapon Master",
+    "summary": "+1 Str or Dex; the mastery property of one kind of weapon.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "general",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "ability",
+        "choose": "ability",
+        "count": 1,
+        "label": "Ability Score Increase",
+        "from": {
+          "abilities": ["strength", "dexterity"]
+        }
+      },
+      {
+        "type": "choice",
+        "id": "mastery",
+        "choose": "weapon-mastery",
+        "count": 1,
+        "label": "Weapon Mastery",
+        "from": {
+          "weapons": {
+            "tags": ["simple", "martial"]
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Mastery Property",
+        "summary": "You can change the chosen weapon on a Long Rest."
+      }
+    ],
+    "prerequisite": {
+      "level": 4
+    }
+  }
+]

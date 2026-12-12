@@ -1,0 +1,187 @@
+[
+  {
+    "kind": "subclass",
+    "key": "path-of-the-wild-heart",
+    "name": "Path of the Wild Heart",
+    "class": "barbarian",
+    "summary": "Walk in community with the animal world.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/barbarian-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 barbarian page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Animal Speaker",
+        "level": 3,
+        "summary": "Cast Beast Sense and Speak with Animals as Rituals, using Wisdom."
+      },
+      {
+        "type": "spell",
+        "value": "beast-sense",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "spell",
+        "value": "speak-with-animals",
+        "level": 3,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Rage of the Wilds",
+        "level": 3,
+        "summary": "Each Rage, take the Bear (resist all but Force, Necrotic, Psychic, Radiant), Eagle (Dash and Disengage) or Wolf (allies gain Advantage near you) aspect."
+      },
+      {
+        "type": "feature",
+        "value": "Aspect of the Wilds",
+        "level": 6,
+        "summary": "Choose Owl, Panther or Salmon; change it on a Long Rest."
+      },
+      {
+        "type": "choice",
+        "id": "aspect-of-the-wilds",
+        "choose": "option",
+        "count": 1,
+        "label": "Aspect of the Wilds",
+        "level": 6,
+        "options": [
+          {
+            "key": "owl",
+            "name": "Owl",
+            "summary": "Darkvision 60 ft, or +60 ft if you have it.",
+            "grants": [
+              {
+                "type": "sense",
+                "value": "darkvision",
+                "amount": 60
+              }
+            ]
+          },
+          {
+            "key": "panther",
+            "name": "Panther",
+            "summary": "Climb Speed equal to your Speed.",
+            "grants": []
+          },
+          {
+            "key": "salmon",
+            "name": "Salmon",
+            "summary": "Swim Speed equal to your Speed.",
+            "grants": []
+          }
+        ],
+        "replaceable": true
+      },
+      {
+        "type": "feature",
+        "value": "Nature Speaker",
+        "level": 10,
+        "summary": "Cast Commune with Nature as a Ritual, using Wisdom."
+      },
+      {
+        "type": "spell",
+        "value": "commune-with-nature",
+        "level": 10,
+        "alwaysPrepared": true
+      },
+      {
+        "type": "feature",
+        "value": "Power of the Wilds",
+        "level": 14,
+        "summary": "Each Rage, take Falcon (fly), Lion (enemies distracted) or Ram (knock Prone)."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "path-of-the-world-tree",
+    "name": "Path of the World Tree",
+    "class": "barbarian",
+    "summary": "Trace the roots and branches of the multiverse.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://www.aidedd.org/en/barbarian-2024/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. Checked against aidedd's 2024 barbarian page."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Vitality of the Tree",
+        "level": 3,
+        "summary": "Rage grants Temporary HP equal to your level; each turn, give Temporary HP to a creature within 10 ft."
+      },
+      {
+        "type": "feature",
+        "value": "Branches of the Tree",
+        "level": 6,
+        "summary": "Reaction: teleport a creature within 30 ft next to you on a failed Strength save and stop its movement."
+      },
+      {
+        "type": "feature",
+        "value": "Battering Roots",
+        "level": 10,
+        "summary": "+10 ft reach with Heavy or Versatile melee weapons; add Push or Topple on a hit."
+      },
+      {
+        "type": "feature",
+        "value": "Travel along the Tree",
+        "level": 14,
+        "summary": "Teleport 60 ft when you Rage and as a Bonus Action; once per Rage, 150 ft with up to six creatures."
+      }
+    ]
+  },
+  {
+    "kind": "subclass",
+    "key": "path-of-the-zealot",
+    "name": "Path of the Zealot",
+    "class": "barbarian",
+    "summary": "Rage in ecstatic union with a god.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 3: Character Classes",
+      "urls": ["https://dungeonmister.com/guides/path-of-the-zealot-dnd-2024-guide/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words. aidedd doesn't publish this subclass (non-OGL); checked against a 2024 subclass guide. Verify against the book."
+    },
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Divine Fury",
+        "level": 3,
+        "summary": "Once per turn while raging, the first creature you hit takes extra 1d6 + half your level Necrotic or Radiant."
+      },
+      {
+        "type": "feature",
+        "value": "Warrior of the Gods",
+        "level": 3,
+        "summary": "A pool of d12s (four at 3rd, growing with level) to heal yourself as a Bonus Action; refills on a Long Rest."
+      },
+      {
+        "type": "feature",
+        "value": "Fanatical Focus",
+        "level": 6,
+        "summary": "Once per Rage, reroll a failed save with a bonus equal to your Rage Damage."
+      },
+      {
+        "type": "feature",
+        "value": "Zealous Presence",
+        "level": 10,
+        "summary": "Bonus Action: up to ten allies within 60 ft gain Advantage on attacks and saves until your next turn."
+      },
+      {
+        "type": "feature",
+        "value": "Rage of the Gods",
+        "level": 14,
+        "summary": "Once per Long Rest, take divine form for 1 minute: flight, Necrotic/Psychic/Radiant Resistance, and revive allies at 0 HP."
+      }
+    ]
+  }
+]

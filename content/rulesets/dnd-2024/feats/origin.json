@@ -1,0 +1,530 @@
+[
+  {
+    "kind": "feat",
+    "key": "alert",
+    "name": "Alert",
+    "summary": "Add your Proficiency Bonus to Initiative, and swap Initiative with a willing ally.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Initiative Proficiency",
+        "summary": "Add your Proficiency Bonus to Initiative rolls."
+      },
+      {
+        "type": "feature",
+        "value": "Initiative Swap",
+        "summary": "Right after rolling Initiative, swap results with a willing ally (neither Incapacitated)."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "crafter",
+    "name": "Crafter",
+    "summary": "Three Artisan's Tools, a 20% discount on nonmagical gear, and quick crafting after a Long Rest.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "tools",
+        "choose": "tool",
+        "count": 3,
+        "label": "Artisan's Tools",
+        "from": {
+          "tools": {
+            "category": "artisan"
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Discount",
+        "summary": "20% off any nonmagical item you buy."
+      },
+      {
+        "type": "feature",
+        "value": "Fast Crafting",
+        "summary": "After a Long Rest, craft one temporary piece of gear tied to one of your Artisan's Tools; it lasts until your next Long Rest."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "healer",
+    "name": "Healer",
+    "summary": "Patch allies up with a Healer's Kit and reroll 1s on healing dice.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Battle Medic",
+        "summary": "Utilize action with a Healer's Kit: a creature within 5 ft spends a Hit Die and regains that roll plus your Proficiency Bonus."
+      },
+      {
+        "type": "feature",
+        "value": "Healing Rerolls",
+        "summary": "Reroll any 1 on a die you roll to restore Hit Points; use the new roll."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "lucky",
+    "name": "Lucky",
+    "summary": "Luck Points equal to your Proficiency Bonus for Advantage or to give attackers Disadvantage.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Luck Points",
+        "summary": "You have Luck Points equal to your Proficiency Bonus, regained on a Long Rest. Spend one for Advantage on a D20 Test, or to impose Disadvantage on an attack roll against you."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "magic-initiate-cleric",
+    "name": "Magic Initiate (Cleric)",
+    "summary": "Two Cleric cantrips and one level 1 Cleric spell you can cast free once per Long Rest. Take it again for a different list.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "cantrips",
+        "choose": "spell",
+        "count": 2,
+        "label": "Cantrips",
+        "from": {
+          "spells": {
+            "list": "cleric",
+            "level": 0
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spell",
+        "choose": "spell",
+        "count": 1,
+        "label": "Level 1 spell",
+        "from": {
+          "spells": {
+            "list": "cleric",
+            "level": 1
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spellcasting-ability",
+        "choose": "option",
+        "count": 1,
+        "label": "Spellcasting ability",
+        "options": [
+          {
+            "key": "intelligence",
+            "name": "Intelligence",
+            "grants": []
+          },
+          {
+            "key": "wisdom",
+            "name": "Wisdom",
+            "grants": []
+          },
+          {
+            "key": "charisma",
+            "name": "Charisma",
+            "grants": []
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Magic Initiate",
+        "summary": "Cast the level 1 spell once per Long Rest without a slot, or with slots. On gaining a level, you may swap one of these spells for another of the same level from the same list."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "magic-initiate-druid",
+    "name": "Magic Initiate (Druid)",
+    "summary": "Two Druid cantrips and one level 1 Druid spell you can cast free once per Long Rest. Take it again for a different list.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "cantrips",
+        "choose": "spell",
+        "count": 2,
+        "label": "Cantrips",
+        "from": {
+          "spells": {
+            "list": "druid",
+            "level": 0
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spell",
+        "choose": "spell",
+        "count": 1,
+        "label": "Level 1 spell",
+        "from": {
+          "spells": {
+            "list": "druid",
+            "level": 1
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spellcasting-ability",
+        "choose": "option",
+        "count": 1,
+        "label": "Spellcasting ability",
+        "options": [
+          {
+            "key": "intelligence",
+            "name": "Intelligence",
+            "grants": []
+          },
+          {
+            "key": "wisdom",
+            "name": "Wisdom",
+            "grants": []
+          },
+          {
+            "key": "charisma",
+            "name": "Charisma",
+            "grants": []
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Magic Initiate",
+        "summary": "Cast the level 1 spell once per Long Rest without a slot, or with slots. On gaining a level, you may swap one of these spells for another of the same level from the same list."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "magic-initiate-wizard",
+    "name": "Magic Initiate (Wizard)",
+    "summary": "Two Wizard cantrips and one level 1 Wizard spell you can cast free once per Long Rest. Take it again for a different list.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "cantrips",
+        "choose": "spell",
+        "count": 2,
+        "label": "Cantrips",
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 0
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spell",
+        "choose": "spell",
+        "count": 1,
+        "label": "Level 1 spell",
+        "from": {
+          "spells": {
+            "list": "wizard",
+            "level": 1
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "id": "spellcasting-ability",
+        "choose": "option",
+        "count": 1,
+        "label": "Spellcasting ability",
+        "options": [
+          {
+            "key": "intelligence",
+            "name": "Intelligence",
+            "grants": []
+          },
+          {
+            "key": "wisdom",
+            "name": "Wisdom",
+            "grants": []
+          },
+          {
+            "key": "charisma",
+            "name": "Charisma",
+            "grants": []
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "value": "Magic Initiate",
+        "summary": "Cast the level 1 spell once per Long Rest without a slot, or with slots. On gaining a level, you may swap one of these spells for another of the same level from the same list."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "musician",
+    "name": "Musician",
+    "summary": "Three Musical Instruments, and a song after a rest that grants Heroic Inspiration.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "instruments",
+        "choose": "tool",
+        "count": 3,
+        "label": "Musical Instruments",
+        "from": {
+          "tools": {
+            "category": "musical"
+          }
+        }
+      },
+      {
+        "type": "feature",
+        "value": "Encouraging Song",
+        "summary": "After a Short or Long Rest, play a song to give Heroic Inspiration to allies who hear it, up to your Proficiency Bonus."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "savage-attacker",
+    "name": "Savage Attacker",
+    "summary": "Once per turn, roll a weapon's damage dice twice and use either.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Savage Attacker",
+        "summary": "Once per turn when you hit with a weapon, roll its damage dice twice and use either roll."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "skilled",
+    "name": "Skilled",
+    "summary": "Proficiency in any three skills or tools.",
+    "source": {
+      "book": "SRD 5.2.1",
+      "section": "Feats",
+      "urls": [],
+      "confidence": "srd"
+    },
+    "category": "origin",
+    "repeatable": true,
+    "grants": [
+      {
+        "type": "choice",
+        "id": "proficiencies",
+        "choose": "skill-or-tool",
+        "count": 3,
+        "label": "Skills or tools",
+        "from": {
+          "list": [
+            "acrobatics",
+            "animal-handling",
+            "arcana",
+            "athletics",
+            "deception",
+            "history",
+            "insight",
+            "intimidation",
+            "investigation",
+            "medicine",
+            "nature",
+            "perception",
+            "performance",
+            "persuasion",
+            "religion",
+            "sleight-of-hand",
+            "stealth",
+            "survival",
+            "alchemists-supplies",
+            "bagpipes",
+            "brewers-supplies",
+            "calligraphers-supplies",
+            "carpenters-tools",
+            "cartographers-tools",
+            "cobblers-tools",
+            "cooks-utensils",
+            "dice",
+            "disguise-kit",
+            "dragonchess",
+            "drum",
+            "dulcimer",
+            "flute",
+            "forgery-kit",
+            "glassblowers-tools",
+            "herbalism-kit",
+            "horn",
+            "jewelers-tools",
+            "leatherworkers-tools",
+            "lute",
+            "lyre",
+            "masons-tools",
+            "navigators-tools",
+            "painters-supplies",
+            "pan-flute",
+            "playing-cards",
+            "poisoners-kit",
+            "potters-tools",
+            "shawm",
+            "smiths-tools",
+            "thieves-tools",
+            "three-dragon-ante",
+            "tinkers-tools",
+            "viol",
+            "weavers-tools",
+            "woodcarvers-tools"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "tavern-brawler",
+    "name": "Tavern Brawler",
+    "summary": "Harder unarmed strikes, damage rerolls, improvised weapon proficiency, and a shove on a hit.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "feature",
+        "value": "Enhanced Unarmed Strike",
+        "summary": "Unarmed Strikes deal 1d4 + Strength modifier Bludgeoning damage."
+      },
+      {
+        "type": "feature",
+        "value": "Damage Rerolls",
+        "summary": "Reroll 1s on Unarmed Strike damage dice; use the new roll."
+      },
+      {
+        "type": "feature",
+        "value": "Improvised Weaponry",
+        "summary": "Proficiency with improvised weapons."
+      },
+      {
+        "type": "feature",
+        "value": "Push",
+        "summary": "Once per turn when you hit with an Unarmed Strike as part of the Attack action, you can also push the target 5 ft."
+      }
+    ]
+  },
+  {
+    "kind": "feat",
+    "key": "tough",
+    "name": "Tough",
+    "summary": "Hit Point maximum +2 per character level.",
+    "source": {
+      "book": "PHB 2024",
+      "section": "Chapter 5: Feats",
+      "urls": ["https://www.aidedd.org/feat/"],
+      "confidence": "single",
+      "notes": "Not in SRD 5.2.1. Mechanics only, summarised in our own words; checked against the aidedd 2024 feat index."
+    },
+    "category": "origin",
+    "repeatable": false,
+    "grants": [
+      {
+        "type": "hp-per-level",
+        "value": "tough",
+        "amount": 2
+      },
+      {
+        "type": "feature",
+        "value": "Tough",
+        "summary": "Your Hit Point maximum increases by twice your character level, and by 2 more each level after."
+      }
+    ]
+  }
+]

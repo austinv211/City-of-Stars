@@ -1,126 +1,90 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { slotsForClass } from "./useSpellSlots";
-import { isEpicBoonLevel } from "../data/leveling";
-import { addMissingClassFeatures } from "../lib/classFeatures";
-import type { CharacterWithScores, AbilityName } from "../types/character.types";
+import { errorMessage } from "@/lib/errorMessage";
+import type { RulesetIndex } from "@/lib/ruleset/engine";
+import type { Ability } from "@/lib/ruleset/schema";
+import { applySync } from "../lib/applySync";
+import { planLevelSync } from "../lib/levelSync";
+import { loadHoldings } from "../lib/holdings";
+import type { LevelUpBuilds } from "../lib/levelUp";
+import { syncSpellSlots } from "../lib/spellSlotSync";
+import type { CharacterWithScores } from "../types/character.types";
 
-export { getAsiLevels, isAsiLevel, isEpicBoonLevel } from "../data/leveling";
-
-export interface LevelUpOptions {
+export interface LevelUpCommit {
+  /** Null for a character the ruleset can't rebuild: only level, HP and slots change. */
+  builds: LevelUpBuilds | null;
+  ruleset: RulesetIndex | null;
   hpGain: number;
-  asiBonus?: Partial<Record<AbilityName, number>>;
-  featName?: string | null;
+  abilityGains: Partial<Record<Ability, number>>;
+  /** The subclass's display name, when one was picked at this level. */
+  subclassName: string | null;
 }
 
 export function useLevelUp(character: CharacterWithScores) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function commitLevelUp(opts: LevelUpOptions): Promise<void> {
+  async function updateCharacter({ builds, hpGain, subclassName }: LevelUpCommit) {
+    const level = character.level + 1;
+    const hpMax = (character.hp_max ?? 0) + hpGain;
+    // New HP reaches active encounters through the sync_character_to_participants trigger.
+    const { error: e } = await supabase
+      .from("characters")
+      .update({
+        level,
+        hp_max: hpMax,
+        hp_current: Math.min(hpMax, (character.hp_current ?? 0) + hpGain),
+        hit_dice_current: Math.min(
+          (character.hit_dice_current ?? character.level - 1) + 1,
+          level,
+        ),
+        level_up_pending: false,
+        subclass: subclassName ?? character.subclass,
+        ...(builds && { build: builds.next }),
+      })
+      .eq("id", character.id);
+    if (e) throw e;
+  }
+
+  /** Feat increases go into the base score, as every reader adds the background split. */
+  async function raiseScores(gains: LevelUpCommit["abilityGains"]) {
+    const sc = character.ability_scores;
+    const entries = Object.entries(gains) as [Ability, number][];
+    if (!sc || entries.length === 0) return;
+    const { error: e } = await supabase
+      .from("ability_scores")
+      .update(Object.fromEntries(entries.map(([a, gain]) => [a, sc[a] + gain])))
+      .eq("character_id", character.id);
+    if (e) throw e;
+  }
+
+  async function commitLevelUp(commit: LevelUpCommit): Promise<void> {
     setLoading(true);
     setError(null);
-
     try {
-      const newLevel = character.level + 1;
-      const newHpMax = (character.hp_max ?? 0) + opts.hpGain;
-      const newHpCurrent = Math.min(newHpMax, (character.hp_current ?? 0) + opts.hpGain);
-      // Gain one hit die back, capped at the new level
-      const newHitDiceCurrent = Math.min(
-        (character.hit_dice_current ?? character.level - 1) + 1,
-        newLevel
+      await updateCharacter(commit);
+      await raiseScores(commit.abilityGains);
+      const level = character.level + 1;
+      if (commit.builds && commit.ruleset) {
+        const holdings = await loadHoldings(character.id);
+        await applySync(
+          character.id,
+          planLevelSync(
+            commit.builds.before,
+            commit.builds.after,
+            commit.ruleset,
+            holdings,
+          ),
+        );
+      }
+      await syncSpellSlots(
+        character.id,
+        character.class,
+        level,
+        commit.subclassName ?? character.subclass,
       );
-
-      // Build features_notes update if feat chosen (Epic Boon at level 19)
-      let featNotesUpdate: string | null | undefined;
-      if (opts.featName) {
-        const existing = character.features_notes ?? "";
-        const label = isEpicBoonLevel(newLevel) ? "Epic Boon" : "Feat";
-        const entry = `[${label} – Level ${newLevel}] ${opts.featName}`;
-        featNotesUpdate = existing ? `${existing}\n${entry}` : entry;
-      }
-
-      const charUpdate: Record<string, unknown> = {
-        level: newLevel,
-        hp_max: newHpMax,
-        hp_current: newHpCurrent,
-        hit_dice_current: newHitDiceCurrent,
-        level_up_pending: false,
-      };
-      if (featNotesUpdate !== undefined) charUpdate.features_notes = featNotesUpdate;
-
-      // New HP propagates to active encounter participants via the
-      // sync_character_to_participants DB trigger on characters.
-      await supabase.from("characters").update(charUpdate).eq("id", character.id);
-
-      // Record the structured class features granted at the new level.
-      await addMissingClassFeatures(character.id, character.class, newLevel);
-
-      // Apply ASI to ability scores. The 20 cap applies to the FINAL score
-      // (base + background bonus), so cap there and store back the base value.
-      if (opts.asiBonus && character.ability_scores) {
-        const sc = character.ability_scores;
-        const scoreUpdates: Record<string, number> = {};
-        for (const [ability, bonus] of Object.entries(opts.asiBonus)) {
-          if (bonus) {
-            const a = ability as AbilityName;
-            const bgBonus =
-              (sc.background_bonus_primary === a ? 2 : 0) +
-              (sc.background_bonus_secondary === a ? 1 : 0);
-            const curBase = sc[a] ?? 10;
-            const newFinal = Math.min(20, curBase + bgBonus + bonus);
-            scoreUpdates[ability] = newFinal - bgBonus;
-          }
-        }
-        if (Object.keys(scoreUpdates).length > 0) {
-          await supabase
-            .from("ability_scores")
-            .update(scoreUpdates)
-            .eq("character_id", character.id);
-        }
-      }
-
-      // Sync spell slot totals for the new level (preserving expended counts).
-      // Iterate ALL nine levels so totals that drop to 0 are cleared — Warlock
-      // Pact Magic shifts its slots up to a higher level each tier, which would
-      // otherwise leave a stale lower-level row behind.
-      const newTotals = slotsForClass(character.class, newLevel, character.subclass);
-      for (let i = 0; i < 9; i++) {
-        const total = newTotals[i];
-        const spellLevel = i + 1;
-        const { data: existing } = await supabase
-          .from("character_spell_slots")
-          .select("id")
-          .eq("character_id", character.id)
-          .eq("spell_level", spellLevel)
-          .maybeSingle();
-
-        if (total > 0) {
-          if (existing) {
-            await supabase
-              .from("character_spell_slots")
-              .update({ slots_total: total })
-              .eq("character_id", character.id)
-              .eq("spell_level", spellLevel);
-          } else {
-            await supabase.from("character_spell_slots").insert({
-              character_id: character.id,
-              spell_level: spellLevel,
-              slots_total: total,
-              slots_expended: 0,
-            });
-          }
-        } else if (existing) {
-          // Character no longer has slots at this level — remove the stale row
-          await supabase
-            .from("character_spell_slots")
-            .delete()
-            .eq("character_id", character.id)
-            .eq("spell_level", spellLevel);
-        }
-      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(errorMessage(err));
       throw err;
     } finally {
       setLoading(false);

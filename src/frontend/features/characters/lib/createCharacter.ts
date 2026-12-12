@@ -1,29 +1,63 @@
 import { supabase } from "@/lib/supabase";
-import { finalAbilityScores, abilityModifier } from "../types/character.types";
-import type { WizardState } from "../types/character.types";
-import { CLASSES } from "../data/dnd2024.constants";
-import { SPECIES_TRAITS } from "../data/speciesTraits";
+import type { Json } from "@/types/database";
+import { DEFAULT_RULESET, decisionsOf, type Build } from "@/lib/ruleset/build";
+import type { BuiltCharacter, RulesetIndex, Selection } from "@/lib/ruleset/engine";
+import { abilityModifier, withBonuses } from "../types/character.types";
+import type { AbilityName, AbilityScores, WizardState } from "../types/character.types";
+import { applySync } from "./applySync";
+import { EMPTY_HOLDINGS, planSync } from "./buildSync";
+import { nameOf } from "./grantLabels";
+import { armoredAcBonus, startingArmor } from "./armorClass";
+import type { ArmorItem } from "../data/rules2024";
 
 /**
- * The steps of creating a character from the wizard, in order. Split out of
- * useCharacterMutation.commitCharacter, which ran them all in one function;
- * the hook still owns sequencing, loading state and rollback.
+ * The steps of creating a character from the wizard, in order. The rules
+ * engine (decision 0003) decides what the character gets; these write it.
+ * useCharacterMutation owns sequencing, loading state and rollback.
  */
 
 const BUCKET = "character-portraits";
 
+export function wizardSelection(state: WizardState): Selection {
+  return {
+    species: state.species,
+    background: state.background,
+    class: state.characterClass,
+    subclass: null,
+    level: 1,
+    backgroundAbilities: state.backgroundAbilities,
+    baseScores: state.baseAbilityScores,
+  };
+}
+
+/** Level 1: the full Hit Die, Constitution, and any flat bonuses (Tough, Dwarven Toughness). */
+export function startingHitPoints(built: BuiltCharacter, constitution: number): number {
+  return Math.max(
+    1,
+    built.hitDie + abilityModifier(constitution) + built.hpPerLevel + built.hpBonus,
+  );
+}
+
 /** The wizard's portrait goes up before the character exists, under a temp name. */
-export async function uploadTempPortrait(userId: string, file: File | null): Promise<string | null> {
+export async function uploadTempPortrait(
+  userId: string,
+  file: File | null,
+): Promise<string | null> {
   if (!file) return null;
   const ext = file.name.split(".").pop() ?? "jpg";
   const path = `${userId}/tmp-${String(Date.now())}.${ext}`;
-  const { error } = await supabase.storage.from(BUCKET).upload(path, file, { upsert: true });
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, file, { upsert: true });
   if (error) throw error;
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
 /** A player's first character becomes active; later ones start as drafts. */
-async function hasActiveCharacter(campaignId: string, userId: string): Promise<boolean> {
+async function hasActiveCharacter(
+  campaignId: string,
+  userId: string,
+): Promise<boolean> {
   const { data } = await supabase
     .from("characters")
     .select("id")
@@ -34,29 +68,48 @@ async function hasActiveCharacter(campaignId: string, userId: string): Promise<b
   return !!data;
 }
 
+export interface NewCharacter {
+  state: WizardState;
+  ruleset: RulesetIndex;
+  built: BuiltCharacter;
+}
+
+/**
+ * The row keeps display names in species/class/background, as every other
+ * screen reads them, and the build (decision 0009) the sheet rebuilds from.
+ */
 export async function insertCharacter(
-  state: WizardState,
+  { state, ruleset, built }: NewCharacter,
   campaignId: string,
   userId: string,
   portraitUrl: string | null,
 ): Promise<string> {
   const activate = !(await hasActiveCharacter(campaignId, userId));
+  const build: Build = {
+    ruleset: DEFAULT_RULESET,
+    selection: wizardSelection(state),
+    decisions: decisionsOf(built),
+  };
+  const species = ruleset.get("species", state.species);
   const { data, error } = await supabase
     .from("characters")
     .insert({
       campaign_id: campaignId,
       owner_id: userId,
       name: state.name,
-      species: state.species,
-      class: state.characterClass,
-      subclass: state.subclass || null,
-      background: state.background,
+      species: nameOf(ruleset, "species", state.species),
+      class: nameOf(ruleset, "class", state.characterClass),
+      background: nameOf(ruleset, "background", state.background),
+      subclass: null,
       level: 1,
       portrait_url: portraitUrl,
       status: activate ? "active" : "draft",
       is_locked: activate,
       backstory: state.backstory || null,
       alignment: state.alignment || null,
+      // "Small or Medium" species start Medium; the sheet can change it.
+      size: species?.sizes.length === 1 ? species.sizes[0] : "Medium",
+      build: build as unknown as Json,
     })
     .select("id")
     .single<{ id: string }>();
@@ -65,111 +118,98 @@ export async function insertCharacter(
 }
 
 /**
- * HP, AC and species traits (size, speed, darkvision), then the ability
- * scores. HP and AC come from the final scores (base + background bonuses),
- * but ability_scores stores the BASE: every reader re-applies
- * background_bonus_* via finalAbilityScores, and every other writer (sheet
- * edits, level-up ASIs) subtracts it first. Storing final here counted the
- * +2/+1 twice on every new character.
+ * ability_scores keeps the base and a +2/+1 background split, and every
+ * reader re-adds that split. Anything that split can't say (+1/+1/+1, feat
+ * increases) is folded into the base instead, as level-up has always done.
  */
-export async function applyScoresAndStats(state: WizardState, charId: string): Promise<void> {
-  const final = finalAbilityScores(
-    state.baseAbilityScores,
-    state.backgroundBonusPrimary,
-    state.backgroundBonusSecondary,
-  );
-  const hitDie = CLASSES.find((c) => c.name === state.characterClass)?.hitDie ?? 8;
-  const hpMax = hitDie + abilityModifier(final.constitution);
+export function storedAbilityScores(state: WizardState, built: BuiltCharacter) {
+  const entries = Object.entries(state.backgroundAbilities) as [AbilityName, number][];
+  const primary = entries.find(([, v]) => v === 2)?.[0] ?? null;
+  const secondary = primary ? (entries.find(([, v]) => v === 1)?.[0] ?? null) : null;
+  const folded: Partial<Record<AbilityName, number>> = { ...built.abilityBonuses };
+  if (primary) folded[primary] = (folded[primary] ?? 0) - 2;
+  if (secondary) folded[secondary] = (folded[secondary] ?? 0) - 1;
+  const scores: AbilityScores = withBonuses(state.baseAbilityScores, folded);
+  return { scores, primary, secondary };
+}
 
-  const { data: sp } = await supabase
-    .from("srd_species")
-    .select("size, speed, darkvision")
-    .ilike("name", state.species)
-    .maybeSingle();
-  const darkvision = (sp?.darkvision as number | undefined) ?? 0;
-
-  await supabase
+export async function applyScoresAndStats(
+  { state, built }: NewCharacter,
+  charId: string,
+): Promise<void> {
+  const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
+  const hpMax = startingHitPoints(built, final.constitution);
+  const { error: statsError } = await supabase
     .from("characters")
     .update({
       hp_max: hpMax,
       hp_current: hpMax,
-      ac: 10 + abilityModifier(final.dexterity),
-      speed: (sp?.speed as number | undefined) ?? 30,
-      // "Small or Medium" species default to Medium at creation.
-      size: sp?.size === "Small" ? "Small" : "Medium",
-      darkvision: darkvision > 0 ? darkvision : null,
       hit_dice_current: 1,
     })
     .eq("id", charId);
+  if (statsError) throw statsError;
 
+  const { scores, primary, secondary } = storedAbilityScores(state, built);
   const { error } = await supabase.from("ability_scores").insert({
     character_id: charId,
-    ...state.baseAbilityScores,
+    ...scores,
     method: state.abilityScoreMethod,
-    background_bonus_primary: state.backgroundBonusPrimary,
-    background_bonus_secondary: state.backgroundBonusSecondary,
+    background_bonus_primary: primary,
+    background_bonus_secondary: secondary,
   });
   if (error) throw error;
 }
 
-/** srd_backgrounds' generated row types its columns loosely. */
-interface BackgroundGrants {
-  skill_proficiencies: string[] | null;
-  tool_proficiency: string | null;
-  feat: string | null;
+/** Proficiencies, features, spells, speed and senses, from the build. */
+export async function applyGrants(
+  { ruleset, built }: NewCharacter,
+  charId: string,
+): Promise<void> {
+  await applySync(charId, planSync(built, ruleset, EMPTY_HOLDINGS));
 }
 
 /**
- * Class skill picks, plus the background's grants (skills, a tool, an origin
- * feat) when it has parsed SRD data. Uses that data, no hardcoded values.
+ * Starting equipment from the picked A/B options, with its armor put on and
+ * the AC that gives. Coins become one Gold Pieces line.
  */
-export async function applyProficiencies(state: WizardState, charId: string): Promise<void> {
-  const { data } = await supabase
-    .from("srd_backgrounds")
-    .select("skill_proficiencies, tool_proficiency, feat")
-    .ilike("name", state.background)
-    .maybeSingle<BackgroundGrants>();
-  const bg = data;
-
-  const classSkills = new Set(state.skillProficiencies);
-  const backgroundSkills = (bg?.skill_proficiencies ?? []).filter((s) => !classSkills.has(s));
-  const rows = [
-    ...state.skillProficiencies.map((skill) => ({ skill, source: "class" })),
-    ...backgroundSkills.map((skill) => ({ skill, source: "background" })),
-  ].map((r) => ({ ...r, character_id: charId, is_expertise: false }));
-
-  if (rows.length > 0) {
-    const { error } = await supabase.from("character_proficiencies").insert(rows);
-    if (error) throw error;
+export async function applyEquipment(
+  { state, built }: NewCharacter,
+  charId: string,
+): Promise<void> {
+  const totals = new Map<string, number>();
+  for (const { value, amount } of built.equipment) {
+    const name = value === "gp" ? "Gold Pieces" : value;
+    totals.set(name, (totals.get(name) ?? 0) + amount);
   }
-  if (bg?.tool_proficiency) {
-    await supabase.from("characters").update({ tool_proficiencies: [bg.tool_proficiency] }).eq("id", charId);
-  }
-  if (bg?.feat) {
-    await supabase.from("character_features").insert({
+  const { data: table, error: armorError } = await supabase
+    .from("srd_armor")
+    .select("*")
+    .overrideTypes<ArmorItem[], { merge: false }>();
+  if (armorError) throw armorError;
+  const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
+  const { equipped, ac } = startingArmor(
+    [...totals.keys()],
+    table,
+    final,
+    state.characterClass,
+    armoredAcBonus(built),
+  );
+
+  const { error: acError } = await supabase
+    .from("characters")
+    .update({ ac })
+    .eq("id", charId);
+  if (acError) throw acError;
+  if (totals.size === 0) return;
+  const { error } = await supabase.from("character_inventory").insert(
+    [...totals].map(([item_name, quantity]) => ({
       character_id: charId,
-      name: bg.feat,
-      level_gained: 1,
-      source: "feat",
-      description: `Origin feat from the ${state.background} background.`,
-    });
-  }
-}
-
-/** Species traits, recorded as structured features (source = species). */
-export async function applySpeciesTraits(state: WizardState, charId: string): Promise<void> {
-  const traits = SPECIES_TRAITS[state.species] ?? [];
-  if (traits.length === 0) return;
-  await supabase.from("character_features").insert(
-    traits.map((t, i) => ({
-      character_id: charId,
-      name: t.name,
-      level_gained: 1,
-      source: "species",
-      description: t.description,
-      sort_order: i,
+      item_name,
+      quantity,
+      is_equipped: equipped.includes(item_name),
     })),
   );
+  if (error) throw error;
 }
 
 /**

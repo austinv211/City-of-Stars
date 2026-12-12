@@ -6,17 +6,13 @@ import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
 import { Textarea } from "@/core/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/core/components/ui/dialog";
-import { Plus, Trash2, ScrollText, Loader2, RefreshCw } from "lucide-react";
+import { Plus, Trash2, ScrollText } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { RichText } from "@/core/components/RichText";
 import type { CharacterFeature } from "../types/character.types";
-import { addMissingClassFeatures, addMissingSpeciesFeatures } from "../lib/classFeatures";
 
 interface Props {
   characterId: string;
-  className: string;
-  species: string;
-  level: number;
   canEdit: boolean;
 }
 
@@ -27,12 +23,11 @@ const SOURCE_LABEL: Record<string, string> = {
 
 const BLANK = { name: "", level_gained: 1, description: "", choice: "" };
 
-export function FeaturesPanel({ characterId, className, species, level, canEdit }: Props) {
+export function FeaturesPanel({ characterId, canEdit }: Props) {
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(BLANK);
   const [saving, setSaving] = useState(false);
-  const [syncing, setSyncing] = useState(false);
 
   const load = useCallback(async () => {
     const { data } = await supabase
@@ -45,21 +40,13 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
   }, [characterId]);
 
   useEffect(() => {
-    load();
+    void load();
     const channel = supabase
       .channel(`character-features:${characterId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "character_features", filter: `character_id=eq.${characterId}` }, () => load())
+      .on("postgres_changes", { event: "*", schema: "public", table: "character_features", filter: `character_id=eq.${characterId}` }, () => void load())
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
+    return () => { void supabase.removeChannel(channel); };
   }, [characterId, load]);
-
-  async function syncFromClass() {
-    setSyncing(true);
-    await addMissingClassFeatures(characterId, className, level);
-    await addMissingSpeciesFeatures(characterId, species);
-    setSyncing(false);
-    load();
-  }
 
   async function addFeature() {
     const name = form.name.trim();
@@ -77,12 +64,12 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
     setSaving(false);
     setOpen(false);
     setForm(BLANK);
-    load();
+    await load();
   }
 
   async function removeFeature(id: string) {
     await supabase.from("character_features").delete().eq("id", id);
-    load();
+    await load();
   }
 
   async function saveChoice(id: string, choice: string) {
@@ -100,10 +87,6 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           </CardTitle>
           {canEdit && (
             <div className="flex gap-1.5">
-              <Button variant="ghost" size="sm" className="h-7 text-xs" disabled={syncing} onClick={syncFromClass}>
-                {syncing ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-1" />}
-                Sync class &amp; species
-              </Button>
               <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setOpen(true)}>
                 <Plus className="h-3 w-3 mr-1" /> Add
               </Button>
@@ -116,11 +99,6 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           <div className="flex flex-col items-center gap-2 py-5 text-muted-foreground">
             <ScrollText className="h-7 w-7 opacity-40" />
             <p className="text-xs">No features yet</p>
-            {canEdit && (
-              <Button variant="outline" size="sm" className="h-7 text-xs" disabled={syncing} onClick={syncFromClass}>
-                Pull {className} &amp; {species} features from the ruleset
-              </Button>
-            )}
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -136,7 +114,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
                     <Button
                       variant="ghost" size="icon"
                       className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => removeFeature(f.id)}
+                      onClick={() => void removeFeature(f.id)}
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>
@@ -152,7 +130,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
                     defaultValue={f.choice ?? ""}
                     placeholder="choice / notes (e.g. Fighting Style: Defense)…"
                     className="h-7 text-xs mt-1.5"
-                    onBlur={(e) => { if (e.target.value !== (f.choice ?? "")) saveChoice(f.id, e.target.value.trim()); }}
+                    onBlur={(e) => { if (e.target.value !== (f.choice ?? "")) void saveChoice(f.id, e.target.value.trim()); }}
                   />
                 ) : f.choice ? (
                   <p className="text-xs mt-1"><span className="text-muted-foreground">Choice:</span> <span className="font-medium">{f.choice}</span></p>
@@ -190,7 +168,7 @@ export function FeaturesPanel({ characterId, className, species, level, canEdit 
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={addFeature} disabled={saving || !form.name.trim()}>{saving ? "Adding…" : "Add"}</Button>
+            <Button onClick={() => void addFeature()} disabled={saving || !form.name.trim()}>{saving ? "Adding…" : "Add"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

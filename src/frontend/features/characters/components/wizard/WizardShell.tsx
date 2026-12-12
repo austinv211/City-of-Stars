@@ -7,7 +7,7 @@ const STEP_LABELS = [
   "Identity",
   "Background",
   "Ability Scores",
-  "Proficiencies",
+  "Choices",
   "Portrait",
   "Review",
 ];
