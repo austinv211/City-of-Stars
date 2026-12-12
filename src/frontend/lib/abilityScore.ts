@@ -18,10 +18,10 @@ export function abilityModifier(score: number): number {
 
 /** Render a modifier the way a character sheet does: "+3", "0", "-1". */
 export function formatModifier(mod: number): string {
-  return mod >= 0 ? `+${mod}` : `${mod}`;
+  return mod >= 0 ? `+${String(mod)}` : String(mod);
 }
 
 /** Shorthand for the common "score then parenthesised modifier" stat-block form. */
 export function formatScoreWithModifier(score: number): string {
-  return `${score} (${formatModifier(abilityModifier(score))})`;
+  return `${String(score)} (${formatModifier(abilityModifier(score))})`;
 }

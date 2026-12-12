@@ -153,7 +153,6 @@ export function ResourcesPanel({ characterId, canEdit }: Props) {
               <Label>Name</Label>
               <Input
                 value={form.name}
-                autoFocus
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder="e.g. Rage, Focus Points, Channel Divinity"
               />

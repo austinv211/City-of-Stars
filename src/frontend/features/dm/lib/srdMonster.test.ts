@@ -48,10 +48,9 @@ describe("monsterLibraryRow", () => {
   it("R9: keeps immunities, and notes what the library has no column for", () => {
     const row = monsterLibraryRow(get("awakened-tree"));
     expect(row.description).toContain("Vulnerabilities: Fire");
-    expect(monsterLibraryRow(get("lich"))).toMatchObject({
-      damage_immunities: ["Necrotic", "Poison"],
-      condition_immunities: expect.arrayContaining(["Paralyzed"]),
-    });
+    const lich = monsterLibraryRow(get("lich"));
+    expect(lich.damage_immunities).toEqual(["Necrotic", "Poison"]);
+    expect(lich.condition_immunities).toContain("Paralyzed");
   });
 });
 

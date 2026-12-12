@@ -541,6 +541,7 @@ export function CharacterSheet({
                 value={currencyDraft}
                 onChange={(e) => setCurrencyDraft(e.target.value)}
                 className="w-32 h-8 text-sm"
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- shown only after the player clicks to edit, so focus belongs here
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void saveCurrency();
