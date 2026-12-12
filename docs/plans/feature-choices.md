@@ -118,20 +118,20 @@ All resolved on 2026-12-12:
 
 ## Test plan
 
-| Req | Test | Layer |
-| --- | ---- | ----- |
-| R1  | Fighter row "Fighting Style" renders the fighting-style feats as options | component |
-| R2  | Picking Elf "Elven Lineage: Wood Elf" plans speed 35 and the Druidcraft cantrip | unit |
-| R3  | Level 4 sheet picks ASI STR+2 → scores and HP deltas; a legacy feat is not re-asked | unit |
-| R4  | Preview text for ASI and for Tough | unit |
-| R5  | Every content choice maps to a feature row or group | unit (content) |
-| R6  | SRD choice audit: each SRD choice-bearing feature maps to content or an exclusion | unit (content) |
-| R11 | Swapping Fighting Style Defense → Archery removes Defense, adds Archery; swapping ASI STR → DEX moves the +2; swapping a feat removes its sub-grants; a grant still given by another source stays | unit |
-| R7  | Rows without choices have no input; a legacy note shows read-only | component |
-| R8  | Viewer sees picks, no controls | component |
-| R10 | Edit bar shows the unsaved count; Done Editing with unsaved picks asks first; leaving the route with unsaved picks asks first | component |
-| R10 | Phone: the edit bar stays visible while scrolling to the Features panel | e2e (phone) |
-| R2, R3, R9 | Fighter level 4 picks Defense from the row and ASI STR on the sheet; AC and STR update | e2e |
+| Req        | Test                                                                                                                                                                                              | Layer          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| R1         | Fighter row "Fighting Style" renders the fighting-style feats as options                                                                                                                          | component      |
+| R2         | Picking Elf "Elven Lineage: Wood Elf" plans speed 35 and the Druidcraft cantrip                                                                                                                   | unit           |
+| R3         | Level 4 sheet picks ASI STR+2 → scores and HP deltas; a legacy feat is not re-asked                                                                                                               | unit           |
+| R4         | Preview text for ASI and for Tough                                                                                                                                                                | unit           |
+| R5         | Every content choice maps to a feature row or group                                                                                                                                               | unit (content) |
+| R6         | SRD choice audit: each SRD choice-bearing feature maps to content or an exclusion                                                                                                                 | unit (content) |
+| R11        | Swapping Fighting Style Defense → Archery removes Defense, adds Archery; swapping ASI STR → DEX moves the +2; swapping a feat removes its sub-grants; a grant still given by another source stays | unit           |
+| R7         | Rows without choices have no input; a legacy note shows read-only                                                                                                                                 | component      |
+| R8         | Viewer sees picks, no controls                                                                                                                                                                    | component      |
+| R10        | Edit bar shows the unsaved count; Done Editing with unsaved picks asks first; leaving the route with unsaved picks asks first                                                                     | component      |
+| R10        | Phone: the edit bar stays visible while scrolling to the Features panel                                                                                                                           | e2e (phone)    |
+| R2, R3, R9 | Fighter level 4 picks Defense from the row and ASI STR on the sheet; AC and STR update                                                                                                            | e2e            |
 
 ## Manual testing
 
