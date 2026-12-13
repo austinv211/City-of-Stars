@@ -31,105 +31,126 @@
           {
             "key": "ambush",
             "name": "Ambush",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll."
           },
           {
             "key": "bait-and-switch",
             "name": "Bait and Switch",
-            "grants": []
+            "grants": [],
+            "summary": "Swap places with a willing creature within 5 ft; one of you adds a Superiority Die to AC until the start of your next turn."
           },
           {
             "key": "commanders-strike",
             "name": "Commander's Strike",
-            "grants": []
+            "grants": [],
+            "summary": "Give up one attack so an ally can use its Reaction to attack, adding a Superiority Die to its damage."
           },
           {
             "key": "commanding-presence",
             "name": "Commanding Presence",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check."
           },
           {
             "key": "disarming-attack",
             "name": "Disarming Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Strength save or drops an object it holds."
           },
           {
             "key": "distracting-strike",
             "name": "Distracting Strike",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the next attack against the target by someone else has Advantage."
           },
           {
             "key": "evasive-footwork",
             "name": "Evasive Footwork",
-            "grants": []
+            "grants": [],
+            "summary": "As you move, add a Superiority Die to your AC until you stop moving."
           },
           {
             "key": "feinting-attack",
             "name": "Feinting Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: Advantage on your next attack this turn against a creature within 5 ft, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "goading-attack",
             "name": "Goading Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or has Disadvantage attacking anyone but you."
           },
           {
             "key": "lunging-attack",
             "name": "Lunging Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action Dash; if you then hit with a melee attack after moving 5+ ft in a straight line, add a Superiority Die to damage."
           },
           {
             "key": "maneuvering-attack",
             "name": "Maneuvering Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; an ally can use its Reaction to move half its Speed without provoking the target."
           },
           {
             "key": "menacing-attack",
             "name": "Menacing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or is Frightened until your next turn ends."
           },
           {
             "key": "parry",
             "name": "Parry",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when hit by a melee attack: reduce the damage by a Superiority Die roll plus your Strength or Dexterity modifier."
           },
           {
             "key": "precision-attack",
             "name": "Precision Attack",
-            "grants": []
+            "grants": [],
+            "summary": "When you miss with an attack roll, add a Superiority Die to it, possibly turning it into a hit."
           },
           {
             "key": "pushing-attack",
             "name": "Pushing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft."
           },
           {
             "key": "rally",
             "name": "Rally",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: an ally who can see or hear you gains Temporary Hit Points from a Superiority Die roll."
           },
           {
             "key": "riposte",
             "name": "Riposte",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when a creature misses you in melee: attack it, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "sweeping-attack",
             "name": "Sweeping Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a melee hit, deal a Superiority Die of damage to another creature within 5 ft of the target that the attack would also hit."
           },
           {
             "key": "tactical-assessment",
             "name": "Tactical Assessment",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check."
           },
           {
             "key": "trip-attack",
             "name": "Trip Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -143,105 +164,126 @@
           {
             "key": "ambush",
             "name": "Ambush",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll."
           },
           {
             "key": "bait-and-switch",
             "name": "Bait and Switch",
-            "grants": []
+            "grants": [],
+            "summary": "Swap places with a willing creature within 5 ft; one of you adds a Superiority Die to AC until the start of your next turn."
           },
           {
             "key": "commanders-strike",
             "name": "Commander's Strike",
-            "grants": []
+            "grants": [],
+            "summary": "Give up one attack so an ally can use its Reaction to attack, adding a Superiority Die to its damage."
           },
           {
             "key": "commanding-presence",
             "name": "Commanding Presence",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check."
           },
           {
             "key": "disarming-attack",
             "name": "Disarming Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Strength save or drops an object it holds."
           },
           {
             "key": "distracting-strike",
             "name": "Distracting Strike",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the next attack against the target by someone else has Advantage."
           },
           {
             "key": "evasive-footwork",
             "name": "Evasive Footwork",
-            "grants": []
+            "grants": [],
+            "summary": "As you move, add a Superiority Die to your AC until you stop moving."
           },
           {
             "key": "feinting-attack",
             "name": "Feinting Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: Advantage on your next attack this turn against a creature within 5 ft, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "goading-attack",
             "name": "Goading Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or has Disadvantage attacking anyone but you."
           },
           {
             "key": "lunging-attack",
             "name": "Lunging Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action Dash; if you then hit with a melee attack after moving 5+ ft in a straight line, add a Superiority Die to damage."
           },
           {
             "key": "maneuvering-attack",
             "name": "Maneuvering Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; an ally can use its Reaction to move half its Speed without provoking the target."
           },
           {
             "key": "menacing-attack",
             "name": "Menacing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or is Frightened until your next turn ends."
           },
           {
             "key": "parry",
             "name": "Parry",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when hit by a melee attack: reduce the damage by a Superiority Die roll plus your Strength or Dexterity modifier."
           },
           {
             "key": "precision-attack",
             "name": "Precision Attack",
-            "grants": []
+            "grants": [],
+            "summary": "When you miss with an attack roll, add a Superiority Die to it, possibly turning it into a hit."
           },
           {
             "key": "pushing-attack",
             "name": "Pushing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft."
           },
           {
             "key": "rally",
             "name": "Rally",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: an ally who can see or hear you gains Temporary Hit Points from a Superiority Die roll."
           },
           {
             "key": "riposte",
             "name": "Riposte",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when a creature misses you in melee: attack it, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "sweeping-attack",
             "name": "Sweeping Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a melee hit, deal a Superiority Die of damage to another creature within 5 ft of the target that the attack would also hit."
           },
           {
             "key": "tactical-assessment",
             "name": "Tactical Assessment",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check."
           },
           {
             "key": "trip-attack",
             "name": "Trip Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -255,105 +297,126 @@
           {
             "key": "ambush",
             "name": "Ambush",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll."
           },
           {
             "key": "bait-and-switch",
             "name": "Bait and Switch",
-            "grants": []
+            "grants": [],
+            "summary": "Swap places with a willing creature within 5 ft; one of you adds a Superiority Die to AC until the start of your next turn."
           },
           {
             "key": "commanders-strike",
             "name": "Commander's Strike",
-            "grants": []
+            "grants": [],
+            "summary": "Give up one attack so an ally can use its Reaction to attack, adding a Superiority Die to its damage."
           },
           {
             "key": "commanding-presence",
             "name": "Commanding Presence",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check."
           },
           {
             "key": "disarming-attack",
             "name": "Disarming Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Strength save or drops an object it holds."
           },
           {
             "key": "distracting-strike",
             "name": "Distracting Strike",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the next attack against the target by someone else has Advantage."
           },
           {
             "key": "evasive-footwork",
             "name": "Evasive Footwork",
-            "grants": []
+            "grants": [],
+            "summary": "As you move, add a Superiority Die to your AC until you stop moving."
           },
           {
             "key": "feinting-attack",
             "name": "Feinting Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: Advantage on your next attack this turn against a creature within 5 ft, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "goading-attack",
             "name": "Goading Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or has Disadvantage attacking anyone but you."
           },
           {
             "key": "lunging-attack",
             "name": "Lunging Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action Dash; if you then hit with a melee attack after moving 5+ ft in a straight line, add a Superiority Die to damage."
           },
           {
             "key": "maneuvering-attack",
             "name": "Maneuvering Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; an ally can use its Reaction to move half its Speed without provoking the target."
           },
           {
             "key": "menacing-attack",
             "name": "Menacing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or is Frightened until your next turn ends."
           },
           {
             "key": "parry",
             "name": "Parry",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when hit by a melee attack: reduce the damage by a Superiority Die roll plus your Strength or Dexterity modifier."
           },
           {
             "key": "precision-attack",
             "name": "Precision Attack",
-            "grants": []
+            "grants": [],
+            "summary": "When you miss with an attack roll, add a Superiority Die to it, possibly turning it into a hit."
           },
           {
             "key": "pushing-attack",
             "name": "Pushing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft."
           },
           {
             "key": "rally",
             "name": "Rally",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: an ally who can see or hear you gains Temporary Hit Points from a Superiority Die roll."
           },
           {
             "key": "riposte",
             "name": "Riposte",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when a creature misses you in melee: attack it, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "sweeping-attack",
             "name": "Sweeping Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a melee hit, deal a Superiority Die of damage to another creature within 5 ft of the target that the attack would also hit."
           },
           {
             "key": "tactical-assessment",
             "name": "Tactical Assessment",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check."
           },
           {
             "key": "trip-attack",
             "name": "Trip Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -367,105 +430,126 @@
           {
             "key": "ambush",
             "name": "Ambush",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll."
           },
           {
             "key": "bait-and-switch",
             "name": "Bait and Switch",
-            "grants": []
+            "grants": [],
+            "summary": "Swap places with a willing creature within 5 ft; one of you adds a Superiority Die to AC until the start of your next turn."
           },
           {
             "key": "commanders-strike",
             "name": "Commander's Strike",
-            "grants": []
+            "grants": [],
+            "summary": "Give up one attack so an ally can use its Reaction to attack, adding a Superiority Die to its damage."
           },
           {
             "key": "commanding-presence",
             "name": "Commanding Presence",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check."
           },
           {
             "key": "disarming-attack",
             "name": "Disarming Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Strength save or drops an object it holds."
           },
           {
             "key": "distracting-strike",
             "name": "Distracting Strike",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the next attack against the target by someone else has Advantage."
           },
           {
             "key": "evasive-footwork",
             "name": "Evasive Footwork",
-            "grants": []
+            "grants": [],
+            "summary": "As you move, add a Superiority Die to your AC until you stop moving."
           },
           {
             "key": "feinting-attack",
             "name": "Feinting Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: Advantage on your next attack this turn against a creature within 5 ft, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "goading-attack",
             "name": "Goading Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or has Disadvantage attacking anyone but you."
           },
           {
             "key": "lunging-attack",
             "name": "Lunging Attack",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action Dash; if you then hit with a melee attack after moving 5+ ft in a straight line, add a Superiority Die to damage."
           },
           {
             "key": "maneuvering-attack",
             "name": "Maneuvering Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; an ally can use its Reaction to move half its Speed without provoking the target."
           },
           {
             "key": "menacing-attack",
             "name": "Menacing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; the target makes a Wisdom save or is Frightened until your next turn ends."
           },
           {
             "key": "parry",
             "name": "Parry",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when hit by a melee attack: reduce the damage by a Superiority Die roll plus your Strength or Dexterity modifier."
           },
           {
             "key": "precision-attack",
             "name": "Precision Attack",
-            "grants": []
+            "grants": [],
+            "summary": "When you miss with an attack roll, add a Superiority Die to it, possibly turning it into a hit."
           },
           {
             "key": "pushing-attack",
             "name": "Pushing Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft."
           },
           {
             "key": "rally",
             "name": "Rally",
-            "grants": []
+            "grants": [],
+            "summary": "Bonus Action: an ally who can see or hear you gains Temporary Hit Points from a Superiority Die roll."
           },
           {
             "key": "riposte",
             "name": "Riposte",
-            "grants": []
+            "grants": [],
+            "summary": "Reaction when a creature misses you in melee: attack it, adding a Superiority Die to damage on a hit."
           },
           {
             "key": "sweeping-attack",
             "name": "Sweeping Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a melee hit, deal a Superiority Die of damage to another creature within 5 ft of the target that the attack would also hit."
           },
           {
             "key": "tactical-assessment",
             "name": "Tactical Assessment",
-            "grants": []
+            "grants": [],
+            "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check."
           },
           {
             "key": "trip-attack",
             "name": "Trip Attack",
-            "grants": []
+            "grants": [],
+            "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "feature",

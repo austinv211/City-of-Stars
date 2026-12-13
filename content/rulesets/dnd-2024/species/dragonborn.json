@@ -14,6 +14,11 @@
   },
   "grants": [
     {
+      "type": "feature",
+      "value": "Draconic Ancestry",
+      "summary": "Your dragon ancestry sets the damage type of your Breath Weapon and your Damage Resistance."
+    },
+    {
       "type": "choice",
       "id": "draconic-ancestry",
       "choose": "option",
@@ -33,7 +38,8 @@
               "value": "Breath Weapon (Acid)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 acid damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Acid damage, and your Breath Weapon deals Acid damage."
         },
         {
           "key": "blue",
@@ -48,7 +54,8 @@
               "value": "Breath Weapon (Lightning)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 lightning damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Lightning damage, and your Breath Weapon deals Lightning damage."
         },
         {
           "key": "brass",
@@ -63,7 +70,8 @@
               "value": "Breath Weapon (Fire)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Fire damage, and your Breath Weapon deals Fire damage."
         },
         {
           "key": "bronze",
@@ -78,7 +86,8 @@
               "value": "Breath Weapon (Lightning)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 lightning damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Lightning damage, and your Breath Weapon deals Lightning damage."
         },
         {
           "key": "copper",
@@ -93,7 +102,8 @@
               "value": "Breath Weapon (Acid)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 acid damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Acid damage, and your Breath Weapon deals Acid damage."
         },
         {
           "key": "gold",
@@ -108,7 +118,8 @@
               "value": "Breath Weapon (Fire)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Fire damage, and your Breath Weapon deals Fire damage."
         },
         {
           "key": "green",
@@ -123,7 +134,8 @@
               "value": "Breath Weapon (Poison)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 poison damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Poison damage, and your Breath Weapon deals Poison damage."
         },
         {
           "key": "red",
@@ -138,7 +150,8 @@
               "value": "Breath Weapon (Fire)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 fire damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Fire damage, and your Breath Weapon deals Fire damage."
         },
         {
           "key": "silver",
@@ -153,7 +166,8 @@
               "value": "Breath Weapon (Cold)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 cold damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Cold damage, and your Breath Weapon deals Cold damage."
         },
         {
           "key": "white",
@@ -168,7 +182,8 @@
               "value": "Breath Weapon (Cold)",
               "summary": "Replace one attack with a 15-ft Cone or 30-ft Line; Dexterity save (DC 8 + Con mod + PB), 1d10 cold damage (2d10 at level 5, 3d10 at 11, 4d10 at 17), half on success. Uses equal to PB per Long Rest."
             }
-          ]
+          ],
+          "summary": "Resistance to Cold damage, and your Breath Weapon deals Cold damage."
         }
       ]
     },

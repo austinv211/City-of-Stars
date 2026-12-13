@@ -21,7 +21,9 @@ export function CantripAttackRows({ rows }: { rows: CantripAttack[] }) {
               {r.kind === "attack"
                 ? `Hit: ${signed(r.bonus ?? 0)}`
                 : `DC ${String(r.dc)} ${short(r.saveAbility ?? "")} save`}{" "}
-              · {r.dice} {r.damageType ?? ""}
+              · {r.dice}
+              {r.damageMod ? signed(r.damageMod) : ""} {r.damageType ?? ""}
+              {r.notes.length > 0 && ` · ${r.notes.join(", ")}`}
             </span>
           </div>
         </div>

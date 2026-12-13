@@ -6,6 +6,7 @@ import { useDice } from "../context/DiceContext";
 import { supabase } from "@/lib/supabase";
 import { abilityModifier, finalAbilityScores, deriveStats } from "@/features/characters/types/character.types";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
+import { useSheetRules } from "@/features/characters/hooks/useSheetRules";
 import { hasJackOfAllTrades, halfProficiencyBonus, exhaustionD20Penalty } from "@/features/characters/data/rules2024";
 import type { EncounterParticipant } from "../types/encounter.types";
 import { cn } from "@/lib/utils";
@@ -17,14 +18,13 @@ interface Props {
   ownParticipant: EncounterParticipant;
 }
 
-export function InitiativeRollScreen({ encounterId, campaignId, participants, ownParticipant }: Props) {
-  const { rollPool } = useDice();
-  const [rolling, setRolling] = useState(false);
-  const [surprised, setSurprised] = useState(false);
+/**
+ * Initiative = DEX mod, plus Jack of All Trades (Bard 2+), Alert and any
+ * exhaustion penalty, sourced live from the character sheet when available.
+ */
+function useInitiativeModifier(ownParticipant: EncounterParticipant) {
   const { character } = useCharacter(ownParticipant.character_id ?? undefined);
-
-  // Initiative = DEX mod, plus Jack of All Trades (Bard 2+) and any exhaustion
-  // penalty — sourced live from the character sheet when available.
+  const rules = useSheetRules(character);
   let initMod = abilityModifier(ownParticipant.dex_score ?? 10);
   if (character?.ability_scores) {
     const final = finalAbilityScores(
@@ -36,14 +36,34 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
     initMod = d.initiative;
     if (hasJackOfAllTrades(character.class, character.level)) initMod += halfProficiencyBonus(d.proficiencyBonus);
     initMod += exhaustionD20Penalty(character.exhaustion);
+    initMod += rules.effects.initiative; // Alert
   }
-  const modLabel = initMod >= 0 ? `+${initMod}` : String(initMod);
+  return {
+    initMod,
+    modLabel: initMod >= 0 ? `+${String(initMod)}` : String(initMod),
+    // Until the sheet and its rules load, the bonus could still change (Alert).
+    loading: ownParticipant.character_id != null && (!character || !rules.ready),
+  };
+}
+
+function rollLabel(rolled: boolean, rolling: boolean, loading: boolean, modLabel: string) {
+  if (rolled) return "Rolled!";
+  if (rolling) return "Rolling…";
+  if (loading) return "Loading your sheet…";
+  return `Roll Initiative (d20 ${modLabel})`;
+}
+
+export function InitiativeRollScreen({ encounterId, campaignId, participants, ownParticipant }: Props) {
+  const { rollPool } = useDice();
+  const [rolling, setRolling] = useState(false);
+  const [surprised, setSurprised] = useState(false);
+  const { initMod, modLabel, loading } = useInitiativeModifier(ownParticipant);
 
   // Only show player participants in the waiting room list
   const playerParticipants = participants.filter((p) => p.is_player);
 
   async function handleRollInitiative() {
-    if (rolling) return;
+    if (rolling || loading) return;
     setRolling(true);
     try {
       const total = await rollPool({
@@ -136,8 +156,12 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
       {/* Roll button */}
       <div className="flex flex-col items-center gap-2">
         {!ownParticipant.has_rolled_initiative && (
-          <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+          <label
+            htmlFor="initiative-surprised"
+            className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none"
+          >
             <input
+              id="initiative-surprised"
               type="checkbox"
               checked={surprised}
               onChange={(e) => setSurprised(e.target.checked)}
@@ -148,23 +172,19 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
         )}
         <Button
           size="lg"
-          onClick={handleRollInitiative}
-          disabled={rolling || ownParticipant.has_rolled_initiative}
+          onClick={() => void handleRollInitiative()}
+          disabled={rolling || loading || ownParticipant.has_rolled_initiative}
           className="gap-2 px-8"
         >
-          {rolling ? (
+          {rolling || loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Swords className="h-4 w-4" />
           )}
-          {ownParticipant.has_rolled_initiative
-            ? "Rolled!"
-            : rolling
-              ? "Rolling…"
-              : `Roll Initiative (d20 ${modLabel})`}
+          {rollLabel(ownParticipant.has_rolled_initiative, rolling, loading, modLabel)}
         </Button>
         <p className="text-xs text-muted-foreground">
-          Initiative bonus: {modLabel}
+          Initiative bonus: {loading ? "…" : modLabel}
         </p>
       </div>
     </div>

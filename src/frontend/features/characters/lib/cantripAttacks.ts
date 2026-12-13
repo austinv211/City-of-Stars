@@ -22,13 +22,22 @@ export interface CantripAttack {
   saveAbility: string | null;
   /** Damage dice at the character's level. */
   dice: string;
+  /** Added to the damage roll by effects (Agonizing Blast, Potent Spellcasting). */
+  damageMod: number;
   damageType: string | null;
+  /** Range and other notes from effects (Eldritch Spear). */
+  notes: string[];
 }
 
 export interface Caster {
   level: number;
   spellMod: number;
   proficiencyBonus: number;
+  /** A spell cast with a different ability (a lineage's), by spell name. */
+  modFor?: (name: string) => number | undefined;
+  /** Damage effects add to this spell (decision 0019). */
+  damageBonus?: (name: string) => number;
+  notesFor?: (name: string) => string[];
 }
 
 /** Cantrip damage grows by one die at character levels 5, 11 and 17. */
@@ -45,16 +54,37 @@ export function cantripAttacks(
     const dice = /^(\d+)d(\d+)/.exec(s.damage_dice ?? "");
     if (s.level !== 0 || !dice || !s.attack_type) continue;
     const save = /^(\w+) save$/i.exec(s.attack_type.trim());
-    const count = Number(dice[1]) * cantripDiceCount(caster.level);
     rows.push({
-      name: s.name,
-      kind: save ? "save" : "attack",
-      bonus: save ? null : caster.spellMod + caster.proficiencyBonus,
-      dc: save ? 8 + caster.spellMod + caster.proficiencyBonus : null,
-      saveAbility: save ? save[1].toLowerCase() : null,
-      dice: `${String(count)}d${dice[2]}`,
+      ...cantripRoll(
+        s.name,
+        save,
+        Number(dice[1]) * cantripDiceCount(caster.level),
+        dice[2],
+        caster,
+      ),
       damageType: s.damage_type,
     });
   }
   return rows;
+}
+
+/** One cantrip's numbers, with the effects that apply to it by name. */
+function cantripRoll(
+  name: string,
+  save: RegExpExecArray | null,
+  count: number,
+  sides: string,
+  caster: Caster,
+): Omit<CantripAttack, "damageType"> {
+  const mod = caster.modFor?.(name) ?? caster.spellMod;
+  return {
+    name,
+    kind: save ? "save" : "attack",
+    bonus: save ? null : mod + caster.proficiencyBonus,
+    dc: save ? 8 + mod + caster.proficiencyBonus : null,
+    saveAbility: save ? save[1].toLowerCase() : null,
+    dice: `${String(count)}d${sides}`,
+    damageMod: caster.damageBonus?.(name) ?? 0,
+    notes: caster.notesFor?.(name) ?? [],
+  };
 }

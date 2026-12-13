@@ -2,80 +2,43 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errorMessage";
 import { decisionsOf, withDecision, type Build } from "@/lib/ruleset/build";
-import {
-  buildCharacter,
-  type Decisions,
-  type RulesetIndex,
-} from "@/lib/ruleset/engine";
+import type { Decisions, RulesetIndex } from "@/lib/ruleset/engine";
+import { applyChange } from "../lib/applyChange";
 import { applySync } from "../lib/applySync";
-import { planSync, type CharacterHoldings } from "../lib/buildSync";
-import { planLevelSync } from "../lib/levelSync";
-import { describeSync } from "../lib/describeSync";
+import type { CharacterHoldings } from "../lib/buildSync";
+import { planChange } from "../lib/changePlan";
+import { describeChange } from "../lib/describeChange";
 import { characterBuild, loadHoldings } from "../lib/holdings";
-import { inferDecisions, promptChoices } from "../lib/pendingChoices";
-import type { CharacterWithScores } from "../types/character.types";
+import { inferDecisions } from "../lib/pendingChoices";
+import { unsavedPicks } from "../lib/sheetChoices";
+import { sheetView } from "../lib/sheetView";
+import { finalAbilityScores, type CharacterWithScores } from "../types/character.types";
+
+const finalOf = (character: CharacterWithScores) => {
+  const sc = character.ability_scores;
+  return sc
+    ? finalAbilityScores(sc, sc.background_bonus_primary, sc.background_bonus_secondary)
+    : null;
+};
 
 /**
- * The prompt's picks before and after the player's draft, the choices to
- * show, and the fixed grants missing from the sheet.
+ * The stored build and what the sheet holds. A legacy character's picks are
+ * inferred from its sheet; a just-written build stands in until the refreshed
+ * character carries it, so nothing acts on the pre-save build in between.
  */
-function sheetView(
-  ruleset: RulesetIndex,
-  stored: Build,
-  holdings: CharacterHoldings,
-  draft: Decisions,
-  subclass: string | null,
-) {
-  const before = buildCharacter(ruleset, stored.selection, stored.decisions);
-  const selection = {
-    ...stored.selection,
-    subclass: stored.selection.subclass ?? subclass,
-  };
-  const after = buildCharacter(ruleset, selection, { ...stored.decisions, ...draft });
-  // Keep a choice on screen once it's filled, and show sub-choices it opens.
-  const open = new Set(promptChoices(before).map((c) => c.path));
-  const had = new Set(before.choices.map((c) => c.path));
-  const choices = after.choices.filter(
-    (c) => open.has(c.path) || (!had.has(c.path) && promptChoices(after).includes(c)),
-  );
-  const missingPlan = planSync(before, ruleset, holdings);
-  return {
-    before,
-    after,
-    selection,
-    choices,
-    missing: describeSync(missingPlan, holdings),
-    missingPlan,
-  };
-}
-
-/**
- * The sheet's "Choices to make" (decision 0006): choices the build reached
- * but nobody made, a subclass due and not picked, and fixed grants missing
- * from the sheet. Characters made before builds have their existing picks
- * inferred from the sheet first, so only real gaps show.
- */
-export function useSheetChoices(
+function useStoredBuild(
   character: CharacterWithScores,
   ruleset: RulesetIndex,
-  onChanged: () => void,
+  onError: (message: string) => void,
 ) {
   const [holdings, setHoldings] = useState<CharacterHoldings | null>(null);
-  const [draft, setDraft] = useState<Decisions>({});
-  const [subclass, setSubclass] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // The build just written, used until the refreshed character carries it,
-  // so nothing acts on the pre-save build in between.
   const [written, setWritten] = useState<Build | null>(null);
-
   const reload = useCallback(
     () =>
       loadHoldings(character.id).then(setHoldings, (e: unknown) => {
-        setError(errorMessage(e));
+        onError(errorMessage(e));
       }),
-    [character.id],
+    [character.id, onError],
   );
   useEffect(() => {
     void reload();
@@ -100,13 +63,53 @@ export function useSheetChoices(
     !!build &&
     !build.selection.subclass &&
     character.level >= cls.subclassLevel;
+  return { holdings, reload, build, stored, setWritten, askSubclass };
+}
+
+/**
+ * The sheet's picks (decisions 0006, 0015–0017): one draft shared by the
+ * feature rows, the "Choices to make" prompt and the pinned edit bar.
+ * Characters made before builds have their existing picks inferred from the
+ * sheet first, so only real gaps show.
+ */
+export function useSheetChoices(
+  character: CharacterWithScores,
+  ruleset: RulesetIndex,
+  onChanged: () => void,
+) {
+  const [draft, setDraft] = useState<Decisions>({});
+  const [subclass, setSubclass] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { holdings, reload, build, stored, setWritten, askSubclass } = useStoredBuild(
+    character,
+    ruleset,
+    setError,
+  );
 
   const view = useMemo(
     () => stored && holdings && sheetView(ruleset, stored, holdings, draft, subclass),
     [ruleset, stored, holdings, draft, subclass],
   );
 
-  async function run(work: () => Promise<Build | null>) {
+  const final = useMemo(() => finalOf(character), [character]);
+  const unsaved =
+    (stored ? unsavedPicks(draft, stored.decisions) : 0) + (subclass ? 1 : 0);
+  const plan = useMemo(() => {
+    if (!view || !holdings || !final || unsaved === 0) return null;
+    const { before, after } = view;
+    return planChange({
+      before,
+      after,
+      ruleset,
+      holdings,
+      final,
+      level: character.level,
+    });
+  }, [view, holdings, final, unsaved, ruleset, character.level]);
+
+  /** Resolves true once the work is written, false when it failed (shown as `error`). */
+  async function run(work: () => Promise<Build | null>): Promise<boolean> {
     setBusy(true);
     setError(null);
     try {
@@ -117,17 +120,19 @@ export function useSheetChoices(
       // Fresh holdings before the buttons come back, so nothing is added twice.
       await reload();
       onChanged();
+      return true;
     } catch (e) {
       setError(errorMessage(e));
+      return false;
     } finally {
       setBusy(false);
     }
   }
 
-  /** Stores the picks and writes only what they add. */
+  /** Stores the picks; takes off what old picks gave and writes what new ones add. */
   const save = () =>
     run(async () => {
-      if (!view || !stored || !holdings) return null;
+      if (!view || !stored || !plan) return null;
       const next = {
         ...stored,
         selection: view.selection,
@@ -139,10 +144,11 @@ export function useSheetChoices(
         .update({ build: next, subclass: name ?? character.subclass })
         .eq("id", character.id);
       if (e) throw e;
-      await applySync(
-        character.id,
-        planLevelSync(view.before, view.after, ruleset, holdings),
-      );
+      await applyChange(character.id, plan, {
+        scores: character.ability_scores,
+        hpMax: character.hp_max ?? 0,
+        hpCurrent: character.hp_current ?? 0,
+      });
       return next;
     });
 
@@ -160,21 +166,34 @@ export function useSheetChoices(
       return next;
     });
 
-  const unsaved = Object.keys(draft).length > 0 || subclass !== null;
   return {
     ready: !!view,
     classKey: build?.selection.class ?? "",
     askSubclass,
     subclass,
     setSubclass,
+    /** Open choices, for the prompt. */
     choices: view?.choices ?? [],
+    /** Every choice the sheet shows, placed in rows and groups. */
+    placed: view?.placed ?? null,
+    abilityTotals: final ?? undefined,
     onChoice: (path: string, values: string[]) =>
       setDraft((d) => withDecision(d, path, values)),
     missing: view?.missing ?? [],
     unsaved,
+    preview:
+      plan && final
+        ? describeChange(plan, { final, hpMax: character.hp_max ?? 0 })
+        : [],
     save,
+    discard: () => {
+      setDraft({});
+      setSubclass(null);
+    },
     applyMissing,
     busy,
     error,
   };
 }
+
+export type SheetChoices = ReturnType<typeof useSheetChoices>;

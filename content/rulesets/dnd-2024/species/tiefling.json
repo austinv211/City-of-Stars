@@ -19,6 +19,11 @@
       "amount": 60
     },
     {
+      "type": "feature",
+      "value": "Fiendish Legacy",
+      "summary": "Abyssal, chthonic or infernal: a resistance and spells you cast with the ability you pick."
+    },
+    {
       "type": "choice",
       "id": "legacy",
       "choose": "option",
@@ -121,19 +126,44 @@
         {
           "key": "intelligence",
           "name": "Intelligence",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "intelligence",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your legacy spells with Intelligence."
         },
         {
           "key": "wisdom",
           "name": "Wisdom",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "wisdom",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your legacy spells with Wisdom."
         },
         {
           "key": "charisma",
           "name": "Charisma",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "charisma",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your legacy spells with Charisma."
         }
-      ]
+      ],
+      "feature": "Fiendish Legacy"
     },
     {
       "type": "feature",

@@ -10,6 +10,7 @@ import { HPPanel } from "./HPPanel";
 import { SkillsPanel } from "./SkillsPanel";
 import { QuickRolls } from "./QuickRolls";
 import { checkModifiers } from "../lib/checkModifiers";
+import { spellHooks } from "../lib/spellEffects";
 import { InventoryPanel } from "./InventoryPanel";
 import { AttacksPanel } from "./AttacksPanel";
 import { SpellsPanel } from "./SpellsPanel";
@@ -175,6 +176,7 @@ export function CharacterSheet({
   // Spell stats
   const rules = useSheetRules(character);
   const attackList = useAttackList(character, attacks, inventory);
+  const spellFx = spellHooks({ ...rules, final });
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
     ? abilityModifier(final[spellAbility])
@@ -185,7 +187,10 @@ export function CharacterSheet({
   // Jack of All Trades (Bard 2+): half prof on non-proficient ability checks + initiative.
   const joat = hasJackOfAllTrades(character.class, character.level);
   const joatBonus = joat ? halfProficiencyBonus(derived.proficiencyBonus) : 0;
-  const derivedDisplay = joat ? { ...derived, initiative: derived.initiative + joatBonus } : derived;
+  const derivedDisplay = {
+    ...derived,
+    initiative: derived.initiative + joatBonus + rules.effects.initiative,
+  };
 
   // Passive scores — include proficiency and expertise (SRD: 10 + every modifier
   // that applies to the check).
@@ -201,7 +206,7 @@ export function CharacterSheet({
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
     .flatMap((i) => armorByName.get(armorKey(i.item_name)) ?? []);
-  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.armoredAcBonus) : null;
+  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.effects) : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
   // whose category isn't in the character's armor proficiencies.
@@ -306,13 +311,7 @@ export function CharacterSheet({
 
       {/* ── Choices the rules say are still open (decision 0006) ── */}
       {isOwn && !character.level_up_pending && (
-        <ChoicesPrompt
-          character={character}
-          onChanged={() => {
-            onRefreshCharacter();
-            onRefreshSpells();
-          }}
-        />
+        <ChoicesPrompt />
       )}
 
       {/* ── Derived Stats ── */}
@@ -411,6 +410,7 @@ export function CharacterSheet({
             proficiencies: character.proficiencies,
             jackOfAllTrades: joat,
             exhaustion: character.exhaustion,
+            effects: rules.effects,
           })}
         />
       )}
@@ -438,6 +438,7 @@ export function CharacterSheet({
       {/* ── Skills ── */}
       <SkillsPanel
         finalScores={final}
+        effects={rules.effects}
         proficiencies={character.proficiencies}
         proficiencyBonus={derived.proficiencyBonus}
         halfProficiency={joat}
@@ -476,6 +477,7 @@ export function CharacterSheet({
         canEdit={canEdit}
         onRefresh={onRefreshCharacter}
         strengthScore={final.strength}
+        extraSenses={rules.effects.extraSenses}
       />
 
       {/* ── Weapons & Damage Cantrips ── */}
@@ -490,6 +492,7 @@ export function CharacterSheet({
             spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}
+            spellEffects={spellFx}
           />
         </CardContent>
       </Card>
@@ -512,6 +515,9 @@ export function CharacterSheet({
             onRefresh={onRefreshSpells}
             preparedOutsideLimit={rules.preparedOutsideLimit}
             ruleSpells={rules.spells}
+            castingNote={(name) =>
+              spellFx.castingNote(name, spellAbility ?? null, derived.proficiencyBonus)
+            }
           />
         </CardContent>
       </Card>

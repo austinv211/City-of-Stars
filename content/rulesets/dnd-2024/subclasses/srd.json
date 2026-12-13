@@ -117,6 +117,7 @@
           {
             "key": "arid",
             "name": "Arid",
+            "summary": "Circle spells for arid land, and at level 10 Resistance to Fire damage. You can change land on a Long Rest.",
             "grants": [
               {
                 "type": "spell",
@@ -164,6 +165,7 @@
           {
             "key": "polar",
             "name": "Polar",
+            "summary": "Circle spells for polar land, and at level 10 Resistance to Cold damage. You can change land on a Long Rest.",
             "grants": [
               {
                 "type": "spell",
@@ -211,6 +213,7 @@
           {
             "key": "temperate",
             "name": "Temperate",
+            "summary": "Circle spells for temperate land, and at level 10 Resistance to Lightning damage. You can change land on a Long Rest.",
             "grants": [
               {
                 "type": "spell",
@@ -258,6 +261,7 @@
           {
             "key": "tropical",
             "name": "Tropical",
+            "summary": "Circle spells for tropical land, and at level 10 Resistance to Poison damage. You can change land on a Long Rest.",
             "grants": [
               {
                 "type": "spell",
@@ -492,50 +496,85 @@
           {
             "key": "acid",
             "name": "Acid",
+            "summary": "Resistance to Acid damage, and add your Charisma modifier to one damage roll of spells that deal Acid damage.",
             "grants": [
               {
                 "type": "resistance",
                 "value": "acid"
+              },
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "charisma",
+                "damageType": "acid"
               }
             ]
           },
           {
             "key": "cold",
             "name": "Cold",
+            "summary": "Resistance to Cold damage, and add your Charisma modifier to one damage roll of spells that deal Cold damage.",
             "grants": [
               {
                 "type": "resistance",
                 "value": "cold"
+              },
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "charisma",
+                "damageType": "cold"
               }
             ]
           },
           {
             "key": "fire",
             "name": "Fire",
+            "summary": "Resistance to Fire damage, and add your Charisma modifier to one damage roll of spells that deal Fire damage.",
             "grants": [
               {
                 "type": "resistance",
                 "value": "fire"
+              },
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "charisma",
+                "damageType": "fire"
               }
             ]
           },
           {
             "key": "lightning",
             "name": "Lightning",
+            "summary": "Resistance to Lightning damage, and add your Charisma modifier to one damage roll of spells that deal Lightning damage.",
             "grants": [
               {
                 "type": "resistance",
                 "value": "lightning"
+              },
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "charisma",
+                "damageType": "lightning"
               }
             ]
           },
           {
             "key": "poison",
             "name": "Poison",
+            "summary": "Resistance to Poison damage, and add your Charisma modifier to one damage roll of spells that deal Poison damage.",
             "grants": [
               {
                 "type": "resistance",
                 "value": "poison"
+              },
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "charisma",
+                "damageType": "poison"
               }
             ]
           }
@@ -875,11 +914,20 @@
           {
             "key": "colossus-slayer",
             "name": "Colossus Slayer",
-            "grants": []
+            "summary": "Once per turn, a weapon hit deals an extra 1d8 damage to a creature missing any Hit Points.",
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d8",
+                "damageType": "vs. a wounded target"
+              }
+            ]
           },
           {
             "key": "horde-breaker",
             "name": "Horde Breaker",
+            "summary": "Once per turn, make another weapon attack against a different creature within 5 ft of your target.",
             "grants": []
           }
         ],
@@ -896,11 +944,13 @@
           {
             "key": "escape-the-horde",
             "name": "Escape the Horde",
+            "summary": "Opportunity Attacks against you have Disadvantage.",
             "grants": []
           },
           {
             "key": "multiattack-defense",
             "name": "Multiattack Defense",
+            "summary": "After a creature hits you, its other attacks against you this turn have Disadvantage.",
             "grants": []
           }
         ],

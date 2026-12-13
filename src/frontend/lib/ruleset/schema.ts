@@ -1,59 +1,18 @@
 import { z } from "zod";
 import { Ability, ContentKey, Source } from "./schema.shared";
+import { FixedGrant, levelField } from "./schema.grants";
 import { Armor, Gear, Lookup, Tool, Weapon } from "./schema.items";
 import { Monster } from "./schema.monsters";
 
 export * from "./schema.shared";
 export * from "./schema.items";
+export * from "./schema.grants";
 
 /**
  * One schema for every kind of ruleset content (decision 0002). Content files
  * under content/rulesets/ are validated against it in tests, and rows read
  * from ruleset_content are parsed with it at runtime.
  */
-
-/** Things a character can simply have. */
-export const FIXED_GRANT_TYPES = [
-  "skill",
-  "expertise",
-  "save",
-  "tool",
-  "armor",
-  "weapon",
-  "language",
-  "feat",
-  "spell",
-  "feature",
-  /** value "walk" sets walking speed, "walk-bonus" adds to it, others (climb, swim, fly) are separate modes. */
-  "speed",
-  "size",
-  "sense",
-  "resistance",
-  "equipment",
-  "resource",
-  "weapon-mastery",
-  "ability",
-  "hp-per-level",
-  /** A flat Hit Point maximum increase (Boon of Fortitude). */
-  "hp-bonus",
-] as const;
-
-const levelField = z.number().int().min(1).max(20).optional();
-
-export const FixedGrant = z.object({
-  type: z.enum(FIXED_GRANT_TYPES),
-  /** Skill/tool/feat/spell key, feature name, sense name, etc. */
-  value: z.string(),
-  /** Numeric payload: speed in feet, sense range, ability increase, resource max. */
-  amount: z.number().optional(),
-  /** Character level (or class level for class grants) it arrives at. Default 1. */
-  level: levelField,
-  /** For features: a short summary in our own words. */
-  summary: z.string().optional(),
-  /** For spells: always prepared, and the ability used to cast it. */
-  alwaysPrepared: z.boolean().optional(),
-});
-export type FixedGrant = z.infer<typeof FixedGrant>;
 
 /** What a choice picks from. Exactly one filter per choice. */
 export const ChoiceFrom = z.union([
@@ -86,6 +45,20 @@ export const ChoiceFrom = z.union([
    * e.g. "spells" for a Wizard's spellbook (decision 0010).
    */
   z.object({ picked: z.string() }),
+  /**
+   * Spells the character already has from grants under `under` (a path such
+   * as "class:warlock"): "one of your known Warlock cantrips that deals
+   * damage" (Agonizing Blast).
+   */
+  z.object({
+    knownSpells: z.object({
+      under: z.string(),
+      level: z.number().int().min(0).max(9).optional(),
+      damage: z.boolean().optional(),
+      /** Only spells that make an attack roll (Repelling Blast). */
+      attackRoll: z.boolean().optional(),
+    }),
+  }),
 ]);
 export type ChoiceFrom = z.infer<typeof ChoiceFrom>;
 
@@ -98,6 +71,11 @@ export const CHOICE_TYPES = [
   "spell",
   /** Prepare spells another choice picked, e.g. from a Wizard's spellbook. */
   "prepared-spell",
+  /**
+   * Point at a spell the character already has, for an effect to target
+   * (Agonizing Blast's cantrip). Grants nothing itself.
+   */
+  "spell-target",
   "weapon-mastery",
   "ability",
   "option",
@@ -112,6 +90,8 @@ export interface ChoiceGrantInput {
   choose: (typeof CHOICE_TYPES)[number];
   count: number;
   label: string;
+  /** The feature row the choice belongs to, when its label doesn't name it (decision 0015). */
+  feature?: string;
   level?: number;
   from?: ChoiceFrom;
   options?: OptionInput[];
@@ -167,6 +147,7 @@ export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
       choose: z.enum(CHOICE_TYPES),
       count: z.number().int().min(1),
       label: z.string(),
+      feature: z.string().optional(),
       level: levelField,
       from: ChoiceFrom.optional(),
       options: z.array(Option).optional(),

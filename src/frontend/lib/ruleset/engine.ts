@@ -3,11 +3,23 @@ import {
   emptyCharacter,
   type BuiltCharacter,
   type Decisions,
-  type Granted,
   type RulesetIndex,
   type Selection,
 } from "./types";
 import { ChoiceOptions } from "./options";
+import {
+  addSense,
+  addTo,
+  applySenseBonuses,
+  backgroundIncreases,
+  fingerprint,
+  spellGrant,
+  LIST_FIELDS,
+  scaled,
+  resolveEffect,
+  sizeChoice,
+  type ListField,
+} from "./engine.grants";
 
 export * from "./types";
 
@@ -42,13 +54,6 @@ export function buildCharacter(
   return view;
 }
 
-/** Choices derive from the grants, so stable grants mean a settled build;
- *  skipping the option lists keeps this cheap for big spell lists. */
-function fingerprint(built: BuiltCharacter): string {
-  const { choices: _choices, pending: _pending, ...grants } = built;
-  return JSON.stringify(grants);
-}
-
 // ── Builder ─────────────────────────────────────────────────────────────────
 
 class Builder {
@@ -80,6 +85,11 @@ class Builder {
     if (species) {
       this.addSpeed("walk", species.speed);
       this.walk(species.grants, `species:${species.key}`, `Species: ${species.name}`);
+      this.chooseSize(
+        species.sizes,
+        `species:${species.key}`,
+        `Species: ${species.name}`,
+      );
     }
     if (background) {
       this.checkBackgroundAbilities(background.abilityOptions);
@@ -99,7 +109,20 @@ class Builder {
         `subclass:${subclass.key}`,
         `Subclass: ${subclass.name}`,
       );
+    applySenseBonuses(this.out.senses, this.senseBonus);
+    // Speeds "equal to your Speed" follow the final walking speed.
+    for (const e of this.out.effects)
+      if (e.kind === "speed-as-walk" && e.mode) this.addSpeed(e.mode, this.out.speed);
     return this.out;
+  }
+
+  /** Species that come in two sizes ask which (decision 0019). */
+  private chooseSize(sizes: readonly string[], path: string, source: string) {
+    if (sizes.length === 1) {
+      this.out.size = sizes[0];
+      return;
+    }
+    this.choose(sizeChoice(sizes), path, source);
   }
 
   private error(message: string) {
@@ -107,21 +130,14 @@ class Builder {
   }
 
   private checkBackgroundAbilities(allowed: readonly Ability[]) {
-    const entries = Object.entries(this.selection.backgroundAbilities).filter(
-      ([, v]) => v !== 0,
-    );
-    const shape = entries
-      .map(([, v]) => v)
-      .sort()
-      .join(",");
-    const outside = entries.filter(([a]) => !allowed.includes(a as Ability));
-    if (outside.length > 0 || (shape !== "1,2" && shape !== "1,1,1")) {
+    const entries = backgroundIncreases(this.selection.backgroundAbilities, allowed);
+    if (!entries) {
       this.error(
         "Background ability increases must be +2/+1 or +1/+1/+1 among the background's abilities",
       );
       return;
     }
-    for (const [ability, value] of entries) this.addAbility(ability as Ability, value);
+    for (const [ability, value] of entries) this.addAbility(ability, value);
   }
 
   private walk(grants: readonly Grant[], path: string, source: string) {
@@ -154,7 +170,8 @@ class Builder {
     skill: (g, source) => this.addSkill(g.value, source),
     expertise: (g, _s, path) => this.addExpertise(g.value, path),
     feat: (g, _s, path) => this.addFeat(g.value, path, false),
-    spell: (g, source) => this.addSpell(g.value, source, g.alwaysPrepared),
+    spell: (g, source, path) =>
+      this.out.spells.push(spellGrant(g.value, source, path, g.alwaysPrepared)),
     feature: (g, source) =>
       this.out.features.push({
         name: g.value,
@@ -163,16 +180,20 @@ class Builder {
         level: g.level ?? 1,
       }),
     speed: (g) => this.addSpeed(g.value, g.amount ?? 0),
-    sense: (g) =>
-      (this.out.senses[g.value] = Math.max(
-        this.out.senses[g.value] ?? 0,
-        g.amount ?? 0,
-      )),
-    size: () => undefined,
+    sense: (g) => addSense(this.out.senses, this.senseBonus, g),
+    size: (g) => (this.out.size = g.value),
     equipment: (g, source) =>
       this.out.equipment.push({ value: g.value, amount: g.amount ?? 1, source }),
     resource: (g, source) =>
-      this.out.resources.push({ name: g.value, max: g.amount ?? 1, source }),
+      this.out.resources.push({
+        name: g.value,
+        max: scaled(g, this.selection.level) ?? 1,
+        source,
+      }),
+    effect: (g, source, path) =>
+      this.out.effects.push(
+        resolveEffect(g, source, path, this.decisions, this.selection.level),
+      ),
     "weapon-mastery": (g) => this.addMastery(g.value),
     ability: (g) => this.addAbility(g.value as Ability, g.amount ?? 1),
     "hp-per-level": (g) => (this.out.hpPerLevel += g.amount ?? 0),
@@ -255,6 +276,7 @@ class Builder {
     const pending = {
       path,
       label: choice.label,
+      ...(choice.feature && { feature: choice.feature }),
       source: parentSource,
       choose: choice.choose,
       count: choice.count,
@@ -272,6 +294,7 @@ class Builder {
   }
 
   private walkSpeed = { base: 0, bonus: 0 };
+  private readonly senseBonus: Record<string, number> = {};
 
   /** The highest walking speed set wins; bonuses stack on top of it. */
   private addSpeed(mode: string, feet: number) {
@@ -304,16 +327,15 @@ class Builder {
     },
     "skill-or-expertise": (v, path, source) => this.skillOrExpertise(v, path, source),
     feat: (v, path) => this.addFeat(v, path, true),
-    spell: (v, path, source, choice) => this.addSpell(v, source, choice.prepared, path),
-    "prepared-spell": (v, path, source) => this.addSpell(v, source, true, path),
+    spell: (v, path, source, choice) =>
+      this.out.spells.push(spellGrant(v, source, path, choice.prepared, path)),
+    "prepared-spell": (v, path, source) =>
+      this.out.spells.push(spellGrant(v, source, path, true, path)),
     "weapon-mastery": (v) => this.addMastery(v),
+    "spell-target": () => undefined,
     ability: (v) => this.addAbility(v as Ability, 1),
     option: (v, path, source, choice) => this.applyOption(choice, v, path, source),
   };
-
-  private addSpell(key: string, source: string, prepared?: boolean, pickedBy?: string) {
-    this.out.spells.push({ key, source, alwaysPrepared: prepared ?? true, pickedBy });
-  }
 
   private applyPick(choice: ChoiceGrant, value: string, path: string, source: string) {
     this.pickHandlers[choice.choose](value, path, source, choice);
@@ -331,26 +353,4 @@ class Builder {
     if (option)
       this.walk(option.grants, `${path}:${value}`, `${source}: ${option.name}`);
   }
-}
-
-/** Fixed grant types that just add to a list on the character. */
-const LIST_FIELDS = {
-  save: "saves",
-  tool: "tools",
-  armor: "armor",
-  weapon: "weapons",
-  language: "languages",
-  resistance: "resistances",
-} as const;
-type ListField = (typeof LIST_FIELDS)[keyof typeof LIST_FIELDS];
-
-function addTo(
-  record: Record<string, Granted>,
-  key: string,
-  source: string,
-  picked = false,
-) {
-  const granted = (record[key] ??= { sources: [], pickedBy: [] });
-  granted.sources.push(source);
-  if (picked) granted.pickedBy.push(source);
 }

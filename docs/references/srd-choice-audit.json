@@ -1,0 +1,345 @@
+{
+  "Class: Barbarian / Ability Score Improvement": {
+    "choices": ["class:barbarian/asi"]
+  },
+  "Class: Barbarian / Barbarian Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Barbarian / Brutal Strike": {
+    "not": "Chosen in play each time it's used; nothing to store on the sheet."
+  },
+  "Class: Barbarian / Epic Boon": {
+    "choices": ["class:barbarian/epic-boon"]
+  },
+  "Class: Barbarian / Primal Knowledge": {
+    "choices": ["class:barbarian/primal-knowledge"]
+  },
+  "Class: Barbarian / Weapon Mastery": {
+    "choices": ["class:barbarian/mastery"]
+  },
+  "Class: Bard / Ability Score Improvement": {
+    "choices": ["class:bard/asi"]
+  },
+  "Class: Bard / Bard Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Bard / Epic Boon": {
+    "choices": ["class:bard/epic-boon"]
+  },
+  "Class: Bard / Expertise": {
+    "choices": ["class:bard/expertise"]
+  },
+  "Class: Bard / Magical Secrets": {
+    "choices": ["class:bard/spells"]
+  },
+  "Class: Bard / Spellcasting": {
+    "choices": ["class:bard/cantrips", "class:bard/spells"]
+  },
+  "Class: Cleric / Ability Score Improvement": {
+    "choices": ["class:cleric/asi"]
+  },
+  "Class: Cleric / Blessed Strikes": {
+    "choices": ["class:cleric/blessed-strikes"]
+  },
+  "Class: Cleric / Channel Divinity": {
+    "not": "Which effect to use is chosen in play; both effects are known."
+  },
+  "Class: Cleric / Cleric Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Cleric / Divine Intervention": {
+    "not": "The spell is chosen when the feature is used."
+  },
+  "Class: Cleric / Divine Order": {
+    "choices": ["class:cleric/divine-order"]
+  },
+  "Class: Cleric / Epic Boon": {
+    "choices": ["class:cleric/epic-boon"]
+  },
+  "Class: Cleric / Greater Divine Intervention": {
+    "not": "Wish is chosen when the feature is used."
+  },
+  "Class: Cleric / Spellcasting": {
+    "choices": ["class:cleric/cantrips", "class:cleric/spells"]
+  },
+  "Class: Druid / Ability Score Improvement": {
+    "choices": ["class:druid/asi"]
+  },
+  "Class: Druid / Archdruid": {
+    "not": "Chosen in play each time it's used; nothing to store on the sheet."
+  },
+  "Class: Druid / Druid Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Druid / Elemental Fury": {
+    "choices": ["class:druid/elemental-fury"]
+  },
+  "Class: Druid / Epic Boon": {
+    "choices": ["class:druid/epic-boon"]
+  },
+  "Class: Druid / Primal Order": {
+    "choices": ["class:druid/primal-order"]
+  },
+  "Class: Druid / Spellcasting": {
+    "choices": ["class:druid/cantrips", "class:druid/spells"]
+  },
+  "Class: Druid / Wild Shape": {
+    "not": "Known Beast forms are a real pick, swappable on a Long Rest, but forms are stat blocks from the monster library; not modeled yet (follow-up in the feature-choices PR)."
+  },
+  "Class: Fighter / Ability Score Improvement": {
+    "choices": ["class:fighter/asi"]
+  },
+  "Class: Fighter / Epic Boon": {
+    "choices": ["class:fighter/epic-boon"]
+  },
+  "Class: Fighter / Fighter Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Fighter / Fighting Style": {
+    "choices": ["class:fighter/fighting-style"]
+  },
+  "Class: Fighter / Weapon Mastery": {
+    "choices": ["class:fighter/mastery"]
+  },
+  "Class: Monk / Ability Score Improvement": {
+    "choices": ["class:monk/asi"]
+  },
+  "Class: Monk / Deflect Attacks": {
+    "not": "Chosen in play each time it's used; nothing to store on the sheet."
+  },
+  "Class: Monk / Empowered Strikes": {
+    "not": "Force or normal damage is chosen on each hit."
+  },
+  "Class: Monk / Epic Boon": {
+    "choices": ["class:monk/epic-boon"]
+  },
+  "Class: Monk / Heightened Focus": {
+    "not": "Chosen in play each time it's used; nothing to store on the sheet."
+  },
+  "Class: Monk / Monk Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Paladin / Ability Score Improvement": {
+    "choices": ["class:paladin/asi"]
+  },
+  "Class: Paladin / Channel Divinity": {
+    "not": "Which effect to use is chosen in play."
+  },
+  "Class: Paladin / Epic Boon": {
+    "choices": ["class:paladin/epic-boon"]
+  },
+  "Class: Paladin / Fighting Style": {
+    "choices": ["class:paladin/fighting-style"]
+  },
+  "Class: Paladin / Paladin Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Paladin / Spellcasting": {
+    "choices": ["class:paladin/spells"]
+  },
+  "Class: Paladin / Weapon Mastery": {
+    "choices": ["class:paladin/mastery"]
+  },
+  "Class: Ranger / Ability Score Improvement": {
+    "choices": ["class:ranger/asi"]
+  },
+  "Class: Ranger / Deft Explorer": {
+    "choices": ["class:ranger/deft-explorer-languages"]
+  },
+  "Class: Ranger / Epic Boon": {
+    "choices": ["class:ranger/epic-boon"]
+  },
+  "Class: Ranger / Expertise": {
+    "choices": ["class:ranger/deft-explorer", "class:ranger/expertise"]
+  },
+  "Class: Ranger / Fighting Style": {
+    "choices": ["class:ranger/fighting-style"]
+  },
+  "Class: Ranger / Ranger Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Ranger / Spellcasting": {
+    "choices": ["class:ranger/spells"]
+  },
+  "Class: Ranger / Weapon Mastery": {
+    "choices": ["class:ranger/mastery"]
+  },
+  "Class: Rogue / Ability Score Improvement": {
+    "choices": ["class:rogue/asi"]
+  },
+  "Class: Rogue / Epic Boon": {
+    "choices": ["class:rogue/epic-boon"]
+  },
+  "Class: Rogue / Expertise": {
+    "choices": ["class:rogue/expertise"]
+  },
+  "Class: Rogue / Rogue Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Rogue / Thieves' Cant": {
+    "choices": ["class:rogue/thieves-cant-language"]
+  },
+  "Class: Rogue / Weapon Mastery": {
+    "choices": ["class:rogue/mastery"]
+  },
+  "Class: Sorcerer / Ability Score Improvement": {
+    "choices": ["class:sorcerer/asi"]
+  },
+  "Class: Sorcerer / Epic Boon": {
+    "choices": ["class:sorcerer/epic-boon"]
+  },
+  "Class: Sorcerer / Metamagic": {
+    "choices": ["class:sorcerer/metamagic"]
+  },
+  "Class: Sorcerer / Sorcerer Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Sorcerer / Spellcasting": {
+    "choices": ["class:sorcerer/cantrips", "class:sorcerer/spells"]
+  },
+  "Class: Warlock / Ability Score Improvement": {
+    "choices": ["class:warlock/asi"]
+  },
+  "Class: Warlock / Eldritch Invocations": {
+    "choices": ["class:warlock/invocation"]
+  },
+  "Class: Warlock / Epic Boon": {
+    "choices": ["class:warlock/epic-boon"]
+  },
+  "Class: Warlock / Mystic Arcanum": {
+    "choices": ["class:warlock/mystic-arcanum"]
+  },
+  "Class: Warlock / Pact Magic": {
+    "choices": ["class:warlock/cantrips", "class:warlock/spells"]
+  },
+  "Class: Warlock / Warlock Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Class: Wizard / Ability Score Improvement": {
+    "choices": ["class:wizard/asi"]
+  },
+  "Class: Wizard / Arcane Recovery": {
+    "not": "Slots to recover are chosen on each Short Rest."
+  },
+  "Class: Wizard / Epic Boon": {
+    "choices": ["class:wizard/epic-boon"]
+  },
+  "Class: Wizard / Scholar": {
+    "choices": ["class:wizard/scholar"]
+  },
+  "Class: Wizard / Signature Spells": {
+    "choices": ["class:wizard/signature-spells"]
+  },
+  "Class: Wizard / Spell Mastery": {
+    "choices": ["class:wizard/spell-mastery"]
+  },
+  "Class: Wizard / Spellcasting": {
+    "choices": ["class:wizard/cantrips", "class:wizard/prepare", "class:wizard/spells"]
+  },
+  "Class: Wizard / Wizard Subclass": {
+    "choices": ["selection:subclass"]
+  },
+  "Feat: Ability Score Improvement": {
+    "choices": ["feat:ability-score-improvement/increase"]
+  },
+  "Feat: Boon of Combat Prowess": {
+    "choices": ["feat:boon-of-combat-prowess/ability"]
+  },
+  "Feat: Boon of Dimensional Travel": {
+    "choices": ["feat:boon-of-dimensional-travel/ability"]
+  },
+  "Feat: Boon of Fate": {
+    "choices": ["feat:boon-of-fate/ability"]
+  },
+  "Feat: Boon of the Night Spirit": {
+    "choices": ["feat:boon-of-the-night-spirit/ability"]
+  },
+  "Feat: Boon of Truesight": {
+    "choices": ["feat:boon-of-truesight/ability"]
+  },
+  "Feat: Magic Initiate": {
+    "choices": [
+      "feat:magic-initiate-cleric/cantrips",
+      "feat:magic-initiate-cleric/spell",
+      "feat:magic-initiate-cleric/spellcasting-ability",
+      "feat:magic-initiate-druid/cantrips",
+      "feat:magic-initiate-druid/spell",
+      "feat:magic-initiate-druid/spellcasting-ability",
+      "feat:magic-initiate-wizard/cantrips",
+      "feat:magic-initiate-wizard/spell",
+      "feat:magic-initiate-wizard/spellcasting-ability"
+    ]
+  },
+  "Feat: Skilled": {
+    "choices": ["feat:skilled/proficiencies"]
+  },
+  "Species: Dragonborn / Breath Weapon": {
+    "not": "Cone or Line is chosen on each use; the damage type comes from the Draconic Ancestry pick."
+  },
+  "Species: Dragonborn / Draconic Ancestry": {
+    "choices": ["species:dragonborn/draconic-ancestry"]
+  },
+  "Species: Elf / Elven Lineage": {
+    "choices": ["species:elf/lineage", "species:elf/spellcasting-ability"]
+  },
+  "Species: Gnome / Gnomish Lineage": {
+    "choices": ["species:gnome/lineage", "species:gnome/spellcasting-ability"]
+  },
+  "Species: Goliath / Giant Ancestry": {
+    "choices": ["species:goliath/giant-ancestry"]
+  },
+  "Species: Human / Skillful": {
+    "choices": ["species:human/skillful"]
+  },
+  "Species: Human / Versatile": {
+    "choices": ["species:human/versatile"]
+  },
+  "Species: Tiefling / Fiendish Legacy": {
+    "choices": ["species:tiefling/legacy", "species:tiefling/spellcasting-ability"]
+  },
+  "Subclass: Champion / Additional Fighting Style": {
+    "choices": ["subclass:champion/additional-fighting-style"]
+  },
+  "Subclass: Circle of the Land / Circle of the Land Spells": {
+    "choices": ["subclass:circle-of-the-land/land"]
+  },
+  "Subclass: Circle of the Land / Land's Aid": {
+    "not": "A point in range is chosen in play."
+  },
+  "Subclass: Circle of the Land / Natural Recovery": {
+    "not": "The spell or slots are chosen when the feature is used."
+  },
+  "Subclass: Circle of the Land / Nature's Ward": {
+    "choices": ["subclass:circle-of-the-land/land"]
+  },
+  "Subclass: College of Lore / Bonus Proficiencies": {
+    "choices": ["subclass:college-of-lore/bonus-proficiencies"]
+  },
+  "Subclass: College of Lore / Magical Discoveries": {
+    "choices": ["subclass:college-of-lore/magical-discoveries"]
+  },
+  "Subclass: Draconic Sorcery / Elemental Affinity": {
+    "choices": ["subclass:draconic-sorcery/elemental-affinity"]
+  },
+  "Subclass: Evoker / Evocation Savant": {
+    "choices": ["subclass:evoker/evocation-savant"]
+  },
+  "Subclass: Evoker / Sculpt Spells": {
+    "not": "Protected creatures are chosen per spell."
+  },
+  "Subclass: Fiend Patron / Fiendish Resilience": {
+    "not": "Picked again after every Short or Long Rest; a table choice, not a build choice."
+  },
+  "Subclass: Hunter / Defensive Tactics": {
+    "choices": ["subclass:hunter/defensive-tactics"]
+  },
+  "Subclass: Hunter / Hunter's Prey": {
+    "choices": ["subclass:hunter/hunters-prey"]
+  },
+  "Subclass: Life Domain / Preserve Life": {
+    "not": "Healing is split among creatures in play."
+  },
+  "Subclass: Path of the Berserker / Intimidating Presence": {
+    "not": "Targets are chosen in play."
+  }
+}

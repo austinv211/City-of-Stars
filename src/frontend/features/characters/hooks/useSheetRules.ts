@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import { buildCharacter } from "@/lib/ruleset/engine";
-import { armoredAcBonus } from "../lib/armorClass";
+import { buildCharacter, emptyCharacter } from "@/lib/ruleset/engine";
 import { equipmentCatalog } from "../lib/equipmentCatalog";
 import { proficiencyOptions, type ProficiencyOptions } from "../lib/grantLabels";
 import { characterBuild } from "../lib/holdings";
 import { preparedOutsideLimit } from "../lib/preparedLimit";
+import { sheetEffects } from "../lib/sheetEffects";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
 
@@ -21,9 +21,15 @@ const NO_OPTIONS: ProficiencyOptions = {
  * Characters the rules don't know get the neutral answers.
  */
 export function useSheetRules(character: CharacterWithScores | null) {
-  const { ruleset } = useRuleset();
+  const { ruleset, error } = useRuleset();
   return useMemo(() => {
     const content = {
+      /**
+       * The rules have answered: loaded, or failed to load and won't. Numbers
+       * that include effects (initiative) wait for this, so what's shown is
+       * what's rolled.
+       */
+      ready: ruleset !== null || error !== null,
       /** 2024 armor, for the AC worked out from equipped items. */
       armor: ruleset?.all("armor") ?? [],
       /** 2024 weapons, for the attacks worked out from the inventory. */
@@ -40,9 +46,9 @@ export function useSheetRules(character: CharacterWithScores | null) {
       return {
         ...content,
         preparedOutsideLimit: NONE,
-        armoredAcBonus: 0,
         masteries: NONE,
-        rangedAttackBonus: 0,
+        effects: sheetEffects(emptyCharacter()),
+        built: null,
       };
     }
     const built = buildCharacter(ruleset, build.selection, build.decisions);
@@ -50,12 +56,12 @@ export function useSheetRules(character: CharacterWithScores | null) {
       ...content,
       /** Spells a rule keeps prepared, by lower-cased name. */
       preparedOutsideLimit: preparedOutsideLimit(ruleset, built),
-      /** AC added while wearing armor (Defense). */
-      armoredAcBonus: armoredAcBonus(built),
       /** Weapon keys whose mastery the character has. */
       masteries: new Set(Object.keys(built.weaponMasteries)),
-      /** Archery's +2 to ranged attack rolls. */
-      rangedAttackBonus: built.feats.some((f) => f.key === "archery") ? 2 : 0,
+      /** What the build's effect grants add to the sheet (decision 0019). */
+      effects: sheetEffects(built),
+      /** The build, for per-spell casting abilities. */
+      built,
     };
-  }, [ruleset, character]);
+  }, [ruleset, error, character]);
 }

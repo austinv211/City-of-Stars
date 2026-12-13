@@ -1,94 +1,57 @@
-import { useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/card";
 import { Button } from "@/core/components/ui/button";
-import { Badge } from "@/core/components/ui/badge";
-import { Input } from "@/core/components/ui/input";
-import { Label } from "@/core/components/ui/label";
-import { Textarea } from "@/core/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/core/components/ui/dialog";
-import { Plus, Trash2, ScrollText } from "lucide-react";
-import { supabase } from "@/lib/supabase";
-import { RichText } from "@/core/components/RichText";
+import { Plus, ScrollText } from "lucide-react";
+import type { ChoiceState } from "@/lib/ruleset/engine";
+import { useSheetChoicesContext } from "../context/sheetDraft";
+import { useCharacterFeatures } from "../hooks/useCharacterFeatures";
+import { rowKey, type PlacedChoices } from "../lib/sheetChoices";
 import type { CharacterFeature } from "../types/character.types";
+import { ChoiceGroups } from "./ChoiceGroups";
+import { AddFeatureDialog } from "./AddFeatureDialog";
+import { FeatureRow } from "./FeatureRow";
 
 interface Props {
   characterId: string;
   canEdit: boolean;
 }
 
-const SOURCE_LABEL: Record<string, string> = {
-  class: "Class", subclass: "Subclass", feat: "Feat",
-  species: "Species", background: "Background", custom: "Custom",
-};
-
-const BLANK = { name: "", level_gained: 1, description: "", choice: "" };
+/** The groups, plus row choices whose feature the sheet hasn't got yet. */
+function groupsOf(placed: PlacedChoices, features: CharacterFeature[]) {
+  const onSheet = new Set(features.map((f) => rowKey(f.source, f.name)));
+  const homeless = [...placed.rows]
+    .filter(([key]) => !onSheet.has(key))
+    .flatMap(([, c]) => c);
+  const order = ["Starting picks", "Feats", "Spells"] as const;
+  return [
+    ...order.map((g): [string, ChoiceState[]] => [g, placed.groups.get(g) ?? []]),
+    ["More picks", homeless] as [string, ChoiceState[]],
+  ];
+}
 
 export function FeaturesPanel({ characterId, canEdit }: Props) {
-  const [features, setFeatures] = useState<CharacterFeature[]>([]);
+  const sheet = useSheetChoicesContext();
+  const { features, addFeature, removeFeature, saveNote } =
+    useCharacterFeatures(characterId);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState(BLANK);
-  const [saving, setSaving] = useState(false);
-
-  const load = useCallback(async () => {
-    const { data } = await supabase
-      .from("character_features")
-      .select("*")
-      .eq("character_id", characterId)
-      .order("level_gained", { ascending: true })
-      .order("sort_order", { ascending: true });
-    if (data) setFeatures(data as CharacterFeature[]);
-  }, [characterId]);
-
-  useEffect(() => {
-    void load();
-    const channel = supabase
-      .channel(`character-features:${characterId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "character_features", filter: `character_id=eq.${characterId}` }, () => void load())
-      .subscribe();
-    return () => { void supabase.removeChannel(channel); };
-  }, [characterId, load]);
-
-  async function addFeature() {
-    const name = form.name.trim();
-    if (!name) return;
-    setSaving(true);
-    await supabase.from("character_features").insert({
-      character_id: characterId,
-      name,
-      level_gained: form.level_gained,
-      source: "custom",
-      description: form.description || null,
-      choice: form.choice || null,
-      sort_order: form.level_gained * 100 + 99,
-    });
-    setSaving(false);
-    setOpen(false);
-    setForm(BLANK);
-    await load();
-  }
-
-  async function removeFeature(id: string) {
-    await supabase.from("character_features").delete().eq("id", id);
-    await load();
-  }
-
-  async function saveChoice(id: string, choice: string) {
-    await supabase.from("character_features").update({ choice: choice || null }).eq("id", id);
-  }
-
   if (!canEdit && features.length === 0) return null;
 
   return (
     <Card>
       <CardHeader className="pb-2">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Class Features &amp; Traits
           </CardTitle>
           {canEdit && (
             <div className="flex gap-1.5">
-              <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => setOpen(true)}>
-                <Plus className="h-3 w-3 mr-1" /> Add
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => setOpen(true)}
+              >
+                <Plus className="mr-1 h-3 w-3" /> Add
               </Button>
             </div>
           )}
@@ -103,75 +66,28 @@ export function FeaturesPanel({ characterId, canEdit }: Props) {
         ) : (
           <div className="space-y-2.5">
             {features.map((f) => (
-              <div key={f.id} className="rounded-md border border-border/60 px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium flex-1 min-w-0 truncate">{f.name}</span>
-                  <Badge variant="outline" className="text-[10px] shrink-0">Lv {f.level_gained}</Badge>
-                  {f.source !== "class" && (
-                    <Badge variant="secondary" className="text-[10px] shrink-0">{SOURCE_LABEL[f.source] ?? f.source}</Badge>
-                  )}
-                  {canEdit && (
-                    <Button
-                      variant="ghost" size="icon"
-                      className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
-                      onClick={() => void removeFeature(f.id)}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
-                  )}
-                </div>
-                {f.description && (
-                  <RichText source="srd" size="xs" clamp={3} className="mt-1 text-muted-foreground">
-                    {f.description}
-                  </RichText>
-                )}
-                {canEdit ? (
-                  <Input
-                    defaultValue={f.choice ?? ""}
-                    placeholder="choice / notes (e.g. Fighting Style: Defense)…"
-                    className="h-7 text-xs mt-1.5"
-                    onBlur={(e) => { if (e.target.value !== (f.choice ?? "")) void saveChoice(f.id, e.target.value.trim()); }}
-                  />
-                ) : f.choice ? (
-                  <p className="text-xs mt-1"><span className="text-muted-foreground">Choice:</span> <span className="font-medium">{f.choice}</span></p>
-                ) : null}
-              </div>
+              <FeatureRow
+                key={f.id}
+                feature={f}
+                canEdit={canEdit}
+                choices={sheet?.placed?.rows.get(rowKey(f.source, f.name)) ?? []}
+                sheet={sheet}
+                onRemove={() => void removeFeature(f.id)}
+                onSaveNote={(note) => void saveNote(f.id, note)}
+              />
             ))}
           </div>
         )}
+        {sheet?.placed && (
+          <ChoiceGroups
+            groups={groupsOf(sheet.placed, features)}
+            canEdit={canEdit}
+            sheet={sheet}
+          />
+        )}
       </CardContent>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle>Add Feature</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 py-1">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="space-y-1.5 col-span-2">
-                <Label>Name</Label>
-                <Input value={form.name} autoFocus onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Sneak Attack" />
-              </div>
-              <div className="space-y-1.5">
-                <Label>Level</Label>
-                <Input type="number" min={1} max={20} value={form.level_gained} onChange={(e) => setForm((f) => ({ ...f, level_gained: Math.max(1, Math.min(20, parseInt(e.target.value) || 1)) }))} />
-              </div>
-            </div>
-            <div className="space-y-1.5">
-              <Label>Description</Label>
-              <Textarea rows={3} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Optional" />
-            </div>
-            <div className="space-y-1.5">
-              <Label>Choice / notes</Label>
-              <Input value={form.choice} onChange={(e) => setForm((f) => ({ ...f, choice: e.target.value }))} placeholder="Optional" />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={() => void addFeature()} disabled={saving || !form.name.trim()}>{saving ? "Adding…" : "Add"}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <AddFeatureDialog open={open} onOpenChange={setOpen} onAdd={addFeature} />
     </Card>
   );
 }

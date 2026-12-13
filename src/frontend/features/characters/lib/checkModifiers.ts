@@ -1,4 +1,5 @@
 import { SKILLS } from "../data/dnd2024.constants";
+import { skillEffectBonus, type SheetEffects } from "./sheetEffects";
 import { exhaustionD20Penalty, halfProficiencyBonus } from "../data/rules2024";
 import { abilityModifier, skillBonus } from "../types/character.types";
 import type {
@@ -56,6 +57,8 @@ export function checkModifiers(input: {
   proficiencies: readonly Pick<CharacterProficiency, "skill" | "is_expertise">[];
   jackOfAllTrades: boolean;
   exhaustion: number;
+  /** Effect grants such as Thaumaturge's Wisdom on Arcana (decision 0019). */
+  effects?: SheetEffects;
 }): CheckModifiers {
   const { final, proficiencyBonus, proficiencies, jackOfAllTrades } = input;
   const d20 = exhaustionD20Penalty(input.exhaustion);
@@ -77,6 +80,7 @@ export function checkModifiers(input: {
       ability: s.ability,
       mod:
         skillBonus(final, proficiencyBonus, s.name, proficiencies, jackOfAllTrades) +
+        (input.effects ? skillEffectBonus(input.effects, s.name, final) : 0) +
         d20,
       proficiency: prof ? (prof.is_expertise ? "expert" : "proficient") : "none",
     };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
-import { indexContent } from "@/lib/ruleset/engine";
+import { emptyCharacter, indexContent } from "@/lib/ruleset/engine";
+import { sheetEffects } from "./sheetEffects";
 import {
   asCharacterAttack,
   weaponAttacks,
@@ -15,7 +16,7 @@ const fighter: Wielder = {
   proficiencyBonus: 2,
   proficiencies: ["Simple Weapons", "Martial Weapons"],
   masteries: new Set(["greatsword"]),
-  rangedAttackBonus: 0,
+  effects: sheetEffects(emptyCharacter()),
 };
 const rows = (names: string[], w: Partial<Wielder> = {}) =>
   weaponAttacks(
@@ -71,7 +72,19 @@ describe("weaponAttacks", () => {
   });
 
   it("R2: Archery adds 2 to ranged attacks only", () => {
-    const [bow, sword] = rows(["Longbow", "Longsword"], { rangedAttackBonus: 2 });
+    const archery = sheetEffects({
+      ...emptyCharacter(),
+      effects: [
+        {
+          kind: "attack",
+          amount: 2,
+          weapons: ["ranged"],
+          source: "Feat: Archery",
+          scope: "x",
+        },
+      ],
+    });
+    const [bow, sword] = rows(["Longbow", "Longsword"], { effects: archery });
     expect(bow.bonus).toBe(5);
     expect(sword.bonus).toBe(5);
   });
@@ -112,5 +125,30 @@ describe("as sheet attacks", () => {
       "weapon:longsword",
       "s2",
     ]);
+  });
+
+  it("R13: Unarmed Fighting adds an Unarmed Strike row with its die", () => {
+    const effects = sheetEffects({
+      ...emptyCharacter(),
+      effects: [
+        {
+          kind: "unarmed-die",
+          die: "1d6",
+          dieFree: "1d8",
+          source: "Feat: Unarmed Fighting",
+          scope: "x",
+        },
+      ],
+    });
+    const [strike] = rows([], { effects });
+    expect(strike).toMatchObject({
+      name: "Unarmed Strike",
+      bonus: 5,
+      dice: "1d6",
+      damageMod: 3,
+      damageType: "Bludgeoning",
+      notes: ["1d8 with no weapon or Shield in hand"],
+    });
+    expect(rows([])).toEqual([]);
   });
 });

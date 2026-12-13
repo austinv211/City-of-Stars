@@ -1,5 +1,6 @@
 import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
 import type { SpellContent } from "@/lib/ruleset/schema";
+import { planSize, planStats, type StatColumn } from "./syncStats";
 import { armorLabel, capitalize, nameOf, weaponLabel } from "./grantLabels";
 
 /**
@@ -24,10 +25,14 @@ export interface CharacterHoldings {
   preparedSpells: string[];
   resources: { name: string; max: number }[];
   darkvision: number | null;
+  blindsight: number | null;
+  tremorsense: number | null;
+  truesight: number | null;
   speed: number;
   climb: number | null;
   swim: number | null;
   fly: number | null;
+  size: string | null;
 }
 
 export const EMPTY_HOLDINGS: CharacterHoldings = {
@@ -43,10 +48,14 @@ export const EMPTY_HOLDINGS: CharacterHoldings = {
   preparedSpells: [],
   resources: [],
   darkvision: null,
+  blindsight: null,
+  tremorsense: null,
+  truesight: null,
   speed: 0,
   climb: null,
   swim: null,
   fly: null,
+  size: null,
 };
 
 export type ListColumn =
@@ -57,8 +66,7 @@ export type ListColumn =
   | "languages_known"
   | "damage_resistances";
 
-export type StatColumn =
-  "darkvision" | "speed" | "climb_speed" | "swim_speed" | "fly_speed";
+export type { StatColumn } from "./syncStats";
 
 export interface FeatureRow {
   name: string;
@@ -100,6 +108,8 @@ export interface SyncPlan {
   /** Held resources whose maximum grew (Rage 2 → 3); current rises by `gain`. */
   raisedResources: { name: string; max: number; gain: number }[];
   stats: Partial<Record<StatColumn, number>>;
+  /** The size the species (or its size choice) gives, when the sheet differs. */
+  size: string | null;
 }
 
 // ── Labels ──────────────────────────────────────────────────────────────────
@@ -281,27 +291,6 @@ export function spellRow(spell: SpellContent, isPrepared: boolean): SpellRow {
   };
 }
 
-/** Senses and speeds only ever rise: a higher value already there wins. */
-function planStats(
-  built: BuiltCharacter,
-  holdings: CharacterHoldings,
-): SyncPlan["stats"] {
-  const stats: SyncPlan["stats"] = {};
-  const raise = (
-    column: StatColumn,
-    current: number | null,
-    next: number | undefined,
-  ) => {
-    if (next && next > (current ?? 0)) stats[column] = next;
-  };
-  raise("darkvision", holdings.darkvision, built.senses.darkvision);
-  raise("speed", holdings.speed, built.speed);
-  raise("climb_speed", holdings.climb, built.speeds.climb);
-  raise("swim_speed", holdings.swim, built.speeds.swim);
-  raise("fly_speed", holdings.fly, built.speeds.fly);
-  return stats;
-}
-
 export function planSync(
   built: BuiltCharacter,
   ruleset: RulesetIndex,
@@ -315,6 +304,7 @@ export function planSync(
     prepare: [],
     ...planResources(built, holdings),
     stats: planStats(built, holdings),
+    size: planSize(built, holdings),
   };
 }
 

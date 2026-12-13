@@ -56,6 +56,8 @@ export class EncounterPage {
 
   /** The initiative modifier the button offers, e.g. "+2" -> 2. */
   async initiativeModifier(): Promise<number> {
+    // The bonus shows once the sheet and its rules have loaded.
+    await expect(this.rollInitiativeButton).toContainText("d20");
     const label = (await this.rollInitiativeButton.textContent()) ?? "";
     const m = /d20 ([+-]\d+)/.exec(label);
     if (!m) throw new Error(`no modifier in "${label}"`);
@@ -239,7 +241,10 @@ export class EncounterPage {
     if (!this.isTablet) return;
     // includeHidden: while a quick view on top is closing, the sheet is still
     // aria-hidden, and a plain role lookup would call it gone.
-    const sheet = this.page.getByRole("dialog", { name: "Rolls and character", includeHidden: true });
+    const sheet = this.page.getByRole("dialog", {
+      name: "Rolls and character",
+      includeHidden: true,
+    });
     if (await sheet.isVisible()) {
       await sheet.getByRole("button", { name: "Close", includeHidden: true }).click();
     }

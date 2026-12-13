@@ -88,6 +88,7 @@ If PowerShell blocks the script, run once:
 | `npm run quality`             | lint, `npm test`, `tsc` (app + e2e), knip, type coverage, dup                                      |
 | `npm run ruleset:import`      | Regenerate SRD-derived ruleset content from `docs/rules/` (see `docs/references/ruleset.md`)       |
 | `npm run ruleset:sync`        | Write the migration that loads `content/rulesets` into `ruleset_content`                           |
+| `npm run ruleset:effects-doc` | Regenerate `docs/references/choice-effects.md` (where each option's effects apply)                 |
 
 ### Testing the Android UI
 

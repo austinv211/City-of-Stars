@@ -34,6 +34,8 @@ interface Props {
   preparedOutsideLimit: Set<string>;
   /** The 2024 SRD spells to search (decision 0012). */
   ruleSpells: readonly SpellContent[];
+  /** A spell cast with another ability (decision 0019): "INT · +5 · DC 13". */
+  castingNote?: (name: string) => string | null;
 }
 
 const ABILITIES = ["intelligence", "wisdom", "charisma"];
@@ -51,9 +53,22 @@ const LEVEL_LABELS: Record<number, string> = {
   9: "9th Level",
 };
 
-function SpellBadges({ spell, always }: { spell: CharacterSpell; always: boolean }) {
+function SpellBadges({
+  spell,
+  always,
+  castingNote,
+}: {
+  spell: CharacterSpell;
+  always: boolean;
+  castingNote: string | null;
+}) {
   return (
     <>
+      {castingNote && (
+        <Badge variant="outline" className="text-xs px-1 py-0" title="Cast with this ability">
+          {castingNote}
+        </Badge>
+      )}
       {always && (
         <Badge variant="outline" className="text-xs px-1 py-0">Always prepared</Badge>
       )}
@@ -97,12 +112,14 @@ function SpellRow({
   spell,
   isOwn,
   always = false,
+  castingNote = null,
   onDelete,
   onTogglePrepared,
 }: {
   spell: CharacterSpell;
   isOwn: boolean;
   always?: boolean;
+  castingNote?: string | null;
   onDelete: () => void;
   onTogglePrepared: () => void;
 }) {
@@ -128,7 +145,7 @@ function SpellRow({
             >
               {spell.name}
             </button>
-            <SpellBadges spell={spell} always={always} />
+            <SpellBadges spell={spell} always={always} castingNote={castingNote} />
           </div>
           {expanded && <SpellDetails spell={spell} />}
         </div>
@@ -163,6 +180,7 @@ export function SpellsPanel({
   onRefresh,
   preparedOutsideLimit,
   ruleSpells,
+  castingNote,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<SpellDraft>(BLANK_DRAFT);
@@ -343,6 +361,7 @@ export function SpellsPanel({
                     key={s.id}
                     spell={s}
                     isOwn={isOwn}
+                    castingNote={castingNote?.(s.name)}
                     onDelete={() => void deleteSpell(s.id)}
                     onTogglePrepared={() => void togglePrepared(s)}
                   />
@@ -396,6 +415,7 @@ export function SpellsPanel({
                     key={s.id}
                     spell={s}
                     isOwn={isOwn}
+                    castingNote={castingNote?.(s.name)}
                     always={isAlways(s)}
                     onDelete={() => void deleteSpell(s.id)}
                     onTogglePrepared={() => void togglePrepared(s)}

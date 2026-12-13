@@ -22,6 +22,11 @@
         "type": "feature",
         "value": "Initiative Swap",
         "summary": "Right after rolling Initiative, swap results with a willing ally (neither Incapacitated)."
+      },
+      {
+        "type": "effect",
+        "value": "initiative",
+        "per": "pb"
       }
     ]
   },
@@ -110,6 +115,11 @@
         "type": "feature",
         "value": "Luck Points",
         "summary": "You have Luck Points equal to your Proficiency Bonus, regained on a Long Rest. Spend one for Advantage on a D20 Test, or to impose Disadvantage on an attack roll against you."
+      },
+      {
+        "type": "resource",
+        "value": "Luck Points",
+        "per": "pb"
       }
     ]
   },
@@ -163,17 +173,41 @@
           {
             "key": "intelligence",
             "name": "Intelligence",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "intelligence",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Intelligence."
           },
           {
             "key": "wisdom",
             "name": "Wisdom",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "wisdom",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Wisdom."
           },
           {
             "key": "charisma",
             "name": "Charisma",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "charisma",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Charisma."
           }
         ]
       },
@@ -234,17 +268,41 @@
           {
             "key": "intelligence",
             "name": "Intelligence",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "intelligence",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Intelligence."
           },
           {
             "key": "wisdom",
             "name": "Wisdom",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "wisdom",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Wisdom."
           },
           {
             "key": "charisma",
             "name": "Charisma",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "charisma",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Charisma."
           }
         ]
       },
@@ -305,17 +363,41 @@
           {
             "key": "intelligence",
             "name": "Intelligence",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "intelligence",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Intelligence."
           },
           {
             "key": "wisdom",
             "name": "Wisdom",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "wisdom",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Wisdom."
           },
           {
             "key": "charisma",
             "name": "Charisma",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "casting-ability",
+                "ability": "charisma",
+                "scope": "owner"
+              }
+            ],
+            "summary": "Cast this feat's spells with Charisma."
           }
         ]
       },
@@ -497,6 +579,11 @@
         "type": "feature",
         "value": "Push",
         "summary": "Once per turn when you hit with an Unarmed Strike as part of the Attack action, you can also push the target 5 ft."
+      },
+      {
+        "type": "effect",
+        "value": "unarmed-die",
+        "die": "1d4"
       }
     ]
   },

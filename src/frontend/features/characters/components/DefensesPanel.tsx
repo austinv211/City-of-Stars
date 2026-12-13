@@ -16,6 +16,8 @@ interface Props {
   canEdit: boolean;
   onRefresh: () => void;
   strengthScore?: number;
+  /** Senses from the build with no column of their own (Telepathy, Devil's Sight). */
+  extraSenses?: readonly { label: string; feet: number }[];
 }
 
 const SENSES: { key: "darkvision" | "blindsight" | "tremorsense" | "truesight"; label: string }[] = [
@@ -81,7 +83,7 @@ function TagEditor({
   );
 }
 
-export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 10 }: Props) {
+export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 10, extraSenses = [] }: Props) {
   const [busy, setBusy] = useState(false);
   const strMod = abilityModifier(strengthScore);
   const highJump = Math.max(0, 3 + strMod);
@@ -110,14 +112,14 @@ export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 1
         <div className="flex items-center gap-3">
           <p className="text-[10px] uppercase tracking-wide text-muted-foreground w-20">Size</p>
           {canEdit ? (
-            <Select value={character.size ?? "Medium"} onValueChange={(v) => save({ size: v })}>
+            <Select value={character.size} onValueChange={(v) => void save({ size: v })}>
               <SelectTrigger className="h-8 w-36 text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {SIZES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
               </SelectContent>
             </Select>
           ) : (
-            <span className="text-sm font-medium">{character.size ?? "Medium"}</span>
+            <span className="text-sm font-medium">{character.size}</span>
           )}
         </div>
 
@@ -132,7 +134,7 @@ export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 1
         </div>
 
         {/* Senses */}
-        {(sensesShown.length > 0) && (
+        {(sensesShown.length > 0 || extraSenses.length > 0) && (
           <div className="space-y-1.5">
             <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Senses</p>
             <div className="flex flex-wrap gap-x-6 gap-y-1.5">
@@ -143,13 +145,19 @@ export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 1
                     <Input
                       type="number" min={0}
                       value={character[key] ?? ""}
-                      onChange={(e) => save({ [key]: e.target.value === "" ? null : Math.max(0, parseInt(e.target.value) || 0) })}
+                      onChange={(e) => void save({ [key]: e.target.value === "" ? null : Math.max(0, parseInt(e.target.value) || 0) })}
                       className="h-7 w-16 text-xs"
                       placeholder="ft"
                     />
                   ) : (
                     <span className="text-sm font-medium">{character[key]} ft</span>
                   )}
+                </div>
+              ))}
+              {extraSenses.map(({ label, feet }) => (
+                <div key={label} className="flex items-center gap-2" title="From your build">
+                  <span className="text-xs text-muted-foreground">{label}</span>
+                  <span className="text-sm font-medium">{feet} ft</span>
                 </div>
               ))}
             </div>
@@ -168,7 +176,7 @@ export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 1
                     <Input
                       type="number" min={0}
                       value={character[key] ?? ""}
-                      onChange={(e) => save({ [key]: e.target.value === "" ? null : Math.max(0, parseInt(e.target.value) || 0) })}
+                      onChange={(e) => void save({ [key]: e.target.value === "" ? null : Math.max(0, parseInt(e.target.value) || 0) })}
                       className="h-7 w-16 text-xs"
                       placeholder="ft"
                     />
@@ -184,12 +192,12 @@ export function DefensesPanel({ character, canEdit, onRefresh, strengthScore = 1
         {/* Defenses */}
         <div className="space-y-2.5">
           {DEFENSES.map(({ key, label }) => {
-            const values = character[key] ?? [];
+            const values = character[key];
             if (!canEdit && values.length === 0) return null;
             return (
               <div key={key} className="flex flex-wrap items-start gap-2">
                 <p className="text-[10px] uppercase tracking-wide text-muted-foreground w-28 shrink-0 pt-1">{label}</p>
-                <TagEditor values={values} canEdit={canEdit} onChange={(next) => save({ [key]: next })} />
+                <TagEditor values={values} canEdit={canEdit} onChange={(next) => void save({ [key]: next })} />
               </div>
             );
           })}

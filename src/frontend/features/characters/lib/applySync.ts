@@ -3,7 +3,11 @@ import type { SyncPlan } from "./buildSync";
 
 /** Writes a plan. Each table is one request, so a failure leaves earlier ones applied. */
 export async function applySync(characterId: string, plan: SyncPlan): Promise<void> {
-  const columns = { ...plan.lists, ...plan.stats };
+  const columns = {
+    ...plan.lists,
+    ...plan.stats,
+    ...(plan.size ? { size: plan.size } : {}),
+  };
   if (Object.keys(columns).length) {
     const { error } = await supabase
       .from("characters")

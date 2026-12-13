@@ -6,6 +6,7 @@ import type {
   SpellContent,
 } from "./schema";
 import type { BuiltCharacter, ChoiceOption, RulesetIndex } from "./types";
+import { knownSpellOptions, spellOption } from "./options.spells";
 
 /**
  * Which values are legal for a choice. Feat and expertise options depend on
@@ -104,6 +105,8 @@ export class ChoiceOptions {
       return from.abilities.map((a) => ({ value: a, label: capitalize(a) }));
     if ("feats" in from) return this.featOptions(from.feats.category, path);
     if ("picked" in from) return this.preparableOptions(choice, path, from.picked);
+    if ("knownSpells" in from)
+      return knownSpellOptions(this.ctx.ruleset, this.ctx.view, from.knownSpells);
     return this.spellOptions(from.spells);
   }
 
@@ -111,6 +114,22 @@ export class ChoiceOptions {
    * Named options, minus those whose prerequisites aren't met and those
    * another choice in the same group already took (unless repeatable).
    */
+  /**
+   * "Prerequisite: a Warlock cantrip that deals damage": an option whose own
+   * spell-target pick would find nothing isn't legal yet.
+   */
+  private hasTargets(option: NonNullable<ChoiceGrant["options"]>[number]) {
+    return option.grants.every(
+      (g) =>
+        g.type !== "choice" ||
+        g.choose !== "spell-target" ||
+        g.from === undefined ||
+        !("knownSpells" in g.from) ||
+        knownSpellOptions(this.ctx.ruleset, this.ctx.view, g.from.knownSpells).length >
+          0,
+    );
+  }
+
   private optionOptions(
     choice: ChoiceGrant,
     path: string,
@@ -138,6 +157,7 @@ export class ChoiceOptions {
         const save = o.prerequisite?.withoutSave;
         return save === undefined || !this.heldElsewhere("saves", save, source);
       })
+      .filter((o) => this.hasTargets(o))
       .map((o) => ({ value: o.key, label: o.name, hint: o.summary }));
   }
 
@@ -267,25 +287,6 @@ export class ChoiceOptions {
       .filter((s): s is SpellContent => s !== undefined)
       .map(spellOption);
   }
-}
-
-function spellOption(s: SpellContent): ChoiceOption {
-  const level = s.level === 0 ? "Cantrip" : `Level ${String(s.level)}`;
-  return {
-    value: s.key,
-    label: s.name,
-    hint: `${level} ${s.school}${s.ritual ? " · Ritual" : ""}`,
-    spell: {
-      level: s.level,
-      school: s.school,
-      castingTime: s.castingTime,
-      range: s.range,
-      concentration: s.concentration,
-      ritual: s.ritual,
-      damage: s.damage && `${s.damage.dice} ${s.damage.type}`,
-      summary: s.summary,
-    },
-  };
 }
 
 function capitalize(s: string): string {

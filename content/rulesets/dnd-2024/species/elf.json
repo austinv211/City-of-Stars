@@ -119,19 +119,49 @@
         {
           "key": "intelligence",
           "name": "Intelligence",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "intelligence",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your lineage spells with Intelligence."
         },
         {
           "key": "wisdom",
           "name": "Wisdom",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "wisdom",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your lineage spells with Wisdom."
         },
         {
           "key": "charisma",
           "name": "Charisma",
-          "grants": []
+          "grants": [
+            {
+              "type": "effect",
+              "value": "casting-ability",
+              "ability": "charisma",
+              "scope": "owner"
+            }
+          ],
+          "summary": "Cast your lineage spells with Charisma."
         }
-      ]
+      ],
+      "feature": "Elven Lineage spells"
+    },
+    {
+      "type": "feature",
+      "value": "Keen Senses",
+      "summary": "Proficiency in Insight, Perception or Survival."
     },
     {
       "type": "choice",

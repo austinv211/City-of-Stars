@@ -24,6 +24,7 @@ file covers how to work with them.
 | Equipment search, item matching    | `features/characters/lib/equipmentCatalog.ts`                                    |
 | Weapon attacks (decision 0013)     | `features/characters/lib/weaponAttacks.ts`, `hooks/useAttackList.ts`             |
 | Armor Class from armor             | `features/characters/lib/armorClass.ts`                                          |
+| Effect grants on the sheet (0019)  | `features/characters/lib/sheetEffects.ts`, `spellEffects.ts`                     |
 | Monster library and picker rows    | `features/dm/lib/srdMonster.ts`, `components/MonsterSearch.tsx`                  |
 | SRD reference tables (Rules page)  | `src/frontend/lib/srdTables.ts`                                                  |
 
@@ -40,7 +41,17 @@ file covers how to work with them.
 3. `npm test` validates every file against the schema, checks references
    resolve, and builds every combination at level 1 and every
    class/subclass at levels 1–20.
-4. `npm run ruleset:sync` writes a new
+4. An option or feat that changes a sheet number needs an `effect` grant
+   (decision 0019), not just a summary. `npm run ruleset:effects-doc`
+   regenerates `docs/references/choice-effects.md`, which lists where each
+   option's grants are applied; a test fails while it's out of date. Read
+   the _table only_ entries it adds and confirm none should be an effect.
+5. The SRD choice audit (`docs/references/srd-choice-audit.json`) maps
+   every SRD feature whose text offers a choice to content choices, or says
+   why it isn't a build pick. After an SRD or content change, run
+   `npx tsx scripts/ruleset/srd-choices.ts --write` (it needs `docs/rules/`)
+   and give any `TODO` entry a mapping or a reason.
+6. `npm run ruleset:sync` writes a new
    `supabase/migrations/*_ruleset_dnd_2024_content.sql`. It's skipped when
    the content hash hasn't changed. Prove it with `npm run db:reset`; the
    developer pushes it to production.

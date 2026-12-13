@@ -59,7 +59,8 @@
               {
                 "type": "sense",
                 "value": "darkvision",
-                "amount": 60
+                "amount": 60,
+                "mode": "bonus"
               }
             ]
           },
@@ -67,13 +68,25 @@
             "key": "panther",
             "name": "Panther",
             "summary": "Climb Speed equal to your Speed.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "speed-as-walk",
+                "mode": "climb"
+              }
+            ]
           },
           {
             "key": "salmon",
             "name": "Salmon",
             "summary": "Swim Speed equal to your Speed.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "speed-as-walk",
+                "mode": "swim"
+              }
+            ]
           }
         ],
         "replaceable": true

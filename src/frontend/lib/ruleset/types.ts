@@ -1,4 +1,10 @@
-import type { Ability, ChoiceGrant, Content, ContentKind } from "./schema";
+import type {
+  Ability,
+  ChoiceGrant,
+  Content,
+  ContentKind,
+  EFFECT_KINDS,
+} from "./schema";
 
 /** The content index and the engine's inputs and outputs (decision 0003). */
 
@@ -71,6 +77,8 @@ export interface PendingChoice {
   path: string;
   label: string;
   source: string;
+  /** The feature row it belongs to, when the label doesn't name it (decision 0015). */
+  feature?: string;
   choose: ChoiceGrant["choose"];
   count: number;
   remaining: number;
@@ -97,6 +105,30 @@ export interface SkillGrant extends Granted {
   expertiseVia: string[];
 }
 
+/** An `effect` grant, resolved for this character (decision 0019). */
+export interface BuiltEffect {
+  kind: (typeof EFFECT_KINDS)[number];
+  source: string;
+  /** The grant's path; casting-ability effects cover spells under `scope`. */
+  scope: string;
+  /** Proficiency Bonus already resolved for `per: "pb"`. */
+  amount?: number;
+  /** `abilityFrom` already resolved to the sibling choice's pick. */
+  ability?: Ability;
+  skills?: string[];
+  min?: number;
+  weapons?: string[];
+  when?: "armored";
+  armor?: string;
+  /** `spellsFrom` already resolved to the sibling choice's picks. */
+  spells?: string[];
+  classCantrips?: string;
+  damageType?: string;
+  mode?: string;
+  die?: string;
+  dieFree?: string;
+}
+
 export interface BuiltCharacter {
   abilityBonuses: Partial<Record<Ability, number>>;
   skills: Record<string, SkillGrant | undefined>;
@@ -108,8 +140,20 @@ export interface BuiltCharacter {
   resistances: Record<string, Granted>;
   /** `via` is the choice path that picked it, or the parent path of a fixed grant. */
   feats: { key: string; name: string; source: string; via: string; picked: boolean }[];
-  /** `pickedBy` is the choice path for picked spells; fixed grants have none. */
-  spells: { key: string; source: string; alwaysPrepared: boolean; pickedBy?: string }[];
+  /**
+   * `pickedBy` is the choice path for picked spells; fixed grants have none.
+   * `via` is the path of the grant list the spell came from.
+   */
+  spells: {
+    key: string;
+    source: string;
+    alwaysPrepared: boolean;
+    pickedBy?: string;
+    via: string;
+  }[];
+  effects: BuiltEffect[];
+  /** Small or Medium, once known. */
+  size: string | null;
   features: { name: string; summary: string | null; source: string; level: number }[];
   equipment: { value: string; amount: number; source: string }[];
   resources: { name: string; max: number; source: string }[];
@@ -146,6 +190,8 @@ export function emptyCharacter(): BuiltCharacter {
     resistances: {},
     feats: [],
     spells: [],
+    effects: [],
+    size: null,
     features: [],
     equipment: [],
     resources: [],

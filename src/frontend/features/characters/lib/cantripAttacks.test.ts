@@ -35,9 +35,11 @@ describe("cantripAttacks", () => {
         kind: "attack",
         bonus: 5,
         dice: "1d10",
+        damageMod: 0,
         damageType: "fire",
         saveAbility: null,
         dc: null,
+        notes: [],
       },
     ]);
   });
@@ -54,5 +56,22 @@ describe("cantripAttacks", () => {
     expect(at(5).dice).toBe("2d8");
     expect(at(11).dice).toBe("3d8");
     expect(at(17).dice).toBe("4d8");
+  });
+
+  it("R13: a cantrip can use its own casting ability, damage bonus and range", () => {
+    const [row] = cantripAttacks([fireBolt], {
+      level: 5,
+      spellMod: 1,
+      proficiencyBonus: 3,
+      modFor: (name) => (name === "Fire Bolt" ? 4 : undefined),
+      damageBonus: () => 4,
+      notesFor: () => ["Range +150 ft (Eldritch Spear)"],
+    });
+    expect(row).toMatchObject({
+      bonus: 7,
+      dice: "2d10",
+      damageMod: 4,
+      notes: ["Range +150 ft (Eldritch Spear)"],
+    });
   });
 });

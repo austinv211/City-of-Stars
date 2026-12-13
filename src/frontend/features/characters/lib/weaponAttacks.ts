@@ -1,5 +1,6 @@
 import type { WeaponContent } from "@/lib/ruleset/schema";
 import type { CharacterAttack } from "../types/character.types";
+import { weaponEffects, type SheetEffects } from "./sheetEffects";
 
 /**
  * Decision 0013: every weapon in the inventory is an attack, worked out from
@@ -14,8 +15,8 @@ export interface Wielder {
   proficiencies: readonly string[];
   /** Keys of the weapons whose mastery the character has. */
   masteries: ReadonlySet<string>;
-  /** Archery: added to attack rolls with ranged weapons. */
-  rangedAttackBonus: number;
+  /** Effect grants: Archery, Dueling, riders (decision 0019). */
+  effects: SheetEffects;
 }
 
 export interface WeaponAttack {
@@ -30,6 +31,8 @@ export interface WeaponAttack {
   range?: { normal: number; long: number };
   mastery?: string;
   properties: string[];
+  /** Riders and situational bonuses from effects, shown with the attack. */
+  notes: string[];
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
@@ -60,16 +63,15 @@ export function weaponAttack(weapon: WeaponContent, w: Wielder): WeaponAttack {
   let abilityMod = ranged ? w.dexMod : w.strMod;
   if (finesse) abilityMod = Math.max(w.strMod, w.dexMod);
   const proficient = isProficient(weapon, w.proficiencies);
+  const fx = weaponEffects(w.effects, weapon.tags);
   return {
     key: weapon.key,
     name: weapon.name,
     proficient,
-    bonus:
-      abilityMod +
-      (proficient ? w.proficiencyBonus : 0) +
-      (ranged ? w.rangedAttackBonus : 0),
+    bonus: abilityMod + (proficient ? w.proficiencyBonus : 0) + fx.attack,
     dice: weapon.damage.dice,
-    damageMod: abilityMod,
+    damageMod: abilityMod + fx.damage,
+    notes: fx.notes,
     damageType: weapon.damage.type,
     ...(weapon.versatile && { versatile: weapon.versatile }),
     ...(weapon.range && { range: weapon.range }),
@@ -93,7 +95,30 @@ export function weaponAttacks(
     seen.add(weapon.key);
     out.push(weaponAttack(weapon, wielder));
   }
-  return out;
+  const unarmed = unarmedAttack(wielder);
+  return unarmed ? [...out, unarmed] : out;
+}
+
+/**
+ * Unarmed Strike gets a row once an effect gives it a damage die (Unarmed
+ * Fighting, Tavern Brawler); without one it's a flat 1 + Str, left to the table.
+ */
+export function unarmedAttack(w: Wielder): WeaponAttack | null {
+  const unarmed = w.effects.unarmed;
+  if (!unarmed) return null;
+  return {
+    key: "unarmed-strike",
+    name: "Unarmed Strike",
+    proficient: true,
+    bonus: w.strMod + w.proficiencyBonus,
+    dice: unarmed.die,
+    damageMod: w.strMod,
+    damageType: "Bludgeoning",
+    properties: [],
+    notes: unarmed.dieFree
+      ? [`${unarmed.dieFree} with no weapon or Shield in hand`]
+      : [],
+  };
 }
 
 const sidesOf = (dice: string) => Number(/d(\d+)$/.exec(dice)?.[1] ?? 1);
@@ -126,7 +151,7 @@ export function asCharacterAttack(
     is_light: has("light"),
     mastery: row.mastery ?? null,
     versatile_sides: row.versatile ? sidesOf(row.versatile) : null,
-    notes: row.properties.join(", ") || null,
+    notes: [...row.properties, ...row.notes].join(", ") || null,
     derived: true,
   };
 }
