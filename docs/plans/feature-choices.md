@@ -1,7 +1,7 @@
 # Feature choices on the sheet
 
 - **Branch:** `feature/feature-choices` (from `origin/master`)
-- **Status:** In review
+- **Status:** Done
 - **Decisions:** [0015](../decisions/0015-feature-choices-in-the-row.md), [0016](../decisions/0016-any-pick-can-change.md), [0017](../decisions/0017-pinned-edit-bar.md), [0018](../decisions/0018-notes-only-on-custom-features.md), [0019](../decisions/0019-effect-grants.md)
 
 ## User story
