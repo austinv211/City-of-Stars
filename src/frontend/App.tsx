@@ -1,4 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Navigate,
+  Route,
+  RouterProvider,
+} from "react-router";
 import { Toaster } from "@/core/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/core/context/AuthContext";
 import { CampaignProvider, useCampaign } from "@/core/context/CampaignContext";
@@ -47,65 +53,106 @@ function RootRedirect() {
   return <Navigate to="/campaigns" replace />;
 }
 
+/**
+ * A data router (decision 0023), so the sheet can block navigation while
+ * picks are unsaved (useBlocker).
+ */
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route
+          element={
+            <CampaignProvider>
+              <AppShell />
+            </CampaignProvider>
+          }
+        >
+          <Route path="/" element={<RootRedirect />} />
+          {/* Campaigns page is accessible to all authenticated users as a fallback */}
+          <Route
+            path="/campaigns"
+            element={
+              <ErrorBoundary>
+                <CampaignsPage />
+              </ErrorBoundary>
+            }
+          />
+          <Route path="/campaign" element={<Navigate to="/campaigns" replace />} />
+          {/* Schedule: every member marks availability; the DM sets the session */}
+          <Route
+            path="/schedule"
+            element={
+              <ErrorBoundary>
+                <SchedulePage />
+              </ErrorBoundary>
+            }
+          />
+          {/* Player-only routes */}
+          <Route element={<PlayerGuard />}>
+            <Route path="/characters" element={<CharactersPage />} />
+            <Route path="/characters/new" element={<CharacterCreatePage />} />
+            <Route path="/characters/:characterId" element={<CharacterViewPage />} />
+          </Route>
+          {/* Encounter — player view (always player mode regardless of DM role) */}
+          <Route element={<EncounterGuard />}>
+            <Route
+              path="/encounter"
+              element={
+                <ErrorBoundary>
+                  <EncounterPage playerMode={true} />
+                </ErrorBoundary>
+              }
+            />
+          </Route>
+          {/* DM-only routes */}
+          <Route path="/dm" element={<Navigate to="/dm/campaigns" replace />} />
+          <Route element={<DmGuard />}>
+            <Route path="/dm/campaigns" element={<DmCampaignsPage />} />
+            <Route path="/dm/members" element={<DmMembersPage />} />
+            <Route path="/dm/characters" element={<DmCharactersPage />} />
+            <Route
+              path="/dm/characters/:characterId"
+              element={<DmCharacterViewPage />}
+            />
+            <Route path="/dm/sessions" element={<DmSessionsPage />} />
+            <Route path="/dm/encounters" element={<DmEncountersPage />} />
+            <Route
+              path="/dm/encounters/active"
+              element={
+                <ErrorBoundary>
+                  <EncounterPage />
+                </ErrorBoundary>
+              }
+            />
+            <Route path="/dm/monsters" element={<DmMonstersPage />} />
+            <Route path="/dm/wild-magic" element={<DmWildMagicPage />} />
+          </Route>
+          {/* Admin-only routes */}
+          <Route element={<AdminGuard />}>
+            <Route path="/admin/whitelist" element={<AdminWhitelistPage />} />
+            <Route path="/admin/campaigns" element={<AdminCampaignsPage />} />
+          </Route>
+        </Route>
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </>,
+  ),
+);
+
 export default function App() {
   // At the root, not in AppShell, so the login screen hears about updates too.
   useUpdateCheck();
   useDeepLinks();
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route element={<ProtectedRoute />}>
-            <Route
-              element={
-                <CampaignProvider>
-                  <AppShell />
-                </CampaignProvider>
-              }
-            >
-              <Route path="/" element={<RootRedirect />} />
-              {/* Campaigns page is accessible to all authenticated users as a fallback */}
-              <Route path="/campaigns" element={<ErrorBoundary><CampaignsPage /></ErrorBoundary>} />
-              <Route path="/campaign" element={<Navigate to="/campaigns" replace />} />
-              {/* Schedule: every member marks availability; the DM sets the session */}
-              <Route path="/schedule" element={<ErrorBoundary><SchedulePage /></ErrorBoundary>} />
-              {/* Player-only routes */}
-              <Route element={<PlayerGuard />}>
-                <Route path="/characters" element={<CharactersPage />} />
-                <Route path="/characters/new" element={<CharacterCreatePage />} />
-                <Route path="/characters/:characterId" element={<CharacterViewPage />} />
-              </Route>
-              {/* Encounter — player view (always player mode regardless of DM role) */}
-              <Route element={<EncounterGuard />}>
-                <Route path="/encounter" element={<ErrorBoundary><EncounterPage playerMode={true} /></ErrorBoundary>} />
-              </Route>
-              {/* DM-only routes */}
-              <Route path="/dm" element={<Navigate to="/dm/campaigns" replace />} />
-              <Route element={<DmGuard />}>
-                <Route path="/dm/campaigns" element={<DmCampaignsPage />} />
-                <Route path="/dm/members" element={<DmMembersPage />} />
-                <Route path="/dm/characters" element={<DmCharactersPage />} />
-                <Route path="/dm/characters/:characterId" element={<DmCharacterViewPage />} />
-                <Route path="/dm/sessions" element={<DmSessionsPage />} />
-                <Route path="/dm/encounters" element={<DmEncountersPage />} />
-                <Route path="/dm/encounters/active" element={<ErrorBoundary><EncounterPage /></ErrorBoundary>} />
-                <Route path="/dm/monsters" element={<DmMonstersPage />} />
-                <Route path="/dm/wild-magic" element={<DmWildMagicPage />} />
-              </Route>
-              {/* Admin-only routes */}
-              <Route element={<AdminGuard />}>
-                <Route path="/admin/whitelist" element={<AdminWhitelistPage />} />
-                <Route path="/admin/campaigns" element={<AdminCampaignsPage />} />
-              </Route>
-            </Route>
-          </Route>
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </BrowserRouter>
+      <RouterProvider router={router} />
       <Toaster position="bottom-right" />
       {/* Not under the E2E suite (vite --mode e2e): it opens over the page. */}
-      {import.meta.env.DEV && import.meta.env.MODE !== "e2e" && <RealtimeDebugOverlay />}
+      {import.meta.env.DEV && import.meta.env.MODE !== "e2e" && (
+        <RealtimeDebugOverlay />
+      )}
     </AuthProvider>
   );
 }

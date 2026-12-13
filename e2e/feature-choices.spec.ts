@@ -95,3 +95,41 @@ test("R10, follow-ups R5/R6: on a phone the bar stays on screen, from starting a
   await expect(bar.getByRole("button", { name: "Done Editing" })).toBeInViewport();
   await page.screenshot({ path: testInfo.outputPath("phone-edit-bar.png") });
 });
+
+test("Follow-ups R7: Back and links ask before leaving unsaved picks", async ({
+  openAs,
+  campaign,
+}) => {
+  const fighter = campaign.characters.player1;
+  const page = await openAs("player1");
+  await page.goto("/characters");
+  await page.goto(`/characters/${fighter.id}`);
+  await new AppShell(page).expectSignedIn();
+  await settlePrompt(page);
+
+  await page.getByRole("button", { name: "Edit Character" }).click();
+  const row = page.locator('[data-feature="Fighting Style"]');
+  await row.getByRole("button", { name: /^Change / }).click();
+  await row
+    .locator("[data-option][aria-checked=false]:not([disabled])")
+    .first()
+    .click();
+  const sheetUrl = page.url();
+  const dialog = page.getByRole("dialog", { name: "Unsaved picks" });
+
+  // Back is held and asks (decision 0023); staying keeps the sheet and the pick.
+  await page.goBack();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Keep editing" }).click();
+  await expect(dialog).toBeHidden();
+  expect(page.url()).toBe(sheetUrl);
+  await expect(page.getByRole("region", { name: "Editing" })).toContainText(
+    "1 unsaved pick",
+  );
+
+  // An in-app link asks too; discarding finishes the navigation.
+  await page.getByRole("link", { name: "Characters" }).first().click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Discard" }).click();
+  await expect(page).toHaveURL(/\/characters$/);
+});

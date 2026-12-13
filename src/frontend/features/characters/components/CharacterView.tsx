@@ -136,9 +136,7 @@ function CharacterPage({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() =>
-              flow.guarded(() => void (backTo === -1 ? navigate(-1) : navigate(backTo)))
-            }
+            onClick={() => void (backTo === -1 ? navigate(-1) : navigate(backTo))}
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
             Back
