@@ -6,11 +6,17 @@ import type { Decisions, RulesetIndex } from "@/lib/ruleset/engine";
 import { applyChange } from "../lib/applyChange";
 import { applySync } from "../lib/applySync";
 import type { CharacterHoldings } from "../lib/buildSync";
-import { planChange } from "../lib/changePlan";
+import {
+  listRemovals,
+  planChange,
+  type ChangePlan,
+  type ListRemoval,
+} from "../lib/changePlan";
 import { describeChange } from "../lib/describeChange";
 import { characterBuild, loadHoldings } from "../lib/holdings";
 import { inferDecisions } from "../lib/pendingChoices";
 import { unsavedPicks } from "../lib/sheetChoices";
+import { useKeptValues } from "./useKeptValues";
 import { sheetView } from "../lib/sheetView";
 import { finalAbilityScores, type CharacterWithScores } from "../types/character.types";
 
@@ -66,6 +72,19 @@ function useStoredBuild(
   return { holdings, reload, build, stored, setWritten, askSubclass };
 }
 
+/** What the change takes off, unticked, then what the player kept (decision 0022). */
+function removalsOf(
+  plan: ChangePlan | null,
+  holdings: CharacterHoldings | null,
+  kept: ListRemoval[],
+) {
+  const off = plan && holdings ? listRemovals(plan, holdings) : [];
+  return [
+    ...off.map((r) => ({ ...r, kept: false })),
+    ...kept.map((r) => ({ ...r, kept: true })),
+  ];
+}
+
 /**
  * The sheet's picks (decisions 0006, 0015–0017): one draft shared by the
  * feature rows, the "Choices to make" prompt and the pinned edit bar.
@@ -81,6 +100,7 @@ export function useSheetChoices(
   const [subclass, setSubclass] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const keep = useKeptValues();
   const { holdings, reload, build, stored, setWritten, askSubclass } = useStoredBuild(
     character,
     ruleset,
@@ -105,8 +125,9 @@ export function useSheetChoices(
       holdings,
       final,
       level: character.level,
+      keep: keep.keys,
     });
-  }, [view, holdings, final, unsaved, ruleset, character.level]);
+  }, [view, holdings, final, unsaved, ruleset, character.level, keep.keys]);
 
   /** Resolves true once the work is written, false when it failed (shown as `error`). */
   async function run(work: () => Promise<Build | null>): Promise<boolean> {
@@ -117,6 +138,7 @@ export function useSheetChoices(
       if (next) setWritten(next);
       setDraft({});
       setSubclass(null);
+      keep.clear();
       // Fresh holdings before the buttons come back, so nothing is added twice.
       await reload();
       onChanged();
@@ -186,9 +208,13 @@ export function useSheetChoices(
         ? describeChange(plan, { final, hpMax: character.hp_max ?? 0 })
         : [],
     save,
+    /** List values the change takes off, and those the player kept. */
+    removals: removalsOf(plan, holdings, keep.kept),
+    toggleKeep: keep.toggle,
     discard: () => {
       setDraft({});
       setSubclass(null);
+      keep.clear();
     },
     applyMissing,
     busy,

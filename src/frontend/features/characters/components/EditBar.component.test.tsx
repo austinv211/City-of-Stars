@@ -12,6 +12,8 @@ const sheet = (over: Partial<SheetChoices> = {}) =>
     busy: false,
     error: null,
     preview: ["STR 16 → 18", "Removes Feature: Defense"],
+    removals: [],
+    toggleKeep: vi.fn(),
     save: vi.fn(() => Promise.resolve(true)),
     discard: vi.fn(),
     ...over,
@@ -40,6 +42,23 @@ describe("EditBar", () => {
     expect(
       screen.queryByRole("button", { name: /Done Editing/ }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("Keeping list values (decision 0022)", () => {
+  it("R4: each list value the change removes can be kept", async () => {
+    const removal = {
+      key: "damage_resistances:acid",
+      label: "Resistance",
+      value: "acid",
+    };
+    const s = sheet({ removals: [{ ...removal, kept: false }] });
+    render(<EditBar sheet={s} onDone={vi.fn()} editing placement="bottom" />);
+    await userEvent.click(screen.getByRole("button", { name: "Changes" }));
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Keep Resistance: Acid" }),
+    );
+    expect(s.toggleKeep).toHaveBeenCalledWith(removal);
   });
 });
 

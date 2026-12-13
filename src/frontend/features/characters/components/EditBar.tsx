@@ -11,6 +11,7 @@ import {
 } from "@/core/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import type { SheetChoices } from "../hooks/useSheetChoices";
+import { capitalize } from "../lib/grantLabels";
 
 /**
  * While editing, a bar pinned to the screen with the unsaved picks, their
@@ -62,9 +63,10 @@ export function EditBar({
             variant={unsaved > 0 ? "outline" : "default"}
             size="sm"
             className="h-11 gap-1.5"
+            aria-label="Done Editing"
             onClick={onDone}
           >
-            <Check className="h-4 w-4" />
+            <Check className="h-4 w-4" aria-hidden />
             Done<span className="sr-only sm:not-sr-only"> Editing</span>
           </Button>
         ) : (
@@ -82,7 +84,7 @@ export function EditBar({
           )
         )}
       </div>
-      {showPreview && sheet && <Preview lines={sheet.preview} />}
+      {showPreview && sheet && <Preview sheet={sheet} />}
       {sheet?.error && (
         <p role="alert" className="mt-1 text-sm text-destructive">
           {sheet.error}
@@ -144,7 +146,17 @@ function SaveButtons({
   );
 }
 
-function Preview({ lines }: { lines: string[] }) {
+function Preview({ sheet }: { sheet: SheetChoices }) {
+  const lines = sheet.preview;
+  return (
+    <>
+      <ChangeLines lines={lines} />
+      <KeepValues sheet={sheet} />
+    </>
+  );
+}
+
+function ChangeLines({ lines }: { lines: string[] }) {
   return (
     <ul
       className="mt-2 max-h-48 space-y-0.5 overflow-y-auto text-sm"
@@ -156,6 +168,38 @@ function Preview({ lines }: { lines: string[] }) {
         lines.map((line) => <li key={line}>{line}</li>)
       )}
     </ul>
+  );
+}
+
+/**
+ * List values the change takes off. The player may have added one by hand
+ * as well, so each can be kept (decision 0022).
+ */
+function KeepValues({ sheet }: { sheet: SheetChoices }) {
+  if (sheet.removals.length === 0) return null;
+  return (
+    <fieldset className="mt-2 border-t pt-2 text-sm">
+      <legend className="text-xs text-muted-foreground">
+        Added any of these yourself? Keep them:
+      </legend>
+      {sheet.removals.map(({ kept, ...r }) => {
+        const id = `keep-${r.key}`;
+        const name = `${r.label}: ${capitalize(r.value)}`;
+        return (
+          <label key={r.key} htmlFor={id} className="flex min-h-11 items-center gap-2">
+            <input
+              type="checkbox"
+              id={id}
+              className="h-4 w-4 accent-primary"
+              aria-label={`Keep ${name}`}
+              checked={kept}
+              onChange={() => sheet.toggleKeep(r)}
+            />
+            {name}
+          </label>
+        );
+      })}
+    </fieldset>
   );
 }
 
@@ -181,7 +225,7 @@ export function UnsavedDialog({
             {`You have ${String(unsaved)} unsaved pick${unsaved === 1 ? "" : "s"}. Save them before you go?`}
           </DialogDescription>
         </DialogHeader>
-        {sheet && <Preview lines={sheet.preview} />}
+        {sheet && <Preview sheet={sheet} />}
         <DialogFooter className="gap-2">
           <Button variant="ghost" className="h-11" onClick={onStay}>
             Keep editing
