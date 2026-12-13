@@ -1,4 +1,4 @@
-import { expect, type Locator } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Fill every open choice in `scope` with its first legal options; the test doesn't care which. */
 export async function fillOpenChoices(scope: Locator) {
@@ -15,4 +15,23 @@ export async function fillOpenChoices(scope: Locator) {
       .click();
   }
   await expect(open).toHaveCount(0);
+}
+
+/**
+ * Settle a legacy sheet's prompt: Champion, every open pick, saved from the
+ * pinned bar (decision 0017), then the missing grants applied.
+ */
+export async function settlePrompt(page: Page) {
+  const prompt = page.getByRole("region", { name: "Choices to make" });
+  await prompt.getByRole("button", { name: "Review" }).click();
+  await prompt
+    .getByRole("region", { name: "Subclass", exact: true })
+    .getByRole("radio", { name: /^Champion/ })
+    .click();
+  await fillOpenChoices(prompt);
+  const bar = page.getByRole("region", { name: "Editing" });
+  await bar.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(bar).toBeHidden();
+  await prompt.getByRole("button", { name: "Apply missing grants" }).click();
+  await expect(prompt).toBeHidden();
 }
