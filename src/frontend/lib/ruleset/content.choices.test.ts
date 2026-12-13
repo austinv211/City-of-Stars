@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "./disk";
+import { spellCastingAbility } from "./effects";
+import { buildCharacter, indexContent, type Decisions } from "./engine";
 import type { Grant } from "./schema";
 
 /**
@@ -46,5 +48,61 @@ describe("choice options explain themselves", () => {
       .filter((f) => !f.summary.trim())
       .map((f) => f.key);
     expect(missing).toEqual([]);
+  });
+});
+
+describe("option effects on real characters", () => {
+  const ruleset = indexContent(content);
+  const fighter = (level: number, decisions: Decisions, species = "human") =>
+    buildCharacter(
+      ruleset,
+      {
+        species,
+        background: "soldier",
+        class: "fighter",
+        subclass: null,
+        level,
+        backgroundAbilities: { strength: 2, constitution: 1 },
+      },
+      decisions,
+    );
+
+  it("R13: a Drow's lineage spells use the ability picked for them", () => {
+    const built = fighter(
+      3,
+      {
+        "species:elf/lineage": ["drow"],
+        "species:elf/spellcasting-ability": ["charisma"],
+      },
+      "elf",
+    );
+    expect(spellCastingAbility(built, "faerie-fire")).toBe("charisma");
+  });
+
+  it("R13: the Dueling fighting style adds +2 damage to one-handed melee weapons", () => {
+    const built = fighter(1, { "class:fighter/fighting-style": ["dueling"] });
+    expect(built.effects).toContainEqual(
+      expect.objectContaining({
+        kind: "damage",
+        amount: 2,
+        weapons: ["one-handed-melee"],
+      }),
+    );
+  });
+
+  it("R13: a Goliath's ancestry has uses equal to the Proficiency Bonus", () => {
+    const built = fighter(
+      5,
+      { "species:goliath/giant-ancestry": ["stones-endurance"] },
+      "goliath",
+    );
+    expect(built.resources).toContainEqual(
+      expect.objectContaining({ name: "Stone's Endurance (Stone Giant)", max: 3 }),
+    );
+  });
+
+  it("R13: a Human picks Small or Medium", () => {
+    const built = fighter(1, { "species:human/size": ["small"] });
+    expect(built.size).toBe("Small");
   });
 });

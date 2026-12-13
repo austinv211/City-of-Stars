@@ -17,6 +17,12 @@
         "type": "feature",
         "value": "Archery",
         "summary": "+2 to attack rolls with Ranged weapons."
+      },
+      {
+        "type": "effect",
+        "value": "attack",
+        "amount": 2,
+        "weapons": ["ranged"]
       }
     ],
     "prerequisite": {
@@ -68,6 +74,12 @@
         "type": "feature",
         "value": "Defense",
         "summary": "+1 AC while wearing Light, Medium or Heavy armor."
+      },
+      {
+        "type": "effect",
+        "value": "ac",
+        "amount": 1,
+        "when": "armored"
       }
     ],
     "prerequisite": {
@@ -94,6 +106,12 @@
         "type": "feature",
         "value": "Dueling",
         "summary": "+2 damage with a melee weapon held in one hand when you hold no other weapon."
+      },
+      {
+        "type": "effect",
+        "value": "damage",
+        "amount": 2,
+        "weapons": ["one-handed-melee"]
       }
     ],
     "prerequisite": {
@@ -197,6 +215,12 @@
         "type": "feature",
         "value": "Thrown Weapon Fighting",
         "summary": "+2 damage on ranged attacks with a Thrown weapon."
+      },
+      {
+        "type": "effect",
+        "value": "damage",
+        "amount": 2,
+        "weapons": ["thrown"]
       }
     ],
     "prerequisite": {
@@ -248,6 +272,12 @@
         "type": "feature",
         "value": "Unarmed Fighting",
         "summary": "Unarmed Strikes deal 1d6 + Str (1d8 with no weapon or Shield). At the start of your turn, deal 1d4 Bludgeoning to one creature you're grappling."
+      },
+      {
+        "type": "effect",
+        "value": "unarmed-die",
+        "die": "1d6",
+        "dieFree": "1d8"
       }
     ],
     "prerequisite": {

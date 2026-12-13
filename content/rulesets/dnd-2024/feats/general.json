@@ -110,6 +110,11 @@
         "type": "feature",
         "value": "Athlete",
         "summary": "Climb Speed equal to your Speed; standing from Prone costs 5 ft; running jumps need only 5 ft of movement."
+      },
+      {
+        "type": "effect",
+        "value": "speed-as-walk",
+        "mode": "climb"
       }
     ],
     "prerequisite": {
@@ -449,7 +454,8 @@
                 "value": "Energy Mastery (Acid)",
                 "summary": "Your spells ignore Resistance to Acid damage, and treat 1s on their Acid damage dice as 2s."
               }
-            ]
+            ],
+            "summary": "Your spells ignore Resistance to Acid damage, and 1s on their Acid damage dice count as 2s."
           },
           {
             "key": "cold",
@@ -460,7 +466,8 @@
                 "value": "Energy Mastery (Cold)",
                 "summary": "Your spells ignore Resistance to Cold damage, and treat 1s on their Cold damage dice as 2s."
               }
-            ]
+            ],
+            "summary": "Your spells ignore Resistance to Cold damage, and 1s on their Cold damage dice count as 2s."
           },
           {
             "key": "fire",
@@ -471,7 +478,8 @@
                 "value": "Energy Mastery (Fire)",
                 "summary": "Your spells ignore Resistance to Fire damage, and treat 1s on their Fire damage dice as 2s."
               }
-            ]
+            ],
+            "summary": "Your spells ignore Resistance to Fire damage, and 1s on their Fire damage dice count as 2s."
           },
           {
             "key": "lightning",
@@ -482,7 +490,8 @@
                 "value": "Energy Mastery (Lightning)",
                 "summary": "Your spells ignore Resistance to Lightning damage, and treat 1s on their Lightning damage dice as 2s."
               }
-            ]
+            ],
+            "summary": "Your spells ignore Resistance to Lightning damage, and 1s on their Lightning damage dice count as 2s."
           },
           {
             "key": "thunder",
@@ -493,7 +502,8 @@
                 "value": "Energy Mastery (Thunder)",
                 "summary": "Your spells ignore Resistance to Thunder damage, and treat 1s on their Thunder damage dice as 2s."
               }
-            ]
+            ],
+            "summary": "Your spells ignore Resistance to Thunder damage, and 1s on their Thunder damage dice count as 2s."
           }
         ]
       }
@@ -560,6 +570,11 @@
         "type": "feature",
         "value": "Fey Magic",
         "summary": "Cast Misty Step and the chosen spell once each per Long Rest without a slot, using the ability raised by this feat."
+      },
+      {
+        "type": "effect",
+        "value": "casting-ability",
+        "abilityFrom": "ability"
       }
     ],
     "prerequisite": {
@@ -649,6 +664,12 @@
         "type": "feature",
         "value": "Great Weapon Master",
         "summary": "Heavy weapon hits in the Attack action add your PB to damage. After a critical hit or reducing a creature to 0 HP with a melee weapon, make one attack as a Bonus Action."
+      },
+      {
+        "type": "effect",
+        "value": "damage",
+        "per": "pb",
+        "weapons": ["heavy"]
       }
     ],
     "prerequisite": {
@@ -964,6 +985,12 @@
         "type": "feature",
         "value": "Dexterous Wearer",
         "summary": "In Medium armor, add up to 3 (not 2) to AC if your Dexterity is 16 or higher."
+      },
+      {
+        "type": "effect",
+        "value": "armor-dex-cap",
+        "amount": 3,
+        "armor": "medium"
       }
     ],
     "prerequisite": {
@@ -1253,7 +1280,8 @@
                 "type": "save",
                 "value": "strength"
               }
-            ]
+            ],
+            "summary": "+1 Strength (max 20) and proficiency in Strength saving throws."
           },
           {
             "key": "dexterity",
@@ -1271,7 +1299,8 @@
                 "type": "save",
                 "value": "dexterity"
               }
-            ]
+            ],
+            "summary": "+1 Dexterity (max 20) and proficiency in Dexterity saving throws."
           },
           {
             "key": "constitution",
@@ -1289,7 +1318,8 @@
                 "type": "save",
                 "value": "constitution"
               }
-            ]
+            ],
+            "summary": "+1 Constitution (max 20) and proficiency in Constitution saving throws."
           },
           {
             "key": "intelligence",
@@ -1307,7 +1337,8 @@
                 "type": "save",
                 "value": "intelligence"
               }
-            ]
+            ],
+            "summary": "+1 Intelligence (max 20) and proficiency in Intelligence saving throws."
           },
           {
             "key": "wisdom",
@@ -1325,7 +1356,8 @@
                 "type": "save",
                 "value": "wisdom"
               }
-            ]
+            ],
+            "summary": "+1 Wisdom (max 20) and proficiency in Wisdom saving throws."
           },
           {
             "key": "charisma",
@@ -1343,7 +1375,8 @@
                 "type": "save",
                 "value": "charisma"
               }
-            ]
+            ],
+            "summary": "+1 Charisma (max 20) and proficiency in Charisma saving throws."
           }
         ]
       }
@@ -1500,6 +1533,11 @@
         "type": "feature",
         "value": "Quick Ritual",
         "summary": "Once per Long Rest, cast a prepared Ritual spell at its normal casting time without a slot."
+      },
+      {
+        "type": "effect",
+        "value": "casting-ability",
+        "abilityFrom": "ability"
       }
     ],
     "prerequisite": {
@@ -1622,6 +1660,11 @@
         "type": "feature",
         "value": "Shadow Magic",
         "summary": "Cast Invisibility and the chosen spell once each per Long Rest without a slot, using the ability raised by this feat."
+      },
+      {
+        "type": "effect",
+        "value": "casting-ability",
+        "abilityFrom": "ability"
       }
     ],
     "prerequisite": {
@@ -1963,6 +2006,11 @@
         "type": "feature",
         "value": "Telekinetic",
         "summary": "Your Mage Hand is invisible with +30 ft range. Bonus Action: shove a creature within 30 ft 5 ft (Str save)."
+      },
+      {
+        "type": "effect",
+        "value": "casting-ability",
+        "abilityFrom": "ability"
       }
     ],
     "prerequisite": {
@@ -2003,6 +2051,16 @@
         "type": "feature",
         "value": "Telepathic",
         "summary": "Speak telepathically to a creature within 60 ft. Cast Detect Thoughts once per Long Rest without a slot."
+      },
+      {
+        "type": "effect",
+        "value": "casting-ability",
+        "abilityFrom": "ability"
+      },
+      {
+        "type": "sense",
+        "value": "telepathy",
+        "amount": 60
       }
     ],
     "prerequisite": {

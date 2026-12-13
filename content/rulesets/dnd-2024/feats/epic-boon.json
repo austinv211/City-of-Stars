@@ -131,7 +131,8 @@
                 "type": "resistance",
                 "value": "acid"
               }
-            ]
+            ],
+            "summary": "Resistance to Acid damage."
           },
           {
             "key": "cold",
@@ -141,7 +142,8 @@
                 "type": "resistance",
                 "value": "cold"
               }
-            ]
+            ],
+            "summary": "Resistance to Cold damage."
           },
           {
             "key": "fire",
@@ -151,7 +153,8 @@
                 "type": "resistance",
                 "value": "fire"
               }
-            ]
+            ],
+            "summary": "Resistance to Fire damage."
           },
           {
             "key": "lightning",
@@ -161,7 +164,8 @@
                 "type": "resistance",
                 "value": "lightning"
               }
-            ]
+            ],
+            "summary": "Resistance to Lightning damage."
           },
           {
             "key": "necrotic",
@@ -171,7 +175,8 @@
                 "type": "resistance",
                 "value": "necrotic"
               }
-            ]
+            ],
+            "summary": "Resistance to Necrotic damage."
           },
           {
             "key": "poison",
@@ -181,7 +186,8 @@
                 "type": "resistance",
                 "value": "poison"
               }
-            ]
+            ],
+            "summary": "Resistance to Poison damage."
           },
           {
             "key": "psychic",
@@ -191,7 +197,8 @@
                 "type": "resistance",
                 "value": "psychic"
               }
-            ]
+            ],
+            "summary": "Resistance to Psychic damage."
           },
           {
             "key": "radiant",
@@ -201,7 +208,8 @@
                 "type": "resistance",
                 "value": "radiant"
               }
-            ]
+            ],
+            "summary": "Resistance to Radiant damage."
           },
           {
             "key": "thunder",
@@ -211,7 +219,8 @@
                 "type": "resistance",
                 "value": "thunder"
               }
-            ]
+            ],
+            "summary": "Resistance to Thunder damage."
           }
         ]
       },
@@ -389,6 +398,16 @@
         "type": "feature",
         "value": "Recovery",
         "summary": "Once per Long Rest, drop to half your HP maximum instead of 0. A pool of ten d10s per Long Rest: Bonus Action to spend dice and regain that many HP."
+      },
+      {
+        "type": "resource",
+        "value": "Last Stand",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "value": "Recovery Dice (d10)",
+        "amount": 10
       }
     ],
     "prerequisite": {

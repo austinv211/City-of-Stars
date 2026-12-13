@@ -30,17 +30,20 @@
           {
             "key": "land",
             "name": "Beast of the Land",
-            "grants": []
+            "grants": [],
+            "summary": "A Beast of the Land: a sturdy walker and climber whose charge can knock a target Prone."
           },
           {
             "key": "sea",
             "name": "Beast of the Sea",
-            "grants": []
+            "grants": [],
+            "summary": "A Beast of the Sea: a swimmer that breathes water and can Grapple what it hits."
           },
           {
             "key": "sky",
             "name": "Beast of the Sky",
-            "grants": []
+            "grants": [],
+            "summary": "A Beast of the Sky: a flier that doesn't provoke Opportunity Attacks as it flies by."
           }
         ],
         "replaceable": true

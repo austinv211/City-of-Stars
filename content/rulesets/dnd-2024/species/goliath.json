@@ -29,6 +29,11 @@
               "type": "feature",
               "value": "Cloud's Jaunt (Cloud Giant)",
               "summary": "Bonus Action: teleport up to 30 ft to a space you can see. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Cloud's Jaunt (Cloud Giant)",
+              "per": "pb"
             }
           ]
         },
@@ -41,6 +46,11 @@
               "type": "feature",
               "value": "Fire's Burn (Fire Giant)",
               "summary": "On a hit that deals damage, deal an extra 1d10 Fire damage. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Fire's Burn (Fire Giant)",
+              "per": "pb"
             }
           ]
         },
@@ -53,6 +63,11 @@
               "type": "feature",
               "value": "Frost's Chill (Frost Giant)",
               "summary": "On a hit that deals damage, deal an extra 1d6 Cold damage and reduce the target's Speed by 10 ft. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Frost's Chill (Frost Giant)",
+              "per": "pb"
             }
           ]
         },
@@ -65,6 +80,11 @@
               "type": "feature",
               "value": "Hill's Tumble (Hill Giant)",
               "summary": "On a hit that deals damage to a Large or smaller creature, knock it Prone. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Hill's Tumble (Hill Giant)",
+              "per": "pb"
             }
           ]
         },
@@ -77,6 +97,11 @@
               "type": "feature",
               "value": "Stone's Endurance (Stone Giant)",
               "summary": "Reaction when you take damage: reduce it by 1d12 + Con modifier. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Stone's Endurance (Stone Giant)",
+              "per": "pb"
             }
           ]
         },
@@ -89,6 +114,11 @@
               "type": "feature",
               "value": "Storm's Thunder (Storm Giant)",
               "summary": "Reaction when a creature within 60 ft damages you: deal 1d8 Thunder damage to it. Uses equal to PB per Long Rest."
+            },
+            {
+              "type": "resource",
+              "value": "Storm's Thunder (Storm Giant)",
+              "per": "pb"
             }
           ]
         }
