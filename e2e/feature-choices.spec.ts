@@ -102,8 +102,11 @@ test("Follow-ups R7: Back and links ask before leaving unsaved picks", async ({
 }) => {
   const fighter = campaign.characters.player1;
   const page = await openAs("player1");
+  // Reach the sheet in-app: Back across a full page load leaves the
+  // document, which only the browser's own unload prompt can catch.
   await page.goto("/characters");
-  await page.goto(`/characters/${fighter.id}`);
+  await page.getByText(fighter.name).click();
+  await expect(page).toHaveURL(new RegExp(`/characters/${fighter.id}$`));
   await new AppShell(page).expectSignedIn();
   await settlePrompt(page);
 

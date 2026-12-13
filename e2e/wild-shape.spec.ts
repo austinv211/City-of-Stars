@@ -30,6 +30,8 @@ test("R1, R2: a Druid picks forms, shape-shifts into one and returns", async ({
   openAs,
   campaign,
 }) => {
+  // A level 3 Druid's prompt has a couple of dozen picks to fill.
+  test.setTimeout(120_000);
   const druid = campaign.characters.player1;
   const db = admin();
   must(
@@ -62,7 +64,16 @@ test("R1, R2: a Druid picks forms, shape-shifts into one and returns", async ({
   const known = row.getByRole("listitem");
   await expect(known).toHaveCount(4);
   const first = known.first();
-  const name = (await first.locator(".font-medium").textContent()) ?? "";
+  const form = must(
+    await db
+      .from("ruleset_content")
+      .select("data")
+      .eq("kind", "monster")
+      .eq("key", picked[0])
+      .single(),
+    "form",
+  ).data as { name: string } | null;
+  const name = form?.name ?? "";
 
   await first.getByRole("button", { name: "Stat block" }).click();
   const dialog = page.getByRole("dialog", { name });

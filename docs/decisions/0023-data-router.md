@@ -19,3 +19,9 @@ beforeunload for closing the window.
 ## Consequences
 
 Touches the app's routing root; every route is covered by the e2e suite.
+
+The blocker only holds navigations inside the app's own history. Back from
+a sheet that was the first page loaded (a pasted link, a reload) leaves
+the document, which only the browser's beforeunload prompt can catch; the
+old history sentinel covered that case. Players normally reach the sheet
+in-app, so this is accepted.
