@@ -88,6 +88,26 @@ export function spellGrant(
   return { key, source, alwaysPrepared: prepared ?? true, pickedBy, via };
 }
 
+/** A sense grant: the best range wins, and `mode: "bonus"` waits to stack on it. */
+export function addSense(
+  senses: Record<string, number>,
+  bonuses: Record<string, number>,
+  g: FixedGrant,
+) {
+  const amount = g.amount ?? 0;
+  if (g.mode === "bonus") bonuses[g.value] = (bonuses[g.value] ?? 0) + amount;
+  else senses[g.value] = Math.max(senses[g.value] ?? 0, amount);
+}
+
+/** "+60 ft if you already have it" (Owl): bonuses go on top of the best range. */
+export function applySenseBonuses(
+  senses: Record<string, number>,
+  bonuses: Record<string, number>,
+) {
+  for (const [sense, bonus] of Object.entries(bonuses))
+    senses[sense] = (senses[sense] ?? 0) + bonus;
+}
+
 /** The "Size" choice for a species that comes in more than one size. */
 export function sizeChoice(sizes: readonly string[]): ChoiceGrant {
   return {

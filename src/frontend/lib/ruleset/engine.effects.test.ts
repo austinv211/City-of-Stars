@@ -29,6 +29,7 @@ const extra: ContentInput[] = [
     grants: [
       { type: "effect", value: "initiative", per: "pb" },
       { type: "effect", value: "speed-as-walk", mode: "climb" },
+      { type: "sense", value: "darkvision", amount: 60, mode: "bonus" },
       { type: "resource", value: "Luck Points", per: "pb" },
       {
         type: "choice",
@@ -148,6 +149,17 @@ describe("effect grants", () => {
     const built = tester(1);
     expect(built.speeds.climb).toBe(built.speed);
     expect(built.speed).toBeGreaterThan(0);
+  });
+
+  it("R13: a sense bonus adds to the range the character already has", () => {
+    // The fixture elf has Darkvision 60; Owl-style +60 makes it 120.
+    expect(tester(1).senses.darkvision).toBe(120);
+    const human = buildCharacter(
+      ruleset,
+      select({ species: "human", background: "tester", level: 1 }),
+      { "species:human/size": ["medium"] },
+    );
+    expect(human.senses.darkvision).toBe(60);
   });
 
   it("R13: a resource per Proficiency Bonus gets the bonus as its maximum", () => {

@@ -8,7 +8,9 @@ import {
 } from "./types";
 import { ChoiceOptions } from "./options";
 import {
+  addSense,
   addTo,
+  applySenseBonuses,
   backgroundIncreases,
   fingerprint,
   spellGrant,
@@ -107,6 +109,7 @@ class Builder {
         `subclass:${subclass.key}`,
         `Subclass: ${subclass.name}`,
       );
+    applySenseBonuses(this.out.senses, this.senseBonus);
     // Speeds "equal to your Speed" follow the final walking speed.
     for (const e of this.out.effects)
       if (e.kind === "speed-as-walk" && e.mode) this.addSpeed(e.mode, this.out.speed);
@@ -177,11 +180,7 @@ class Builder {
         level: g.level ?? 1,
       }),
     speed: (g) => this.addSpeed(g.value, g.amount ?? 0),
-    sense: (g) =>
-      (this.out.senses[g.value] = Math.max(
-        this.out.senses[g.value] ?? 0,
-        g.amount ?? 0,
-      )),
+    sense: (g) => addSense(this.out.senses, this.senseBonus, g),
     size: (g) => (this.out.size = g.value),
     equipment: (g, source) =>
       this.out.equipment.push({ value: g.value, amount: g.amount ?? 1, source }),
@@ -294,6 +293,7 @@ class Builder {
   }
 
   private walkSpeed = { base: 0, bonus: 0 };
+  private readonly senseBonus: Record<string, number> = {};
 
   /** The highest walking speed set wins; bonuses stack on top of it. */
   private addSpeed(mode: string, feet: number) {
