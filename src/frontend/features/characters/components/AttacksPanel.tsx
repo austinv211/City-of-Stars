@@ -3,7 +3,7 @@ import { Plus, Swords, Trash2 } from "lucide-react";
 import { Badge } from "@/core/components/ui/badge";
 import { Button } from "@/core/components/ui/button";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
-import { cantripAttacks } from "../lib/cantripAttacks";
+import { cantripAttacks, type Caster } from "../lib/cantripAttacks";
 import type { EquipmentEntry } from "../lib/equipmentCatalog";
 import {
   abilityModifier,
@@ -31,6 +31,8 @@ interface Props {
   catalog: readonly EquipmentEntry[];
   /** Puts a picked weapon in the inventory, where its attack comes from. */
   onAddWeapon: (weapon: EquipmentEntry) => void;
+  /** Per-spell ability, damage and range from effect grants (decision 0019). */
+  spellEffects?: Pick<Caster, "modFor" | "damageBonus" | "notesFor">;
 }
 
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
@@ -141,11 +143,12 @@ export function AttacksPanel({
   onRefresh,
   catalog,
   onAddWeapon,
+  spellEffects,
 }: Props) {
   const [open, setOpen] = useState(false);
   const { saving, addAttack, removeAttack } = useAttackActions(characterId, onRefresh);
 
-  const cantrips = cantripAttacks(spells, casterOf(character));
+  const cantrips = cantripAttacks(spells, { ...casterOf(character), ...spellEffects });
   // A stored spell row for a known cantrip is shown as the derived row instead.
   const derived = new Set(cantrips.map((c) => c.name.toLowerCase()));
   const rows = attacks.filter(

@@ -10,6 +10,7 @@ import { HPPanel } from "./HPPanel";
 import { SkillsPanel } from "./SkillsPanel";
 import { QuickRolls } from "./QuickRolls";
 import { checkModifiers } from "../lib/checkModifiers";
+import { spellHooks } from "../lib/spellEffects";
 import { InventoryPanel } from "./InventoryPanel";
 import { AttacksPanel } from "./AttacksPanel";
 import { SpellsPanel } from "./SpellsPanel";
@@ -175,6 +176,7 @@ export function CharacterSheet({
   // Spell stats
   const rules = useSheetRules(character);
   const attackList = useAttackList(character, attacks, inventory);
+  const spellFx = spellHooks({ ...rules, final });
   const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
   const spellAbilityMod = spellAbility
     ? abilityModifier(final[spellAbility])
@@ -495,6 +497,7 @@ export function CharacterSheet({
             spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}
+            spellEffects={spellFx}
           />
         </CardContent>
       </Card>
@@ -517,6 +520,9 @@ export function CharacterSheet({
             onRefresh={onRefreshSpells}
             preparedOutsideLimit={rules.preparedOutsideLimit}
             ruleSpells={rules.spells}
+            castingNote={(name) =>
+              spellFx.castingNote(name, spellAbility ?? null, derived.proficiencyBonus)
+            }
           />
         </CardContent>
       </Card>
