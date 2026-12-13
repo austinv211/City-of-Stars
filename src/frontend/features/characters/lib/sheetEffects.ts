@@ -81,6 +81,19 @@ export function checkBonus(fx: SheetEffects, skill: string, mods: Modifiers): nu
     );
 }
 
+/** `checkBonus` for a skill by its sheet name ("Sleight of Hand"), from final scores. */
+export function skillEffectBonus(
+  fx: SheetEffects,
+  skillName: string,
+  final: Record<Ability, number>,
+): number {
+  if (fx.checks.length === 0) return 0;
+  const mods = Object.fromEntries(
+    Object.entries(final).map(([a, score]) => [a, Math.floor((score - 10) / 2)]),
+  ) as Modifiers;
+  return checkBonus(fx, skillName.toLowerCase().replace(/ /g, "-"), mods);
+}
+
 /** Tags weapon content doesn't carry but effects ask for. */
 function effectiveTags(tags: readonly string[]): Set<string> {
   const out = new Set(tags);

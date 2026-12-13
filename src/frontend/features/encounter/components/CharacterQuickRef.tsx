@@ -18,6 +18,7 @@ import type { DamageResult } from "../hooks/useEncounterParticipants";
 import { useSpellSlots } from "@/features/characters/hooks/useSpellSlots";
 import { useCharacterDetails } from "@/features/characters/hooks/useCharacterDetails";
 import { useAttackList } from "@/features/characters/hooks/useAttackList";
+import { useSheetRules } from "@/features/characters/hooks/useSheetRules";
 import {
   abilityModifier,
   finalAbilityScores,
@@ -271,6 +272,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
   // Stored attacks plus a live row per carried weapon (decision 0013).
   const details = useCharacterDetails(character.id);
   const attacks = useAttackList(character, details.attacks, details.inventory);
+  const rules = useSheetRules(character);
   const [resources, setResources] = useState<CharacterResource[]>([]);
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
 
@@ -309,7 +311,7 @@ export function CharacterQuickRef({ character, participant, onApplyDamage, onHea
   const mods = derived.modifiers;
   const joat = hasJackOfAllTrades(character.class, character.level);
   const joatBonus = joat ? halfProficiencyBonus(derived.proficiencyBonus) : 0;
-  const initiativeMod = derived.initiative + joatBonus;
+  const initiativeMod = derived.initiative + joatBonus + rules.effects.initiative;
 
   const conditions = participant.conditions;
   const senses = [

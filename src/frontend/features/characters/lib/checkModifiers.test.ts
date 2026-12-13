@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { emptyCharacter } from "@/lib/ruleset/engine";
 import { checkModifiers } from "./checkModifiers";
+import { sheetEffects } from "./sheetEffects";
 
 const final = {
   strength: 16, // +3
@@ -56,5 +58,26 @@ describe("checkModifiers", () => {
     expect(m.abilities.strength).toBe(-1);
     expect(m.saves.strength.mod).toBe(2);
     expect(m.skills.find((s) => s.name === "Stealth")?.mod).toBe(4);
+  });
+
+  it("R13: Thaumaturge adds Wisdom (min +1) to Arcana and Religion checks", () => {
+    const effects = sheetEffects({
+      ...emptyCharacter(),
+      effects: [
+        {
+          kind: "check",
+          ability: "wisdom",
+          skills: ["arcana", "religion"],
+          min: 1,
+          source: "Thaumaturge",
+          scope: "x",
+        },
+      ],
+    });
+    const mod = (name: string) =>
+      checkModifiers({ ...base, effects }).skills.find((s) => s.name === name)?.mod;
+    expect(mod("Arcana")).toBe(1);
+    expect(mod("Religion")).toBe(1);
+    expect(mod("History")).toBe(0);
   });
 });

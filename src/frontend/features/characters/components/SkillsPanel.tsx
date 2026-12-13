@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/c
 import { Badge } from "@/core/components/ui/badge";
 import { supabase } from "@/lib/supabase";
 import type { AbilityScores, CharacterProficiency } from "../types/character.types";
+import { skillEffectBonus, type SheetEffects } from "../lib/sheetEffects";
 import { skillBonus } from "../types/character.types";
 
 const SKILLS: { name: string; ability: keyof AbilityScores }[] = [
@@ -35,19 +36,28 @@ const ABILITY_ABBR: Record<keyof AbilityScores, string> = {
   charisma: "CHA",
 };
 
+function proficiencyLabel(prof: CharacterProficiency | undefined): string {
+  if (!prof) return "not proficient";
+  return prof.is_expertise ? "expertise" : "proficient";
+}
+
 interface Props {
   finalScores: AbilityScores;
   proficiencies: CharacterProficiency[];
   proficiencyBonus: number;
   halfProficiency?: boolean;
+  /** Effect grants such as Thaumaturge's Wisdom on Arcana (decision 0019). */
+  effects?: SheetEffects;
   canEdit?: boolean;
   characterId?: string;
   onRefresh?: () => void;
 }
 
-export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, halfProficiency = false, canEdit = false, characterId, onRefresh }: Props) {
-  const sign = (n: number) => (n >= 0 ? `+${n}` : String(n));
+export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, halfProficiency = false, effects, canEdit = false, characterId, onRefresh }: Props) {
+  const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
   const [busy, setBusy] = useState<string | null>(null);
+  const effectBonus = (name: string) =>
+    effects ? skillEffectBonus(effects, name, finalScores) : 0;
 
   async function cycleSkill(skillName: string) {
     if (!canEdit || !characterId || busy) return;
@@ -76,7 +86,9 @@ export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, half
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
           {SKILLS.map(({ name, ability }) => {
             const prof = proficiencies.find((p) => p.skill === name);
-            const total = skillBonus(finalScores, proficiencyBonus, name, proficiencies, halfProficiency);
+            const total =
+              skillBonus(finalScores, proficiencyBonus, name, proficiencies, halfProficiency) +
+              effectBonus(name);
             const isBusy = busy === name;
 
             return (
@@ -87,7 +99,8 @@ export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, half
                 <button
                   type="button"
                   disabled={!canEdit || isBusy}
-                  onClick={() => cycleSkill(name)}
+                  aria-label={`${name}: ${proficiencyLabel(prof)}`}
+                  onClick={() => void cycleSkill(name)}
                   className={`h-2.5 w-2.5 rounded-full shrink-0 transition-opacity ${
                     canEdit ? "cursor-pointer hover:opacity-70" : "cursor-default"
                   } ${isBusy ? "opacity-40" : ""} ${

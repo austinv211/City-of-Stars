@@ -185,7 +185,10 @@ export function CharacterSheet({
   // Jack of All Trades (Bard 2+): half prof on non-proficient ability checks + initiative.
   const joat = hasJackOfAllTrades(character.class, character.level);
   const joatBonus = joat ? halfProficiencyBonus(derived.proficiencyBonus) : 0;
-  const derivedDisplay = joat ? { ...derived, initiative: derived.initiative + joatBonus } : derived;
+  const derivedDisplay = {
+    ...derived,
+    initiative: derived.initiative + joatBonus + rules.effects.initiative,
+  };
 
   // Passive scores — include proficiency and expertise (SRD: 10 + every modifier
   // that applies to the check).
@@ -411,6 +414,7 @@ export function CharacterSheet({
             proficiencies: character.proficiencies,
             jackOfAllTrades: joat,
             exhaustion: character.exhaustion,
+            effects: rules.effects,
           })}
         />
       )}
@@ -438,6 +442,7 @@ export function CharacterSheet({
       {/* ── Skills ── */}
       <SkillsPanel
         finalScores={final}
+        effects={rules.effects}
         proficiencies={character.proficiencies}
         proficiencyBonus={derived.proficiencyBonus}
         halfProficiency={joat}

@@ -6,6 +6,7 @@ import { useDice } from "../context/DiceContext";
 import { supabase } from "@/lib/supabase";
 import { abilityModifier, finalAbilityScores, deriveStats } from "@/features/characters/types/character.types";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
+import { useSheetRules } from "@/features/characters/hooks/useSheetRules";
 import { hasJackOfAllTrades, halfProficiencyBonus, exhaustionD20Penalty } from "@/features/characters/data/rules2024";
 import type { EncounterParticipant } from "../types/encounter.types";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
   const [rolling, setRolling] = useState(false);
   const [surprised, setSurprised] = useState(false);
   const { character } = useCharacter(ownParticipant.character_id ?? undefined);
+  const rules = useSheetRules(character);
 
   // Initiative = DEX mod, plus Jack of All Trades (Bard 2+) and any exhaustion
   // penalty — sourced live from the character sheet when available.
@@ -36,8 +38,9 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
     initMod = d.initiative;
     if (hasJackOfAllTrades(character.class, character.level)) initMod += halfProficiencyBonus(d.proficiencyBonus);
     initMod += exhaustionD20Penalty(character.exhaustion);
+    initMod += rules.effects.initiative; // Alert
   }
-  const modLabel = initMod >= 0 ? `+${initMod}` : String(initMod);
+  const modLabel = initMod >= 0 ? `+${String(initMod)}` : String(initMod);
 
   // Only show player participants in the waiting room list
   const playerParticipants = participants.filter((p) => p.is_player);
@@ -136,8 +139,12 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
       {/* Roll button */}
       <div className="flex flex-col items-center gap-2">
         {!ownParticipant.has_rolled_initiative && (
-          <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+          <label
+            htmlFor="initiative-surprised"
+            className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none"
+          >
             <input
+              id="initiative-surprised"
               type="checkbox"
               checked={surprised}
               onChange={(e) => setSurprised(e.target.checked)}
@@ -148,7 +155,7 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
         )}
         <Button
           size="lg"
-          onClick={handleRollInitiative}
+          onClick={() => void handleRollInitiative()}
           disabled={rolling || ownParticipant.has_rolled_initiative}
           className="gap-2 px-8"
         >
