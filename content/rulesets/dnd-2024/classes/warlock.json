@@ -836,7 +836,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -917,7 +925,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -1017,7 +1032,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -1302,7 +1323,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -1383,7 +1412,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -1483,7 +1519,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -1768,7 +1810,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -1849,7 +1899,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -1949,7 +2006,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -2234,7 +2297,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -2315,7 +2386,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -2415,7 +2493,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -2700,7 +2784,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -2781,7 +2873,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -2881,7 +2980,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -3166,7 +3271,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -3247,7 +3360,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -3347,7 +3467,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -3632,7 +3758,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -3713,7 +3847,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -3813,7 +3954,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -4098,7 +4245,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -4179,7 +4334,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -4279,7 +4441,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -4564,7 +4732,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -4645,7 +4821,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -4745,7 +4928,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",
@@ -5030,7 +5219,15 @@
               "level": 9,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d6",
+                "damageType": "Necrotic, Psychic or Radiant",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "mask-of-many-faces",
@@ -5111,7 +5308,14 @@
             "key": "pact-of-the-blade",
             "name": "Pact of the Blade",
             "summary": "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "pact-weapon",
+                "ability": "charisma",
+                "damageType": "Necrotic, Psychic or Radiant"
+              }
+            ]
           },
           {
             "key": "pact-of-the-chain",
@@ -5211,7 +5415,13 @@
               "level": 5,
               "options": ["pact-of-the-blade"]
             },
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "extra-attack",
+                "weapons": ["pact"]
+              }
+            ]
           },
           {
             "key": "visions-of-distant-realms",

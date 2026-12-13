@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
-import { emptyCharacter, indexContent } from "@/lib/ruleset/engine";
+import { buildCharacter, emptyCharacter, indexContent } from "@/lib/ruleset/engine";
 import { sheetEffects } from "./sheetEffects";
 import {
   asCharacterAttack,
+  pactWeaponItems,
   weaponAttacks,
   withWeaponAttacks,
   type Wielder,
 } from "./weaponAttacks";
 
-const weapons = indexContent(loadRulesetFromDisk("dnd-2024").content).all("weapon");
+const ruleset = indexContent(loadRulesetFromDisk("dnd-2024").content);
+const weapons = ruleset.all("weapon");
 const fighter: Wielder = {
   strMod: 3,
   dexMod: 1,
@@ -150,5 +152,75 @@ describe("as sheet attacks", () => {
       notes: ["1d8 with no weapon or Shield in hand"],
     });
     expect(rows([])).toEqual([]);
+  });
+});
+
+/** Follow-ups R3 (decision 0021): the pact weapon. */
+describe("the pact weapon", () => {
+  const warlock = (invocations: string[]) =>
+    sheetEffects(
+      buildCharacter(
+        ruleset,
+        {
+          species: "human",
+          background: "sage",
+          class: "warlock",
+          subclass: null,
+          level: 9,
+          backgroundAbilities: {},
+        },
+        Object.fromEntries(
+          ["invocation-1-1", "invocation-2-1", "invocation-2-2"]
+            .slice(0, invocations.length)
+            .map((id, i) => [`class:warlock/${id}`, [invocations[i]]]),
+        ),
+      ),
+    );
+  const blade = (invocations: string[], pact = true) =>
+    weaponAttacks([{ item_name: "Longsword", is_pact_weapon: pact }], weapons, {
+      ...fighter,
+      strMod: 0,
+      chaMod: 4,
+      proficiencyBonus: 4,
+      proficiencies: [],
+      effects: warlock(invocations),
+    })[0];
+
+  it("R3: is proficient and uses CHA for attack and damage", () => {
+    expect(blade(["pact-of-the-blade"])).toMatchObject({
+      proficient: true,
+      bonus: 8,
+      damageMod: 4,
+    });
+    expect(blade(["pact-of-the-blade"]).notes).toContain(
+      "Can deal Necrotic, Psychic or Radiant damage (Pact of the Blade)",
+    );
+  });
+
+  it("R3: Lifedrinker and Thirsting Blade show on the pact weapon only", () => {
+    const all = ["pact-of-the-blade", "lifedrinker", "thirsting-blade"];
+    expect(blade(all).notes).toEqual(
+      expect.arrayContaining([
+        "+1d6 Necrotic, Psychic or Radiant once per turn (Lifedrinker)",
+        "Attack twice with the Attack action (Thirsting Blade)",
+      ]),
+    );
+    expect(blade(all, false)).toMatchObject({ proficient: false, bonus: 0, notes: [] });
+  });
+
+  it("R3: only melee weapons are offered as the pact weapon, and only with the pact", () => {
+    const items = [
+      { id: "a", item_name: "Longsword" },
+      { id: "b", item_name: "Longbow" },
+      { id: "c", item_name: "Rope" },
+    ];
+    expect(pactWeaponItems(items, weapons, warlock(["pact-of-the-blade"]))).toEqual(
+      new Set(["a"]),
+    );
+    expect(pactWeaponItems(items, weapons, warlock([]))).toBeNull();
+  });
+
+  it("R3: without Pact of the Blade the flag does nothing", () => {
+    expect(blade([])).toMatchObject({ proficient: false, bonus: 0, notes: [] });
   });
 });

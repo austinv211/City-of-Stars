@@ -145,6 +145,22 @@ const INVOCATION_GRANTS = {
     effect("spell-range", { amount: 30, per: "level", spellsFrom: "cantrip" }),
   ],
   "repelling-blast": [warlockCantrip({ attackRoll: true })],
+  // The pact weapon is the inventory weapon the player marks (decision 0021);
+  // "pact" is the tag the sheet gives it.
+  "pact-of-the-blade": [
+    effect("pact-weapon", {
+      ability: "charisma",
+      damageType: "Necrotic, Psychic or Radiant",
+    }),
+  ],
+  lifedrinker: [
+    effect("attack-rider", {
+      die: "1d6",
+      damageType: "Necrotic, Psychic or Radiant",
+      weapons: ["pact"],
+    }),
+  ],
+  "thirsting-blade": [effect("extra-attack", { weapons: ["pact"] })],
   "devils-sight": [{ type: "sense", value: "devils-sight", amount: 120 }],
   "witch-sight": [{ type: "sense", value: "truesight", amount: 30 }],
 };
@@ -205,7 +221,11 @@ export const CLASS_OVERLAY = {
             "One extra Cleric cantrip; add your Wisdom modifier (min +1) to Arcana and Religion checks.",
           grants: [
             cantrips("cantrip", "cleric", 1, "Thaumaturge cantrip"),
-            effect("check", { ability: "wisdom", skills: ["arcana", "religion"], min: 1 }),
+            effect("check", {
+              ability: "wisdom",
+              skills: ["arcana", "religion"],
+              min: 1,
+            }),
           ],
         },
       ]),
@@ -221,7 +241,9 @@ export const CLASS_OVERLAY = {
           key: "potent-spellcasting",
           name: "Potent Spellcasting",
           summary: "Add your Wisdom modifier to the damage of your Cleric cantrips.",
-          grants: [effect("spell-damage", { ability: "wisdom", classCantrips: "cleric" })],
+          grants: [
+            effect("spell-damage", { ability: "wisdom", classCantrips: "cleric" }),
+          ],
         },
       ]),
     ],
@@ -241,7 +263,11 @@ export const CLASS_OVERLAY = {
             "One extra Druid cantrip; add your Wisdom modifier (min +1) to Arcana and Nature checks.",
           grants: [
             cantrips("cantrip", "druid", 1, "Magician cantrip"),
-            effect("check", { ability: "wisdom", skills: ["arcana", "nature"], min: 1 }),
+            effect("check", {
+              ability: "wisdom",
+              skills: ["arcana", "nature"],
+              min: 1,
+            }),
           ],
         },
         {
@@ -259,7 +285,9 @@ export const CLASS_OVERLAY = {
           key: "potent-spellcasting",
           name: "Potent Spellcasting",
           summary: "Add your Wisdom modifier to the damage of your Druid cantrips.",
-          grants: [effect("spell-damage", { ability: "wisdom", classCantrips: "druid" })],
+          grants: [
+            effect("spell-damage", { ability: "wisdom", classCantrips: "druid" }),
+          ],
         },
         {
           key: "primal-strike",
@@ -507,7 +535,9 @@ export const SUBCLASS_OVERLAY = {
           name: "Colossus Slayer",
           summary:
             "Once per turn, a weapon hit deals an extra 1d8 damage to a creature missing any Hit Points.",
-          grants: [effect("attack-rider", { die: "1d8", damageType: "vs. a wounded target" })],
+          grants: [
+            effect("attack-rider", { die: "1d8", damageType: "vs. a wounded target" }),
+          ],
         },
         {
           key: "horde-breaker",

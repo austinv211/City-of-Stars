@@ -25,6 +25,9 @@ export interface SheetEffects {
   unarmed: { die: string; dieFree?: string } | null;
   /** Senses the character table has no column for. */
   extraSenses: { label: string; feet: number }[];
+  /** Pact of the Blade: what the marked pact weapon gets (decision 0021). */
+  pactWeapon: BuiltEffect | null;
+  extraAttacks: BuiltEffect[];
 }
 
 /** Senses with their own column on the sheet; the rest show from the build. */
@@ -62,6 +65,8 @@ export function sheetEffects(built: BuiltCharacter): SheetEffects {
     spellDamage: of("spell-damage"),
     spellRange: of("spell-range"),
     unarmed,
+    pactWeapon: of("pact-weapon")[0] ?? null,
+    extraAttacks: of("extra-attack"),
     extraSenses: Object.entries(built.senses)
       .filter(([key, feet]) => !STORED_SENSES.has(key) && feet > 0)
       .map(([key, feet]) => ({ label: SENSE_LABELS[key] ?? key, feet }))
@@ -95,9 +100,10 @@ export function skillEffectBonus(
 }
 
 /** Tags weapon content doesn't carry but effects ask for. */
-function effectiveTags(tags: readonly string[]): Set<string> {
+function effectiveTags(tags: readonly string[], pact: boolean): Set<string> {
   const out = new Set(tags);
   if (out.has("melee") && !out.has("two-handed")) out.add("one-handed-melee");
+  if (pact) out.add("pact");
   return out;
 }
 
@@ -116,8 +122,10 @@ export interface WeaponEffects {
 export function weaponEffects(
   fx: SheetEffects,
   tags: readonly string[],
+  /** This is the marked pact weapon of a Pact of the Blade Warlock. */
+  pact = false,
 ): WeaponEffects {
-  const have = effectiveTags(tags);
+  const have = effectiveTags(tags, pact);
   const applies = (e: BuiltEffect) => (e.weapons ?? []).some((t) => have.has(t));
   const thrownOnly = (e: BuiltEffect) =>
     e.weapons?.length === 1 && e.weapons[0] === "thrown" && have.has("melee");
@@ -128,12 +136,19 @@ export function weaponEffects(
       notes.push(`+${String(e.amount ?? 0)} damage when thrown (${sourceName(e)})`);
     else damage += e.amount ?? 0;
   }
-  for (const e of fx.riders)
+  if (pact && fx.pactWeapon?.damageType)
+    notes.push(
+      `Can deal ${fx.pactWeapon.damageType} damage (${sourceName(fx.pactWeapon)})`,
+    );
+  // A rider limited to some weapons (Lifedrinker: the pact weapon) shows on those only.
+  for (const e of fx.riders.filter((r) => !r.weapons || applies(r)))
     notes.push(
       [`+${e.die ?? ""}`, e.damageType, `once per turn (${sourceName(e)})`]
         .filter(Boolean)
         .join(" "),
     );
+  for (const e of fx.extraAttacks.filter(applies))
+    notes.push(`Attack twice with the Attack action (${sourceName(e)})`);
   return {
     attack: fx.attacks.filter(applies).reduce((t, e) => t + (e.amount ?? 0), 0),
     damage,

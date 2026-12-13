@@ -10,6 +10,8 @@ import { weaponEffects, type SheetEffects } from "./sheetEffects";
 export interface Wielder {
   strMod: number;
   dexMod: number;
+  /** For the pact weapon, which may use CHA (decision 0021). */
+  chaMod?: number;
   proficiencyBonus: number;
   /** Stored weapon proficiencies: "Simple Weapons", a weapon name, or a tag such as "martial-finesse". */
   proficiencies: readonly string[];
@@ -57,13 +59,25 @@ function isProficient(weapon: WeaponContent, proficiencies: readonly string[]) {
   });
 }
 
-export function weaponAttack(weapon: WeaponContent, w: Wielder): WeaponAttack {
-  const ranged = weapon.tags.includes("ranged");
-  const finesse = weapon.tags.includes("finesse");
-  let abilityMod = ranged ? w.dexMod : w.strMod;
-  if (finesse) abilityMod = Math.max(w.strMod, w.dexMod);
-  const proficient = isProficient(weapon, w.proficiencies);
-  const fx = weaponEffects(w.effects, weapon.tags);
+/** The modifier a weapon attacks with: STR, DEX for ranged, the better for finesse. */
+function weaponAbility(weapon: WeaponContent, w: Wielder): number {
+  if (weapon.tags.includes("finesse")) return Math.max(w.strMod, w.dexMod);
+  return weapon.tags.includes("ranged") ? w.dexMod : w.strMod;
+}
+
+export function weaponAttack(
+  weapon: WeaponContent,
+  w: Wielder,
+  /** The inventory marks it as the pact weapon (decision 0021). */
+  marked = false,
+): WeaponAttack {
+  // Pact of the Blade bonds with a melee weapon only.
+  const pact = marked && !!w.effects.pactWeapon && weapon.tags.includes("melee");
+  const abilityMod = pact
+    ? Math.max(weaponAbility(weapon, w), w.chaMod ?? -Infinity)
+    : weaponAbility(weapon, w);
+  const proficient = pact || isProficient(weapon, w.proficiencies);
+  const fx = weaponEffects(w.effects, weapon.tags, pact);
   return {
     key: weapon.key,
     name: weapon.name,
@@ -80,20 +94,42 @@ export function weaponAttack(weapon: WeaponContent, w: Wielder): WeaponAttack {
   };
 }
 
+/**
+ * Inventory items that can be the pact weapon: melee weapons, offered only to
+ * a character with Pact of the Blade (decision 0021). Null when there's none.
+ */
+export function pactWeaponItems(
+  items: readonly { id: string; item_name: string }[],
+  weapons: readonly WeaponContent[],
+  effects: SheetEffects,
+): ReadonlySet<string> | null {
+  if (!effects.pactWeapon) return null;
+  const byName = new Map(weapons.map((w) => [norm(w.name), w]));
+  return new Set(
+    items
+      .filter((i) => weaponFor(i.item_name, byName)?.tags.includes("melee"))
+      .map((i) => i.id),
+  );
+}
+
 /** One attack per distinct weapon in the inventory, in inventory order. */
 export function weaponAttacks(
-  items: readonly { item_name: string }[],
+  items: readonly { item_name: string; is_pact_weapon?: boolean | null }[],
   weapons: readonly WeaponContent[],
   wielder: Wielder,
 ): WeaponAttack[] {
   const byName = new Map(weapons.map((w) => [norm(w.name), w]));
   const seen = new Set<string>();
   const out: WeaponAttack[] = [];
-  for (const { item_name } of items) {
+  // The pact weapon first, so a second copy of it doesn't hide its row.
+  const ordered = [...items].sort(
+    (a, b) => Number(!!b.is_pact_weapon) - Number(!!a.is_pact_weapon),
+  );
+  for (const { item_name, is_pact_weapon } of ordered) {
     const weapon = weaponFor(item_name, byName);
     if (!weapon || seen.has(weapon.key)) continue;
     seen.add(weapon.key);
-    out.push(weaponAttack(weapon, wielder));
+    out.push(weaponAttack(weapon, wielder, !!is_pact_weapon));
   }
   const unarmed = unarmedAttack(wielder);
   return unarmed ? [...out, unarmed] : out;

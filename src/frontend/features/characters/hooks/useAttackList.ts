@@ -39,6 +39,7 @@ export function useAttackList(
     const live = weaponAttacks(own(inventory), rules.weapons, {
       strMod: abilityModifier(final.strength),
       dexMod: abilityModifier(final.dexterity),
+      chaMod: abilityModifier(final.charisma),
       proficiencyBonus: deriveStats(final, character.level).proficiencyBonus,
       proficiencies: character.weapon_proficiencies,
       masteries: rules.masteries,

@@ -87,17 +87,17 @@ are listed under Follow-ups in the plan.
 - `class:warlock/invocation:gift-of-the-protectors`: table only: the rule text is shown, nothing to compute
 - `class:warlock/invocation:investment-of-the-chain-master`: table only: the rule text is shown, nothing to compute
 - `class:warlock/invocation:lessons-of-the-first-ones`: a further pick (Origin feat)
-- `class:warlock/invocation:lifedrinker`: table only: the rule text is shown, nothing to compute
+- `class:warlock/invocation:lifedrinker`: Attacks (note)
 - `class:warlock/invocation:mask-of-many-faces`: Spells
 - `class:warlock/invocation:master-of-myriad-forms`: Spells
 - `class:warlock/invocation:misty-visions`: Spells
 - `class:warlock/invocation:one-with-shadows`: Spells
 - `class:warlock/invocation:otherworldly-leap`: Spells
-- `class:warlock/invocation:pact-of-the-blade`: table only: the rule text is shown, nothing to compute
+- `class:warlock/invocation:pact-of-the-blade`: Attacks (the marked pact weapon)
 - `class:warlock/invocation:pact-of-the-chain`: Spells
 - `class:warlock/invocation:pact-of-the-tome`: a further pick (Book of Shadows cantrips); a further pick (Book of Shadows rituals)
 - `class:warlock/invocation:repelling-blast`: a further pick (Warlock cantrip)
-- `class:warlock/invocation:thirsting-blade`: table only: the rule text is shown, nothing to compute
+- `class:warlock/invocation:thirsting-blade`: Attacks (note)
 - `class:warlock/invocation:visions-of-distant-realms`: Spells
 - `class:warlock/invocation:whispers-of-the-grave`: Spells
 - `class:warlock/invocation:witch-sight`: Senses
