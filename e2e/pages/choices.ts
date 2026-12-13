@@ -18,15 +18,16 @@ export async function fillOpenChoices(scope: Locator) {
 }
 
 /**
- * Settle a legacy sheet's prompt: Champion, every open pick, saved from the
- * pinned bar (decision 0017), then the missing grants applied.
+ * Settle a legacy sheet's prompt: the subclass (Champion for the fixture's
+ * Fighter), every open pick, saved from the pinned bar (decision 0017), then
+ * the missing grants applied.
  */
-export async function settlePrompt(page: Page) {
+export async function settlePrompt(page: Page, subclass = "Champion") {
   const prompt = page.getByRole("region", { name: "Choices to make" });
   await prompt.getByRole("button", { name: "Review" }).click();
   await prompt
     .getByRole("region", { name: "Subclass", exact: true })
-    .getByRole("radio", { name: /^Champion/ })
+    .getByRole("radio", { name: new RegExp(`^${subclass}`) })
     .click();
   await fillOpenChoices(prompt);
   const bar = page.getByRole("region", { name: "Editing" });
