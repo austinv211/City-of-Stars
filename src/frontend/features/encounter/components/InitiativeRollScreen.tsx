@@ -18,15 +18,13 @@ interface Props {
   ownParticipant: EncounterParticipant;
 }
 
-export function InitiativeRollScreen({ encounterId, campaignId, participants, ownParticipant }: Props) {
-  const { rollPool } = useDice();
-  const [rolling, setRolling] = useState(false);
-  const [surprised, setSurprised] = useState(false);
+/**
+ * Initiative = DEX mod, plus Jack of All Trades (Bard 2+), Alert and any
+ * exhaustion penalty, sourced live from the character sheet when available.
+ */
+function useInitiativeModifier(ownParticipant: EncounterParticipant) {
   const { character } = useCharacter(ownParticipant.character_id ?? undefined);
   const rules = useSheetRules(character);
-
-  // Initiative = DEX mod, plus Jack of All Trades (Bard 2+) and any exhaustion
-  // penalty — sourced live from the character sheet when available.
   let initMod = abilityModifier(ownParticipant.dex_score ?? 10);
   if (character?.ability_scores) {
     const final = finalAbilityScores(
@@ -40,13 +38,32 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
     initMod += exhaustionD20Penalty(character.exhaustion);
     initMod += rules.effects.initiative; // Alert
   }
-  const modLabel = initMod >= 0 ? `+${String(initMod)}` : String(initMod);
+  return {
+    initMod,
+    modLabel: initMod >= 0 ? `+${String(initMod)}` : String(initMod),
+    // Until the sheet and its rules load, the bonus could still change (Alert).
+    loading: ownParticipant.character_id != null && (!character || !rules.ready),
+  };
+}
+
+function rollLabel(rolled: boolean, rolling: boolean, loading: boolean, modLabel: string) {
+  if (rolled) return "Rolled!";
+  if (rolling) return "Rolling…";
+  if (loading) return "Loading your sheet…";
+  return `Roll Initiative (d20 ${modLabel})`;
+}
+
+export function InitiativeRollScreen({ encounterId, campaignId, participants, ownParticipant }: Props) {
+  const { rollPool } = useDice();
+  const [rolling, setRolling] = useState(false);
+  const [surprised, setSurprised] = useState(false);
+  const { initMod, modLabel, loading } = useInitiativeModifier(ownParticipant);
 
   // Only show player participants in the waiting room list
   const playerParticipants = participants.filter((p) => p.is_player);
 
   async function handleRollInitiative() {
-    if (rolling) return;
+    if (rolling || loading) return;
     setRolling(true);
     try {
       const total = await rollPool({
@@ -156,22 +173,18 @@ export function InitiativeRollScreen({ encounterId, campaignId, participants, ow
         <Button
           size="lg"
           onClick={() => void handleRollInitiative()}
-          disabled={rolling || ownParticipant.has_rolled_initiative}
+          disabled={rolling || loading || ownParticipant.has_rolled_initiative}
           className="gap-2 px-8"
         >
-          {rolling ? (
+          {rolling || loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Swords className="h-4 w-4" />
           )}
-          {ownParticipant.has_rolled_initiative
-            ? "Rolled!"
-            : rolling
-              ? "Rolling…"
-              : `Roll Initiative (d20 ${modLabel})`}
+          {rollLabel(ownParticipant.has_rolled_initiative, rolling, loading, modLabel)}
         </Button>
         <p className="text-xs text-muted-foreground">
-          Initiative bonus: {modLabel}
+          Initiative bonus: {loading ? "…" : modLabel}
         </p>
       </div>
     </div>

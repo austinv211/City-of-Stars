@@ -21,9 +21,15 @@ const NO_OPTIONS: ProficiencyOptions = {
  * Characters the rules don't know get the neutral answers.
  */
 export function useSheetRules(character: CharacterWithScores | null) {
-  const { ruleset } = useRuleset();
+  const { ruleset, error } = useRuleset();
   return useMemo(() => {
     const content = {
+      /**
+       * The rules have answered: loaded, or failed to load and won't. Numbers
+       * that include effects (initiative) wait for this, so what's shown is
+       * what's rolled.
+       */
+      ready: ruleset !== null || error !== null,
       /** 2024 armor, for the AC worked out from equipped items. */
       armor: ruleset?.all("armor") ?? [],
       /** 2024 weapons, for the attacks worked out from the inventory. */
@@ -57,5 +63,5 @@ export function useSheetRules(character: CharacterWithScores | null) {
       /** The build, for per-spell casting abilities. */
       built,
     };
-  }, [ruleset, character]);
+  }, [ruleset, error, character]);
 }
