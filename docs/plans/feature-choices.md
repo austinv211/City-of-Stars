@@ -1,7 +1,7 @@
 # Feature choices on the sheet
 
 - **Branch:** `feature/feature-choices` (from `origin/master`)
-- **Status:** Agreed
+- **Status:** In review
 - **Decisions:** [0015](../decisions/0015-feature-choices-in-the-row.md), [0016](../decisions/0016-any-pick-can-change.md), [0017](../decisions/0017-pinned-edit-bar.md), [0018](../decisions/0018-notes-only-on-custom-features.md), [0019](../decisions/0019-effect-grants.md)
 
 ## User story
@@ -148,20 +148,24 @@ All resolved on 2026-12-12:
 
 ## Test plan
 
-| Req        | Test                                                                                                                                                                                              | Layer          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| R1         | Fighter row "Fighting Style" renders the fighting-style feats as options                                                                                                                          | component      |
-| R2         | Picking Elf "Elven Lineage: Wood Elf" plans speed 35 and the Druidcraft cantrip                                                                                                                   | unit           |
-| R3         | Level 4 sheet picks ASI STR+2 → scores and HP deltas; a legacy feat is not re-asked                                                                                                               | unit           |
-| R4         | Preview text for ASI and for Tough                                                                                                                                                                | unit           |
-| R5         | Every content choice maps to a feature row or group                                                                                                                                               | unit (content) |
-| R6         | SRD choice audit: each SRD choice-bearing feature maps to content or an exclusion                                                                                                                 | unit (content) |
-| R11        | Swapping Fighting Style Defense → Archery removes Defense, adds Archery; swapping ASI STR → DEX moves the +2; swapping a feat removes its sub-grants; a grant still given by another source stays | unit           |
-| R7         | Rows without choices have no input; a legacy note shows read-only                                                                                                                                 | component      |
-| R8         | Viewer sees picks, no controls                                                                                                                                                                    | component      |
-| R10        | Edit bar shows the unsaved count; Done Editing with unsaved picks asks first; leaving the route with unsaved picks asks first                                                                     | component      |
-| R10        | Phone: the edit bar stays visible while scrolling to the Features panel                                                                                                                           | e2e (phone)    |
-| R2, R3, R9 | Fighter level 4 picks Defense from the row and ASI STR on the sheet; AC and STR update                                                                                                            | e2e            |
+| Req         | Test                                                                                                          | File                                                                                                                                    | Layer           |
+| ----------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| R1          | Fighting Style row shows its options with what each does, and no text box                                     | `components/FeatureRow.component.test.tsx`                                                                                              | component       |
+| R1, R5      | Fighting Style goes in its row, the ASI in Feats, skills in Starting picks; equipment isn't a sheet pick      | `lib/sheetChoices.test.ts`                                                                                                              | unit            |
+| R2, R11     | Swapping a lineage removes its spell and lowers its speed; Defense → Archery swaps the rows                   | `lib/changePlan.test.ts`                                                                                                                | unit            |
+| R3, R11     | ASI STR → DEX moves the +2 (cap 20); Tough and Constitution move HP for every level; legacy ASIs not re-asked | `lib/changePlan.test.ts`, `lib/sheetChoices.test.ts`                                                                                    | unit            |
+| R4          | The preview says what the change does to scores, HP and rows; Changes shows it in the bar                     | `lib/changePlan.test.ts`, `components/EditBar.component.test.tsx`                                                                       | unit, component |
+| R5          | Every choice of every build, and every option's sub-choices, has a row or a group                             | `lib/choiceHome.test.ts`                                                                                                                | unit (content)  |
+| R6          | Every SRD 5.2.1 feature that offers a choice maps to content choices or says why it's chosen in play          | `lib/ruleset/content.srd-audit.test.ts`                                                                                                 | unit (content)  |
+| R7          | A legacy note stays visible and can be cleared; custom features keep their notes field                        | `components/FeatureRow.component.test.tsx`                                                                                              | component       |
+| R8          | A viewer sees the pick with no controls                                                                       | `components/FeatureRow.component.test.tsx`                                                                                              | component       |
+| R10         | Bar shows the unsaved count; the dialog saves then leaves, stays on a failed save, discards                   | `components/EditBar.component.test.tsx`                                                                                                 | component       |
+| R10         | Only picks that differ from the stored build count as unsaved                                                 | `lib/sheetChoices.test.ts`                                                                                                              | unit            |
+| R11         | A grant another source still gives stays                                                                      | `lib/changePlan.test.ts`                                                                                                                | unit            |
+| R12         | Every named option and every feat has a summary                                                               | `lib/ruleset/content.choices.test.ts`                                                                                                   | unit (content)  |
+| R13         | AC, initiative, checks, weapons, spell damage and range, senses, size, resources apply; the audit is current  | `lib/sheetEffects.test.ts`, `lib/spellEffects.test.ts`, `lib/ruleset/engine.effects.test.ts`, `lib/ruleset/content.effects-doc.test.ts` | unit            |
+| R1, R2, R10 | Fighting Style changed from its row; Done Editing asks; the build and rows update                             | `e2e/feature-choices.spec.ts`                                                                                                           | e2e             |
+| R10         | Phone: the edit bar stays on screen down to the Features panel                                                | `e2e/feature-choices.spec.ts`                                                                                                           | e2e (phone)     |
 
 ## Manual testing
 
@@ -169,3 +173,7 @@ All resolved on 2026-12-12:
    picks already on the sheet show as selected and aren't re-asked.
 2. On a phone, pick a Warlock invocation from the feature row and check the
    option text is readable and the save button is reachable.
+3. With a pick unsaved, use the system back gesture on Android and check
+   the "Unsaved picks" dialog appears (the in-app guard covers links, the
+   Back button and the browser history, not native navigation outside the
+   web view).
