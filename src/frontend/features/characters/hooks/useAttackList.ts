@@ -42,7 +42,7 @@ export function useAttackList(
       proficiencyBonus: deriveStats(final, character.level).proficiencyBonus,
       proficiencies: character.weapon_proficiencies,
       masteries: rules.masteries,
-      rangedAttackBonus: rules.rangedAttackBonus,
+      effects: rules.effects,
     }).map((row) => asCharacterAttack(row, character.id));
     return withWeaponAttacks(own(stored), live);
   }, [character, stored, inventory, rules]);

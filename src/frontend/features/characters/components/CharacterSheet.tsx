@@ -201,7 +201,7 @@ export function CharacterSheet({
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
     .flatMap((i) => armorByName.get(armorKey(i.item_name)) ?? []);
-  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.armoredAcBonus) : null;
+  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.effects) : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
   // whose category isn't in the character's armor proficiencies.

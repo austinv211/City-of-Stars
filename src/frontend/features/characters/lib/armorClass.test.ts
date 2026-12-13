@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ArmorItem } from "./armorClass";
 import type { AbilityScores } from "../types/character.types";
-import type { BuiltCharacter } from "@/lib/ruleset/engine";
-import { armoredAcBonus, startingArmor } from "./armorClass";
+import { startingArmor } from "./armorClass";
 
 const armor = (
   name: string,
@@ -23,6 +22,7 @@ const TABLE = [
   armor("Chain Mail", "heavy", 16, false, null),
   armor("Leather Armor", "light", 11, true, null),
   armor("Shield", "shield", 2, false, null),
+  armor("Scale Mail", "medium", 14, true, 2),
 ];
 const scores = (dex: number, con = 10, wis = 10): AbilityScores => ({
   strength: 15,
@@ -60,12 +60,14 @@ describe("startingArmor", () => {
   });
 
   it("R1: the Defense fighting style adds 1 while wearing armor, not without", () => {
-    const withDefense = { feats: [{ key: "defense" }] } as unknown as BuiltCharacter;
-    const bonus = armoredAcBonus(withDefense);
-    expect(startingArmor(["Chain Mail"], TABLE, scores(10), "fighter", bonus).ac).toBe(
-      17,
-    );
-    expect(startingArmor(["Shield"], TABLE, scores(10), "fighter", bonus).ac).toBe(12);
-    expect(armoredAcBonus({ feats: [] } as unknown as BuiltCharacter)).toBe(0);
+    const fx = { armoredAc: 1, armorDexCap: {} };
+    expect(startingArmor(["Chain Mail"], TABLE, scores(10), "fighter", fx).ac).toBe(17);
+    expect(startingArmor(["Shield"], TABLE, scores(10), "fighter", fx).ac).toBe(12);
+  });
+
+  it("R13: Medium Armor Master lets medium armor take up to +3 Dex", () => {
+    const fx = { armoredAc: 0, armorDexCap: { medium: 3 } };
+    expect(startingArmor(["Scale Mail"], TABLE, scores(16), "fighter").ac).toBe(16);
+    expect(startingArmor(["Scale Mail"], TABLE, scores(16), "fighter", fx).ac).toBe(17);
   });
 });

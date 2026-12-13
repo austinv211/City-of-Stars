@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
-import { indexContent } from "@/lib/ruleset/engine";
+import { emptyCharacter, indexContent } from "@/lib/ruleset/engine";
+import { sheetEffects } from "./sheetEffects";
 import {
   asCharacterAttack,
   weaponAttacks,
@@ -15,7 +16,7 @@ const fighter: Wielder = {
   proficiencyBonus: 2,
   proficiencies: ["Simple Weapons", "Martial Weapons"],
   masteries: new Set(["greatsword"]),
-  rangedAttackBonus: 0,
+  effects: sheetEffects(emptyCharacter()),
 };
 const rows = (names: string[], w: Partial<Wielder> = {}) =>
   weaponAttacks(
@@ -71,7 +72,19 @@ describe("weaponAttacks", () => {
   });
 
   it("R2: Archery adds 2 to ranged attacks only", () => {
-    const [bow, sword] = rows(["Longbow", "Longsword"], { rangedAttackBonus: 2 });
+    const archery = sheetEffects({
+      ...emptyCharacter(),
+      effects: [
+        {
+          kind: "attack",
+          amount: 2,
+          weapons: ["ranged"],
+          source: "Feat: Archery",
+          scope: "x",
+        },
+      ],
+    });
+    const [bow, sword] = rows(["Longbow", "Longsword"], { effects: archery });
     expect(bow.bonus).toBe(5);
     expect(sword.bonus).toBe(5);
   });

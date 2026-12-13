@@ -8,7 +8,8 @@ import { applySync } from "./applySync";
 import { carriedColumns } from "./rebuildCharacter";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
-import { armoredAcBonus, startingArmor } from "./armorClass";
+import { startingArmor } from "./armorClass";
+import { sheetEffects } from "./sheetEffects";
 import { equipmentCatalog, matchItem } from "./equipmentCatalog";
 
 /**
@@ -190,7 +191,7 @@ export async function applyEquipment(
     ruleset.all("armor"),
     final,
     state.characterClass,
-    armoredAcBonus(built),
+    sheetEffects(built),
   );
 
   const { error: acError } = await supabase
