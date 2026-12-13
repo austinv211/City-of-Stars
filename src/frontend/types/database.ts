@@ -439,6 +439,7 @@ export type Database = {
           id: string
           is_attuned: boolean
           is_equipped: boolean
+          is_pact_weapon: boolean
           item_name: string
           quantity: number
           requires_attunement: boolean
@@ -451,6 +452,7 @@ export type Database = {
           id?: string
           is_attuned?: boolean
           is_equipped?: boolean
+          is_pact_weapon?: boolean
           item_name: string
           quantity?: number
           requires_attunement?: boolean
@@ -463,6 +465,7 @@ export type Database = {
           id?: string
           is_attuned?: boolean
           is_equipped?: boolean
+          is_pact_weapon?: boolean
           item_name?: string
           quantity?: number
           requires_attunement?: boolean

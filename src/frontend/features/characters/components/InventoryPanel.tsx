@@ -19,6 +19,8 @@ interface Props {
   size?: string;
   /** 2024 SRD equipment to search (decision 0012). */
   catalog: readonly EquipmentEntry[];
+  /** Item ids that can be the pact weapon; null without Pact of the Blade. */
+  pactItems?: ReadonlySet<string> | null;
 }
 
 export function InventoryPanel({
@@ -28,6 +30,7 @@ export function InventoryPanel({
   strengthScore = 10,
   size = "Medium",
   catalog,
+  pactItems = null,
 }: Props) {
   const { campaign } = useCampaign();
   const [open, setOpen] = useState(false);
@@ -90,6 +93,11 @@ export function InventoryPanel({
               onToggleEquipped={() => void actions.toggleEquipped(item)}
               onToggleAttuned={() => void actions.toggleAttuned(item)}
               onRemove={() => void actions.removeItem(item.id)}
+              onTogglePact={
+                pactItems?.has(item.id)
+                  ? () => void actions.togglePact(item)
+                  : undefined
+              }
             />
           ))}
         </div>

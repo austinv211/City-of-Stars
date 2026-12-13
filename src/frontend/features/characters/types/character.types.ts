@@ -3,8 +3,10 @@ import { abilityModifier } from "@/lib/abilityScore";
 
 export type CharacterStatus = "draft" | "active" | "backup";
 export type AbilityScoreMethod = "point_buy" | "standard_array" | "rolled";
-export type AbilityName = "strength" | "dexterity" | "constitution" | "intelligence" | "wisdom" | "charisma";
-export type ProficiencyType = "skill" | "saving_throw" | "tool" | "weapon" | "armor" | "language";
+export type AbilityName =
+  "strength" | "dexterity" | "constitution" | "intelligence" | "wisdom" | "charisma";
+export type ProficiencyType =
+  "skill" | "saving_throw" | "tool" | "weapon" | "armor" | "language";
 
 export interface AbilityScores {
   strength: number;
@@ -122,6 +124,8 @@ export interface CharacterInventoryItem {
   is_equipped: boolean;
   is_attuned: boolean;
   requires_attunement: boolean;
+  /** Pact of the Blade's bonded weapon (decision 0021). */
+  is_pact_weapon: boolean;
 }
 
 export interface CharacterResource {
@@ -235,13 +239,17 @@ export function skillBonus(
   proficiencyBonus: number,
   skill: string,
   proficiencies: readonly Pick<CharacterProficiency, "skill" | "is_expertise">[],
-  halfProficiency = false
+  halfProficiency = false,
 ): number {
   // Homebrew skills have no entry.
   const ability = SKILL_ABILITIES[skill] as AbilityName | undefined;
   const abilityMod = ability ? abilityModifier(finalScores[ability]) : 0;
   const prof = proficiencies.find((p) => p.skill === skill);
-  let profBonus = prof ? (prof.is_expertise ? proficiencyBonus * 2 : proficiencyBonus) : 0;
+  let profBonus = prof
+    ? prof.is_expertise
+      ? proficiencyBonus * 2
+      : proficiencyBonus
+    : 0;
   if (!prof && halfProficiency) profBonus = Math.floor(proficiencyBonus / 2);
   return abilityMod + profBonus;
 }
@@ -252,9 +260,12 @@ export function passiveScore(
   proficiencyBonus: number,
   skill: string,
   proficiencies: readonly Pick<CharacterProficiency, "skill" | "is_expertise">[],
-  halfProficiency = false
+  halfProficiency = false,
 ): number {
-  return 10 + skillBonus(finalScores, proficiencyBonus, skill, proficiencies, halfProficiency);
+  return (
+    10 +
+    skillBonus(finalScores, proficiencyBonus, skill, proficiencies, halfProficiency)
+  );
 }
 
 // Cantrip damage dice scale with character (not class) level at 5/11/17 (2024 SRD).
@@ -285,7 +296,7 @@ export function deriveStats(scores: AbilityScores, level: number): DerivedStats 
 export function finalAbilityScores(
   scores: AbilityScores,
   primary: AbilityName | null | undefined,
-  secondary: AbilityName | null | undefined
+  secondary: AbilityName | null | undefined,
 ): AbilityScores {
   const result = { ...scores };
   if (primary) result[primary] = result[primary] + 2;
@@ -312,7 +323,17 @@ export interface AttackRoll {
 // values stored on the attack when the character has no ability scores.
 export function computeAttackRoll(
   character: CharacterWithScores,
-  attack: Pick<CharacterAttack, "attack_modifier" | "damage_modifier" | "dice_count" | "is_ranged" | "is_spell" | "is_finesse" | "is_thrown" | "derived">
+  attack: Pick<
+    CharacterAttack,
+    | "attack_modifier"
+    | "damage_modifier"
+    | "dice_count"
+    | "is_ranged"
+    | "is_spell"
+    | "is_finesse"
+    | "is_thrown"
+    | "derived"
+  >,
 ): AttackRoll {
   const scores = character.ability_scores;
   if (!scores || attack.derived) {
@@ -322,11 +343,18 @@ export function computeAttackRoll(
       diceCount: attack.dice_count,
     };
   }
-  const final = finalAbilityScores(scores, scores.background_bonus_primary, scores.background_bonus_secondary);
+  const final = finalAbilityScores(
+    scores,
+    scores.background_bonus_primary,
+    scores.background_bonus_secondary,
+  );
   const { proficiencyBonus } = deriveStats(final, character.level);
 
   if (attack.is_spell) {
-    const ability = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
+    const ability = resolveSpellcastingAbility(
+      character.class,
+      character.spellcasting_ability,
+    );
     const abilityMod = ability ? abilityModifier(final[ability]) : 0;
     return {
       attackMod: abilityMod + proficiencyBonus,
@@ -341,7 +369,9 @@ export function computeAttackRoll(
   const dexMod = abilityModifier(final.dexterity);
   const abilityMod = attack.is_finesse
     ? Math.max(strMod, dexMod)
-    : attack.is_ranged && !attack.is_thrown ? dexMod : strMod;
+    : attack.is_ranged && !attack.is_thrown
+      ? dexMod
+      : strMod;
   return {
     attackMod: abilityMod + proficiencyBonus,
     damageMod: abilityMod,
@@ -423,7 +453,11 @@ export const INITIAL_WIZARD_STATE: WizardState = {
 
 export type WizardAction =
   | { type: "SET_STEP"; step: WizardState["step"] }
-  | { type: "SET_FIELD"; field: keyof WizardState; value: WizardState[keyof WizardState] }
+  | {
+      type: "SET_FIELD";
+      field: keyof WizardState;
+      value: WizardState[keyof WizardState];
+    }
   | { type: "SET_SCORE"; ability: AbilityName; value: number }
   | { type: "SET_DECISION"; path: string; values: string[] }
   /** Replace the whole state, e.g. with a rebuild's start (decision 0011). */
@@ -437,7 +471,9 @@ const OWNER_PREFIX: Partial<Record<keyof WizardState, string>> = {
 };
 
 function withoutPrefix(decisions: WizardState["decisions"], prefix: string) {
-  return Object.fromEntries(Object.entries(decisions).filter(([path]) => !path.startsWith(prefix)));
+  return Object.fromEntries(
+    Object.entries(decisions).filter(([path]) => !path.startsWith(prefix)),
+  );
 }
 
 export function wizardReducer(state: WizardState, action: WizardAction): WizardState {
@@ -458,7 +494,10 @@ export function wizardReducer(state: WizardState, action: WizardAction): WizardS
     case "SET_SCORE":
       return {
         ...state,
-        baseAbilityScores: { ...state.baseAbilityScores, [action.ability]: action.value },
+        baseAbilityScores: {
+          ...state.baseAbilityScores,
+          [action.ability]: action.value,
+        },
       };
     case "SET_DECISION": {
       const rest = Object.fromEntries(
@@ -466,7 +505,9 @@ export function wizardReducer(state: WizardState, action: WizardAction): WizardS
       );
       return {
         ...state,
-        decisions: action.values.length ? { ...rest, [action.path]: action.values } : rest,
+        decisions: action.values.length
+          ? { ...rest, [action.path]: action.values }
+          : rest,
       };
     }
     default:

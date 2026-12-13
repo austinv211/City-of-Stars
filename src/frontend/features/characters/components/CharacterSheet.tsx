@@ -11,6 +11,7 @@ import { SkillsPanel } from "./SkillsPanel";
 import { QuickRolls } from "./QuickRolls";
 import { checkModifiers } from "../lib/checkModifiers";
 import { spellHooks } from "../lib/spellEffects";
+import { pactWeaponItems } from "../lib/weaponAttacks";
 import { InventoryPanel } from "./InventoryPanel";
 import { AttacksPanel } from "./AttacksPanel";
 import { SpellsPanel } from "./SpellsPanel";
@@ -27,8 +28,19 @@ import { PortraitUpload } from "./PortraitUpload";
 import { ArtUpload } from "./ArtUpload";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
 import { LevelBadge } from "./LevelBadge";
-import { finalAbilityScores, deriveStats, abilityModifier, passiveScore } from "../types/character.types";
-import { suggestedAC, carryingCapacity, exhaustionSpeedPenalty, hasJackOfAllTrades, halfProficiencyBonus } from "../data/rules2024";
+import {
+  finalAbilityScores,
+  deriveStats,
+  abilityModifier,
+  passiveScore,
+} from "../types/character.types";
+import {
+  suggestedAC,
+  carryingCapacity,
+  exhaustionSpeedPenalty,
+  hasJackOfAllTrades,
+  halfProficiencyBonus,
+} from "../data/rules2024";
 import { computeArmorAC, armorKey } from "../lib/armorClass";
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import { useSpellSlots } from "../hooks/useSpellSlots";
@@ -36,9 +48,23 @@ import { useSheetRules } from "../hooks/useSheetRules";
 import { useAttackList } from "../hooks/useAttackList";
 import { addToInventory } from "../lib/inventoryItems";
 import { supabase } from "@/lib/supabase";
-import type { AbilityScores, AbilityName, CharacterWithScores, CharacterInventoryItem, CharacterAttack, CharacterSpell } from "../types/character.types";
+import type {
+  AbilityScores,
+  AbilityName,
+  CharacterWithScores,
+  CharacterInventoryItem,
+  CharacterAttack,
+  CharacterSpell,
+} from "../types/character.types";
 
-const SAVING_THROW_ABILITIES = ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"] as const;
+const SAVING_THROW_ABILITIES = [
+  "strength",
+  "dexterity",
+  "constitution",
+  "intelligence",
+  "wisdom",
+  "charisma",
+] as const;
 
 interface SavingThrowsCardProps {
   final: AbilityScores;
@@ -49,7 +75,14 @@ interface SavingThrowsCardProps {
   onRefresh: () => void;
 }
 
-function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, canEdit, characterId, onRefresh }: SavingThrowsCardProps) {
+function SavingThrowsCard({
+  final,
+  proficiencyBonus,
+  savingThrowProficiencies,
+  canEdit,
+  characterId,
+  onRefresh,
+}: SavingThrowsCardProps) {
   const [busy, setBusy] = useState(false);
   const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
 
@@ -60,7 +93,10 @@ function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, c
     const next = has
       ? savingThrowProficiencies.filter((a) => a !== ability)
       : [...savingThrowProficiencies, ability];
-    await supabase.from("characters").update({ saving_throw_proficiencies: next }).eq("id", characterId);
+    await supabase
+      .from("characters")
+      .update({ saving_throw_proficiencies: next })
+      .eq("id", characterId);
     setBusy(false);
     onRefresh();
   }
@@ -70,14 +106,19 @@ function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, c
       <CardHeader className="pb-3">
         <CardTitle className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Saving Throw Proficiencies
-          {canEdit && <span className="ml-2 normal-case font-normal text-muted-foreground/70">· click to toggle</span>}
+          {canEdit && (
+            <span className="ml-2 font-normal normal-case text-muted-foreground/70">
+              · click to toggle
+            </span>
+          )}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {SAVING_THROW_ABILITIES.map((ability) => {
             const isProficient = savingThrowProficiencies.includes(ability);
-            const mod = abilityModifier(final[ability]) + (isProficient ? proficiencyBonus : 0);
+            const mod =
+              abilityModifier(final[ability]) + (isProficient ? proficiencyBonus : 0);
             return (
               <Button
                 key={ability}
@@ -86,13 +127,17 @@ function SavingThrowsCard({ final, proficiencyBonus, savingThrowProficiencies, c
                 variant="ghost"
                 disabled={!canEdit || busy}
                 onClick={() => void toggle(ability)}
-                className={`h-8 text-xs px-3 border transition-colors ${
+                className={`h-8 border px-3 text-xs transition-colors ${
                   canEdit ? "cursor-pointer hover:border-primary/60" : "cursor-default"
                 } ${
-                  isProficient ? "border-primary/60 bg-primary/10 text-primary" : "border-transparent bg-muted/40 text-muted-foreground"
+                  isProficient
+                    ? "border-primary/60 bg-primary/10 text-primary"
+                    : "border-transparent bg-muted/40 text-muted-foreground"
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full shrink-0 ${isProficient ? "bg-primary" : "border border-muted-foreground/40"}`} />
+                <span
+                  className={`h-2 w-2 shrink-0 rounded-full ${isProficient ? "bg-primary" : "border border-muted-foreground/40"}`}
+                />
                 <span className="font-medium uppercase">{ability.slice(0, 3)}</span>
                 <span className="font-bold">{sign(mod)}</span>
               </Button>
@@ -119,14 +164,21 @@ interface Props {
 }
 
 export function CharacterSheet({
-  character, inventory, attacks, spells,
-  onRefreshInventory, onRefreshAttacks, onRefreshSpells, onRefreshCharacter,
-  isOwn, isDM, canEdit,
+  character,
+  inventory,
+  attacks,
+  spells,
+  onRefreshInventory,
+  onRefreshAttacks,
+  onRefreshSpells,
+  onRefreshCharacter,
+  isOwn,
+  isDM,
+  canEdit,
 }: Props) {
-
   async function saveAbilityScore(ability: AbilityName, finalValue: number) {
     const scores = character.ability_scores;
-    const primaryBonus  = scores?.background_bonus_primary   === ability ? 2 : 0;
+    const primaryBonus = scores?.background_bonus_primary === ability ? 2 : 0;
     const secondaryBonus = scores?.background_bonus_secondary === ability ? 1 : 0;
     const newBase = finalValue - primaryBonus - secondaryBonus;
     await supabase
@@ -145,7 +197,9 @@ export function CharacterSheet({
   const [artUrl, setArtUrl] = useState(character.art_url);
   const [currency, setCurrency] = useState(character.currency_dollars);
   const [editingCurrency, setEditingCurrency] = useState(false);
-  const [currencyDraft, setCurrencyDraft] = useState(String(character.currency_dollars));
+  const [currencyDraft, setCurrencyDraft] = useState(
+    String(character.currency_dollars),
+  );
   const [levelUpOpen, setLevelUpOpen] = useState(false);
 
   // Auto-open the wizard when level_up_pending becomes true for the owner.
@@ -157,19 +211,26 @@ export function CharacterSheet({
     }
   }, [character.level_up_pending, isOwn]);
 
-  const { slots, expend, recover, longRest: slotsLongRest } = useSpellSlots(
-    character.id, character.class, character.level, character.subclass
-  );
+  const {
+    slots,
+    expend,
+    recover,
+    longRest: slotsLongRest,
+  } = useSpellSlots(character.id, character.class, character.level, character.subclass);
 
   const scores = character.ability_scores;
   const baseScores: AbilityScores = scores ?? {
-    strength: 10, dexterity: 10, constitution: 10,
-    intelligence: 10, wisdom: 10, charisma: 10,
+    strength: 10,
+    dexterity: 10,
+    constitution: 10,
+    intelligence: 10,
+    wisdom: 10,
+    charisma: 10,
   };
   const final = finalAbilityScores(
     baseScores,
     scores?.background_bonus_primary,
-    scores?.background_bonus_secondary
+    scores?.background_bonus_secondary,
   );
   const derived = deriveStats(final, character.level);
 
@@ -177,10 +238,11 @@ export function CharacterSheet({
   const rules = useSheetRules(character);
   const attackList = useAttackList(character, attacks, inventory);
   const spellFx = spellHooks({ ...rules, final });
-  const spellAbility = resolveSpellcastingAbility(character.class, character.spellcasting_ability);
-  const spellAbilityMod = spellAbility
-    ? abilityModifier(final[spellAbility])
-    : 0;
+  const spellAbility = resolveSpellcastingAbility(
+    character.class,
+    character.spellcasting_ability,
+  );
+  const spellAbilityMod = spellAbility ? abilityModifier(final[spellAbility]) : 0;
   const spellAttackMod = spellAbility ? derived.proficiencyBonus + spellAbilityMod : 0;
   const spellSaveDc = spellAbility ? 8 + derived.proficiencyBonus + spellAbilityMod : 0;
 
@@ -194,9 +256,27 @@ export function CharacterSheet({
 
   // Passive scores — include proficiency and expertise (SRD: 10 + every modifier
   // that applies to the check).
-  const passivePerception = passiveScore(final, derived.proficiencyBonus, "Perception", character.proficiencies, joat);
-  const passiveInvestigation = passiveScore(final, derived.proficiencyBonus, "Investigation", character.proficiencies, joat);
-  const passiveInsight = passiveScore(final, derived.proficiencyBonus, "Insight", character.proficiencies, joat);
+  const passivePerception = passiveScore(
+    final,
+    derived.proficiencyBonus,
+    "Perception",
+    character.proficiencies,
+    joat,
+  );
+  const passiveInvestigation = passiveScore(
+    final,
+    derived.proficiencyBonus,
+    "Investigation",
+    character.proficiencies,
+    joat,
+  );
+  const passiveInsight = passiveScore(
+    final,
+    derived.proficiencyBonus,
+    "Insight",
+    character.proficiencies,
+    joat,
+  );
 
   // AC suggestion (base 10+DEX, plus Unarmored Defense for Barbarian/Monk).
   const acSug = suggestedAC(final, character.class);
@@ -206,7 +286,9 @@ export function CharacterSheet({
   const equippedArmor = inventory
     .filter((i) => i.is_equipped)
     .flatMap((i) => armorByName.get(armorKey(i.item_name)) ?? []);
-  const armorAC = equippedArmor.length ? computeArmorAC(equippedArmor, final, character.class, rules.effects) : null;
+  const armorAC = equippedArmor.length
+    ? computeArmorAC(equippedArmor, final, character.class, rules.effects)
+    : null;
 
   // Armor Training: disadvantage on STR/DEX rolls (and can't cast) if wearing armor
   // whose category isn't in the character's armor proficiencies.
@@ -219,7 +301,10 @@ export function CharacterSheet({
 
   // Effective speed = base − exhaustion penalty, −10 ft for heavy armor whose
   // STR requirement isn't met, capped at 5 ft when over carrying capacity.
-  const totalCarried = inventory.reduce((sum, i) => sum + (i.weight ?? 0) * i.quantity, 0);
+  const totalCarried = inventory.reduce(
+    (sum, i) => sum + (i.weight ?? 0) * i.quantity,
+    0,
+  );
   const carryCap = carryingCapacity(final.strength, character.size);
   const overEncumbered = totalCarried > carryCap;
   const exhaustSpeedPenalty = exhaustionSpeedPenalty(character.exhaustion);
@@ -231,13 +316,18 @@ export function CharacterSheet({
     overEncumbered ? "over capacity" : null,
     exhaustSpeedPenalty < 0 ? `exhaustion ${String(exhaustSpeedPenalty)} ft` : null,
     armorStrPenalty < 0 ? "heavy armor STR −10 ft" : null,
-  ].filter(Boolean).join(" · ");
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   const concentrationSpells = spells.filter((s) => s.concentration).map((s) => s.name);
 
   async function saveCurrency() {
     const val = Math.max(0, parseInt(currencyDraft, 10) || 0);
-    await supabase.from("characters").update({ currency_dollars: val }).eq("id", character.id);
+    await supabase
+      .from("characters")
+      .update({ currency_dollars: val })
+      .eq("id", character.id);
     setCurrency(val);
     setEditingCurrency(false);
   }
@@ -264,16 +354,25 @@ export function CharacterSheet({
           ) : (
             <Avatar className="h-32 w-32 border-4 border-border">
               {portraitUrl && (
-                <AvatarImage src={portraitUrl} alt={character.name} className="object-cover" />
+                <AvatarImage
+                  src={portraitUrl}
+                  alt={character.name}
+                  className="object-cover"
+                />
               )}
               <AvatarFallback className="text-3xl">
-                {character.name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)}
+                {character.name
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")
+                  .toUpperCase()
+                  .slice(0, 2)}
               </AvatarFallback>
             </Avatar>
           )}
         </div>
-        <div className="flex-1 min-w-0 pt-1">
-          <div className="flex items-start gap-3 flex-wrap">
+        <div className="min-w-0 flex-1 pt-1">
+          <div className="flex flex-wrap items-start gap-3">
             <h1 className="text-3xl font-bold">{character.name}</h1>
             <LevelBadge level={character.level} />
             <Badge
@@ -286,19 +385,22 @@ export function CharacterSheet({
               <Button
                 size="sm"
                 variant="secondary"
-                className="text-xs h-7"
+                className="h-7 text-xs"
                 onClick={() => setLevelUpOpen(true)}
               >
                 Level Up Available! →
               </Button>
             )}
             {character.level_up_pending && !isOwn && (
-              <Badge variant="default" className="bg-secondary text-secondary-foreground">
+              <Badge
+                variant="default"
+                className="bg-secondary text-secondary-foreground"
+              >
                 Level Up Pending
               </Badge>
             )}
           </div>
-          <p className="text-muted-foreground mt-1">
+          <p className="mt-1 text-muted-foreground">
             {character.species} {character.class}
             {character.subclass ? ` · ${character.subclass}` : ""}
           </p>
@@ -310,9 +412,7 @@ export function CharacterSheet({
       </div>
 
       {/* ── Choices the rules say are still open (decision 0006) ── */}
-      {isOwn && !character.level_up_pending && (
-        <ChoicesPrompt />
-      )}
+      {isOwn && !character.level_up_pending && <ChoicesPrompt />}
 
       {/* ── Derived Stats ── */}
       <DerivedStatsBar
@@ -332,47 +432,78 @@ export function CharacterSheet({
       {/* AC suggestion + effective speed */}
       {(canEdit || effectiveSpeed !== character.speed) && (
         <div className="-mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs text-muted-foreground">
-          {canEdit && (armorAC ? (
-            <span className="flex items-center gap-1.5">
-              AC from armor <span className="font-semibold text-foreground">{armorAC.ac}</span>
-              <span className="text-muted-foreground/70">({armorAC.label})</span>
-              {character.ac !== armorAC.ac && (
-                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => void saveCharacterField({ ac: armorAC.ac })}>
-                  Use
-                </Button>
-              )}
-              {armorAC.stealthDisadvantage && <span className="text-secondary">· Stealth disadv.</span>}
-              {armorAC.strengthShortfall > 0 && <span className="text-destructive">· STR too low (−10 ft speed)</span>}
-              {armorNotProficient && <span className="text-destructive">· Not proficient (disadvantage)</span>}
-            </span>
-          ) : (
-            <span className="flex items-center gap-1.5">
-              Suggested AC <span className="font-semibold text-foreground">{acSug.base}</span>
-              <span className="text-muted-foreground/70">(10 + DEX)</span>
-              {character.ac !== acSug.base && (
-                <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => void saveCharacterField({ ac: acSug.base })}>
-                  Use
-                </Button>
-              )}
-              {acSug.unarmoredValue != null && (
-                <>
-                  <span className="text-muted-foreground/50">·</span>
-                  {acSug.unarmoredLabel} <span className="font-semibold text-foreground">{acSug.unarmoredValue}</span>
-                  {character.ac !== acSug.unarmoredValue && (
-                    <Button variant="ghost" size="sm" className="h-5 px-1.5 text-xs" onClick={() => {
-                      const { unarmoredValue } = acSug;
-                      if (unarmoredValue != null) void saveCharacterField({ ac: unarmoredValue });
-                    }}>
-                      Use
-                    </Button>
-                  )}
-                </>
-              )}
-            </span>
-          ))}
+          {canEdit &&
+            (armorAC ? (
+              <span className="flex items-center gap-1.5">
+                AC from armor{" "}
+                <span className="font-semibold text-foreground">{armorAC.ac}</span>
+                <span className="text-muted-foreground/70">({armorAC.label})</span>
+                {character.ac !== armorAC.ac && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-5 px-1.5 text-xs"
+                    onClick={() => void saveCharacterField({ ac: armorAC.ac })}
+                  >
+                    Use
+                  </Button>
+                )}
+                {armorAC.stealthDisadvantage && (
+                  <span className="text-secondary">· Stealth disadv.</span>
+                )}
+                {armorAC.strengthShortfall > 0 && (
+                  <span className="text-destructive">· STR too low (−10 ft speed)</span>
+                )}
+                {armorNotProficient && (
+                  <span className="text-destructive">
+                    · Not proficient (disadvantage)
+                  </span>
+                )}
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5">
+                Suggested AC{" "}
+                <span className="font-semibold text-foreground">{acSug.base}</span>
+                <span className="text-muted-foreground/70">(10 + DEX)</span>
+                {character.ac !== acSug.base && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-5 px-1.5 text-xs"
+                    onClick={() => void saveCharacterField({ ac: acSug.base })}
+                  >
+                    Use
+                  </Button>
+                )}
+                {acSug.unarmoredValue != null && (
+                  <>
+                    <span className="text-muted-foreground/50">·</span>
+                    {acSug.unarmoredLabel}{" "}
+                    <span className="font-semibold text-foreground">
+                      {acSug.unarmoredValue}
+                    </span>
+                    {character.ac !== acSug.unarmoredValue && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-5 px-1.5 text-xs"
+                        onClick={() => {
+                          const { unarmoredValue } = acSug;
+                          if (unarmoredValue != null)
+                            void saveCharacterField({ ac: unarmoredValue });
+                        }}
+                      >
+                        Use
+                      </Button>
+                    )}
+                  </>
+                )}
+              </span>
+            ))}
           {effectiveSpeed !== character.speed && (
             <span className="text-destructive">
-              Effective Speed {effectiveSpeed} ft{speedReasons ? ` · ${speedReasons}` : ""}
+              Effective Speed {effectiveSpeed} ft
+              {speedReasons ? ` · ${speedReasons}` : ""}
             </span>
           )}
         </div>
@@ -386,7 +517,9 @@ export function CharacterSheet({
         isDM={isDM}
         canEdit={canEdit}
         onSlotsLongRest={slotsLongRest}
-        onSlotsShortRest={character.class.toLowerCase() === "warlock" ? slotsLongRest : undefined}
+        onSlotsShortRest={
+          character.class.toLowerCase() === "warlock" ? slotsLongRest : undefined
+        }
         onRefresh={onRefreshCharacter}
       />
 
@@ -428,7 +561,7 @@ export function CharacterSheet({
             canEdit={canEdit}
             onSave={saveAbilityScore}
           />
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="mt-2 text-xs text-muted-foreground">
             Includes +2/+1 from {character.background} background
             {canEdit && " · click any score to edit"}
           </p>
@@ -488,7 +621,9 @@ export function CharacterSheet({
             character={character}
             attacks={attackList}
             catalog={rules.catalog}
-            onAddWeapon={(w) => void addToInventory(character.id, w).then(onRefreshInventory)}
+            onAddWeapon={(w) =>
+              void addToInventory(character.id, w).then(onRefreshInventory)
+            }
             spells={spells}
             isOwn={canEdit}
             onRefresh={onRefreshAttacks}
@@ -524,16 +659,20 @@ export function CharacterSheet({
 
       {/* ── Inventory + Currency ── */}
       <Card>
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="space-y-4 pt-6">
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Currency
             </h4>
             {canEdit && !editingCurrency && (
-              <Button variant="ghost" size="sm" onClick={() => {
-                setCurrencyDraft(String(currency));
-                setEditingCurrency(true);
-              }}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setCurrencyDraft(String(currency));
+                  setEditingCurrency(true);
+                }}
+              >
                 Edit
               </Button>
             )}
@@ -546,7 +685,7 @@ export function CharacterSheet({
                 min={0}
                 value={currencyDraft}
                 onChange={(e) => setCurrencyDraft(e.target.value)}
-                className="w-32 h-8 text-sm"
+                className="h-8 w-32 text-sm"
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- shown only after the player clicks to edit, so focus belongs here
                 autoFocus
                 onKeyDown={(e) => {
@@ -554,8 +693,16 @@ export function CharacterSheet({
                   if (e.key === "Escape") setEditingCurrency(false);
                 }}
               />
-              <Button size="sm" onClick={() => void saveCurrency()}>Save</Button>
-              <Button size="sm" variant="outline" onClick={() => setEditingCurrency(false)}>Cancel</Button>
+              <Button size="sm" onClick={() => void saveCurrency()}>
+                Save
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setEditingCurrency(false)}
+              >
+                Cancel
+              </Button>
             </div>
           ) : (
             <p className="text-2xl font-bold text-success">
@@ -572,6 +719,7 @@ export function CharacterSheet({
             strengthScore={final.strength}
             size={character.size}
             catalog={rules.catalog}
+            pactItems={pactWeaponItems(inventory, rules.weapons, rules.effects)}
           />
         </CardContent>
       </Card>
@@ -599,10 +747,12 @@ export function CharacterSheet({
           character={character}
           open={levelUpOpen}
           onClose={() => setLevelUpOpen(false)}
-          onDone={() => { setLevelUpOpen(false); onRefreshCharacter(); }}
+          onDone={() => {
+            setLevelUpOpen(false);
+            onRefreshCharacter();
+          }}
         />
       )}
-
     </div>
   );
 }
