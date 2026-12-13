@@ -7,6 +7,7 @@ import { useAuth } from "@/core/context/AuthContext";
 import { CharacterSheet } from "./CharacterSheet";
 import { CharacterAuditLog } from "./CharacterAuditLog";
 import { SheetChoicesProvider } from "../context/SheetChoicesContext";
+import { useRuleset } from "../hooks/useRuleset";
 import { useCharacter } from "../hooks/useCharacter";
 import { useCharacterDetails } from "../hooks/useCharacterDetails";
 import { useEditFlow } from "../hooks/useEditFlow";
@@ -32,8 +33,10 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
   const { character, loading, error, reload } = useCharacter(characterId);
   const details = useCharacterDetails(characterId);
   const lock = useEditLock(character, user?.id);
+  const rules = useRuleset();
 
-  if (loading) return <CharacterViewSkeleton />;
+  // The sheet waits for the rules too, so it mounts once with them.
+  if (loading || (!rules.ruleset && !rules.error)) return <CharacterViewSkeleton />;
 
   if (error || !character) {
     return (
@@ -51,6 +54,7 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
 
   return (
     <SheetChoicesProvider
+      ruleset={rules.ruleset}
       character={character}
       onChanged={() => {
         void reload();
