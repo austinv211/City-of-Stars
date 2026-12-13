@@ -1,5 +1,5 @@
 import { RotateCcw } from "lucide-react";
-import type { RebuildSource } from "../../types/character.types";
+import type { RebuildSource } from "../../types/wizard.types";
 
 /** Says the original is safe while the player rebuilds it (decision 0011). */
 export function RebuildBanner({ source }: { source: RebuildSource }) {

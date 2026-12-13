@@ -56,6 +56,13 @@ export const EFFECT_KINDS = [
   "attack-rider",
   /** Adds `amount` feet to the range of `spellsFrom` spells (Eldritch Spear). */
   "spell-range",
+  /**
+   * The weapon marked as the pact weapon (Pact of the Blade): proficient,
+   * `ability` for attack and damage when higher, and `damageType` it may deal.
+   */
+  "pact-weapon",
+  /** Attacks twice with the Attack action using weapons with `weapons` tags (Thirsting Blade). */
+  "extra-attack",
 ] as const;
 
 export const levelField = z.number().int().min(1).max(20).optional();

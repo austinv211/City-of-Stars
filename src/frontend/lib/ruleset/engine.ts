@@ -333,6 +333,7 @@ class Builder {
       this.out.spells.push(spellGrant(v, source, path, true, path)),
     "weapon-mastery": (v) => this.addMastery(v),
     "spell-target": () => undefined,
+    "beast-form": () => undefined,
     ability: (v) => this.addAbility(v as Ability, 1),
     option: (v, path, source, choice) => this.applyOption(choice, v, path, source),
   };

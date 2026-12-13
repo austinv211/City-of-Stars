@@ -12,6 +12,8 @@ const sheet = (over: Partial<SheetChoices> = {}) =>
     busy: false,
     error: null,
     preview: ["STR 16 → 18", "Removes Feature: Defense"],
+    removals: [],
+    toggleKeep: vi.fn(),
     save: vi.fn(() => Promise.resolve(true)),
     discard: vi.fn(),
     ...over,
@@ -40,6 +42,46 @@ describe("EditBar", () => {
     expect(
       screen.queryByRole("button", { name: /Done Editing/ }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("Keeping list values (decision 0022)", () => {
+  it("R4: each list value the change removes can be kept", async () => {
+    const removal = {
+      key: "damage_resistances:acid",
+      label: "Resistance",
+      value: "acid",
+    };
+    const s = sheet({ removals: [{ ...removal, kept: false }] });
+    render(<EditBar sheet={s} onDone={vi.fn()} editing placement="bottom" />);
+    await userEvent.click(screen.getByRole("button", { name: "Changes" }));
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Keep Resistance: Acid" }),
+    );
+    expect(s.toggleKeep).toHaveBeenCalledWith(removal);
+  });
+});
+
+describe("EditBar outside edit mode (decision 0024)", () => {
+  it("R5: offers Edit Character to the owner, pinned in the bar", async () => {
+    const onEdit = vi.fn();
+    render(
+      <EditBar
+        sheet={sheet({ unsaved: 0 })}
+        onDone={vi.fn()}
+        onEdit={onEdit}
+        editing={false}
+        placement="bottom"
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: /Edit Character/ }));
+    expect(onEdit).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
+  });
+
+  it("R6: Changes keeps its name for screen readers when its label hides on phones", () => {
+    render(<EditBar sheet={sheet()} onDone={vi.fn()} editing placement="bottom" />);
+    expect(screen.getByRole("button", { name: "Changes" })).toBeInTheDocument();
   });
 });
 

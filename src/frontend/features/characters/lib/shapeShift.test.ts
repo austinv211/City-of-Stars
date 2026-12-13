@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
+import { indexContent } from "@/lib/ruleset/engine";
+import type { CharacterWithScores } from "../types/character.types";
+import { finalAbilityScores } from "../types/character.types";
+import { formAttacks, inForm, shapeShiftUpdate } from "./shapeShift";
+
+/** Shape-shifted sheets (plan choices-follow-ups R2; decision 0020). */
+
+const ruleset = indexContent(loadRulesetFromDisk("dnd-2024").content);
+const wolf = ruleset.get("monster", "wolf");
+if (!wolf) throw new Error("no wolf");
+
+const druid = {
+  id: "d1",
+  level: 3,
+  ac: 14,
+  speed: 30,
+  climb_speed: 0,
+  swim_speed: 0,
+  fly_speed: 0,
+  burrow_speed: 0,
+  size: "Small",
+  hp_max: 24,
+  hp_current: 20,
+  hp_temp: 0,
+  wild_shape: "wolf",
+  ability_scores: {
+    strength: 8,
+    dexterity: 12,
+    constitution: 13,
+    intelligence: 10,
+    wisdom: 15,
+    charisma: 10,
+    // +2 Wisdom, +1 Constitution from the background.
+    background_bonus_primary: "wisdom",
+    background_bonus_secondary: "constitution",
+  },
+} as unknown as CharacterWithScores;
+
+const final = (c: CharacterWithScores) => {
+  const s = c.ability_scores;
+  if (!s) throw new Error("no scores");
+  return finalAbilityScores(
+    s,
+    s.background_bonus_primary,
+    s.background_bonus_secondary,
+  );
+};
+
+describe("inForm", () => {
+  const shifted = inForm(druid, wolf);
+
+  it("R2: takes the form's AC, speeds, size and physical scores", () => {
+    expect(shifted).toMatchObject({ ac: 12, speed: 40, size: "Medium" });
+    expect(final(shifted)).toMatchObject({
+      strength: 14,
+      dexterity: 15,
+      constitution: 12,
+    });
+  });
+
+  it("R2: keeps the Druid's HP and mental scores", () => {
+    expect(shifted).toMatchObject({ hp_max: 24, hp_current: 20 });
+    expect(final(shifted)).toMatchObject({
+      intelligence: final(druid).intelligence,
+      wisdom: final(druid).wisdom,
+      charisma: final(druid).charisma,
+    });
+  });
+});
+
+describe("formAttacks", () => {
+  it("R2: the form's attacks come from its stat block", () => {
+    expect(formAttacks(wolf, "d1")).toEqual([
+      expect.objectContaining({
+        name: "Bite (Wolf)",
+        attack_modifier: 4,
+        dice_count: 1,
+        dice_sides: 6,
+        damage_modifier: 2,
+        damage_type: "Piercing",
+      }),
+    ]);
+  });
+});
+
+describe("shapeShiftUpdate", () => {
+  it("R2: Temporary HP equal to the Druid level, never lowering what's there", () => {
+    expect(shapeShiftUpdate(druid, "wolf", 3)).toEqual({
+      wild_shape: "wolf",
+      hp_temp: 3,
+    });
+    expect(shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3)).toEqual({
+      wild_shape: "wolf",
+      hp_temp: 7,
+    });
+  });
+});

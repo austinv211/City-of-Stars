@@ -1,8 +1,5 @@
-import {
-  INITIAL_WIZARD_STATE,
-  type CharacterWithScores,
-  type WizardState,
-} from "../types/character.types";
+import { type CharacterWithScores } from "../types/character.types";
+import { INITIAL_WIZARD_STATE, type WizardState } from "../types/wizard.types";
 
 /**
  * Decision 0011: the creator's start state for rebuilding `character`. Who

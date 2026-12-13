@@ -1,4 +1,4 @@
-import { Gem, Trash2 } from "lucide-react";
+import { Gem, Swords, Trash2 } from "lucide-react";
 import { Badge } from "@/core/components/ui/badge";
 import { Button } from "@/core/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,8 @@ interface Props {
   onToggleEquipped: () => void;
   onToggleAttuned: () => void;
   onRemove: () => void;
+  /** Given when this weapon can be the pact weapon (decision 0021). */
+  onTogglePact?: () => void;
 }
 
 /** Phones get 44px targets; desktop keeps the compact row. */
@@ -24,6 +26,7 @@ export function InventoryRow({
   onToggleEquipped,
   onToggleAttuned,
   onRemove,
+  onTogglePact,
 }: Props) {
   const attuneLabel = item.is_attuned
     ? `Attuned: ${item.item_name}`
@@ -60,6 +63,9 @@ export function InventoryRow({
       {item.weight != null && (
         <span className="shrink-0 text-xs text-muted-foreground">{item.weight} lb</span>
       )}
+      {onTogglePact && (
+        <PactSwitch item={item} canEdit={canEdit} onToggle={onTogglePact} />
+      )}
       <button
         type="button"
         aria-label={attuneLabel}
@@ -89,5 +95,37 @@ export function InventoryRow({
         </Button>
       )}
     </div>
+  );
+}
+
+function PactSwitch({
+  item,
+  canEdit,
+  onToggle,
+}: {
+  item: CharacterInventoryItem;
+  canEdit: boolean;
+  onToggle: () => void;
+}) {
+  const label = `Pact weapon: ${item.item_name}`;
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={item.is_pact_weapon}
+      aria-label={label}
+      title={label}
+      disabled={!canEdit}
+      onClick={onToggle}
+      className={cn(
+        TAP,
+        "rounded transition-colors",
+        item.is_pact_weapon
+          ? "text-primary hover:text-primary/70"
+          : "text-muted-foreground/40 hover:text-primary",
+      )}
+    >
+      <Swords className="h-3.5 w-3.5" />
+    </button>
   );
 }

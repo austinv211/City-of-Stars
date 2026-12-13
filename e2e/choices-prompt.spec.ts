@@ -20,9 +20,9 @@ test("R6: a legacy character's sheet prompts for its open choices until resolved
   const prompt = page.getByRole("region", { name: "Choices to make" });
   await expect(prompt).toBeVisible();
   await prompt.getByRole("button", { name: "Review" }).click();
-  // Nothing picked yet: no bar asking to save.
+  // Nothing picked yet: the bar only offers Edit.
   const bar = page.getByRole("region", { name: "Editing" });
-  await expect(bar).toBeHidden();
+  await expect(bar).toContainText("Your sheet");
 
   await prompt
     .getByRole("region", { name: "Subclass", exact: true })
@@ -31,7 +31,7 @@ test("R6: a legacy character's sheet prompts for its open choices until resolved
   await fillOpenChoices(prompt);
   // Picks save from the pinned bar with the rest of the sheet (decision 0017).
   await bar.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(bar).toBeHidden();
+  await expect(bar).toContainText("Your sheet");
 
   // Saved picks are gone from the list; what's left is the fixed grants.
   await expect(

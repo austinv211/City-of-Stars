@@ -9,6 +9,7 @@ import {
   type StatColumn,
   type SyncPlan,
 } from "./buildSync";
+import { LIST_LABELS } from "./describeSync";
 import { planLevelSync } from "./levelSync";
 import { STAT_HOLDINGS } from "./syncStats";
 
@@ -75,14 +76,27 @@ function dropped(before: string[], after: string[], held: readonly string[]): st
   return before.filter((v) => !kept.has(v.toLowerCase()) && has.has(v.toLowerCase()));
 }
 
-function droppedLists(was: SyncPlan, now: SyncPlan, holdings: CharacterHoldings) {
+/** A list value's key for keeping it: "damage_resistances:acid". */
+const listKey = (column: ListColumn, value: string) =>
+  `${column}:${value.toLowerCase()}`;
+
+function droppedLists(
+  was: SyncPlan,
+  now: SyncPlan,
+  holdings: CharacterHoldings,
+  keep: ReadonlySet<string>,
+) {
   const lists: RemovalPlan["lists"] = {};
   for (const [column, key] of Object.entries(LIST_HOLDINGS) as [
     ListColumn,
     keyof CharacterHoldings,
   ][]) {
     const held = holdings[key] as string[];
-    const gone = lower(dropped(was.lists[column] ?? [], now.lists[column] ?? [], held));
+    const gone = lower(
+      dropped(was.lists[column] ?? [], now.lists[column] ?? [], held).filter(
+        (v) => !keep.has(listKey(column, v)),
+      ),
+    );
     if (gone.size) lists[column] = held.filter((v) => !gone.has(v.toLowerCase()));
   }
   return lists;
@@ -106,6 +120,8 @@ export function planRemoval(
   after: BuiltCharacter,
   ruleset: RulesetIndex,
   holdings: CharacterHoldings,
+  /** List values to leave on the sheet (decision 0022), by `listKey`. */
+  keep: ReadonlySet<string> = new Set(),
 ): RemovalPlan {
   const was = planSync(before, ruleset, EMPTY_HOLDINGS);
   const now = planSync(after, ruleset, EMPTY_HOLDINGS);
@@ -126,7 +142,7 @@ export function planRemoval(
       experts(now),
       holdings.skills.filter((s) => s.is_expertise).map((s) => s.skill),
     ).filter((s) => !gone.has(s.toLowerCase())),
-    lists: droppedLists(was, now, holdings),
+    lists: droppedLists(was, now, holdings, keep),
     features: dropped(names(was.features), names(now.features), holdings.features),
     spells: dropped(names(was.spells), names(now.spells), holdings.spells),
     resources: dropped(
@@ -242,9 +258,10 @@ export function planChange(input: {
   holdings: CharacterHoldings;
   final: Record<Ability, number>;
   level: number;
+  keep?: ReadonlySet<string>;
 }): ChangePlan {
-  const { before, after, ruleset, holdings, final, level } = input;
-  const remove = planRemoval(before, after, ruleset, holdings);
+  const { before, after, ruleset, holdings, final, level, keep } = input;
+  const remove = planRemoval(before, after, ruleset, holdings, keep);
   const abilities = abilityChanges(before, after, final, level);
   const con = final.constitution;
   const base = withoutRemoval(holdings, remove);
@@ -256,4 +273,33 @@ export function planChange(input: {
     abilities,
     hp: hpChange(before, after, con, con + (abilities.constitution ?? 0), level),
   };
+}
+
+export interface ListRemoval {
+  /** What to put in `keep` to leave it on the sheet. */
+  key: string;
+  label: string;
+  value: string;
+}
+
+/**
+ * The list values a change takes off the sheet. The player may have added
+ * one by hand too, so the preview offers to keep each (decision 0022).
+ */
+export function listRemovals(
+  plan: ChangePlan,
+  holdings: CharacterHoldings,
+): ListRemoval[] {
+  return (Object.entries(plan.remove.lists) as [ListColumn, string[]][]).flatMap(
+    ([column, kept]) => {
+      const stays = new Set(kept);
+      return (holdings[LIST_HOLDINGS[column]] as string[])
+        .filter((v) => !stays.has(v))
+        .map((value) => ({
+          key: listKey(column, value),
+          label: LIST_LABELS[column],
+          value,
+        }));
+    },
+  );
 }

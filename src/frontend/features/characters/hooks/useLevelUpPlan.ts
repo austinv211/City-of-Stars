@@ -18,12 +18,8 @@ import {
   newFeatures,
 } from "../lib/levelUp";
 import { slotsForClass } from "../data/spellSlots";
-import {
-  abilityModifier,
-  finalAbilityScores,
-  withBonuses,
-  type CharacterWithScores,
-} from "../types/character.types";
+import { abilityModifier, finalAbilityScores, type CharacterWithScores } from "../types/character.types";
+import { withBonuses } from "../types/wizard.types";
 
 const DEFAULT_SCORES = {
   strength: 10,

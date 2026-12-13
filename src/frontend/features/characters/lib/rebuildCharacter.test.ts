@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  INITIAL_WIZARD_STATE,
-  type CharacterWithScores,
-} from "../types/character.types";
+import { type CharacterWithScores } from "../types/character.types";
+import { INITIAL_WIZARD_STATE } from "../types/wizard.types";
 import {
   carriedColumns,
   rebuildCampaign,

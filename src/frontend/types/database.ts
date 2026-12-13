@@ -439,6 +439,7 @@ export type Database = {
           id: string
           is_attuned: boolean
           is_equipped: boolean
+          is_pact_weapon: boolean
           item_name: string
           quantity: number
           requires_attunement: boolean
@@ -451,6 +452,7 @@ export type Database = {
           id?: string
           is_attuned?: boolean
           is_equipped?: boolean
+          is_pact_weapon?: boolean
           item_name: string
           quantity?: number
           requires_attunement?: boolean
@@ -463,6 +465,7 @@ export type Database = {
           id?: string
           is_attuned?: boolean
           is_equipped?: boolean
+          is_pact_weapon?: boolean
           item_name?: string
           quantity?: number
           requires_attunement?: boolean
@@ -779,6 +782,7 @@ export type Database = {
           truesight: number | null
           updated_at: string
           weapon_proficiencies: string[]
+          wild_shape: string | null
           will_of_void: number
           will_of_void_notes: string | null
         }
@@ -841,6 +845,7 @@ export type Database = {
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
+          wild_shape?: string | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
@@ -903,6 +908,7 @@ export type Database = {
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
+          wild_shape?: string | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }

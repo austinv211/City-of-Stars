@@ -84,7 +84,7 @@
     "choices": ["class:druid/cantrips", "class:druid/spells"]
   },
   "Class: Druid / Wild Shape": {
-    "not": "Known Beast forms are a real pick, swappable on a Long Rest, but forms are stat blocks from the monster library; not modeled yet (follow-up in the feature-choices PR)."
+    "choices": ["class:druid/wild-shape-forms"]
   },
   "Class: Fighter / Ability Score Improvement": {
     "choices": ["class:fighter/asi"]

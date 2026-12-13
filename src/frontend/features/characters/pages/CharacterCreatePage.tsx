@@ -13,8 +13,8 @@ import { useRuleset } from "../hooks/useRuleset";
 import { useRebuildStart } from "../hooks/useRebuildStart";
 import { RebuildBanner } from "../components/wizard/RebuildBanner";
 import { wizardSelection } from "../lib/createCharacter";
-import { wizardReducer, INITIAL_WIZARD_STATE } from "../types/character.types";
-import type { WizardState } from "../types/character.types";
+import { wizardReducer, INITIAL_WIZARD_STATE } from "../types/wizard.types";
+import type { WizardState } from "../types/wizard.types";
 
 /**
  * Keyed on `?from=`, so leaving a rebuild for a plain "new character" (or

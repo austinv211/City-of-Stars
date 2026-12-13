@@ -75,5 +75,15 @@ export function useInventoryActions(
       update(item.id, { is_equipped: !item.is_equipped }),
     toggleAttuned: (item: CharacterInventoryItem) =>
       update(item.id, { is_attuned: !item.is_attuned }),
+    /** One pact weapon at a time: clear the old bond before making the new one. */
+    togglePact: async (item: CharacterInventoryItem) => {
+      if (!item.is_pact_weapon)
+        await supabase
+          .from("character_inventory")
+          .update({ is_pact_weapon: false })
+          .eq("character_id", characterId)
+          .eq("is_pact_weapon", true);
+      await update(item.id, { is_pact_weapon: !item.is_pact_weapon });
+    },
   };
 }

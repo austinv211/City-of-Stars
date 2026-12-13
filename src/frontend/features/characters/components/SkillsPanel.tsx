@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/card";
 import { Badge } from "@/core/components/ui/badge";
-import { supabase } from "@/lib/supabase";
 import type { AbilityScores, CharacterProficiency } from "../types/character.types";
 import { skillEffectBonus, type SheetEffects } from "../lib/sheetEffects";
 import { skillBonus } from "../types/character.types";
+import { useSkillCycle } from "../hooks/useSkillCycle";
 
 const SKILLS: { name: string; ability: keyof AbilityScores }[] = [
   { name: "Acrobatics",      ability: "dexterity" },
@@ -36,6 +35,25 @@ const ABILITY_ABBR: Record<keyof AbilityScores, string> = {
   charisma: "CHA",
 };
 
+function dotClass(prof: CharacterProficiency | undefined, canEdit: boolean, busy: boolean) {
+  const fill = !prof
+    ? "border border-muted-foreground/40"
+    : prof.is_expertise
+      ? "bg-secondary"
+      : "bg-primary";
+  const cursor = canEdit ? "cursor-pointer hover:opacity-70" : "cursor-default";
+  return `h-2.5 w-2.5 rounded-full shrink-0 transition-opacity ${cursor} ${busy ? "opacity-40" : ""} ${fill}`;
+}
+
+function dotTitle(prof: CharacterProficiency | undefined, canEdit: boolean) {
+  if (!canEdit) {
+    if (!prof) return "Not proficient";
+    return prof.is_expertise ? "Expertise" : "Proficient";
+  }
+  if (!prof) return "Click to add proficiency";
+  return prof.is_expertise ? "Click to remove proficiency" : "Click for expertise";
+}
+
 function proficiencyLabel(prof: CharacterProficiency | undefined): string {
   if (!prof) return "not proficient";
   return prof.is_expertise ? "expertise" : "proficient";
@@ -55,24 +73,9 @@ interface Props {
 
 export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, halfProficiency = false, effects, canEdit = false, characterId, onRefresh }: Props) {
   const sign = (n: number) => (n >= 0 ? `+${String(n)}` : String(n));
-  const [busy, setBusy] = useState<string | null>(null);
+  const { busy, cycle } = useSkillCycle(proficiencies, characterId, onRefresh);
   const effectBonus = (name: string) =>
     effects ? skillEffectBonus(effects, name, finalScores) : 0;
-
-  async function cycleSkill(skillName: string) {
-    if (!canEdit || !characterId || busy) return;
-    setBusy(skillName);
-    const prof = proficiencies.find((p) => p.skill === skillName);
-    if (!prof) {
-      await supabase.from("character_proficiencies").insert({ character_id: characterId, skill: skillName, is_expertise: false, source: "class" });
-    } else if (!prof.is_expertise) {
-      await supabase.from("character_proficiencies").update({ is_expertise: true }).eq("id", prof.id);
-    } else {
-      await supabase.from("character_proficiencies").delete().eq("id", prof.id);
-    }
-    setBusy(null);
-    onRefresh?.();
-  }
 
   return (
     <Card>
@@ -100,27 +103,9 @@ export function SkillsPanel({ finalScores, proficiencies, proficiencyBonus, half
                   type="button"
                   disabled={!canEdit || isBusy}
                   aria-label={`${name}: ${proficiencyLabel(prof)}`}
-                  onClick={() => void cycleSkill(name)}
-                  className={`h-2.5 w-2.5 rounded-full shrink-0 transition-opacity ${
-                    canEdit ? "cursor-pointer hover:opacity-70" : "cursor-default"
-                  } ${isBusy ? "opacity-40" : ""} ${
-                    prof
-                      ? prof.is_expertise
-                        ? "bg-secondary"
-                        : "bg-primary"
-                      : "border border-muted-foreground/40"
-                  }`}
-                  title={
-                    canEdit
-                      ? prof
-                        ? prof.is_expertise
-                          ? "Click to remove proficiency"
-                          : "Click for expertise"
-                        : "Click to add proficiency"
-                      : prof
-                        ? prof.is_expertise ? "Expertise" : "Proficient"
-                        : "Not proficient"
-                  }
+                  onClick={() => canEdit && void cycle(name)}
+                  className={dotClass(prof, canEdit, isBusy)}
+                  title={dotTitle(prof, canEdit)}
                 />
 
                 <Badge

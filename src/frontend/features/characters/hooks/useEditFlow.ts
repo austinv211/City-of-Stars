@@ -2,6 +2,11 @@ import { useState } from "react";
 import { useSheetChoicesContext } from "../context/sheetDraft";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 
+interface Pending {
+  proceed: () => void;
+  stay?: () => void;
+}
+
 /**
  * Finishing an edit (decision 0017): Done Editing and leaving the sheet both
  * ask first when picks are unsaved. `pending` is the step waiting on the
@@ -10,8 +15,8 @@ import { useUnsavedGuard } from "./useUnsavedGuard";
 export function useEditFlow(isEditing: boolean, release: () => Promise<void>) {
   const sheet = useSheetChoicesContext();
   const unsaved = (sheet?.unsaved ?? 0) > 0;
-  const [pending, setPending] = useState<(() => void) | null>(null);
-  const ask = (proceed: () => void) => setPending(() => proceed);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const ask = (proceed: () => void, stay?: () => void) => setPending({ proceed, stay });
   useUnsavedGuard(unsaved, ask);
 
   /** Runs `proceed` now, or after the player saves or discards. */
@@ -21,14 +26,15 @@ export function useEditFlow(isEditing: boolean, release: () => Promise<void>) {
     /** The bar shows while editing, and for picks made in the prompt outside edit mode. */
     showBar: isEditing || unsaved,
     done: () => guarded(() => void release()),
-    guarded,
     dialog: {
       open: pending !== null,
-      onStay: () => setPending(null),
-      onLeave: () => {
-        const proceed = pending;
+      onStay: () => {
+        pending?.stay?.();
         setPending(null);
-        proceed?.();
+      },
+      onLeave: () => {
+        setPending(null);
+        pending?.proceed();
       },
     },
   };

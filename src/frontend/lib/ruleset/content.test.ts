@@ -83,7 +83,8 @@ describe("every level-1 character resolves (R1, R3)", () => {
           );
         }
       }
-    });
+      // Every species × background, fully resolved: a few seconds per class.
+    }, 20_000);
   }
 });
 
@@ -105,6 +106,7 @@ describe("every class and subclass resolves at every level (R3)", () => {
         const { built } = resolveEverything(selection);
         expect(built.errors, `${subclass.key} level ${String(level)}`).toEqual([]);
       }
-    });
+      // Twenty full builds with every choice resolved take 3-5 s alone.
+    }, 20_000);
   }
 });

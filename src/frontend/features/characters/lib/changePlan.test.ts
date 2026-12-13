@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { buildCharacter, indexContent, type Decisions } from "@/lib/ruleset/engine";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
-import { planChange } from "./changePlan";
+import { listRemovals, planChange } from "./changePlan";
 import { describeChange } from "./describeChange";
 import { withPlan } from "./levelSync";
 
@@ -120,5 +120,47 @@ describe("planChange", () => {
     expect(describeChange(change({ "species:elf/lineage": ["drow"] }), sheet)).toEqual(
       expect.arrayContaining(["Removes Spell: Druidcraft", "Speed: 35 → 30 ft"]),
     );
+  });
+});
+
+/** Follow-ups R4 (decision 0022): a value the old pick gave can be kept. */
+describe("keeping list values", () => {
+  const dragonborn = (ancestry: string) =>
+    buildCharacter(
+      ruleset,
+      {
+        species: "dragonborn",
+        background: "soldier",
+        class: "fighter",
+        subclass: null,
+        level: 1,
+        backgroundAbilities: { strength: 2, constitution: 1 },
+      },
+      { "species:dragonborn/draconic-ancestry": [ancestry] },
+    );
+  const before = dragonborn("black");
+  const holdings = withPlan(EMPTY_HOLDINGS, planSync(before, ruleset, EMPTY_HOLDINGS));
+  const plan = (keep?: Set<string>) =>
+    planChange({
+      before,
+      after: dragonborn("blue"),
+      ruleset,
+      holdings,
+      final,
+      level: 1,
+      keep,
+    });
+
+  it("R4: lists the list values a change would remove", () => {
+    expect(listRemovals(plan(), holdings)).toEqual([
+      { key: "damage_resistances:acid", label: "Resistance", value: "acid" },
+    ]);
+  });
+
+  it("R4: a kept value stays on the sheet", () => {
+    const kept = plan(new Set(["damage_resistances:acid"]));
+    expect(listRemovals(kept, holdings)).toEqual([]);
+    expect(kept.remove.lists.damage_resistances).toBeUndefined();
+    expect(kept.add.lists.damage_resistances).toContain("lightning");
   });
 });

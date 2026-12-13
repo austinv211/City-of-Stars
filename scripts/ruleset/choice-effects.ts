@@ -67,6 +67,8 @@ const EFFECTS: Record<EffectKind, string> = {
   "unarmed-die": "Attacks (Unarmed Strike)",
   "attack-rider": "Attacks (note)",
   "spell-range": "Cantrip range (note)",
+  "pact-weapon": "Attacks (the marked pact weapon)",
+  "extra-attack": "Attacks (note)",
 };
 
 const TABLE = "table only: the rule text is shown, nothing to compute";

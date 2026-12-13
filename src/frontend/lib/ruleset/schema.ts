@@ -40,6 +40,8 @@ export const ChoiceFrom = z.union([
   /** Weapons carrying any of these tags, e.g. "simple", "martial-finesse", "melee". */
   z.object({ weapons: z.object({ tags: z.array(z.string()).min(1) }) }),
   z.object({ abilities: z.array(Ability).min(1) }),
+  /** The Beasts the Beast Shapes table allows at this level (Wild Shape, decision 0020). */
+  z.object({ wildShapeForms: z.literal(true) }),
   /**
    * What this source's own choices whose ids start with this prefix picked,
    * e.g. "spells" for a Wizard's spellbook (decision 0010).
@@ -82,6 +84,8 @@ export const CHOICE_TYPES = [
   "skill-or-tool",
   /** Proficiency in the skill, or Expertise if already proficient (Keen Mind). */
   "skill-or-expertise",
+  /** A Beast form known for Wild Shape; grants nothing itself (decision 0020). */
+  "beast-form",
 ] as const;
 
 export interface ChoiceGrantInput {

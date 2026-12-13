@@ -8,6 +8,9 @@ import { CharacterSheet } from "./CharacterSheet";
 import { CharacterAuditLog } from "./CharacterAuditLog";
 import { SheetChoicesProvider } from "../context/SheetChoicesContext";
 import { useRuleset } from "../hooks/useRuleset";
+import { useWildShape } from "../hooks/useWildShape";
+import { WildShapeContext } from "../context/wildShape";
+import { ShapeShiftBanner } from "./wildshape/ShapeShiftBanner";
 import { useCharacter } from "../hooks/useCharacter";
 import { useCharacterDetails } from "../hooks/useCharacterDetails";
 import { useEditFlow } from "../hooks/useEditFlow";
@@ -74,6 +77,26 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
   );
 }
 
+/** Who may do what on this sheet right now. */
+function access(
+  viewer: Props["viewer"],
+  owns: boolean,
+  lock: { isEditing: boolean; isLockedByOther: boolean },
+  shifted: boolean,
+) {
+  const isDM = viewer === "dm";
+  const isOwn = !isDM && owns;
+  return {
+    isDM,
+    isOwn,
+    mayEdit: isOwn || isDM,
+    // Shape-shifted, the sheet shows the form, so nothing is edited (decision 0020).
+    shifted,
+    // The owner starts editing from the pinned bar (decision 0024).
+    startFromBar: isOwn && !shifted && !lock.isEditing && !lock.isLockedByOther,
+  };
+}
+
 interface PageProps extends Omit<Props, "characterId"> {
   character: CharacterWithScores;
   lock: ReturnType<typeof useEditLock>;
@@ -94,82 +117,97 @@ function CharacterPage({
 }: PageProps) {
   const navigate = useNavigate();
   const flow = useEditFlow(lock.isEditing, lock.release);
-  const isDM = viewer === "dm";
-  const isOwn = !isDM && userId === character.owner_id;
-  const mayEdit = isOwn || isDM;
+  const shape = useWildShape(character, () => void reload());
+  const { isDM, isOwn, mayEdit, shifted, startFromBar } = access(
+    viewer,
+    userId === character.owner_id,
+    lock,
+    shape.form !== null,
+  );
+  const showBar = flow.showBar || startFromBar;
+  const onEdit = startFromBar ? () => void lock.enter() : undefined;
 
   return (
-    <div className="px-4 py-8 sm:px-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() =>
-            flow.guarded(() => void (backTo === -1 ? navigate(-1) : navigate(backTo)))
-          }
-        >
-          <ChevronLeft className="mr-1 h-4 w-4" />
-          Back
-        </Button>
+    <WildShapeContext.Provider
+      value={{ ...shape, canShift: mayEdit && !lock.isEditing }}
+    >
+      <div className="px-4 py-8 sm:px-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void (backTo === -1 ? navigate(-1) : navigate(backTo))}
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Back
+          </Button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {isOwn && !lock.isEditing && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-11 gap-1.5 sm:h-8"
-              title="Start character creation again, keeping name, pictures and story"
-              onClick={() => void navigate(`/characters/new?from=${character.id}`)}
-            >
-              <RotateCcw className="h-4 w-4" />
-              Rebuild
-            </Button>
-          )}
-          <EditControls lock={lock} mayEdit={mayEdit} canForceUnlock={isDM} />
+          <div className="flex flex-wrap items-center gap-2">
+            {isOwn && !lock.isEditing && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-11 gap-1.5 sm:h-8"
+                title="Start character creation again, keeping name, pictures and story"
+                onClick={() => void navigate(`/characters/new?from=${character.id}`)}
+              >
+                <RotateCcw className="h-4 w-4" />
+                Rebuild
+              </Button>
+            )}
+            <EditControls
+              lock={lock}
+              mayEdit={isDM && !shifted}
+              canForceUnlock={isDM}
+            />
+          </div>
         </div>
+
+        <ActiveSurges characterId={character.id} canEnd={mayEdit} />
+        <ShapeShiftBanner />
+
+        {showBar && (
+          <EditBar
+            sheet={flow.sheet}
+            onDone={flow.done}
+            onEdit={onEdit}
+            editing={lock.isEditing}
+            placement="top"
+          />
+        )}
+
+        <CharacterSheet
+          character={shape.shown ?? character}
+          inventory={details.inventory}
+          attacks={details.attacks}
+          spells={details.spells}
+          onRefreshInventory={details.reloadInventory}
+          onRefreshAttacks={details.reloadAttacks}
+          onRefreshSpells={details.reloadSpells}
+          onRefreshCharacter={() => void reload()}
+          isOwn={isOwn}
+          isDM={isDM}
+          canEdit={lock.isEditing}
+        />
+
+        {showBar && (
+          <EditBar
+            sheet={flow.sheet}
+            onDone={flow.done}
+            onEdit={onEdit}
+            editing={lock.isEditing}
+            placement="bottom"
+          />
+        )}
+        <UnsavedDialog sheet={flow.sheet} {...flow.dialog} />
+
+        {viewer !== "player" && (
+          <div className="mt-6">
+            <CharacterAuditLog characterId={character.id} />
+          </div>
+        )}
       </div>
-
-      <ActiveSurges characterId={character.id} canEnd={mayEdit} />
-
-      {flow.showBar && (
-        <EditBar
-          sheet={flow.sheet}
-          onDone={flow.done}
-          editing={lock.isEditing}
-          placement="top"
-        />
-      )}
-
-      <CharacterSheet
-        character={character}
-        inventory={details.inventory}
-        attacks={details.attacks}
-        spells={details.spells}
-        onRefreshInventory={details.reloadInventory}
-        onRefreshAttacks={details.reloadAttacks}
-        onRefreshSpells={details.reloadSpells}
-        onRefreshCharacter={() => void reload()}
-        isOwn={isOwn}
-        isDM={isDM}
-        canEdit={lock.isEditing}
-      />
-
-      {flow.showBar && (
-        <EditBar
-          sheet={flow.sheet}
-          onDone={flow.done}
-          editing={lock.isEditing}
-          placement="bottom"
-        />
-      )}
-      <UnsavedDialog sheet={flow.sheet} {...flow.dialog} />
-
-      {viewer !== "player" && (
-        <div className="mt-6">
-          <CharacterAuditLog characterId={character.id} />
-        </div>
-      )}
-    </div>
+    </WildShapeContext.Provider>
   );
 }
 
@@ -198,7 +236,7 @@ function EditControls({
       </div>
     );
   }
-  // While editing, Done Editing lives in the pinned bar.
+  // While editing, Done Editing lives in the pinned bar; so does the owner's Edit.
   if (!mayEdit || lock.isEditing) return null;
   return (
     <Button
