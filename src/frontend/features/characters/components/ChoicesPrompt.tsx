@@ -1,17 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/core/components/ui/button";
 import type { RulesetIndex } from "@/lib/ruleset/engine";
+import { useSheetChoicesContext } from "../context/sheetDraft";
 import { useRuleset } from "../hooks/useRuleset";
-import { useSheetChoices } from "../hooks/useSheetChoices";
+import type { SheetChoices } from "../hooks/useSheetChoices";
 import { subclassChoice } from "../lib/subclassChoice";
-import type { CharacterWithScores } from "../types/character.types";
 import { ChoiceList } from "./choices/ChoiceList";
 import { ChoicePicker } from "./choices/ChoicePicker";
-
-interface Props {
-  character: CharacterWithScores;
-  onChanged: () => void;
-}
 
 function countText(choices: number, missing: number): string {
   const parts = [];
@@ -21,8 +16,6 @@ function countText(choices: number, missing: number): string {
     parts.push(`${String(missing)} missing grant${missing === 1 ? "" : "s"}`);
   return parts.join(" · ");
 }
-
-type SheetChoices = ReturnType<typeof useSheetChoices>;
 
 /** The picks and the missing grants, shown once the player opens the prompt. */
 function PromptBody({ s, ruleset }: { s: SheetChoices; ruleset: RulesetIndex }) {
@@ -38,15 +31,18 @@ function PromptBody({ s, ruleset }: { s: SheetChoices; ruleset: RulesetIndex }) 
           onChange={(values) => s.setSubclass(values[0] ?? null)}
         />
       )}
-      {s.choices.length > 0 && <ChoiceList choices={s.choices} onChange={s.onChoice} />}
+      {s.choices.length > 0 && (
+        <ChoiceList
+          choices={s.choices}
+          onChange={s.onChoice}
+          abilityTotals={s.abilityTotals}
+        />
+      )}
       {hasChoices && (
-        <Button
-          className="h-11 w-full"
-          disabled={!s.unsaved || s.busy}
-          onClick={() => void s.save()}
-        >
-          {s.busy ? "Saving…" : "Save choices"}
-        </Button>
+        <p className="text-xs text-muted-foreground">
+          Picks save from the bar with Save, along with any you make in the feature
+          rows.
+        </p>
       )}
 
       {s.missing.length > 0 && (
@@ -71,8 +67,7 @@ function PromptBody({ s, ruleset }: { s: SheetChoices; ruleset: RulesetIndex }) 
   );
 }
 
-function Prompt({ character, ruleset, onChanged }: Props & { ruleset: RulesetIndex }) {
-  const s = useSheetChoices(character, ruleset, onChanged);
+function Prompt({ s, ruleset }: { s: SheetChoices; ruleset: RulesetIndex }) {
   // Collapsed by default: a legacy sheet can have many, and the sheet comes first.
   const [open, setOpen] = useState(false);
   const pending =
@@ -115,7 +110,8 @@ function Prompt({ character, ruleset, onChanged }: Props & { ruleset: RulesetInd
 }
 
 /** Decision 0006: what the rules say this character still needs, for its owner. */
-export function ChoicesPrompt(props: Props) {
+export function ChoicesPrompt() {
   const { ruleset } = useRuleset();
-  return ruleset ? <Prompt {...props} ruleset={ruleset} /> : null;
+  const s = useSheetChoicesContext();
+  return ruleset && s ? <Prompt s={s} ruleset={ruleset} /> : null;
 }

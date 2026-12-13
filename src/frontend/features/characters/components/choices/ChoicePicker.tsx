@@ -5,7 +5,7 @@ import { Input } from "@/core/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { ChoiceOption, ChoiceState } from "@/lib/ruleset/engine";
 import type { Ability } from "@/lib/ruleset/schema";
-import { nextPicks, plainText } from "./picks";
+import { nextPicks, pickedSummary, plainText } from "./picks";
 import { SpellPicker } from "./SpellPicker";
 
 /**
@@ -220,16 +220,6 @@ function OptionGrid({
       </div>
     </>
   );
-}
-
-function pickedSummary(choice: ChoiceState): string {
-  const labelOf = (v: string) => choice.options.find((o) => o.value === v)?.label ?? v;
-  return [...new Set(choice.picked)]
-    .map((v) => {
-      const times = choice.picked.filter((p) => p === v).length;
-      return times > 1 ? `${labelOf(v)} ×${String(times)}` : labelOf(v);
-    })
-    .join(", ");
 }
 
 export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Props) {

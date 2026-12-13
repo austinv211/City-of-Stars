@@ -29,8 +29,8 @@ async function applyRemoval(characterId: string, remove: RemovalPlan): Promise<v
 }
 
 export interface SheetNumbers {
-  /** Stored base scores, which ability changes go into. */
-  scores: AbilityScores;
+  /** Stored base scores, which ability changes go into; null when the sheet has none. */
+  scores: AbilityScores | null;
   hpMax: number;
   hpCurrent: number;
 }
@@ -62,10 +62,11 @@ export async function applyChange(
     if (error) throw error;
   }
   const scores = Object.entries(plan.abilities) as [Ability, number][];
-  if (scores.length) {
+  const base = sheet.scores;
+  if (base && scores.length) {
     const { error } = await supabase
       .from("ability_scores")
-      .update(Object.fromEntries(scores.map(([a, d]) => [a, sheet.scores[a] + d])))
+      .update(Object.fromEntries(scores.map(([a, d]) => [a, base[a] + d])))
       .eq("character_id", characterId);
     if (error) throw error;
   }

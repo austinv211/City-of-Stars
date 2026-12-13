@@ -35,3 +35,14 @@ const ORDINALS = [
 export function levelName(level: number): string {
   return ORDINALS[level] ?? `Level ${String(level)}`;
 }
+
+/** "Defense" or "Strength ×2, Dexterity": what a choice holds, for one line. */
+export function pickedSummary(choice: ChoiceState): string {
+  const labelOf = (v: string) => choice.options.find((o) => o.value === v)?.label ?? v;
+  return [...new Set(choice.picked)]
+    .map((v) => {
+      const times = choice.picked.filter((p) => p === v).length;
+      return times > 1 ? `${labelOf(v)} ×${String(times)}` : labelOf(v);
+    })
+    .join(", ");
+}

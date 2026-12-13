@@ -311,13 +311,7 @@ export function CharacterSheet({
 
       {/* ── Choices the rules say are still open (decision 0006) ── */}
       {isOwn && !character.level_up_pending && (
-        <ChoicesPrompt
-          character={character}
-          onChanged={() => {
-            onRefreshCharacter();
-            onRefreshSpells();
-          }}
-        />
+        <ChoicesPrompt />
       )}
 
       {/* ── Derived Stats ── */}
