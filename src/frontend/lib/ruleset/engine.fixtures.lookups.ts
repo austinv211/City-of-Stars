@@ -107,6 +107,7 @@ export const lookupFixtures: ContentInput[] = [
     range: "",
     components: ["V"],
     duration: "",
+    damage: { dice: "1d10", type: "fire", delivery: "ranged" },
   },
   {
     kind: "spell",

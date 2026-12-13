@@ -104,6 +104,7 @@ export class ChoiceOptions {
       return from.abilities.map((a) => ({ value: a, label: capitalize(a) }));
     if ("feats" in from) return this.featOptions(from.feats.category, path);
     if ("picked" in from) return this.preparableOptions(choice, path, from.picked);
+    if ("knownSpells" in from) return this.knownSpellOptions(from.knownSpells);
     return this.spellOptions(from.spells);
   }
 
@@ -239,6 +240,27 @@ export class ChoiceOptions {
       (filter.school === undefined || filter.school.includes(s.school)) &&
       (filter.ritual === undefined || s.ritual === filter.ritual);
     return this.ctx.ruleset.all("spell").filter(matches).map(spellOption);
+  }
+
+  /** Spells the character has from grants under a path, filtered (Agonizing Blast). */
+  private knownSpellOptions(f: {
+    under: string;
+    level?: number;
+    damage?: boolean;
+    attackRoll?: boolean;
+  }): ChoiceOption[] {
+    const under = (via: string) =>
+      via === f.under || [":", "/"].some((sep) => via.startsWith(`${f.under}${sep}`));
+    const keys = new Set(
+      this.ctx.view.spells.filter((s) => under(s.via)).map((s) => s.key),
+    );
+    return [...keys]
+      .map((k) => this.ctx.ruleset.get("spell", k))
+      .filter((s): s is SpellContent => s !== undefined)
+      .filter((s) => f.level === undefined || s.level === f.level)
+      .filter((s) => !f.damage || s.damage !== undefined)
+      .filter((s) => !f.attackRoll || typeof s.damage?.delivery === "string")
+      .map(spellOption);
   }
 
   /**

@@ -38,6 +38,14 @@ const extra: ContentInput[] = [
         from: { abilities: ["intelligence", "wisdom", "charisma"] },
       },
       { type: "spell", value: "bless" },
+      {
+        type: "choice",
+        id: "cantrips",
+        choose: "spell",
+        count: 2,
+        label: "Cantrips",
+        from: { spells: { list: "wizard", level: 0 } },
+      },
       { type: "effect", value: "casting-ability", abilityFrom: "ability" },
       {
         type: "choice",
@@ -54,10 +62,12 @@ const extra: ContentInput[] = [
               {
                 type: "choice",
                 id: "cantrip",
-                choose: "spell",
+                choose: "spell-target",
                 count: 1,
                 label: "Cantrip",
-                from: { spells: { list: "wizard", level: 0 } },
+                from: {
+                  knownSpells: { under: "background:tester", level: 0, damage: true },
+                },
               },
               {
                 type: "effect",
@@ -147,16 +157,22 @@ describe("effect grants", () => {
   });
 
   it("R13: an effect can target the spell a sibling choice picked", () => {
-    const wizardCantrip = ruleset
-      .all("spell")
-      .find((s) => s.level === 0 && s.classes.includes("wizard"));
-    expect(wizardCantrip).toBeDefined();
+    const feat = "background:tester:test-feat";
+    const decisions = {
+      [`${feat}/cantrips`]: ["light", "fire-bolt"],
+      [`${feat}/pact`]: ["blast"],
+    };
+    const open = tester(1, decisions);
+    const offered = open.choices.find((c) => c.path === `${feat}/pact:blast/cantrip`);
+    // Only known cantrips that deal damage: Fire Bolt, not Light.
+    expect(offered?.options.map((o) => o.value)).toEqual(["fire-bolt"]);
+
     const built = tester(1, {
-      "background:tester:test-feat/pact": ["blast"],
-      "background:tester:test-feat/pact:blast/cantrip": [wizardCantrip?.key ?? ""],
+      ...decisions,
+      [`${feat}/pact:blast/cantrip`]: ["fire-bolt"],
     });
     const effect = built.effects.find((e) => e.kind === "spell-damage");
-    expect(effect).toMatchObject({ ability: "charisma", spells: [wizardCantrip?.key] });
+    expect(effect).toMatchObject({ ability: "charisma", spells: ["fire-bolt"] });
   });
 
   it("R13: a lineage's spellcasting ability applies to that lineage's spells", () => {

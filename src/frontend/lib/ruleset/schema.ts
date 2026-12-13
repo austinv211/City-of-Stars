@@ -140,6 +140,20 @@ export const ChoiceFrom = z.union([
    * e.g. "spells" for a Wizard's spellbook (decision 0010).
    */
   z.object({ picked: z.string() }),
+  /**
+   * Spells the character already has from grants under `under` (a path such
+   * as "class:warlock"): "one of your known Warlock cantrips that deals
+   * damage" (Agonizing Blast).
+   */
+  z.object({
+    knownSpells: z.object({
+      under: z.string(),
+      level: z.number().int().min(0).max(9).optional(),
+      damage: z.boolean().optional(),
+      /** Only spells that make an attack roll (Repelling Blast). */
+      attackRoll: z.boolean().optional(),
+    }),
+  }),
 ]);
 export type ChoiceFrom = z.infer<typeof ChoiceFrom>;
 
@@ -152,6 +166,11 @@ export const CHOICE_TYPES = [
   "spell",
   /** Prepare spells another choice picked, e.g. from a Wizard's spellbook. */
   "prepared-spell",
+  /**
+   * Point at a spell the character already has, for an effect to target
+   * (Agonizing Blast's cantrip). Grants nothing itself.
+   */
+  "spell-target",
   "weapon-mastery",
   "ability",
   "option",

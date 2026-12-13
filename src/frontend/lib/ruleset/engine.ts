@@ -331,6 +331,7 @@ class Builder {
     "prepared-spell": (v, path, source) =>
       this.out.spells.push(spellGrant(v, source, path, true, path)),
     "weapon-mastery": (v) => this.addMastery(v),
+    "spell-target": () => undefined,
     ability: (v) => this.addAbility(v as Ability, 1),
     option: (v, path, source, choice) => this.applyOption(choice, v, path, source),
   };
