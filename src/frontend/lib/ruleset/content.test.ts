@@ -83,7 +83,8 @@ describe("every level-1 character resolves (R1, R3)", () => {
           );
         }
       }
-    });
+      // Every species × background, fully resolved: a few seconds per class.
+    }, 20_000);
   }
 });
 
