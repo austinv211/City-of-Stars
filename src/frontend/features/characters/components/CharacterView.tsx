@@ -1,14 +1,18 @@
 import { useNavigate } from "react-router";
-import { ChevronLeft, Pencil, Lock, Check, RotateCcw } from "lucide-react";
+import { ChevronLeft, Pencil, Lock, RotateCcw } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
 import { Skeleton } from "@/core/components/ui/skeleton";
 import { ActiveSurges } from "@/core/components/wildmagic/ActiveSurges";
 import { useAuth } from "@/core/context/AuthContext";
 import { CharacterSheet } from "./CharacterSheet";
 import { CharacterAuditLog } from "./CharacterAuditLog";
+import { SheetChoicesProvider } from "../context/SheetChoicesContext";
 import { useCharacter } from "../hooks/useCharacter";
 import { useCharacterDetails } from "../hooks/useCharacterDetails";
+import { useEditFlow } from "../hooks/useEditFlow";
 import { useEditLock } from "../hooks/useEditLock";
+import type { CharacterWithScores } from "../types/character.types";
+import { EditBar, UnsavedDialog } from "./EditBar";
 
 interface Props {
   characterId: string | undefined;
@@ -35,21 +39,71 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
     return (
       <div className="p-8 text-center">
         <p className="text-destructive">{error ?? "Character not found"}</p>
-        <Button variant="link" onClick={() => void navigate(backTo === -1 ? "/characters" : backTo)}>
+        <Button
+          variant="link"
+          onClick={() => void navigate(backTo === -1 ? "/characters" : backTo)}
+        >
           Back to characters
         </Button>
       </div>
     );
   }
 
+  return (
+    <SheetChoicesProvider
+      character={character}
+      onChanged={() => {
+        void reload();
+        details.reloadSpells();
+      }}
+    >
+      <CharacterPage
+        character={character}
+        viewer={viewer}
+        backTo={backTo}
+        lock={lock}
+        details={details}
+        reload={reload}
+        userId={user?.id}
+      />
+    </SheetChoicesProvider>
+  );
+}
+
+interface PageProps extends Omit<Props, "characterId"> {
+  character: CharacterWithScores;
+  lock: ReturnType<typeof useEditLock>;
+  details: ReturnType<typeof useCharacterDetails>;
+  reload: () => Promise<unknown>;
+  userId: string | undefined;
+}
+
+/** The sheet, its edit bar and the unsaved-picks guard (decision 0017). */
+function CharacterPage({
+  character,
+  viewer,
+  backTo,
+  lock,
+  details,
+  reload,
+  userId,
+}: PageProps) {
+  const navigate = useNavigate();
+  const flow = useEditFlow(lock.isEditing, lock.release);
   const isDM = viewer === "dm";
-  const isOwn = !isDM && user?.id === character.owner_id;
+  const isOwn = !isDM && userId === character.owner_id;
   const mayEdit = isOwn || isDM;
 
   return (
     <div className="px-4 py-8 sm:px-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Button variant="ghost" size="sm" onClick={() => void (backTo === -1 ? navigate(-1) : navigate(backTo))}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() =>
+            flow.guarded(() => void (backTo === -1 ? navigate(-1) : navigate(backTo)))
+          }
+        >
           <ChevronLeft className="mr-1 h-4 w-4" />
           Back
         </Button>
@@ -73,6 +127,15 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
 
       <ActiveSurges characterId={character.id} canEnd={mayEdit} />
 
+      {flow.showBar && (
+        <EditBar
+          sheet={flow.sheet}
+          onDone={flow.done}
+          editing={lock.isEditing}
+          placement="top"
+        />
+      )}
+
       <CharacterSheet
         character={character}
         inventory={details.inventory}
@@ -87,6 +150,16 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
         canEdit={lock.isEditing}
       />
 
+      {flow.showBar && (
+        <EditBar
+          sheet={flow.sheet}
+          onDone={flow.done}
+          editing={lock.isEditing}
+          placement="bottom"
+        />
+      )}
+      <UnsavedDialog sheet={flow.sheet} {...flow.dialog} />
+
       {viewer !== "player" && (
         <div className="mt-6">
           <CharacterAuditLog characterId={character.id} />
@@ -97,7 +170,11 @@ export function CharacterView({ characterId, viewer, backTo }: Props) {
 }
 
 /** Edit / Done, or who holds the lock (and, for the DM, a way to break it). */
-function EditControls({ lock, mayEdit, canForceUnlock }: {
+function EditControls({
+  lock,
+  mayEdit,
+  canForceUnlock,
+}: {
   lock: ReturnType<typeof useEditLock>;
   mayEdit: boolean;
   canForceUnlock: boolean;
@@ -117,16 +194,17 @@ function EditControls({ lock, mayEdit, canForceUnlock }: {
       </div>
     );
   }
-  if (!mayEdit) return null;
+  // While editing, Done Editing lives in the pinned bar.
+  if (!mayEdit || lock.isEditing) return null;
   return (
     <Button
       size="sm"
-      variant={lock.isEditing ? "default" : "outline"}
+      variant="outline"
       className="gap-1.5"
-      onClick={() => void (lock.isEditing ? lock.release() : lock.enter())}
+      onClick={() => void lock.enter()}
     >
-      {lock.isEditing ? <Check className="h-4 w-4" /> : <Pencil className="h-4 w-4" />}
-      {lock.isEditing ? "Done Editing" : "Edit Character"}
+      <Pencil className="h-4 w-4" />
+      Edit Character
     </Button>
   );
 }
