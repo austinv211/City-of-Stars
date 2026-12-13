@@ -3,6 +3,7 @@ import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { buildCharacter, indexContent, type Decisions } from "@/lib/ruleset/engine";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { planChange } from "./changePlan";
+import { describeChange } from "./describeChange";
 import { withPlan } from "./levelSync";
 
 /** Changing a pick on the sheet (plan feature-choices R3, R11; decision 0016). */
@@ -98,5 +99,26 @@ describe("planChange", () => {
     const plan = change({ "class:fighter/fighting-style": ["archery"] });
     expect(plan.remove.lists).toEqual({});
     expect(plan.remove.skills).toEqual([]);
+  });
+
+  it("R4: the preview says what the change does to scores, HP and rows", () => {
+    const sheet = { final, hpMax: 36 };
+    expect(
+      describeChange(
+        change({
+          "class:fighter/asi-4:ability-score-improvement/increase": [
+            "constitution",
+            "strength",
+          ],
+        }),
+        sheet,
+      ),
+    ).toEqual(["STR 17 → 16", "CON 13 → 14", "Max HP 36 → 40"]);
+    expect(
+      describeChange(change({ "class:fighter/fighting-style": ["archery"] }), sheet),
+    ).toEqual(["Removes Feature: Defense", "Feature: Archery"]);
+    expect(describeChange(change({ "species:elf/lineage": ["drow"] }), sheet)).toEqual(
+      expect.arrayContaining(["Removes Spell: Druidcraft", "Speed: 35 → 30 ft"]),
+    );
   });
 });

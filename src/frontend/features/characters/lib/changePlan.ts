@@ -36,6 +36,10 @@ export interface RemovalPlan {
 
 export interface ChangePlan {
   add: SyncPlan;
+  /** The sheet as it is now. */
+  held: CharacterHoldings;
+  /** The sheet once the removals are applied, which `add` works from. */
+  base: CharacterHoldings;
   remove: RemovalPlan;
   /** Signed changes to the stored base scores, already capped. */
   abilities: Partial<Record<Ability, number>>;
@@ -243,12 +247,11 @@ export function planChange(input: {
   const remove = planRemoval(before, after, ruleset, holdings);
   const abilities = abilityChanges(before, after, final, level);
   const con = final.constitution;
+  const base = withoutRemoval(holdings, remove);
   return {
-    add: withoutDropped(
-      planLevelSync(before, after, ruleset, withoutRemoval(holdings, remove)),
-      remove,
-      holdings,
-    ),
+    held: holdings,
+    base,
+    add: withoutDropped(planLevelSync(before, after, ruleset, base), remove, holdings),
     remove,
     abilities,
     hp: hpChange(before, after, con, con + (abilities.constitution ?? 0), level),

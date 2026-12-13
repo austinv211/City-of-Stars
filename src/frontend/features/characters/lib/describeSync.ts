@@ -13,7 +13,7 @@ export function isEmptySync(plan: SyncPlan): boolean {
   return describeSync(plan).length === 0;
 }
 
-const LIST_LABELS: Record<ListColumn, string> = {
+export const LIST_LABELS: Record<ListColumn, string> = {
   saving_throw_proficiencies: "Saving throw",
   tool_proficiencies: "Tool",
   armor_proficiencies: "Armor",
@@ -21,7 +21,7 @@ const LIST_LABELS: Record<ListColumn, string> = {
   languages_known: "Language",
   damage_resistances: "Resistance",
 };
-const STAT_LABELS: Record<StatColumn, string> = {
+export const STAT_LABELS: Record<StatColumn, string> = {
   darkvision: "Darkvision",
   blindsight: "Blindsight",
   tremorsense: "Tremorsense",
