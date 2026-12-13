@@ -483,6 +483,7 @@ export function CharacterSheet({
         canEdit={canEdit}
         onRefresh={onRefreshCharacter}
         strengthScore={final.strength}
+        extraSenses={rules.effects.extraSenses}
       />
 
       {/* ── Weapons & Damage Cantrips ── */}

@@ -95,7 +95,30 @@ export function weaponAttacks(
     seen.add(weapon.key);
     out.push(weaponAttack(weapon, wielder));
   }
-  return out;
+  const unarmed = unarmedAttack(wielder);
+  return unarmed ? [...out, unarmed] : out;
+}
+
+/**
+ * Unarmed Strike gets a row once an effect gives it a damage die (Unarmed
+ * Fighting, Tavern Brawler); without one it's a flat 1 + Str, left to the table.
+ */
+export function unarmedAttack(w: Wielder): WeaponAttack | null {
+  const unarmed = w.effects.unarmed;
+  if (!unarmed) return null;
+  return {
+    key: "unarmed-strike",
+    name: "Unarmed Strike",
+    proficient: true,
+    bonus: w.strMod + w.proficiencyBonus,
+    dice: unarmed.die,
+    damageMod: w.strMod,
+    damageType: "Bludgeoning",
+    properties: [],
+    notes: unarmed.dieFree
+      ? [`${unarmed.dieFree} with no weapon or Shield in hand`]
+      : [],
+  };
 }
 
 const sidesOf = (dice: string) => Number(/d(\d+)$/.exec(dice)?.[1] ?? 1);

@@ -23,6 +23,9 @@ const LIST_LABELS: Record<ListColumn, string> = {
 };
 const STAT_LABELS: Record<StatColumn, string> = {
   darkvision: "Darkvision",
+  blindsight: "Blindsight",
+  tremorsense: "Tremorsense",
+  truesight: "Truesight",
   speed: "Speed",
   climb_speed: "Climb speed",
   swim_speed: "Swim speed",
@@ -66,6 +69,7 @@ export function describeSync(
     ...(Object.entries(plan.stats) as [StatColumn, number][]).map(
       ([c, v]) => `${STAT_LABELS[c]}: ${String(v)} ft`,
     ),
+    ...(plan.size ? [`Size: ${plan.size}`] : []),
   );
   return lines;
 }

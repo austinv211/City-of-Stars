@@ -126,4 +126,29 @@ describe("as sheet attacks", () => {
       "s2",
     ]);
   });
+
+  it("R13: Unarmed Fighting adds an Unarmed Strike row with its die", () => {
+    const effects = sheetEffects({
+      ...emptyCharacter(),
+      effects: [
+        {
+          kind: "unarmed-die",
+          die: "1d6",
+          dieFree: "1d8",
+          source: "Feat: Unarmed Fighting",
+          scope: "x",
+        },
+      ],
+    });
+    const [strike] = rows([], { effects });
+    expect(strike).toMatchObject({
+      name: "Unarmed Strike",
+      bonus: 5,
+      dice: "1d6",
+      damageMod: 3,
+      damageType: "Bludgeoning",
+      notes: ["1d8 with no weapon or Shield in hand"],
+    });
+    expect(rows([])).toEqual([]);
+  });
 });

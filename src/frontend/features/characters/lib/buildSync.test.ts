@@ -78,6 +78,7 @@ describe("planSync", () => {
       resources: applied.resources,
       darkvision: 60,
       speed: elfRogue.speed,
+      size: elfRogue.size,
     };
     const again = planSync(elfRogue, ruleset, holdings);
     expect(isEmptySync(again)).toBe(true);
