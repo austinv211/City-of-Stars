@@ -46,7 +46,12 @@ file covers how to work with them.
    regenerates `docs/references/choice-effects.md`, which lists where each
    option's grants are applied; a test fails while it's out of date. Read
    the _table only_ entries it adds and confirm none should be an effect.
-5. `npm run ruleset:sync` writes a new
+5. The SRD choice audit (`docs/references/srd-choice-audit.json`) maps
+   every SRD feature whose text offers a choice to content choices, or says
+   why it isn't a build pick. After an SRD or content change, run
+   `npx tsx scripts/ruleset/srd-choices.ts --write` (it needs `docs/rules/`)
+   and give any `TODO` entry a mapping or a reason.
+6. `npm run ruleset:sync` writes a new
    `supabase/migrations/*_ruleset_dnd_2024_content.sql`. It's skipped when
    the content hash hasn't changed. Prove it with `npm run db:reset`; the
    developer pushes it to production.
