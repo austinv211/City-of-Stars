@@ -19,6 +19,11 @@
       "summary": "Gain Heroic Inspiration whenever you finish a Long Rest."
     },
     {
+      "type": "feature",
+      "value": "Skillful",
+      "summary": "Proficiency in one skill of your choice."
+    },
+    {
       "type": "choice",
       "id": "skillful",
       "choose": "skill",
@@ -27,6 +32,11 @@
       "from": {
         "skills": "any"
       }
+    },
+    {
+      "type": "feature",
+      "value": "Versatile",
+      "summary": "An Origin feat of your choice."
     },
     {
       "type": "choice",

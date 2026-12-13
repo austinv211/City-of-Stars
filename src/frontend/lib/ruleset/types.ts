@@ -77,6 +77,8 @@ export interface PendingChoice {
   path: string;
   label: string;
   source: string;
+  /** The feature row it belongs to, when the label doesn't name it (decision 0015). */
+  feature?: string;
   choose: ChoiceGrant["choose"];
   count: number;
   remaining: number;

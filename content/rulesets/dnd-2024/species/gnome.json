@@ -24,6 +24,11 @@
       "summary": "Advantage on Intelligence, Wisdom and Charisma saving throws."
     },
     {
+      "type": "feature",
+      "value": "Gnomish Lineage",
+      "summary": "Forest or rock gnome: the lineage grants spells you cast with the ability you pick."
+    },
+    {
       "type": "choice",
       "id": "lineage",
       "choose": "option",
@@ -117,7 +122,8 @@
           ],
           "summary": "Cast your lineage spells with Charisma."
         }
-      ]
+      ],
+      "feature": "Gnomish Lineage"
     }
   ]
 }

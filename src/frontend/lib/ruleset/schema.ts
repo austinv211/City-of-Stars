@@ -90,6 +90,8 @@ export interface ChoiceGrantInput {
   choose: (typeof CHOICE_TYPES)[number];
   count: number;
   label: string;
+  /** The feature row the choice belongs to, when its label doesn't name it (decision 0015). */
+  feature?: string;
   level?: number;
   from?: ChoiceFrom;
   options?: OptionInput[];
@@ -145,6 +147,7 @@ export const ChoiceGrant: z.ZodType<ChoiceGrantInput> = z.lazy(() =>
       choose: z.enum(CHOICE_TYPES),
       count: z.number().int().min(1),
       label: z.string(),
+      feature: z.string().optional(),
       level: levelField,
       from: ChoiceFrom.optional(),
       options: z.array(Option).optional(),

@@ -14,6 +14,11 @@
   },
   "grants": [
     {
+      "type": "feature",
+      "value": "Draconic Ancestry",
+      "summary": "Your dragon ancestry sets the damage type of your Breath Weapon and your Damage Resistance."
+    },
+    {
       "type": "choice",
       "id": "draconic-ancestry",
       "choose": "option",

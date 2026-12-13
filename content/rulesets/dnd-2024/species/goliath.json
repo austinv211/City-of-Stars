@@ -14,6 +14,11 @@
   },
   "grants": [
     {
+      "type": "feature",
+      "value": "Giant Ancestry",
+      "summary": "A supernatural boon from your giant ancestors, usable a number of times equal to your Proficiency Bonus per Long Rest."
+    },
+    {
       "type": "choice",
       "id": "giant-ancestry",
       "choose": "option",

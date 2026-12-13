@@ -149,7 +149,8 @@
             "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -281,7 +282,8 @@
             "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -413,7 +415,8 @@
             "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "choice",
@@ -545,7 +548,8 @@
             "summary": "On a hit, add a Superiority Die to damage; a Large or smaller target makes a Strength save or falls Prone."
           }
         ],
-        "replaceable": true
+        "replaceable": true,
+        "feature": "Combat Superiority"
       },
       {
         "type": "feature",

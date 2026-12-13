@@ -155,7 +155,13 @@
           ],
           "summary": "Cast your lineage spells with Charisma."
         }
-      ]
+      ],
+      "feature": "Elven Lineage spells"
+    },
+    {
+      "type": "feature",
+      "value": "Keen Senses",
+      "summary": "Proficiency in Insight, Perception or Survival."
     },
     {
       "type": "choice",

@@ -276,6 +276,7 @@ class Builder {
     const pending = {
       path,
       label: choice.label,
+      ...(choice.feature && { feature: choice.feature }),
       source: parentSource,
       choose: choice.choose,
       count: choice.count,
