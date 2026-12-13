@@ -7,6 +7,13 @@ export function proficiencyBonus(level: number): number {
   return 2 + Math.floor((level - 1) / 4);
 }
 
+/** A grant's amount, with `per` applied for this character level. */
+export function scaled(g: FixedGrant, level: number): number | undefined {
+  if (g.per === "pb") return proficiencyBonus(level);
+  if (g.per === "level") return (g.amount ?? 1) * level;
+  return g.amount;
+}
+
 /**
  * An effect grant for this character: the Proficiency Bonus filled in, and
  * sibling-choice references (`abilityFrom`, `spellsFrom`) swapped for their
@@ -17,7 +24,7 @@ export function resolveEffect(
   source: string,
   path: string,
   decisions: Decisions,
-  pb: number,
+  level: number,
 ): BuiltEffect {
   const sibling = (id: string) => decisions[`${path}/${id}`] ?? [];
   const ability = g.abilityFrom ? sibling(g.abilityFrom)[0] : g.ability;
@@ -32,7 +39,7 @@ export function resolveEffect(
     mode: g.mode,
     die: g.die,
     dieFree: g.dieFree,
-    amount: g.per === "pb" ? pb : g.amount,
+    amount: scaled(g, level),
     ability: ability as Ability | undefined,
     spells: g.spellsFrom ? sibling(g.spellsFrom) : g.spells,
   };

@@ -28,6 +28,7 @@ const extra: ContentInput[] = [
     category: "origin",
     grants: [
       { type: "effect", value: "initiative", per: "pb" },
+      { type: "effect", value: "speed-as-walk", mode: "climb" },
       { type: "resource", value: "Luck Points", per: "pb" },
       {
         type: "choice",
@@ -141,6 +142,12 @@ describe("effect grants", () => {
   it("R13: an effect per Proficiency Bonus scales with level", () => {
     expect(tester(1).effects.find((e) => e.kind === "initiative")?.amount).toBe(2);
     expect(tester(5).effects.find((e) => e.kind === "initiative")?.amount).toBe(3);
+  });
+
+  it("R13: a climb speed equal to walking speed follows the walking speed", () => {
+    const built = tester(1);
+    expect(built.speeds.climb).toBe(built.speed);
+    expect(built.speed).toBeGreaterThan(0);
   });
 
   it("R13: a resource per Proficiency Bonus gets the bonus as its maximum", () => {

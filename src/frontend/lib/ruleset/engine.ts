@@ -13,7 +13,7 @@ import {
   fingerprint,
   spellGrant,
   LIST_FIELDS,
-  proficiencyBonus,
+  scaled,
   resolveEffect,
   sizeChoice,
   type ListField,
@@ -107,6 +107,9 @@ class Builder {
         `subclass:${subclass.key}`,
         `Subclass: ${subclass.name}`,
       );
+    // Speeds "equal to your Speed" follow the final walking speed.
+    for (const e of this.out.effects)
+      if (e.kind === "speed-as-walk" && e.mode) this.addSpeed(e.mode, this.out.speed);
     return this.out;
   }
 
@@ -117,11 +120,6 @@ class Builder {
       return;
     }
     this.choose(sizeChoice(sizes), path, source);
-  }
-
-  /** Proficiency Bonus at this character level. */
-  private get pb() {
-    return proficiencyBonus(this.selection.level);
   }
 
   private error(message: string) {
@@ -190,11 +188,13 @@ class Builder {
     resource: (g, source) =>
       this.out.resources.push({
         name: g.value,
-        max: g.per === "pb" ? this.pb : (g.amount ?? 1),
+        max: scaled(g, this.selection.level) ?? 1,
         source,
       }),
     effect: (g, source, path) =>
-      this.out.effects.push(resolveEffect(g, source, path, this.decisions, this.pb)),
+      this.out.effects.push(
+        resolveEffect(g, source, path, this.decisions, this.selection.level),
+      ),
     "weapon-mastery": (g) => this.addMastery(g.value),
     ability: (g) => this.addAbility(g.value as Ability, g.amount ?? 1),
     "hp-per-level": (g) => (this.out.hpPerLevel += g.amount ?? 0),
