@@ -255,6 +255,22 @@ export const CLASS_OVERLAY = {
     grants: () => [
       { type: "language", value: "druidic" },
       spell("speak-with-animals"), // Druidic
+      // Wild Shape's known forms, by the Beast Shapes table (decision 0020).
+      ...[
+        [2, 4],
+        [4, 2],
+        [8, 2],
+      ].map(([level, count]) =>
+        choice(
+          `wild-shape-forms-${String(level)}`,
+          "beast-form",
+          count,
+          "Wild Shape forms",
+          level,
+          { wildShapeForms: true },
+          { feature: "Wild Shape", group: "wild-shape-forms" },
+        ),
+      ),
       options("primal-order", "Primal Order", 1, [
         {
           key: "magician",

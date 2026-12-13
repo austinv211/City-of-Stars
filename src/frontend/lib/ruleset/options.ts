@@ -7,6 +7,7 @@ import type {
 } from "./schema";
 import type { BuiltCharacter, ChoiceOption, RulesetIndex } from "./types";
 import { knownSpellOptions, spellOption } from "./options.spells";
+import { beastFormOptions } from "./wildShape";
 
 /**
  * Which values are legal for a choice. Feat and expertise options depend on
@@ -101,6 +102,8 @@ export class ChoiceOptions {
         from.languages === "any" ? undefined : from.languages.category,
       );
     if ("weapons" in from) return this.weaponOptions(from.weapons.tags);
+    if ("wildShapeForms" in from)
+      return beastFormOptions(this.ctx.ruleset, this.ctx.level);
     if ("abilities" in from)
       return from.abilities.map((a) => ({ value: a, label: capitalize(a) }));
     if ("feats" in from) return this.featOptions(from.feats.category, path);

@@ -650,6 +650,45 @@
       },
       {
         "type": "choice",
+        "id": "wild-shape-forms-2",
+        "choose": "beast-form",
+        "count": 4,
+        "label": "Wild Shape forms",
+        "level": 2,
+        "from": {
+          "wildShapeForms": true
+        },
+        "feature": "Wild Shape",
+        "group": "wild-shape-forms"
+      },
+      {
+        "type": "choice",
+        "id": "wild-shape-forms-4",
+        "choose": "beast-form",
+        "count": 2,
+        "label": "Wild Shape forms",
+        "level": 4,
+        "from": {
+          "wildShapeForms": true
+        },
+        "feature": "Wild Shape",
+        "group": "wild-shape-forms"
+      },
+      {
+        "type": "choice",
+        "id": "wild-shape-forms-8",
+        "choose": "beast-form",
+        "count": 2,
+        "label": "Wild Shape forms",
+        "level": 8,
+        "from": {
+          "wildShapeForms": true
+        },
+        "feature": "Wild Shape",
+        "group": "wild-shape-forms"
+      },
+      {
+        "type": "choice",
         "id": "primal-order",
         "choose": "option",
         "count": 1,
