@@ -43,6 +43,29 @@ describe("EditBar", () => {
   });
 });
 
+describe("EditBar outside edit mode (decision 0024)", () => {
+  it("R5: offers Edit Character to the owner, pinned in the bar", async () => {
+    const onEdit = vi.fn();
+    render(
+      <EditBar
+        sheet={sheet({ unsaved: 0 })}
+        onDone={vi.fn()}
+        onEdit={onEdit}
+        editing={false}
+        placement="bottom"
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: /Edit Character/ }));
+    expect(onEdit).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
+  });
+
+  it("R6: Changes keeps its name for screen readers when its label hides on phones", () => {
+    render(<EditBar sheet={sheet()} onDone={vi.fn()} editing placement="bottom" />);
+    expect(screen.getByRole("button", { name: "Changes" })).toBeInTheDocument();
+  });
+});
+
 describe("UnsavedDialog", () => {
   it("R10: Save saves, then carries on leaving", async () => {
     const s = sheet();

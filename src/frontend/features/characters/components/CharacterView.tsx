@@ -97,6 +97,10 @@ function CharacterPage({
   const isDM = viewer === "dm";
   const isOwn = !isDM && userId === character.owner_id;
   const mayEdit = isOwn || isDM;
+  // The owner starts editing from the pinned bar (decision 0024).
+  const startFromBar = isOwn && !lock.isEditing && !lock.isLockedByOther;
+  const showBar = flow.showBar || startFromBar;
+  const onEdit = startFromBar ? () => void lock.enter() : undefined;
 
   return (
     <div className="px-4 py-8 sm:px-6">
@@ -125,16 +129,17 @@ function CharacterPage({
               Rebuild
             </Button>
           )}
-          <EditControls lock={lock} mayEdit={mayEdit} canForceUnlock={isDM} />
+          <EditControls lock={lock} mayEdit={isDM} canForceUnlock={isDM} />
         </div>
       </div>
 
       <ActiveSurges characterId={character.id} canEnd={mayEdit} />
 
-      {flow.showBar && (
+      {showBar && (
         <EditBar
           sheet={flow.sheet}
           onDone={flow.done}
+          onEdit={onEdit}
           editing={lock.isEditing}
           placement="top"
         />
@@ -154,10 +159,11 @@ function CharacterPage({
         canEdit={lock.isEditing}
       />
 
-      {flow.showBar && (
+      {showBar && (
         <EditBar
           sheet={flow.sheet}
           onDone={flow.done}
+          onEdit={onEdit}
           editing={lock.isEditing}
           placement="bottom"
         />
@@ -198,7 +204,7 @@ function EditControls({
       </div>
     );
   }
-  // While editing, Done Editing lives in the pinned bar.
+  // While editing, Done Editing lives in the pinned bar; so does the owner's Edit.
   if (!mayEdit || lock.isEditing) return null;
   return (
     <Button

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Pencil } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
 import {
   Dialog,
@@ -15,16 +15,20 @@ import type { SheetChoices } from "../hooks/useSheetChoices";
 /**
  * While editing, a bar pinned to the screen with the unsaved picks, their
  * preview, Save, Discard and Done Editing (decision 0017, R4, R10). On
- * phones it sits at the bottom, on desktop at the top.
+ * phones it sits at the bottom, on desktop at the top. Outside edit mode it
+ * holds the owner's Edit Character button (decision 0024).
  */
 export function EditBar({
   sheet,
   onDone,
   editing,
   placement,
+  onEdit,
 }: {
   sheet: SheetChoices | null;
   onDone: () => void;
+  /** Starts editing; given when the bar sits there for the owner to start. */
+  onEdit?: () => void;
   /** Outside edit mode the bar only carries picks made in the prompt. */
   editing: boolean;
   placement: "top" | "bottom";
@@ -43,10 +47,8 @@ export function EditBar({
       )}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-sm" aria-live="polite">
-          {unsaved > 0
-            ? `${String(unsaved)} unsaved pick${unsaved === 1 ? "" : "s"}`
-            : "Editing · picks saved"}
+        <p className="min-w-0 flex-1 truncate text-sm" aria-live="polite">
+          {statusText(unsaved, editing)}
         </p>
         {unsaved > 0 && sheet && (
           <SaveButtons
@@ -55,7 +57,7 @@ export function EditBar({
             onTogglePreview={() => setShowPreview(!showPreview)}
           />
         )}
-        {editing && (
+        {editing ? (
           <Button
             variant={unsaved > 0 ? "outline" : "default"}
             size="sm"
@@ -63,8 +65,21 @@ export function EditBar({
             onClick={onDone}
           >
             <Check className="h-4 w-4" />
-            Done Editing
+            Done<span className="sr-only sm:not-sr-only"> Editing</span>
           </Button>
+        ) : (
+          onEdit &&
+          unsaved === 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-11 gap-1.5"
+              onClick={onEdit}
+            >
+              <Pencil className="h-4 w-4" />
+              Edit Character
+            </Button>
+          )
         )}
       </div>
       {showPreview && sheet && <Preview lines={sheet.preview} />}
@@ -75,6 +90,11 @@ export function EditBar({
       )}
     </div>
   );
+}
+
+function statusText(unsaved: number, editing: boolean): string {
+  if (unsaved > 0) return `${String(unsaved)} unsaved pick${unsaved === 1 ? "" : "s"}`;
+  return editing ? "Editing · picks saved" : "Your sheet";
 }
 
 function SaveButtons({
@@ -100,7 +120,8 @@ function SaveButtons({
         ) : (
           <ChevronDown className="h-4 w-4" />
         )}
-        Changes
+        {/* Icon-only on phones so the bar fits one line (decision 0024). */}
+        <span className="sr-only sm:not-sr-only">Changes</span>
       </Button>
       <Button
         variant="outline"

@@ -51,6 +51,10 @@ test("R1, R2, R10: the Fighting Style row changes the pick, and Done Editing ask
 
   const bar = page.getByRole("region", { name: "Editing" });
   await expect(bar).toContainText("1 unsaved pick");
+  if (test.info().project.name === "phone") {
+    // Follow-ups R6: one line of 44px buttons fits Save, Discard, Changes and Done.
+    expect((await bar.boundingBox())?.height).toBeLessThan(70);
+  }
   await bar.getByRole("button", { name: "Changes" }).click();
   await expect(bar.getByRole("list", { name: "What saving changes" })).toContainText(
     next,
@@ -60,7 +64,7 @@ test("R1, R2, R10: the Fighting Style row changes the pick, and Done Editing ask
   const dialog = page.getByRole("dialog", { name: "Unsaved picks" });
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(dialog).toBeHidden();
-  await expect(bar).toBeHidden();
+  await expect(bar).toContainText("Your sheet");
   await expect(page.getByRole("button", { name: "Edit Character" })).toBeVisible();
 
   const after = await storedStyle(fighter.id);
@@ -69,7 +73,7 @@ test("R1, R2, R10: the Fighting Style row changes the pick, and Done Editing ask
   if (old) expect(after.features).not.toContain(old);
 });
 
-test("R10: on a phone the edit bar stays on screen down the whole sheet", async ({
+test("R10, follow-ups R5/R6: on a phone the bar stays on screen, from starting an edit to Done", async ({
   openAs,
   campaign,
 }, testInfo) => {
@@ -78,9 +82,13 @@ test("R10: on a phone the edit bar stays on screen down the whole sheet", async 
   const page = await openAs("player1");
   await page.goto(`/characters/${fighter.id}`);
   await new AppShell(page).expectSignedIn();
-  await page.getByRole("button", { name: "Edit Character" }).click();
 
+  // Edit is reachable without scrolling back up (decision 0024).
   const bar = page.getByRole("region", { name: "Editing" });
+  await page.getByText("Personality Traits", { exact: true }).scrollIntoViewIfNeeded();
+  await expect(bar.getByRole("button", { name: "Edit Character" })).toBeInViewport();
+  await bar.getByRole("button", { name: "Edit Character" }).click();
+
   await expect(bar).toBeInViewport();
   await page.getByText("Class Features & Traits").scrollIntoViewIfNeeded();
   await expect(bar).toBeInViewport();

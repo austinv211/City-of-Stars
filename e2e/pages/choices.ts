@@ -31,7 +31,7 @@ export async function settlePrompt(page: Page) {
   await fillOpenChoices(prompt);
   const bar = page.getByRole("region", { name: "Editing" });
   await bar.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(bar).toBeHidden();
+  await expect(bar).toContainText("Your sheet");
   await prompt.getByRole("button", { name: "Apply missing grants" }).click();
   await expect(prompt).toBeHidden();
 }
