@@ -114,6 +114,22 @@ export class ChoiceOptions {
    * Named options, minus those whose prerequisites aren't met and those
    * another choice in the same group already took (unless repeatable).
    */
+  /**
+   * "Prerequisite: a Warlock cantrip that deals damage": an option whose own
+   * spell-target pick would find nothing isn't legal yet.
+   */
+  private hasTargets(option: NonNullable<ChoiceGrant["options"]>[number]) {
+    return option.grants.every(
+      (g) =>
+        g.type !== "choice" ||
+        g.choose !== "spell-target" ||
+        g.from === undefined ||
+        !("knownSpells" in g.from) ||
+        knownSpellOptions(this.ctx.ruleset, this.ctx.view, g.from.knownSpells).length >
+          0,
+    );
+  }
+
   private optionOptions(
     choice: ChoiceGrant,
     path: string,
@@ -141,6 +157,7 @@ export class ChoiceOptions {
         const save = o.prerequisite?.withoutSave;
         return save === undefined || !this.heldElsewhere("saves", save, source);
       })
+      .filter((o) => this.hasTargets(o))
       .map((o) => ({ value: o.key, label: o.name, hint: o.summary }));
   }
 

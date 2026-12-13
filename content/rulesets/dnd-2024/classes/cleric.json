@@ -638,7 +638,7 @@
           {
             "key": "thaumaturge",
             "name": "Thaumaturge",
-            "summary": "One extra Cleric cantrip; add Wis to Arcana and Religion checks.",
+            "summary": "One extra Cleric cantrip; add your Wisdom modifier (min +1) to Arcana and Religion checks.",
             "grants": [
               {
                 "type": "choice",
@@ -652,6 +652,13 @@
                     "level": 0
                   }
                 }
+              },
+              {
+                "type": "effect",
+                "value": "check",
+                "ability": "wisdom",
+                "skills": ["arcana", "religion"],
+                "min": 1
               }
             ]
           }
@@ -669,13 +676,34 @@
             "key": "divine-strike",
             "name": "Divine Strike",
             "summary": "Once per turn, a weapon hit deals an extra 1d8 Necrotic or Radiant (2d8 at level 14).",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d8",
+                "damageType": "Necrotic or Radiant"
+              },
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "2d8",
+                "damageType": "Necrotic or Radiant",
+                "level": 14
+              }
+            ]
           },
           {
             "key": "potent-spellcasting",
             "name": "Potent Spellcasting",
-            "summary": "Add Wisdom to Cleric cantrip damage.",
-            "grants": []
+            "summary": "Add your Wisdom modifier to the damage of your Cleric cantrips.",
+            "grants": [
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "wisdom",
+                "classCantrips": "cleric"
+              }
+            ]
           }
         ]
       }

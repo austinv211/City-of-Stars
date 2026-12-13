@@ -182,6 +182,13 @@ describe("effect grants", () => {
     expect(effect).toMatchObject({ ability: "charisma", spells: ["fire-bolt"] });
   });
 
+  it("R13: an option whose spell pick would have nothing to target isn't offered", () => {
+    const feat = "background:tester:test-feat";
+    const built = tester(1, { [`${feat}/cantrips`]: ["light"] });
+    const pact = built.choices.find((c) => c.path === `${feat}/pact`);
+    expect(pact?.options.map((o) => o.value)).toEqual([]);
+  });
+
   it("R13: a lineage's spellcasting ability applies to that lineage's spells", () => {
     const built = buildCharacter(ruleset, select({ species: "lineaged" }), {
       "species:lineaged/lineage": ["bright"],

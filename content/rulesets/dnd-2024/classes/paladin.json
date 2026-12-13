@@ -546,6 +546,7 @@
           {
             "key": "feat",
             "name": "Fighting Style feat",
+            "summary": "Take a Fighting Style feat, such as Defense or Dueling.",
             "grants": [
               {
                 "type": "choice",

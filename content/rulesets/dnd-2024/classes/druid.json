@@ -658,7 +658,7 @@
           {
             "key": "magician",
             "name": "Magician",
-            "summary": "One extra Druid cantrip; add Wis to Arcana and Nature checks.",
+            "summary": "One extra Druid cantrip; add your Wisdom modifier (min +1) to Arcana and Nature checks.",
             "grants": [
               {
                 "type": "choice",
@@ -672,6 +672,13 @@
                     "level": 0
                   }
                 }
+              },
+              {
+                "type": "effect",
+                "value": "check",
+                "ability": "wisdom",
+                "skills": ["arcana", "nature"],
+                "min": 1
               }
             ]
           },
@@ -703,14 +710,35 @@
           {
             "key": "potent-spellcasting",
             "name": "Potent Spellcasting",
-            "summary": "Add Wisdom to Druid cantrip damage.",
-            "grants": []
+            "summary": "Add your Wisdom modifier to the damage of your Druid cantrips.",
+            "grants": [
+              {
+                "type": "effect",
+                "value": "spell-damage",
+                "ability": "wisdom",
+                "classCantrips": "druid"
+              }
+            ]
           },
           {
             "key": "primal-strike",
             "name": "Primal Strike",
             "summary": "Once per turn, an attack hit deals an extra 1d8 Cold, Fire, Lightning or Thunder (2d8 at level 15).",
-            "grants": []
+            "grants": [
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "1d8",
+                "damageType": "Cold, Fire, Lightning or Thunder"
+              },
+              {
+                "type": "effect",
+                "value": "attack-rider",
+                "die": "2d8",
+                "damageType": "Cold, Fire, Lightning or Thunder",
+                "level": 15
+              }
+            ]
           }
         ]
       }

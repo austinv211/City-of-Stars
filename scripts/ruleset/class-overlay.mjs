@@ -42,6 +42,23 @@ const spell = (value, level) => ({
   alwaysPrepared: true,
   ...(level > 1 && { level }),
 });
+/** An effect grant (decision 0019). */
+const effect = (value, fields = {}, level = 1) => ({
+  type: "effect",
+  value,
+  ...fields,
+  ...(level > 1 && { level }),
+});
+/** Once-per-turn extra weapon damage that grows at a later level. */
+const rider = (die, damageType, upgradeLevel) => [
+  effect("attack-rider", { die: `1${die}`, damageType }),
+  effect("attack-rider", { die: `2${die}`, damageType }, upgradeLevel),
+];
+/** Pick one of your damaging Warlock cantrips for an invocation to work on. */
+const warlockCantrip = (filters = {}) =>
+  choice("cantrip", "spell-target", 1, "Warlock cantrip", 1, {
+    knownSpells: { under: "class:warlock", level: 0, damage: true, ...filters },
+  });
 const ability = (value, amount, level) => ({ type: "ability", value, amount, level });
 const speedBonus = (amount, level) => ({
   type: "speed",
@@ -60,6 +77,7 @@ const fightingStyleOrCantrips = (level, alternative, list) =>
     {
       key: "feat",
       name: "Fighting Style feat",
+      summary: "Take a Fighting Style feat, such as Defense or Dueling.",
       grants: [
         choice("feat", "feat", 1, "Fighting Style feat", 1, {
           feats: { category: "fighting-style" },
@@ -114,7 +132,21 @@ const INVOCATION_GRANTS = {
   "one-with-shadows": [spell("invisibility")],
   "visions-of-distant-realms": [spell("arcane-eye")],
   "whispers-of-the-grave": [spell("speak-with-dead")],
-  "gift-of-the-depths": [spell("water-breathing")],
+  "gift-of-the-depths": [
+    spell("water-breathing"),
+    effect("speed-as-walk", { mode: "swim" }),
+  ],
+  "agonizing-blast": [
+    warlockCantrip(),
+    effect("spell-damage", { ability: "charisma", spellsFrom: "cantrip" }),
+  ],
+  "eldritch-spear": [
+    warlockCantrip(),
+    effect("spell-range", { amount: 30, per: "level", spellsFrom: "cantrip" }),
+  ],
+  "repelling-blast": [warlockCantrip({ attackRoll: true })],
+  "devils-sight": [{ type: "sense", value: "devils-sight", amount: 120 }],
+  "witch-sight": [{ type: "sense", value: "truesight", amount: 30 }],
 };
 
 export const CLASS_OVERLAY = {
@@ -169,8 +201,12 @@ export const CLASS_OVERLAY = {
         {
           key: "thaumaturge",
           name: "Thaumaturge",
-          summary: "One extra Cleric cantrip; add Wis to Arcana and Religion checks.",
-          grants: [cantrips("cantrip", "cleric", 1, "Thaumaturge cantrip")],
+          summary:
+            "One extra Cleric cantrip; add your Wisdom modifier (min +1) to Arcana and Religion checks.",
+          grants: [
+            cantrips("cantrip", "cleric", 1, "Thaumaturge cantrip"),
+            effect("check", { ability: "wisdom", skills: ["arcana", "religion"], min: 1 }),
+          ],
         },
       ]),
       options("blessed-strikes", "Blessed Strikes", 7, [
@@ -179,13 +215,13 @@ export const CLASS_OVERLAY = {
           name: "Divine Strike",
           summary:
             "Once per turn, a weapon hit deals an extra 1d8 Necrotic or Radiant (2d8 at level 14).",
-          grants: [],
+          grants: rider("d8", "Necrotic or Radiant", 14),
         },
         {
           key: "potent-spellcasting",
           name: "Potent Spellcasting",
-          summary: "Add Wisdom to Cleric cantrip damage.",
-          grants: [],
+          summary: "Add your Wisdom modifier to the damage of your Cleric cantrips.",
+          grants: [effect("spell-damage", { ability: "wisdom", classCantrips: "cleric" })],
         },
       ]),
     ],
@@ -201,8 +237,12 @@ export const CLASS_OVERLAY = {
         {
           key: "magician",
           name: "Magician",
-          summary: "One extra Druid cantrip; add Wis to Arcana and Nature checks.",
-          grants: [cantrips("cantrip", "druid", 1, "Magician cantrip")],
+          summary:
+            "One extra Druid cantrip; add your Wisdom modifier (min +1) to Arcana and Nature checks.",
+          grants: [
+            cantrips("cantrip", "druid", 1, "Magician cantrip"),
+            effect("check", { ability: "wisdom", skills: ["arcana", "nature"], min: 1 }),
+          ],
         },
         {
           key: "warden",
@@ -218,15 +258,15 @@ export const CLASS_OVERLAY = {
         {
           key: "potent-spellcasting",
           name: "Potent Spellcasting",
-          summary: "Add Wisdom to Druid cantrip damage.",
-          grants: [],
+          summary: "Add your Wisdom modifier to the damage of your Druid cantrips.",
+          grants: [effect("spell-damage", { ability: "wisdom", classCantrips: "druid" })],
         },
         {
           key: "primal-strike",
           name: "Primal Strike",
           summary:
             "Once per turn, an attack hit deals an extra 1d8 Cold, Fire, Lightning or Thunder (2d8 at level 15).",
-          grants: [],
+          grants: rider("d8", "Cold, Fire, Lightning or Thunder", 15),
         },
       ]),
     ],
@@ -439,6 +479,7 @@ export const SUBCLASS_OVERLAY = {
       Object.entries(lands).map(([key, [l3, l5, l7, l9, resistance]]) => ({
         key,
         name: key[0].toUpperCase() + key.slice(1),
+        summary: `Circle spells for ${key} land, and at level 10 Resistance to ${resistance[0].toUpperCase() + resistance.slice(1)} damage. You can change land on a Long Rest.`,
         grants: [
           ...l3.map((s) => spell(s, 3)),
           ...l5.map((s) => spell(s, 5)),
@@ -461,8 +502,20 @@ export const SUBCLASS_OVERLAY = {
       "Hunter's Prey",
       3,
       [
-        { key: "colossus-slayer", name: "Colossus Slayer", grants: [] },
-        { key: "horde-breaker", name: "Horde Breaker", grants: [] },
+        {
+          key: "colossus-slayer",
+          name: "Colossus Slayer",
+          summary:
+            "Once per turn, a weapon hit deals an extra 1d8 damage to a creature missing any Hit Points.",
+          grants: [effect("attack-rider", { die: "1d8", damageType: "vs. a wounded target" })],
+        },
+        {
+          key: "horde-breaker",
+          name: "Horde Breaker",
+          summary:
+            "Once per turn, make another weapon attack against a different creature within 5 ft of your target.",
+          grants: [],
+        },
       ],
       { replaceable: true },
     ),
@@ -471,8 +524,19 @@ export const SUBCLASS_OVERLAY = {
       "Defensive Tactics",
       7,
       [
-        { key: "escape-the-horde", name: "Escape the Horde", grants: [] },
-        { key: "multiattack-defense", name: "Multiattack Defense", grants: [] },
+        {
+          key: "escape-the-horde",
+          name: "Escape the Horde",
+          summary: "Opportunity Attacks against you have Disadvantage.",
+          grants: [],
+        },
+        {
+          key: "multiattack-defense",
+          name: "Multiattack Defense",
+          summary:
+            "After a creature hits you, its other attacks against you this turn have Disadvantage.",
+          grants: [],
+        },
       ],
       { replaceable: true },
     ),
@@ -486,7 +550,11 @@ export const SUBCLASS_OVERLAY = {
       ["acid", "cold", "fire", "lightning", "poison"].map((t) => ({
         key: t,
         name: t[0].toUpperCase() + t.slice(1),
-        grants: [{ type: "resistance", value: t }],
+        summary: `Resistance to ${t[0].toUpperCase() + t.slice(1)} damage, and add your Charisma modifier to one damage roll of spells that deal ${t[0].toUpperCase() + t.slice(1)} damage.`,
+        grants: [
+          { type: "resistance", value: t },
+          effect("spell-damage", { ability: "charisma", damageType: t }),
+        ],
       })),
     ),
   ],
