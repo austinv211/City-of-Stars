@@ -5,8 +5,9 @@ import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
 import { GrantSummary } from "../choices/GrantSummary";
 import { nameOf } from "../../lib/grantLabels";
 import { startingHitPoints } from "../../lib/createCharacter";
-import { deriveStats, passiveScore, withBonuses } from "../../types/character.types";
-import type { WizardState } from "../../types/character.types";
+import { deriveStats, passiveScore } from "../../types/character.types";
+import { withBonuses } from "../../types/wizard.types";
+import type { WizardState } from "../../types/wizard.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
 
 const ABILITY_LABELS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;

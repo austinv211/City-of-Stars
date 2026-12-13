@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Button } from "@/core/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
 import { Upload, X } from "lucide-react";
-import type { WizardState, WizardAction } from "../../types/character.types";
+import type { WizardState, WizardAction } from "../../types/wizard.types";
 
 interface Props {
   state: WizardState;

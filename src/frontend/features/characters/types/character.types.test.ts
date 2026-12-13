@@ -101,7 +101,9 @@ describe("skillBonus", () => {
 
   it("doubles the proficiency bonus for expertise", () => {
     expect(
-      skillBonus(scores({ dexterity: 16 }), 3, "Acrobatics", [prof("Acrobatics", true)]),
+      skillBonus(scores({ dexterity: 16 }), 3, "Acrobatics", [
+        prof("Acrobatics", true),
+      ]),
     ).toBe(9);
   });
 

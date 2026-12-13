@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { buildCharacter, indexContent } from "@/lib/ruleset/engine";
 import { wizardSelection } from "../../lib/createCharacter";
-import { INITIAL_WIZARD_STATE, wizardReducer } from "../../types/character.types";
+import { INITIAL_WIZARD_STATE, wizardReducer } from "../../types/wizard.types";
 import { Step4_Choices } from "./Step4_Choices";
 
 const ruleset = indexContent(loadRulesetFromDisk("dnd-2024").content);

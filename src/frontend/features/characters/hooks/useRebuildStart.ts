@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router";
 import { useAuth } from "@/core/context/AuthContext";
 import { rebuildStart } from "../lib/rebuildCharacter";
-import type { WizardAction } from "../types/character.types";
+import type { WizardAction } from "../types/wizard.types";
 import { useCharacter } from "./useCharacter";
 
 /**

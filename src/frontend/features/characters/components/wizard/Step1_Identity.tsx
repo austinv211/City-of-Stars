@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/core/components/ui/select";
 import type { RulesetIndex } from "@/lib/ruleset/engine";
-import type { WizardState, WizardAction } from "../../types/character.types";
+import type { WizardState, WizardAction } from "../../types/wizard.types";
 
 interface Props {
   state: WizardState;

@@ -2,11 +2,7 @@ import { Button } from "@/core/components/ui/button";
 import type { BuiltCharacter, RulesetIndex } from "@/lib/ruleset/engine";
 import { ChoiceList } from "../choices/ChoiceList";
 import { GrantSummary } from "../choices/GrantSummary";
-import {
-  withBonuses,
-  type WizardAction,
-  type WizardState,
-} from "../../types/character.types";
+import { withBonuses, type WizardAction, type WizardState } from "../../types/wizard.types";
 
 interface Props {
   state: WizardState;

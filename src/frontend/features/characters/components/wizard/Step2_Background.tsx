@@ -13,11 +13,8 @@ import type { RulesetIndex } from "@/lib/ruleset/engine";
 import { ALIGNMENTS } from "../../data/dnd2024.constants";
 import { capitalize, nameOf } from "../../lib/grantLabels";
 import { suggestedSplit } from "../../lib/backgroundSplit";
-import type {
-  WizardState,
-  WizardAction,
-  AbilityName,
-} from "../../types/character.types";
+import type { AbilityName } from "../../types/character.types";
+import type { WizardState, WizardAction } from "../../types/wizard.types";
 
 interface Props {
   state: WizardState;

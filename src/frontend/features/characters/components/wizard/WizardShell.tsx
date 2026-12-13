@@ -1,7 +1,7 @@
 import { Progress } from "@/core/components/ui/progress";
 import { Button } from "@/core/components/ui/button";
 import { ChevronLeft } from "lucide-react";
-import type { WizardState, WizardAction } from "../../types/character.types";
+import type { WizardState, WizardAction } from "../../types/wizard.types";
 
 const STEP_LABELS = [
   "Identity",

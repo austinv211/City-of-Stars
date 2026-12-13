@@ -16,11 +16,9 @@ import {
   POINT_BUY_MIN,
   POINT_BUY_MAX,
 } from "../../data/dnd2024.constants";
-import {
-  STANDARD_ARRAY,
-  withBonuses,
-} from "../../types/character.types";
-import type { WizardState, WizardAction, AbilityName, AbilityScores } from "../../types/character.types";
+import { STANDARD_ARRAY, withBonuses } from "../../types/wizard.types";
+import type { AbilityName, AbilityScores } from "../../types/character.types";
+import type { WizardState, WizardAction } from "../../types/wizard.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
 
 const ABILITIES: AbilityName[] = [
