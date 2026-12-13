@@ -14,18 +14,28 @@ const cache = new Map<string, Promise<RulesetIndex>>();
 /** PostgREST returns at most `max_rows` (1000) a request, so read in pages that size. */
 const PAGE = 1000;
 
-/** Every row of a ruleset, monsters only or everything but them. */
+/**
+ * Which rows to read: everything but monsters, every monster, or only the
+ * Beasts, which Wild Shape's forms choice offers (decision 0020).
+ */
+type Rows = "rules" | "monsters" | "beasts";
+
+/** Every row of a ruleset of one of those sorts. */
 async function fetchRows(
   client: SupabaseClient,
   ruleset: string,
-  monsters: boolean,
+  which: Rows,
 ): Promise<unknown[]> {
   const rows: { data: unknown }[] = [];
   for (let from = 0; ; from += PAGE) {
     const base = client.from("ruleset_content").select("data").eq("ruleset", ruleset);
-    const { data, error } = await (
-      monsters ? base.eq("kind", "monster") : base.neq("kind", "monster")
-    )
+    const query =
+      which === "rules"
+        ? base.neq("kind", "monster")
+        : which === "monsters"
+          ? base.eq("kind", "monster")
+          : base.eq("kind", "monster").like("data->>type", "Beast%");
+    const { data, error } = await query
       .order("kind")
       .order("key")
       .range(from, from + PAGE - 1);
@@ -34,14 +44,20 @@ async function fetchRows(
     rows.push(...page);
     if (page.length < PAGE) break;
   }
-  if (rows.length === 0)
+  if (rows.length === 0 && which !== "beasts")
     throw new Error(`The ${ruleset} rules aren't loaded in this database`);
   return rows.map((r) => r.data);
 }
 
 async function fetchRuleset(client: SupabaseClient, ruleset: string) {
-  const rows = await fetchRows(client, ruleset, false);
-  return indexContent(rows.map((r) => Content.parse(r)));
+  const [rules, beasts] = await Promise.all([
+    fetchRows(client, ruleset, "rules"),
+    fetchRows(client, ruleset, "beasts"),
+  ]);
+  return indexContent([
+    ...rules.map((r) => Content.parse(r)),
+    ...beasts.map((r) => Monster.parse(r)),
+  ]);
 }
 
 /** One load per key per session; a failed load doesn't stick, so the next caller retries. */
@@ -65,14 +81,14 @@ export function loadRuleset(
 const monsterCache = new Map<string, Promise<MonsterContent[]>>();
 
 /**
- * The ruleset's stat blocks. Kept out of loadRuleset: they're most of its
- * size and only the DM's monster screens read them.
+ * The ruleset's stat blocks. Kept out of loadRuleset, which carries only the
+ * Beasts: the rest are most of its size and only the DM's screens read them.
  */
 export function loadMonsters(
   client: SupabaseClient,
   ruleset: string,
 ): Promise<MonsterContent[]> {
   return once(monsterCache, ruleset, async () =>
-    (await fetchRows(client, ruleset, true)).map((r) => Monster.parse(r)),
+    (await fetchRows(client, ruleset, "monsters")).map((r) => Monster.parse(r)),
   );
 }
