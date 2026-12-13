@@ -11,6 +11,18 @@ export type StatColumn =
   | "swim_speed"
   | "fly_speed";
 
+/** The holdings field each stat column is read into. */
+export const STAT_HOLDINGS: Record<StatColumn, keyof CharacterHoldings> = {
+  darkvision: "darkvision",
+  blindsight: "blindsight",
+  tremorsense: "tremorsense",
+  truesight: "truesight",
+  speed: "speed",
+  climb_speed: "climb",
+  swim_speed: "swim",
+  fly_speed: "fly",
+};
+
 /** Senses and speeds only ever rise: a higher value already there wins. */
 export function planStats(
   built: BuiltCharacter,

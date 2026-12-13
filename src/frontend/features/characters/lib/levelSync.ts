@@ -4,11 +4,28 @@ import {
   planSync,
   preparedKeys,
   type CharacterHoldings,
+  type StatColumn,
   type SyncPlan,
 } from "./buildSync";
+import { STAT_HOLDINGS } from "./syncStats";
+
+/** Senses and speeds the plan raises, as holdings fields. */
+function raisedStats(
+  holdings: CharacterHoldings,
+  plan: SyncPlan,
+): Partial<CharacterHoldings> {
+  return Object.fromEntries(
+    (Object.entries(STAT_HOLDINGS) as [StatColumn, keyof CharacterHoldings][]).map(
+      ([column, key]) => [key, plan.stats[column] ?? holdings[key]],
+    ),
+  );
+}
 
 /** The holdings once `plan` is applied: what the sheet would have afterwards. */
-function withPlan(holdings: CharacterHoldings, plan: SyncPlan): CharacterHoldings {
+export function withPlan(
+  holdings: CharacterHoldings,
+  plan: SyncPlan,
+): CharacterHoldings {
   const expert = new Set(plan.newExpertise);
   return {
     ...holdings,
@@ -32,7 +49,8 @@ function withPlan(holdings: CharacterHoldings, plan: SyncPlan): CharacterHolding
       ...plan.prepare,
     ],
     resources: [...holdings.resources, ...plan.resources],
-    darkvision: plan.stats.darkvision ?? holdings.darkvision,
+    ...raisedStats(holdings, plan),
+    size: plan.size ?? holdings.size,
     speed: plan.stats.speed ?? holdings.speed,
     climb: plan.stats.climb_speed ?? holdings.climb,
     swim: plan.stats.swim_speed ?? holdings.swim,
