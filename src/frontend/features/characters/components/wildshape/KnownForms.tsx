@@ -34,7 +34,7 @@ export function KnownForms({ keys }: { keys: readonly string[] }) {
       <ul className="space-y-1">
         {forms.map((f) => (
           <li key={f.key} className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
               <span className="font-medium">{f.name}</span>
               <span className="block text-xs text-muted-foreground">{formHint(f)}</span>
             </span>
