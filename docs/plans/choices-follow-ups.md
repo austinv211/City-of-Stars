@@ -1,7 +1,7 @@
 # Feature choices follow-ups
 
 - **Branch:** `feature/choices-follow-ups` (from `origin/master`)
-- **Status:** Agreed
+- **Status:** In review
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
   [0021](../decisions/0021-pact-weapon-toggle.md),
   [0022](../decisions/0022-keep-hand-added-values.md),
@@ -70,15 +70,16 @@ developer gave on 2026-12-12.
 
 ## Test plan
 
-| Req    | Test                                                                   | Layer                   |
-| ------ | ---------------------------------------------------------------------- | ----------------------- |
-| R1     | Forms choice per Druid level: count, max CR, fly                       | unit                    |
-| R2     | Shape-shifted sheet numbers: AC, speeds, scores kept/replaced, temp HP | unit                    |
-| R2     | Shape-shift and return from the sheet                                  | e2e                     |
-| R3     | Pact weapon row uses CHA and proficiency; notes                        | unit                    |
-| R4     | Kept values stay out of the removal plan                               | unit                    |
-| R5, R6 | Edit button pinned; phone bar one line                                 | component / e2e (phone) |
-| R7     | Leaving with unsaved picks is blocked via the router                   | e2e                     |
+| Req    | Test                                                                          | Layer           |
+| ------ | ----------------------------------------------------------------------------- | --------------- |
+| R1     | `engine.wildshape.test.ts`: 4/6/8 forms, CR cap, Fly from 8, option hint      | unit            |
+| R2     | `shapeShift.test.ts`: form AC, speed, size, scores; HP kept; attacks; Temp HP | unit            |
+| R1, R2 | `wild-shape.spec.ts`: forms picked, stat block, shape-shift, return           | e2e             |
+| R3     | `weaponAttacks.test.ts` pact weapon: CHA, proficiency, notes, eligible items  | unit            |
+| R4     | `changePlan.test.ts` keeping list values; `EditBar` Keep checkbox             | unit, component |
+| R5, R6 | `EditBar.component.test.tsx`; `feature-choices.spec.ts` phone test            | component, e2e  |
+| R7     | `feature-choices.spec.ts`: Back and a link ask; Keep editing; Discard leaves  | e2e             |
+| R8     | Lint on the five components clean; ratchet 419 → 400                          | lint            |
 
 ## Manual testing
 
