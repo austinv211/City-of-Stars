@@ -20,8 +20,8 @@ export function crValue(cr: string): number {
 }
 
 /** A form's speeds in feet by mode, from its stat block ("40 ft., Climb 30 ft."). */
-export function formSpeeds(m: MonsterContent): Record<string, number> {
-  const out: Record<string, number> = { walk: m.walkSpeed };
+export function formSpeeds(m: MonsterContent): Partial<Record<string, number>> {
+  const out: Partial<Record<string, number>> = { walk: m.walkSpeed };
   for (const [, mode, feet] of m.speed.matchAll(/(Burrow|Climb|Fly|Swim) (\d+) ft/gi))
     out[mode.toLowerCase()] = Number(feet);
   return out;

@@ -1,5 +1,9 @@
 import { useMemo } from "react";
-import { buildCharacter, emptyCharacter } from "@/lib/ruleset/engine";
+import {
+  buildCharacter,
+  emptyCharacter,
+  type RulesetIndex,
+} from "@/lib/ruleset/engine";
 import { equipmentCatalog } from "../lib/equipmentCatalog";
 import { proficiencyOptions, type ProficiencyOptions } from "../lib/grantLabels";
 import { characterBuild } from "../lib/holdings";
@@ -15,6 +19,12 @@ const NO_OPTIONS: ProficiencyOptions = {
   tools: [],
   languages: [],
 };
+
+/** The Beast form the character is shape-shifted into, if any. */
+function formOf(ruleset: RulesetIndex | null, character: CharacterWithScores | null) {
+  const key = character?.wild_shape;
+  return key ? (ruleset?.get("monster", key) ?? null) : null;
+}
 
 /**
  * What the rules engine says about a sheet, for the panels that read it.
@@ -40,6 +50,8 @@ export function useSheetRules(character: CharacterWithScores | null) {
       spells: ruleset?.all("spell") ?? [],
       /** Suggestions for the Proficiencies pickers. */
       proficiencyOptions: ruleset ? proficiencyOptions(ruleset) : NO_OPTIONS,
+      /** The Beast form the character is shape-shifted into (decision 0020). */
+      form: formOf(ruleset, character),
     };
     const build = ruleset && character ? characterBuild(ruleset, character) : null;
     if (!ruleset || !build) {

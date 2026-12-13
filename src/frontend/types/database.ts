@@ -782,6 +782,7 @@ export type Database = {
           truesight: number | null
           updated_at: string
           weapon_proficiencies: string[]
+          wild_shape: string | null
           will_of_void: number
           will_of_void_notes: string | null
         }
@@ -844,6 +845,7 @@ export type Database = {
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
+          wild_shape?: string | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
@@ -906,6 +908,7 @@ export type Database = {
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
+          wild_shape?: string | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }

@@ -64,6 +64,8 @@ export interface Character {
   hp_max: number | null;
   hp_current: number | null;
   hp_temp: number;
+  /** The Beast form a Druid is shape-shifted into (decision 0020). */
+  wild_shape: string | null;
   hit_dice_current: number | null;
   // Death saves
   death_save_successes: number;

@@ -17,6 +17,7 @@ import { DamageHealControl } from "./DamageHealControl";
 import type { DamageResult } from "../hooks/useEncounterParticipants";
 import { useSpellSlots } from "@/features/characters/hooks/useSpellSlots";
 import { useCharacterDetails } from "@/features/characters/hooks/useCharacterDetails";
+import { inForm } from "@/features/characters/lib/shapeShift";
 import { useAttackList } from "@/features/characters/hooks/useAttackList";
 import { useSheetRules } from "@/features/characters/hooks/useSheetRules";
 import {
@@ -267,12 +268,14 @@ interface Props {
   onSetConcentration: (spell: string | null) => void;
 }
 
-export function CharacterQuickRef({ character, participant, onApplyDamage, onHeal, onSetConcentration }: Props) {
+export function CharacterQuickRef({ character: stored, participant, onApplyDamage, onHeal, onSetConcentration }: Props) {
   const [spells, setSpells] = useState<CharacterSpell[]>([]);
   // Stored attacks plus a live row per carried weapon (decision 0013).
-  const details = useCharacterDetails(character.id);
-  const attacks = useAttackList(character, details.attacks, details.inventory);
-  const rules = useSheetRules(character);
+  const details = useCharacterDetails(stored.id);
+  const attacks = useAttackList(stored, details.attacks, details.inventory);
+  const rules = useSheetRules(stored);
+  // Shape-shifted, the form's AC, speeds and physical scores show (decision 0020).
+  const character = rules.form ? inForm(stored, rules.form) : stored;
   const [resources, setResources] = useState<CharacterResource[]>([]);
   const [features, setFeatures] = useState<CharacterFeature[]>([]);
 

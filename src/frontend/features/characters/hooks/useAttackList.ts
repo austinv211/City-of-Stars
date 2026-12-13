@@ -12,6 +12,7 @@ import {
   weaponAttacks,
   withWeaponAttacks,
 } from "../lib/weaponAttacks";
+import { formAttacks } from "../lib/shapeShift";
 import { useSheetRules } from "./useSheetRules";
 
 /**
@@ -26,6 +27,8 @@ export function useAttackList(
   const rules = useSheetRules(character);
   return useMemo(() => {
     if (!character) return [];
+    // Shape-shifted, the form's attacks replace the character's (decision 0020).
+    if (rules.form) return formAttacks(rules.form, character.id);
     // A panel switching characters can briefly hold the last one's rows.
     const own = <T extends { character_id: string }>(rows: readonly T[]) =>
       rows.filter((r) => r.character_id === character.id);
