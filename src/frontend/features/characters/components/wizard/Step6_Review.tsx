@@ -1,3 +1,4 @@
+import { initialsOf } from "@/lib/initials";
 import { Button } from "@/core/components/ui/button";
 import { Separator } from "@/core/components/ui/separator";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
@@ -9,6 +10,8 @@ import { deriveStats, passiveScore } from "../../types/character.types";
 import { withBonuses } from "../../types/wizard.types";
 import type { WizardState } from "../../types/wizard.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useCampaign } from "@/core/context/CampaignContext";
 
 const ABILITY_LABELS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 const ABILITIES = [
@@ -47,6 +50,14 @@ interface Props {
   built: BuiltCharacter;
 }
 
+/** The campaign's add-ons can ask for a choice here (add-on base R1). */
+function AddOnCreatorStep({ characterName }: { characterName: string }) {
+  // A new character joins the current campaign.
+  const { campaign } = useCampaign();
+  if (!campaign) return null;
+  return <AddOnSlot name="creatorStep" props={{ campaignId: campaign.id, characterName }} />;
+}
+
 export function Step6_Review({
   state,
   onCommit,
@@ -67,12 +78,7 @@ export function Step6_Review({
   );
   const hp = startingHitPoints(built, final.constitution);
 
-  const initials = state.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+  const initials = initialsOf(state.name);
 
   return (
     <div className="space-y-6">
@@ -162,6 +168,8 @@ export function Step6_Review({
           </div>
         </>
       )}
+
+      <AddOnCreatorStep characterName={state.name} />
 
       {error && (
         <div

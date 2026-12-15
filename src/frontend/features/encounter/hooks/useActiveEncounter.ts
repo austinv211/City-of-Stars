@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { REALTIME_SUBSCRIBE_STATES } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useCampaign } from "@/core/context/CampaignContext";
+import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
 import type { Encounter } from "../types/encounter.types";
 
 export function useActiveEncounter() {
   const { activeEncounterId } = useCampaign();
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [loading, setLoading] = useState(true);
+  const runAddOnHook = useAddOnHooks();
 
   useEffect(() => {
     if (!activeEncounterId) {
@@ -28,7 +30,7 @@ export function useActiveEncounter() {
       setLoading(false);
     }
 
-    load();
+    void load();
 
     const channel = supabase
       .channel(`encounter:${activeEncounterId}`)
@@ -54,7 +56,7 @@ export function useActiveEncounter() {
       });
 
     return () => {
-      supabase.removeChannel(channel);
+      void supabase.removeChannel(channel);
     };
   }, [activeEncounterId]);
 
@@ -77,7 +79,29 @@ export function useActiveEncounter() {
       .select("*")
       .eq("id", activeEncounterId)
       .maybeSingle();
-    if (fresh.data) setEncounter(fresh.data as Encounter);
+    if (fresh.data) {
+      setEncounter(fresh.data as Encounter);
+      await announceTurn(fresh.data as Encounter);
+    }
+  }
+
+  // Add-ons hear of each new turn on the device that advanced it, so a hook
+  // that writes runs once, not once per screen (R1).
+  async function announceTurn(enc: Encounter) {
+    let characterId: string | null = null;
+    if (enc.current_participant_id) {
+      const { data } = await supabase
+        .from("encounter_participants")
+        .select("character_id")
+        .eq("id", enc.current_participant_id)
+        .maybeSingle<{ character_id: string | null }>();
+      characterId = data?.character_id ?? null;
+    }
+    await runAddOnHook("onTurnStart", {
+      campaignId: enc.campaign_id,
+      encounterId: enc.id,
+      characterId,
+    });
   }
 
   /** The initiative count lair actions act on (conventionally 20); null = no lair. */

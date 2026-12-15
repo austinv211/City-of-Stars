@@ -1,3 +1,4 @@
+import { initialsOf } from "@/lib/initials";
 import { useNavigate } from "react-router";
 import {
   Avatar,
@@ -10,6 +11,8 @@ import { Card, CardContent } from "@/core/components/ui/card";
 import { LevelBadge } from "./LevelBadge";
 import { Trash2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useAddOnPortrait } from "@/core/addons/useAddOnHooks";
 import type { Character } from "../types/character.types";
 
 interface Props {
@@ -26,6 +29,21 @@ const STATUS_VARIANT: Record<string, "default" | "secondary" | "outline"> = {
   backup: "outline",
 };
 
+/** The portrait, or one an add-on swaps in (add-on base R1), else initials. */
+function CharacterAvatar({ character }: { character: Character }) {
+  const portrait =
+    useAddOnPortrait(character.campaign_id, character.id) ?? character.portrait_url;
+  const initials = initialsOf(character.name);
+  return (
+    <Avatar className="h-14 w-14 border-2 border-border shrink-0">
+      {portrait && (
+        <AvatarImage src={portrait} alt={character.name} className="object-cover" />
+      )}
+      <AvatarFallback>{initials}</AvatarFallback>
+    </Avatar>
+  );
+}
+
 export function CharacterCard({
   character,
   isOwn,
@@ -35,13 +53,6 @@ export function CharacterCard({
 }: Props) {
   const navigate = useNavigate();
 
-  const initials = character.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-
   const showSetActive = isOwn && character.status !== "active" && onSetActive;
   const showDelete = isOwn && onDelete;
 
@@ -50,19 +61,13 @@ export function CharacterCard({
       className={cn(
         "cursor-pointer border-border/60 transition-all duration-150 hover:border-primary/50 hover:shadow-sm",
       )}
-      onClick={() => onView ? onView(character) : navigate(`/characters/${character.id}`)}
+      onClick={() => {
+        if (onView) onView(character);
+        else void navigate(`/characters/${character.id}`);
+      }}
     >
       <CardContent className="p-4 flex items-center gap-4">
-        <Avatar className="h-14 w-14 border-2 border-border shrink-0">
-          {character.portrait_url && (
-            <AvatarImage
-              src={character.portrait_url}
-              alt={character.name}
-              className="object-cover"
-            />
-          )}
-          <AvatarFallback>{initials}</AvatarFallback>
-        </Avatar>
+        <CharacterAvatar character={character} />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-semibold truncate">{character.name}</span>
@@ -77,6 +82,12 @@ export function CharacterCard({
             >
               {character.status}
             </Badge>
+            {character.campaign_id && (
+              <AddOnSlot
+                name="characterBadge"
+                props={{ campaignId: character.campaign_id, characterId: character.id }}
+              />
+            )}
             {character.level_up_pending && (
               <Badge variant="secondary" className="text-xs animate-pulse">
                 Level Up! →
@@ -92,7 +103,7 @@ export function CharacterCard({
           </p>
         </div>
         <LevelBadge level={character.level} />
-        {(showSetActive || showDelete) && (
+        {(!!showSetActive || !!showDelete) && (
           <div
             className="flex gap-1 shrink-0"
             onClick={(e) => e.stopPropagation()}

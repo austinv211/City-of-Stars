@@ -32,6 +32,9 @@ import DmCharactersPage from "@/features/dm/pages/DmCharactersPage";
 import DmCharacterViewPage from "@/features/dm/pages/DmCharacterViewPage";
 import DmWildMagicPage from "@/features/wildmagic/pages/DmWildMagicPage";
 import MechanicsPage from "@/features/mechanics/pages/MechanicsPage";
+import AddOnsPage from "@/features/addon-gallery/pages/AddOnsPage";
+import { AddOnsProvider } from "@/core/addons/AddOnsContext";
+import { registry } from "@/addons/registry";
 import SchedulePage from "@/features/schedule/pages/SchedulePage";
 import AdminWhitelistPage from "@/features/admin/pages/AdminWhitelistPage";
 import AdminCampaignsPage from "@/features/admin/pages/AdminCampaignsPage";
@@ -68,7 +71,9 @@ const router = createBrowserRouter(
           element={
             <CampaignProvider>
               <CampaignCurrencyProvider>
-                <AppShell />
+                <AddOnsProvider registry={registry}>
+                  <AppShell />
+                </AddOnsProvider>
               </CampaignCurrencyProvider>
             </CampaignProvider>
           }
@@ -133,6 +138,7 @@ const router = createBrowserRouter(
             <Route path="/dm/monsters" element={<DmMonstersPage />} />
             <Route path="/dm/wild-magic" element={<DmWildMagicPage />} />
             <Route path="/dm/mechanics" element={<MechanicsPage />} />
+            <Route path="/dm/addons" element={<AddOnsPage />} />
           </Route>
           {/* Admin-only routes */}
           <Route element={<AdminGuard />}>

@@ -5,6 +5,7 @@ import { CLASSES } from "../data/dnd2024.constants";
 import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
 import { restMechanics } from "@/core/lib/mechanicsApi";
+import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
 
 // Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
 async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
@@ -34,6 +35,12 @@ export function useRest(
   onSlotsShortRest?: () => Promise<void>,
 ) {
   const [resting, setResting] = useState(false);
+  const runAddOnHook = useAddOnHooks();
+  // Add-ons hear about each rest after the campaign triggers (R1).
+  const afterRest = (kind: "short" | "long") =>
+    character.campaign_id
+      ? runAddOnHook("onRest", { campaignId: character.campaign_id, characterId: character.id, kind })
+      : Promise.resolve();
 
   const scores = character.ability_scores;
   const base = scores ?? { strength:10, dexterity:10, constitution:10, intelligence:10, wisdom:10, charisma:10 };
@@ -49,6 +56,7 @@ export function useRest(
     // Restore every resource that recharges on a short or long rest.
     await restoreResources(character.id, ["short_rest", "long_rest"]);
     await runRestTriggers(character.id, "long");
+    await afterRest("long");
     await onSlotsLongRest();
     setResting(false);
   }
@@ -78,6 +86,7 @@ export function useRest(
     // Restore short-rest resources and run the campaign's short rest triggers.
     await restoreResources(character.id, ["short_rest"]);
     await runRestTriggers(character.id, "short");
+    await afterRest("short");
 
     // Pact Magic slots come back on a Short Rest.
     if (isWarlock && onSlotsShortRest) {

@@ -2,14 +2,17 @@
 
 - **Branch:** `feature/addons-base` (from `origin/master`, after stage 1
   merges)
-- **Status:** Draft
+- **Status:** Agreed
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 2
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),
   [0030](../decisions/0030-addons-are-first-party-modules.md),
   [0032](../decisions/0032-motion-for-animation.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
-  [0036](../decisions/0036-addon-action-permissions.md)
+  [0036](../decisions/0036-addon-action-permissions.md),
+  [0050](../decisions/0050-addon-gallery-placement-and-notices.md),
+  [0051](../decisions/0051-crimson-thirst-name.md),
+  [0052](../decisions/0052-addon-base-build-choices.md)
 
 ## User story
 
@@ -44,16 +47,22 @@ TypeScript modules shipped with the app (decision
 - **R2:** The app finds add-ons through one registry. Core and feature code
   never import from `src/frontend/addons/`; an ESLint rule fails the build
   if they do. Add-ons import only from a public `addons/sdk` module.
-- **R3:** DMs get an **Add-ons** page (`/dm/addons`): a gallery of cards,
-  each with art, name, tagline and the list of what it adds. Opening a
-  card shows a preview and the full description. Card art follows one
-  spec (size, framing, palette) in `docs/references/addons.md`.
+- **R3:** DMs get an **Add-ons** page (`/dm/addons`), its own item in the
+  DM nav next to Mechanics: a gallery of cards, each with art, name,
+  tagline and the list of what it adds. Opening a card shows a preview and
+  the full description. Card art follows one spec (size, framing, palette)
+  in `docs/references/addons.md`. Until stages 3 and 4 ship, Wild Forms
+  and Crimson Thirst appear as **Coming soon** cards that can't be switched on;
+  the test add-on is registered only in dev and e2e builds (decision
+  [0050](../decisions/0050-addon-gallery-placement-and-notices.md)).
 - **R4:** The DM switches an add-on on or off per campaign. On: its
   mechanics are added to the campaign, marked as owned by the add-on, and
   its slots and hooks start working. Off: everything it added is hidden
   and its hooks stop; data is kept, and switching it back on restores it.
-  Players in the campaign see a short notice when an add-on is switched
-  on or off.
+  Players see a short entry in the campaign's notices feed (stage 1's
+  notices and badge) when an add-on is switched on or off, such as "The
+  DM turned on Crimson Thirst." (decision
+  [0050](../decisions/0050-addon-gallery-placement-and-notices.md)).
 - **R5:** The DM edits an add-on's settings from its card. Its mechanics
   can be tuned on the Mechanics page (names, numbers, triggers) but not
   deleted while the add-on is on.
@@ -82,6 +91,21 @@ TypeScript modules shipped with the app (decision
    switching on, on phone and desktop.
 2. **Transition kit:** the shared `motion` presets (enter, transform,
    rest) at two or three timings, with reduced motion.
+
+### Demo picks
+
+Approved 2026-12-15 from the demo canvas (artifact
+`77df0b49-86a2-4261-8874-5a0008a9f816`):
+
+- **Gallery:** option A, art tiles. A grid of cards with a 16:9 art band,
+  the name in Cinzel, the tagline, chips for what it adds, then Details
+  and the switch or a "Coming soon" label. Opening a card shows a side
+  panel on desktop and a bottom sheet on phones.
+- **Card art:** 16:9, one hue per add-on on a dark ground, emblem
+  centred, a 1 px inset frame 10 px in. Drawn as SVG in code.
+- **Transition kit:** standard timing. Enter 200 ms, transform 600 ms,
+  rest 1800 ms, easing `cubic-bezier(0.2, 0.8, 0.2, 1)`. Reduced motion
+  turns each into a 120 ms fade with no movement.
 
 ## In scope
 
@@ -132,6 +156,8 @@ Four-lens review of this plan, 2026-12-15.
 | R8     | `addonData.test.ts`: old data migrated on load                         | unit      |
 | R9     | `AddOnSlot.component.test.tsx`: a throwing slot shows the fallback     | component |
 | R3     | `verify:responsive`, `verify:android` screenshots of the gallery       | e2e       |
+| R3     | `AddOnCard.component.test.tsx`: a coming-soon card has no switch       | component |
+| R4     | `addons.spec.ts`: a player sees "The DM turned on …" in notices        | e2e       |
 
 ## Manual testing
 

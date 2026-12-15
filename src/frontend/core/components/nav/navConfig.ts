@@ -12,6 +12,7 @@ import {
   Sparkles,
   CalendarDays,
   Gauge,
+  Puzzle,
 } from "lucide-react";
 
 /**
@@ -130,6 +131,12 @@ export const dmNav: NavEntry[] = [
     label: "Mechanics",
     description: "Your campaign's meters, abilities and triggers",
     icon: Gauge,
+  },
+  {
+    to: "/dm/addons",
+    label: "Add-ons",
+    description: "Homebrew rule sets to switch on for this campaign",
+    icon: Puzzle,
   },
 ];
 

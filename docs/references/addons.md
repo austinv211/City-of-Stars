@@ -1,0 +1,141 @@
+# Add-ons
+
+How add-ons work, how to build one and what to watch for. Plan:
+[addons-base](../plans/addons-base.md); decisions 0030, 0032, 0036, 0050,
+0051, 0052.
+
+## The pieces
+
+| Piece                                | Where                                                      |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Contract (types, `CONTRACT_VERSION`) | `src/frontend/core/addons/contract.ts`                     |
+| SDK, the only import add-ons may use | `src/frontend/addons/sdk/`                                 |
+| Registry of every add-on             | `src/frontend/addons/registry.ts`                          |
+| Provider, slots, hooks               | `src/frontend/core/addons/`                                |
+| Gallery (DM)                         | `src/frontend/features/addon-gallery/`, route `/dm/addons` |
+| Players' list                        | `features/campaign/components/CampaignAddOns.tsx`          |
+| Tables and functions                 | `supabase/migrations/20261218000001_campaign_addons.sql`   |
+| Test add-on                          | `src/frontend/addons/example/`                             |
+
+`App.tsx` passes the registry to `AddOnsProvider`, inside `CampaignProvider`.
+Core and features never import `src/frontend/addons/`, and add-ons import
+only `@/addons/sdk` and their own folder. Both rules are
+`import-x/no-restricted-paths` **errors** in `eslint.config.js`, proven by
+`addons/boundary.test.ts`.
+
+## An add-on
+
+Each add-on is a folder, `src/frontend/addons/<id>/`, with:
+
+- `listing.ts`: identity and gallery art, loaded with the app. `status` is
+  `"available"` or `"coming-soon"`; a coming-soon listing has no module
+  and can't be switched on.
+- `Art.tsx`: the card art (spec below).
+- `index.ts`: the module, `export default` an `AddOn`. It's lazy: the
+  registry entry's `load: () => import("./<id>")` runs only for campaigns
+  that switched it on.
+
+The module holds:
+
+- **`version`**: the add-on's own version, which is also the schema
+  version of its stored data.
+- **`contractVersion`**: must equal `CONTRACT_VERSION`, or the add-on
+  can't be switched on, and a switched-on one shows as paused (R9).
+- **`mechanics`**: a bundle of meters, abilities and triggers in stage 1's
+  format, with `key`s in place of ids (`cost_meter: "focus"`).
+  `enable_addon` installs it **once**, the first time the add-on is
+  switched on. To change mechanics in a later version, write a migration.
+- **`slots`**: components for named places. Each renders inside its own
+  error boundary, so one broken add-on can't take a page down.
+- **`hooks`**: callbacks the app makes. A failing hook is logged and
+  skipped.
+- **`settings`** (a schema with defaults) and an optional **`migrate`**
+  for stored data.
+
+## Slots
+
+| Slot               | Where it renders                                    | Props                              |
+| ------------------ | --------------------------------------------------- | ---------------------------------- |
+| `sheetPanel`       | Character sheet, after the campaign mechanics       | `campaignId, characterId, canEdit` |
+| `characterBadge`   | Character cards, beside the status badge            | `campaignId, characterId`          |
+| `encounterSection` | Encounter quick reference, after campaign abilities | `campaignId, characterId`          |
+| `campaignPanel`    | Players' campaign page, under "Add-ons in play"     | `campaignId, isDM`                 |
+| `settings`         | The add-on's card in the DM's gallery               | `campaignId, settings, onChange`   |
+| `creatorStep`      | Character creator, on the review step               | `campaignId, characterName`        |
+
+A slot renders only for the **current** campaign's add-ons. A character
+from another campaign (on the Characters page, say) gets no badge.
+
+## Hooks
+
+| Hook                | Called                                                  |
+| ------------------- | ------------------------------------------------------- |
+| `onRest`            | After a short or long rest, after the campaign triggers |
+| `onTurnStart`       | After a turn advances, on the device that advanced it   |
+| `onAbilityUsed`     | After a campaign ability is applied (not requested)     |
+| `characterPortrait` | When a character card draws its portrait                |
+
+`onTurnStart` runs once, on the device that pressed Next turn, not on
+every screen, so a hook that writes data writes it once.
+
+## Data
+
+- **Campaign:** `campaign_addons` (one row per add-on per campaign):
+  `enabled`, `settings`, `data`, `data_version`. Members read it; only the
+  DM updates it. Switching goes through `enable_addon` and `disable_addon`.
+- **Character:** `character_addon_data` (one row per character per add-on).
+  The owner or the campaign's DM writes it (R7); campaign members read it.
+  Use `useCharacterAddOnData(meta, characterId, fallback)` from the SDK; it
+  runs `migrate` when the stored `data_version` is older.
+- **Mechanics** carry `addon_id`. Off sets the add-on's rows' `enabled` to
+  false, so stage 1's read policies and engine skip them; on sets them
+  back. Nothing is deleted. While the add-on is on, a trigger refuses to
+  delete its rows or switch one off alone (R5); the Mechanics page shows
+  "From <add-on>" and hides those buttons.
+- **Notices:** each switch writes a line to `addon_notices`. Players see
+  "The DM turned on …" in the Requests inbox until they press Got it,
+  which stores their `seen_at` in `addon_notice_reads`.
+
+## Card art spec
+
+Every gallery card's art follows one spec, so the gallery looks like one
+set:
+
+- **16:9**, drawn as SVG on a 320×180 viewBox, inside the SDK's
+  `CardArtFrame`.
+- **One hue** per add-on on a dark ground of the same hue (OKLCH lightness
+  0.15–0.2). Accent strokes and fills at about lightness 0.6–0.8.
+- **Emblem centred**, inside the middle 56% of the height. Thin rings or
+  lines in the ground's hue may fill the rest.
+- **Inset frame**: `CardArtFrame` draws a 1px border 10px in, in the hue
+  at 50% alpha.
+- No text, no photos. Drawn in code or CC0, with the licence in the repo.
+
+Wild Forms is green (hue 155–165), Crimson Thirst red (20–25), Example the
+app's steel blue.
+
+## Motion
+
+Use the shared presets, `transitions` from the SDK (decision 0032; demo
+pick: standard timing): enter 200 ms, transform 600 ms, rest 1800 ms, all
+with `EASE`. When `useReducedMotion()` is true, use `transitions.reduced`
+(a 120 ms fade, no movement).
+
+## Building one: the example
+
+`src/frontend/addons/example/` fills every slot and answers every hook; it
+is registered only in dev and e2e builds. `registry.test.ts` checks that it
+still fills every slot, receives every hook and migrates version 1 data. A
+contract change that breaks it fails CI. Copy it to start a new add-on,
+then:
+
+1. Give it an id that matches `^[a-z][a-z0-9-]{1,39}$`.
+2. Add its entry to `registry.ts`.
+3. Add tests for its own rules next to its files.
+
+## Gotchas
+
+- The bundle installs once. Switching off and on again restores the same
+  rows, with their values; it doesn't reinstall a changed bundle.
+- Realtime skips rows RLS hides; the mechanics touch trigger on campaigns
+  makes players reload when an add-on's rows hide or show.

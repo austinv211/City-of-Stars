@@ -12,6 +12,7 @@ export const ROUTES = {
     "/dm/encounters",
     "/dm/monsters",
     "/dm/wild-magic",
+    "/dm/addons",
     "/schedule",
   ],
 };

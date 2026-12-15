@@ -22,6 +22,7 @@ import { CampaignAbilitiesSection } from "./quickref/CampaignAbilitiesSection";
 import { useMechanics } from "@/core/hooks/useMechanics";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { abilitiesBySlot } from "../lib/encounterAbilities";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
 
 /** A character's numbers at a glance during an encounter. */
 export function CharacterQuickRef(props: QuickRefProps) {
@@ -50,6 +51,10 @@ export function CharacterQuickRef(props: QuickRefProps) {
       <FeaturesSection v={v} />
       <CampaignAbilitiesSection
         bySlot={abilitiesBySlot(abilities, props.character.id, isDM)}
+      />
+      <AddOnSlot
+        name="encounterSection"
+        props={{ campaignId: props.character.campaign_id, characterId: props.character.id }}
       />
       <Separator />
       <FooterSection v={v} />

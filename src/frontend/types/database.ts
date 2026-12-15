@@ -138,6 +138,51 @@ export type Database = {
           },
         ]
       }
+      addon_notice_reads: {
+        Row: {
+          campaign_id: string
+          seen_at: string
+          user_id: string
+        }
+        Insert: {
+          campaign_id: string
+          seen_at?: string
+          user_id: string
+        }
+        Update: {
+          campaign_id?: string
+          seen_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      addon_notices: {
+        Row: {
+          addon_id: string
+          campaign_id: string
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          id: string
+        }
+        Insert: {
+          addon_id: string
+          campaign_id: string
+          created_at?: string
+          created_by?: string | null
+          enabled: boolean
+          id?: string
+        }
+        Update: {
+          addon_id?: string
+          campaign_id?: string
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          id?: string
+        }
+        Relationships: []
+      }
       allowed_emails: {
         Row: {
           app_role: Database["public"]["Enums"]["app_role"]
@@ -164,6 +209,7 @@ export type Database = {
       }
       campaign_abilities: {
         Row: {
+          addon_id: string | null
           all_characters: boolean
           campaign_id: string
           character_ids: string[]
@@ -179,6 +225,7 @@ export type Database = {
           who: string
         }
         Insert: {
+          addon_id?: string | null
           all_characters?: boolean
           campaign_id: string
           character_ids?: string[]
@@ -194,6 +241,7 @@ export type Database = {
           who?: string
         }
         Update: {
+          addon_id?: string | null
           all_characters?: boolean
           campaign_id?: string
           character_ids?: string[]
@@ -224,6 +272,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      campaign_addons: {
+        Row: {
+          addon_id: string
+          campaign_id: string
+          data: Json
+          data_version: number
+          enabled: boolean
+          settings: Json
+          updated_at: string
+        }
+        Insert: {
+          addon_id: string
+          campaign_id: string
+          data?: Json
+          data_version?: number
+          enabled?: boolean
+          settings?: Json
+          updated_at?: string
+        }
+        Update: {
+          addon_id?: string
+          campaign_id?: string
+          data?: Json
+          data_version?: number
+          enabled?: boolean
+          settings?: Json
+          updated_at?: string
+        }
+        Relationships: []
       }
       campaign_invites: {
         Row: {
@@ -383,6 +461,7 @@ export type Database = {
       }
       campaign_meters: {
         Row: {
+          addon_id: string | null
           campaign_id: string
           color: string
           created_at: string
@@ -398,6 +477,7 @@ export type Database = {
           start_value: number
         }
         Insert: {
+          addon_id?: string | null
           campaign_id: string
           color?: string
           created_at?: string
@@ -413,6 +493,7 @@ export type Database = {
           start_value?: number
         }
         Update: {
+          addon_id?: string | null
           campaign_id?: string
           color?: string
           created_at?: string
@@ -473,6 +554,30 @@ export type Database = {
           mechanics_changed_at?: string | null
           name?: string
           session_label?: string
+        }
+        Relationships: []
+      }
+      character_addon_data: {
+        Row: {
+          addon_id: string
+          character_id: string
+          data: Json
+          data_version: number
+          updated_at: string
+        }
+        Insert: {
+          addon_id: string
+          character_id: string
+          data?: Json
+          data_version?: number
+          updated_at?: string
+        }
+        Update: {
+          addon_id?: string
+          character_id?: string
+          data?: Json
+          data_version?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1700,6 +1805,7 @@ export type Database = {
       }
       mechanic_triggers: {
         Row: {
+          addon_id: string | null
           amount: string | null
           campaign_id: string
           created_at: string
@@ -1716,6 +1822,7 @@ export type Database = {
           target_meter_id: string | null
         }
         Insert: {
+          addon_id?: string | null
           amount?: string | null
           campaign_id: string
           created_at?: string
@@ -1732,6 +1839,7 @@ export type Database = {
           target_meter_id?: string | null
         }
         Update: {
+          addon_id?: string | null
           amount?: string | null
           campaign_id?: string
           created_at?: string
@@ -2562,6 +2670,8 @@ export type Database = {
         Returns: undefined
       }
       campaign_from_media_path: { Args: { p_name: string }; Returns: string }
+      can_read_character_addon: { Args: { p_character_id: string }; Returns: boolean }
+      can_write_character_addon: { Args: { p_character_id: string }; Returns: boolean }
       change_campaign_currency: {
         Args: { p_campaign_id: string; p_currency: Json }
         Returns: undefined
@@ -2571,6 +2681,14 @@ export type Database = {
         Returns: undefined
       }
       currency_is_valid: { Args: { c: Json }; Returns: boolean }
+      disable_addon: {
+        Args: { p_addon_id: string; p_campaign_id: string }
+        Returns: undefined
+      }
+      enable_addon: {
+        Args: { p_addon_id: string; p_bundle?: Json; p_campaign_id: string }
+        Returns: undefined
+      }
       end_wild_magic_surge: { Args: { p_id: string }; Returns: undefined }
       find_user_id_by_email: { Args: { target_email: string }; Returns: string }
       get_campaign_current_session: {

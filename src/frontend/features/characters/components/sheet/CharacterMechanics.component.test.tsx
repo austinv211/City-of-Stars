@@ -18,6 +18,7 @@ const will: Meter = {
   enabled: true,
   position: 1,
   created_at: "",
+  addon_id: null,
 };
 const party: Meter = {
   ...will,
@@ -41,6 +42,7 @@ const ability = (p: Partial<Ability>): Ability => ({
   enabled: true,
   position: 0,
   created_at: "",
+  addon_id: null,
   ...p,
 });
 
