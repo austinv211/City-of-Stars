@@ -1,7 +1,7 @@
 # Campaign mechanics and currency
 
 - **Branch:** `feature/generalization` (from `origin/master`)
-- **Status:** Draft
+- **Status:** Agreed
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 1
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),
