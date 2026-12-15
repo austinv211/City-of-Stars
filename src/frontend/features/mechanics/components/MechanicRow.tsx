@@ -39,60 +39,62 @@ export function MechanicRow({
           <p className="font-medium">{title}</p>
           {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={enabled}
-          aria-label={`Show ${title} to players`}
-          onClick={onToggle}
-          className={cn(
-            "min-h-11 border px-3 text-sm font-medium",
-            enabled
-              ? "border-success text-success"
-              : "border-border text-muted-foreground",
-          )}
-        >
-          {enabled ? "On" : "Off"}
-        </button>
-        <div className="flex">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11"
-            aria-label={`Move ${title} up`}
-            disabled={first}
-            onClick={() => onMove(-1)}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={enabled}
+            aria-label={`Show ${title} to players`}
+            onClick={onToggle}
+            className={cn(
+              "min-h-11 border px-3 text-sm font-medium",
+              enabled
+                ? "border-success text-success"
+                : "border-border text-muted-foreground",
+            )}
           >
-            <ArrowUp className="size-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11"
-            aria-label={`Move ${title} down`}
-            disabled={last}
-            onClick={() => onMove(1)}
-          >
-            <ArrowDown className="size-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11"
-            aria-label={`Edit ${title}`}
-            onClick={onEdit}
-          >
-            <Pencil className="size-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11 hover:text-destructive"
-            aria-label={`Delete ${title}`}
-            onClick={onDelete}
-          >
-            <Trash2 className="size-4" />
-          </Button>
+            {enabled ? "On" : "Off"}
+          </button>
+          <div className="flex">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11"
+              aria-label={`Move ${title} up`}
+              disabled={first}
+              onClick={() => onMove(-1)}
+            >
+              <ArrowUp className="size-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11"
+              aria-label={`Move ${title} down`}
+              disabled={last}
+              onClick={() => onMove(1)}
+            >
+              <ArrowDown className="size-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11"
+              aria-label={`Edit ${title}`}
+              onClick={onEdit}
+            >
+              <Pencil className="size-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11 hover:text-destructive"
+              aria-label={`Delete ${title}`}
+              onClick={onDelete}
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </div>
         </div>
       </div>
       {children}
