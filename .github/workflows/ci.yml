@@ -174,7 +174,8 @@ jobs:
 
       # Realtime stays in: the smoke spec is a realtime test.
       - name: Start local Supabase stack
-        run: npx supabase start --exclude studio,imgproxy,inbucket,storage-api
+        # Storage stays on: Wild Forms uploads form art.
+        run: npx supabase start --exclude studio,imgproxy,inbucket
       - name: Reset schema and seeds
         run: npx supabase db reset
 
