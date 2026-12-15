@@ -20,7 +20,8 @@
   [0043](../decisions/0043-stage-1-in-stacked-prs.md),
   [0044](../decisions/0044-money-without-edit-mode.md),
   [0045](../decisions/0045-blocked-spend-button.md),
-  [0046](../decisions/0046-rebuild-keeps-money.md)
+  [0046](../decisions/0046-rebuild-keeps-money.md),
+  [0047](../decisions/0047-new-campaign-dialog-answers.md)
 
 ## User story
 
@@ -210,7 +211,9 @@ Decision [0042](../decisions/0042-roll-requests.md).
 ### Campaign setup
 
 - **R17:** Creating a campaign is a guided setup (decision
-  [0040](../decisions/0040-guided-campaign-setup.md)), full screen on
+  [0040](../decisions/0040-guided-campaign-setup.md); amended by
+  [0047](../decisions/0047-new-campaign-dialog-answers.md): a bottom sheet
+  on phones, one coin for a custom currency), full screen on
   phones and a dialog on desktop:
   1. **Basics:** name (required), icon, description.
   2. **Money:** D&D coins (selected by default), a preset or custom; a
