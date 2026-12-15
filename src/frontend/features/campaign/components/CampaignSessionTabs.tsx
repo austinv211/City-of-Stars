@@ -4,6 +4,8 @@ import { Badge } from "@/core/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/card";
 import { Separator } from "@/core/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/tabs";
+import { useCampaign } from "@/core/context/CampaignContext";
+import { useMechanics } from "@/core/hooks/useMechanics";
 import type { Character } from "@/features/characters/types/character.types";
 import type { SessionNote, SessionNoteVisibility } from "../types/campaign.types";
 import { CharacterStatMeter } from "./CharacterStatMeter";
@@ -30,6 +32,8 @@ export function CampaignSessionTabs({
   activeCharacters,
   showDmNotes = false,
 }: Props) {
+  const { campaign } = useCampaign();
+  const mechanics = useMechanics(campaign?.id);
   const sessions = currentSession > 1 ? [currentSession, currentSession - 1] : [currentSession];
   const noteFor = (session: number, visibility: SessionNoteVisibility) =>
     notes.find((n) => n.session_number === session && n.visibility === visibility);
@@ -46,7 +50,7 @@ export function CampaignSessionTabs({
           <div key={session} className="space-y-8">
             {i > 0 && <Separator />}
             <SessionBlock
-              title={`${sessionLabel} ${session}`}
+              title={`${sessionLabel} ${String(session)}`}
               isCurrent={session === currentSession}
               partyNote={noteFor(session, "party")}
               dmNote={showDmNotes ? noteFor(session, "dm_only") : undefined}
@@ -57,7 +61,7 @@ export function CampaignSessionTabs({
       </TabsContent>
 
       <TabsContent value="party" className="mt-6 space-y-6">
-        <PartyStatsPanel />
+        <PartyStatsPanel meters={mechanics.meters} values={mechanics.values} />
         {activeCharacters.length > 0 && (
           <div className="space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -65,7 +69,12 @@ export function CampaignSessionTabs({
             </h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {activeCharacters.map((c) => (
-                <CharacterStatMeter key={c.id} character={c} />
+                <CharacterStatMeter
+                  key={c.id}
+                  character={c}
+                  meters={mechanics.meters}
+                  values={mechanics.values}
+                />
               ))}
             </div>
           </div>

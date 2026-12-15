@@ -101,7 +101,8 @@ export function useMechanics(campaignId: string | undefined) {
         if (!cancelled) setState({ campaignId, data });
       });
     load();
-    let channel = supabase.channel(`mechanics:${campaignId}`);
+    // Several screens watch the same campaign at once; each needs its own channel.
+    let channel = supabase.channel(`mechanics:${campaignId}:${crypto.randomUUID()}`);
     for (const table of TABLES) {
       channel = channel.on(
         "postgres_changes",

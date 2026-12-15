@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Hourglass, Minus, Plus } from "lucide-react";
+import { Hourglass } from "lucide-react";
 import { Badge } from "@/core/components/ui/badge";
 import { Button } from "@/core/components/ui/button";
 import {
@@ -11,14 +11,13 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@/core/components/ui/responsive-dialog";
-import { MeterSegments } from "@/core/components/MeterSegments";
+import { MeterRow } from "@/core/components/MeterRow";
 import { meterValue } from "@/core/hooks/useMechanics";
 import {
   SLOT_LABELS,
   type Ability,
   type AbilityRequest,
   type Meter,
-  type MeterColor,
   type MeterValue,
   type Slot,
 } from "@/core/lib/mechanics";
@@ -38,66 +37,6 @@ interface Props {
   isDM: boolean;
   onUse: (abilityId: string) => Promise<UseResult>;
   onSetValue: (meterId: string, value: number) => Promise<void>;
-}
-
-function MeterRow({
-  meter,
-  value,
-  notes,
-  isDM,
-  onSet,
-}: {
-  meter: Meter;
-  value: number;
-  notes: string | null;
-  isDM: boolean;
-  onSet: (v: number) => void;
-}) {
-  return (
-    <li className="space-y-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-medium">{meter.name}</span>
-        <span className="flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
-          {isDM && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-9"
-              aria-label={`Lower ${meter.name}`}
-              disabled={value <= meter.min_value}
-              onClick={() => onSet(value - 1)}
-            >
-              <Minus className="size-4" />
-            </Button>
-          )}
-          {value} / {meter.max_value}
-          {isDM && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-9"
-              aria-label={`Raise ${meter.name}`}
-              disabled={value >= meter.max_value}
-              onClick={() => onSet(value + 1)}
-            >
-              <Plus className="size-4" />
-            </Button>
-          )}
-        </span>
-      </div>
-      <MeterSegments
-        label={meter.name}
-        value={value}
-        min={meter.min_value}
-        max={meter.max_value}
-        color={meter.color as MeterColor}
-      />
-      {meter.description && (
-        <p className="text-xs text-muted-foreground">{meter.description}</p>
-      )}
-      {notes && <p className="whitespace-pre-wrap text-sm">{notes}</p>}
-    </li>
-  );
 }
 
 function AbilityRow({

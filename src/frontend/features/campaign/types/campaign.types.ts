@@ -45,19 +45,3 @@ export interface EncounterStats {
   total_fumbles: number;
   monsters_defeated: number;
 }
-
-export interface PartyStats {
-  id: string;
-  campaign_id: string;
-  stats: Partial<EncounterStats> & Record<string, unknown>;
-  updated_at: string;
-  void_alignment: number;
-}
-
-export interface CharacterCampaignStats {
-  id: string;
-  character_id: string;
-  campaign_id: string;
-  stats: Record<string, unknown>;
-  updated_at: string;
-}
