@@ -1,8 +1,10 @@
 # Wild Forms add-on
 
-- **Branch:** `feature/wild-forms-addon` (from `origin/master`, after
-  stage 2 merges)
-- **Status:** Draft
+- **Branches:** four stacked PRs (decision
+  [0055](../decisions/0055-stage-3-stacked-prs.md)):
+  `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
+  `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-polymorph` (3d)
+- **Status:** Agreed for 3a; 3b–3d each start after their demo
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -10,7 +12,10 @@
   [0031](../decisions/0031-wild-forms-rules-in-core.md),
   [0032](../decisions/0032-motion-for-animation.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
-  [0037](../decisions/0037-wild-forms-scope.md)
+  [0037](../decisions/0037-wild-forms-scope.md),
+  [0053](../decisions/0053-transformation-state.md),
+  [0054](../decisions/0054-wild-shape-duration.md),
+  [0055](../decisions/0055-stage-3-stacked-prs.md)
 
 ## User story
 
@@ -38,12 +43,24 @@ general name.
 
 ### Core (every campaign)
 
-- **R1:** Wild Shape follows the 2024 rules in `docs/rules/`, verified
-  line by line before implementation: it takes a Bonus Action in an
-  encounter; it lasts up to half the Druid level in hours; it ends early
-  as a Bonus Action, on the Incapacitated condition, or on death; uses
-  recover as the rules say on short and long rests. When a rule blocks
-  shape-shifting, the button says why.
+- **R1:** Wild Shape follows the 2024 rules in `docs/rules/classes.md`
+  (Druid, Level 2: Wild Shape), verified line by line:
+  - **R1a:** In an encounter, shape-shifting and leaving the form early
+    each take the Bonus Action; with it spent, the button says so.
+  - **R1b:** The sheet shows "Lasts up to N hours" (half the Druid level,
+    rounded down). The form ends when the player or DM ends it, on
+    shape-shifting again, on a long rest, on the Incapacitated condition
+    (or one that includes it) and at 0 HP, enforced in the database
+    (decision [0054](../decisions/0054-wild-shape-duration.md)).
+  - **R1c:** Assuming a form grants Temporary Hit Points equal to the
+    Druid level (kept if higher already).
+  - **R1d:** While in a form, the sheet's and encounter's spellcasting
+    controls are disabled with "Can't cast spells in Wild Shape".
+  - **R1e:** Uses recover one on a short rest and all on a long rest, and
+    the button says why when none are left.
+  - **R1f:** The form lives in `characters.transformation` (decision
+    [0053](../decisions/0053-transformation-state.md)); `wild_shape` stays
+    in step for one release so older apps keep working.
 
 ### Add-on
 
@@ -129,15 +146,17 @@ Four-lens review of this plan, 2026-12-15.
 
 ## Test plan
 
-| Req    | Test                                                                         | Layer     |
-| ------ | ---------------------------------------------------------------------------- | --------- |
-| R1     | `shapeShift.test.ts`: Bonus Action, duration, ends on Incapacitated, rests   | unit      |
-| R2, R3 | `wild-forms.spec.ts`: shape-shift shows form art and name on sheet and card  | e2e       |
-| R4     | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits      | unit      |
-| R5, R6 | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties  | e2e       |
-| R6     | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks            | unit      |
-| R7     | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only | unit      |
-| R2, R8 | `TransformScene.component.test.tsx`: reduced motion skips; announcement read | component |
+| Req      | Test                                                                                         | Layer     |
+| -------- | -------------------------------------------------------------------------------------------- | --------- |
+| R1       | `shapeShift.test.ts`: Bonus Action, duration, temp HP, no spellcasting, rests                | unit      |
+| R1b, R1f | `wild-shape.db.test.ts`: Incapacitated, 0 HP and long rest end it; `wild_shape` kept in step | db        |
+| R1       | `e2e/wild-shape.spec.ts`: shift spends the Bonus Action; spells disabled; temp HP shown      | e2e       |
+| R2, R3   | `wild-forms.spec.ts`: shape-shift shows form art and name on sheet and card                  | e2e       |
+| R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                      | unit      |
+| R5, R6   | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties                  | e2e       |
+| R6       | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks                            | unit      |
+| R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                 | unit      |
+| R2, R8   | `TransformScene.component.test.tsx`: reduced motion skips; announcement read                 | component |
 
 ## Manual testing
 
