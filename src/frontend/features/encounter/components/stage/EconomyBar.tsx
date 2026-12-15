@@ -13,7 +13,12 @@ import {
 } from "./actionCatalog";
 import type { CombatRolls, TurnFlag } from "./useCombatRolls";
 
-type SlotCategory = Exclude<ActionCategory, "free">;
+export type SlotCategory = Exclude<ActionCategory, "free">;
+
+/** A campaign ability in a slot's row (R8): using it also spends the slot. */
+export interface CampaignActionEntry extends ActionEntry {
+  onUse: () => void;
+}
 
 const SLOT_FLAG: Record<SlotCategory, TurnFlag> = {
   action: "action_used",
@@ -41,12 +46,15 @@ export function EconomyBar({
   rolls,
   locked,
   onSetTurnFlag,
+  campaignAbilities = {},
 }: {
   participant: EncounterParticipant;
   characterClass: string;
   rolls: CombatRolls;
   locked: boolean;
   onSetTurnFlag: (flag: TurnFlag, value: boolean) => void;
+  /** The campaign's abilities this combatant can use, by slot. */
+  campaignAbilities?: Partial<Record<SlotCategory, CampaignActionEntry[]>>;
 }) {
   const bonusActions = CLASS_BONUS_ACTIONS[characterClass] ?? [];
   const reactions = [
@@ -54,14 +62,15 @@ export function EconomyBar({
     ...(CLASS_REACTIONS[characterClass] ?? []),
   ];
 
-  const row = (category: SlotCategory, entries: ActionEntry[]) => (
+  const row = (category: SlotCategory, base: ActionEntry[]) => (
     <SlotRow
       category={category}
-      entries={entries}
+      entries={[...base, ...(campaignAbilities[category] ?? [])]}
       used={participant[SLOT_FLAG[category]]}
       locked={locked}
       onSpend={(a) => {
         rolls.spendAction(a.label, category, a.id, { type: "standard_action", name: a.label });
+        if ("onUse" in a) (a as CampaignActionEntry).onUse();
       }}
       onReset={() => {
         onSetTurnFlag(SLOT_FLAG[category], false);
@@ -72,7 +81,8 @@ export function EconomyBar({
   return (
     <div className="space-y-2">
       {row("action", STANDARD_ACTIONS)}
-      {bonusActions.length > 0 && row("bonus", bonusActions)}
+      {(bonusActions.length > 0 || (campaignAbilities.bonus?.length ?? 0) > 0) &&
+        row("bonus", bonusActions)}
       {row("reaction", reactions)}
     </div>
   );
