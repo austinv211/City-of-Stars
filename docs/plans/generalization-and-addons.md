@@ -1,10 +1,11 @@
 # Generalization and add-ons
 
-- **Branch:** none of its own. Four stacked branches, each with its own plan
+- **Branch:** none of its own. Four branches, each with its own plan
   (below).
 - **Status:** Draft
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),
-  [0030](../decisions/0030-addons-are-first-party-modules.md)
+  [0030](../decisions/0030-addons-are-first-party-modules.md),
+  [0034](../decisions/0034-demos-and-four-lens-reviews.md)
 
 ## User story
 
@@ -54,6 +55,32 @@ These hold for every stage. Each plan's requirements must respect them.
   [0032](../decisions/0032-motion-for-animation.md)).
 - **Assets are free to ship.** Every image, icon, sound or animation is
   CC0 or royalty-free with a licence we keep in the repo.
+
+## Demos and reviews
+
+Decision [0034](../decisions/0034-demos-and-four-lens-reviews.md) adds two
+steps to the AGENTS.md loop for every stage:
+
+1. **Concept demos before building.** Any art, animation or new screen is
+   first shown as a private, interactive preview page with its options
+   side by side. The developer picks; the pick is recorded in the stage's
+   plan. Only then is it built into the app. Each plan lists its demos.
+2. **Four-lens reviews** at three points: the plan (before it's Agreed),
+   each demo (before it's approved) and the PR (alongside the adversarial
+   review). Each lists findings as blocking or note:
+   - **Product owner:** serves the user story, worth its cost, nothing
+     missing or extra.
+   - **Head artist:** on brand, coherent art, colour, type and motion;
+     every asset licensed.
+   - **Tech lead:** correct, secure, maintainable, testable, fits the
+     architecture.
+   - **UX engineer:** clear, quick on a phone, accessible.
+
+   Plan reviews live in each plan's **Review** section; PR reviews in the
+   PR description.
+
+The built version is shown in each PR with phone and desktop screenshots
+and a short recording of any animation.
 
 ## Out of scope
 

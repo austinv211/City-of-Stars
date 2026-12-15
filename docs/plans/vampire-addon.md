@@ -7,7 +7,10 @@
   stage 4
 - **Decisions:** [0030](../decisions/0030-addons-are-first-party-modules.md),
   [0032](../decisions/0032-motion-for-animation.md),
-  [0033](../decisions/0033-becoming-a-vampire.md)
+  [0033](../decisions/0033-becoming-a-vampire.md),
+  [0034](../decisions/0034-demos-and-four-lens-reviews.md),
+  [0036](../decisions/0036-addon-action-permissions.md),
+  [0038](../decisions/0038-vampire-rules.md)
 
 ## User story
 
@@ -19,42 +22,58 @@ so that I can focus on the story.
 ## Background
 
 A homebrew rule set, not D&D rules as written. It replaces the vampire's
-healing from rests with healing paid for in Hunger. Numbers marked
-_proposed_ below need the developer's sign-off (see open questions).
+healing from rests with healing paid for in Hunger. The rules are in
+decision [0038](../decisions/0038-vampire-rules.md).
 
 ## Requirements
 
 - **R1:** **Becoming a vampire.** The DM turns any character into a
-  vampire, or cures them. If the DM allows it in the add-on settings,
-  players can also start as a vampire when creating a character (decision
-  [0033](../decisions/0033-becoming-a-vampire.md)).
+  vampire, or cures them. If the DM allows it in the add-on settings (off
+  by default), players can also start as a vampire when creating a
+  character (decision [0033](../decisions/0033-becoming-a-vampire.md)).
 - **R2:** **Hunger.** A vampire has a Hunger meter from 0 to 5, shown
   prominently on the sheet and their card.
-- **R3:** **Frenzy check.** At Hunger 5 the vampire makes a check to resist
-  frenzy: at the start of each of their turns in an encounter, and
-  whenever the DM calls for one out of combat. The app prompts the roll
-  and applies the result. _Proposed: DC 15 Wisdom saving throw._
-- **R4:** **Frenzy.** A failed check puts the vampire in frenzy until the
-  DM ends it: the sheet and card show the frenzy state, and the player is
-  told to attack the nearest creature with blood and to feed fully if they
-  can.
-- **R5:** **Feeding.** The vampire feeds on a creature: a light feed lowers
-  Hunger by 1 and gives the victim 1 Exhaustion level; a deep feed lowers
-  Hunger by up to 2 (a human's maximum) and drops the victim to 0 HP. In an
-  encounter, a victim's HP and condition update.
-- **R6:** **Stopping.** Partway through a feed, the vampire checks whether
-  they can stop before a deep feed. Hunger, frenzy and conditions affect
-  the check. In frenzy they can't stop. _Proposed: Wisdom save, DC 10 +
-  Hunger._
-- **R7:** **Healing.** A vampire heals by paying Hunger instead of resting:
-  each payment raises Hunger by 1 and restores HP by level. _Proposed:
-  1d8 + level HP per point._ Rests restore no HP for a vampire.
-- **R8:** **Frenzy scene.** Entering frenzy plays a short transformation
+- **R3:** **Frenzy check.** At Hunger 5 the vampire makes a DC 15 Wisdom
+  saving throw to resist frenzy: at the start of each of their turns in an
+  encounter, and whenever the DM calls for one. The app prompts the roll
+  and applies the result.
+- **R4:** **Frenzy.** On a failure the vampire frenzies until they feed or
+  the DM ends it: the sheet and card show the frenzy state, and the player
+  is told to attack the nearest creature with blood and to feed fully if
+  they can.
+- **R5:** **Feeding.** The player picks a victim; the DM approves. By the
+  victim's size: Tiny or Small, light feed only (1 Hunger); Medium, up to
+  2; Large or bigger, up to 3. A light feed removes 1 Hunger and gives the
+  victim 1 Exhaustion level. A deep feed removes the rest and drops the
+  victim to 0 HP, dying but not dead. In an encounter, the victim's HP and
+  conditions update.
+- **R6:** **Stopping.** Before a light feed becomes deep, a Wisdom saving
+  throw against DC 10 + Hunger, with disadvantage below half HP. In frenzy
+  they can't stop.
+- **R7:** **Siring.** While a victim is at 0 HP from a deep feed, the
+  vampire can give them their blood (with DM approval). If the victim then
+  dies, they rise as a vampire: a player character is turned (R1); for
+  anyone else the DM is told.
+- **R8:** **Healing.** A vampire heals by raising Hunger by 1: they regain
+  one of their Hit Dice + CON modifier in HP. Rests restore no HP and no
+  Hit Dice for a vampire; spell slots and features still reset.
+- **R9:** **Frenzy scene.** Entering frenzy plays a short transformation
   scene; the player can set a frenzy portrait.
-- **R9:** **Rest scene.** A vampire's long rest plays a coffin-closing
-  animation.
-- **R10:** **Gallery card.** Art, tagline and what it adds, on the
+- **R10:** **Rest scene.** A vampire's long rest plays a coffin-closing
+  animation, added to the stage 3 rest scene options when both add-ons are
+  on.
+- **R11:** **Gallery card.** Art, tagline and what it adds, on the
   Add-ons page.
+- **R12:** In-app text about feeding, frenzy and death is short and
+  non-graphic.
+
+## Demos
+
+1. **Hunger meter and frenzy state** on the sheet and the encounter card.
+2. **Frenzy scene** and frenzy portrait treatment.
+3. **Feeding flow** on a phone: pick a victim, approval, light or deep,
+   the stopping check, siring.
+4. **Coffin rest scene.**
 
 ## In scope
 
@@ -64,33 +83,33 @@ _proposed_ below need the developer's sign-off (see open questions).
 
 ## Out of scope
 
-- Other vampire rules (sunlight, invitations, spawn) beyond a note the DM
-  can add.
+- Other vampire rules (sunlight, invitations, spawn control) beyond notes
+  the DM can add.
 - Automating the frenzy target (the app tells the player; it doesn't move
   tokens).
 
 ## Constraints
 
 - Uses stage 1 mechanics for Hunger and stage 2 hooks for turn start,
-  rests and portraits; no changes to core rules code.
+  rests, portraits and the creator step; no changes to core rules code.
+- The turn-start frenzy check runs once per turn, from the DM's client, so
+  two devices never roll it twice.
 - Curing a vampire restores normal resting and removes the add-on UI from
   their sheet without losing their history.
 
-## Open questions
+## Review
 
-Each answer becomes a decision record.
+Four-lens review of this plan, 2026-12-15.
 
-- [ ] "Spending hunger bars on HP": does healing raise Hunger (as in R7,
-      the vampire grows hungrier) or lower it? R7 assumes raise, since
-      feeding is what lowers it.
-- [ ] Frenzy check: ability, DC and modifiers (R3). How does frenzy end?
-- [ ] Feeding: Hunger removed per creature type (human 2; animals?
-      monsters?), and is a deep feed always lethal or only to 0 HP (R5)?
-- [ ] Stopping check: DC and what raises or lowers it (R6).
-- [ ] Healing per Hunger point by level (R7), and do vampires still spend
-      Hit Dice on short rests?
-- [ ] Who can trigger feeding and healing: the player (with an add-on
-      permission, stage 2 open question) or only the DM?
+| Lens          | Finding                                                                                 | Kind     | Resolution                                       |
+| ------------- | --------------------------------------------------------------------------------------- | -------- | ------------------------------------------------ |
+| Product owner | Feeding, killing and siring are dark themes; the app's text must not be gory.           | blocking | R12                                              |
+| Product owner | Siring turns other players' characters; their consent is a table matter, not the app's. | note     | DM approval on siring (R7)                       |
+| Head artist   | The frenzy and coffin scenes should share the stage 2 transition kit with Wild Forms.   | note     | Demos 2 and 4 use the kit                        |
+| Tech lead     | A turn-start hook on every client would roll the frenzy check several times.            | blocking | Constraints: DM's client only                    |
+| Tech lead     | Feeding changes another character's HP; needs a server-side check.                      | note     | R5: DM approval through the ability-use function |
+| UX engineer   | The frenzy prompt must not block other players' screens.                                | note     | Only the vampire's player and the DM see it      |
+| UX engineer   | Three saving throws plus a victim picker is a lot on a phone mid-encounter.             | note     | Demo 3                                           |
 
 ## Test plan
 
@@ -98,13 +117,14 @@ Each answer becomes a decision record.
 | ------ | -------------------------------------------------------------------------- | --------- |
 | R1     | `vampire.spec.ts`: DM turns and cures; creation option only when allowed   | e2e       |
 | R3, R4 | `frenzy.test.ts`: check at turn start at Hunger 5 only; fail enters frenzy | unit      |
-| R5, R6 | `feeding.test.ts`: light and deep feed effects, caps, stop check modifiers | unit      |
-| R7     | `vampireHealing.test.ts`: Hunger cost and HP by level; rests heal nothing  | unit      |
-| R3–R5  | `vampire.spec.ts`: an encounter turn with a frenzy check and a feed        | e2e       |
-| R8, R9 | `verify:android` screenshots; reduced-motion component test                | component |
+| R5, R6 | `feeding.test.ts`: amounts by size, light and deep effects, stop check DC  | unit      |
+| R7     | `feeding.test.ts`: siring only at 0 HP after a deep feed; death turns a PC | unit      |
+| R8     | `vampireHealing.test.ts`: Hunger cost, Hit Die + CON; rests heal nothing   | unit      |
+| R3–R7  | `vampire.spec.ts`: an encounter turn with a frenzy check and a feed        | e2e       |
+| R9     | Reduced-motion component test for the frenzy scene                         | component |
 
 ## Manual testing
 
 1. Run a full encounter on Android with a vampire at Hunger 5 and check
-   each turn's prompt.
+   each turn's prompt appears once.
 2. Cure the vampire and long rest: HP restores normally.

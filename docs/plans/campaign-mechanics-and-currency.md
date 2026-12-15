@@ -8,7 +8,10 @@
   [0026](../decisions/0026-campaign-mechanics.md),
   [0027](../decisions/0027-void-as-campaign-mechanics.md),
   [0028](../decisions/0028-campaign-currency.md),
-  [0029](../decisions/0029-city-of-stars-dollar-rate.md)
+  [0029](../decisions/0029-city-of-stars-dollar-rate.md),
+  [0034](../decisions/0034-demos-and-four-lens-reviews.md),
+  [0035](../decisions/0035-ability-requests-and-void-breach.md),
+  [0036](../decisions/0036-addon-action-permissions.md)
 
 ## User story
 
@@ -34,43 +37,59 @@ shown as `$`, and starting coins that character creation adds to the
 inventory as a "Gold Pieces" item (`createCharacter.ts`). Rules prices are
 in GP.
 
+Production on 2026-12-15 (read-only count, with the developer's
+go-ahead): City of Stars is the only campaign. It has 7 characters; 3 hold
+$100 in `currency_dollars` between them, 2 hold "Gold Pieces" items
+totalling 142 GP. No Will of the Void values or notes are set, and Void
+Alignment is 0.
+
 ## Requirements
 
 ### Campaign mechanics
 
 - **R1:** DMs get a **Mechanics** page under the DM tools (`/dm/mechanics`)
   for the current campaign. It lists the campaign's meters and abilities
-  and lets the DM create, edit, reorder and delete them.
-- **R2:** A **party meter** has a name, short description, icon, colour,
+  and lets the DM create, edit, reorder and delete them. With none yet, it
+  shows a short empty state with one example to start from.
+- **R2:** A **party meter** has a name, short description, icon (from the
+  app's icon set), colour (from the theme palette), style (pips or bar),
   minimum, maximum and starting value. It shows on the campaign page for
   everyone in the campaign.
-- **R3:** A **character meter** is defined once per campaign; every
-  character in the campaign has its own value and notes. It shows on the
-  character sheet and on the character's card on the campaign page.
+- **R3:** A **character meter** has the same settings, is defined once per
+  campaign, and every character in the campaign has its own value and
+  notes. It shows on the character sheet and on the character's card on
+  the campaign page.
 - **R4:** An **ability** has a name, short description, cost (a meter and
-  an amount, or none), the characters who can use it (all or chosen ones)
-  and an encounter slot: Action, Bonus Action, Reaction, Free or none.
-- **R5:** **Triggers** connect mechanics. Each is "when _event_ → _effect_",
-  picked from menus:
+  an amount, or none), the characters who can use it (all or chosen ones),
+  an encounter slot (Action, Bonus Action, Reaction, Free or none) and who
+  may use it: DM only, player with DM approval (default) or player
+  (decision [0036](../decisions/0036-addon-action-permissions.md)).
+- **R5:** **Triggers** connect mechanics. Each reads as a sentence the DM
+  builds from menus: "When _event_, _effect_ _target_."
   - Events: an ability is used; a meter reaches a value; a short rest; a
     long rest.
   - Effects: add or subtract a fixed amount or a dice roll; reset to the
     minimum or maximum; notify the DM with a message.
   - Targets: the same character's meter, a party meter, or every
     character's meter.
-    Meters clamp to their range. One event's triggers run once; a trigger
-    can't fire itself again in the same chain.
+
+  Meters clamp to their range. Each trigger fires at most once per event,
+  so chains can't loop.
+
 - **R6:** The DM turns each meter and ability on or off at any time.
   Players see the change live, without reloading. Turned-off mechanics are
   hidden from players and keep their values.
-- **R7:** Only the DM changes meter values and edits mechanics. Players see
-  their own character meters, party meters and their abilities. A player
-  taps **Use** on an ability to send a request; the DM approves or
-  declines it from the campaign page or the encounter screen. Approval
-  applies the cost and runs the triggers; the player sees the outcome.
+- **R7:** Only the DM edits mechanics and sets meter values by hand.
+  Players see their own character meters, party meters and their
+  abilities. Using an ability follows its **who** setting (R4). A request
+  stays open until the DM answers it; open requests show as a badge in the
+  navigation on every page, and the DM approves or declines in one tap.
+  The DM can also use any ability for a character directly. A use applies
+  the cost and runs the triggers; the player sees the outcome
+  (decision [0035](../decisions/0035-ability-requests-and-void-breach.md)).
 - **R8:** In an encounter, a character's available abilities show in the
-  quick reference and action panel under their slot. An approved use
-  spends that slot for the turn.
+  quick reference and action panel under their slot. A use spends that
+  slot for the turn.
 - **R9:** Every change to a meter value is logged with its cause (DM edit,
   ability, trigger or rest): character meters in the character's existing
   audit log, party meters in a new campaign log the DM can read.
@@ -78,22 +97,24 @@ in GP.
 ### City of Stars migration
 
 - **R10:** A migration recreates the Void for the City of Stars campaign as
-  campaign mechanics (decision
-  [0027](../decisions/0027-void-as-campaign-mechanics.md)):
+  campaign mechanics (decisions
+  [0027](../decisions/0027-void-as-campaign-mechanics.md),
+  [0035](../decisions/0035-ability-requests-and-void-breach.md)):
   - Party meter **Void Alignment**, 0–10, with its current value.
   - Character meter **Will of the Void**, 0–5, with each character's
     current value and notes.
-  - The ten **Powers of the Void** as abilities with their costs.
+  - The ten **Powers of the Void** as abilities with their costs, used by
+    players with DM approval.
   - Triggers: using a power adds its cost to the user's Will; That's a
-    Wrap adds 3 to every character's Will; Will reaching 5 notifies the DM
-    ("loses control for 1 turn, then WIS check or Unconscious"); Void
-    Alignment reaching 10 notifies the DM ("the Void encounter begins");
-    long rest −1d6 Will; short rest −1d4 Will.
+    Wrap adds 3 to every character's Will; Will reaching 5 adds 1 to Void
+    Alignment and notifies the DM ("loses control for 1 turn, then WIS
+    check or Unconscious"); Void Alignment reaching 10 notifies the DM
+    ("the Void encounter begins"); long rest −1d6 Will; short rest −1d4
+    Will.
 - **R11:** After the migration, no campaign shows Void UI unless its
   mechanics define it. `VoidPanel`, the Void gauge and the Will meter are
   replaced by the generic mechanics components. The old columns stay,
-  unread, for one release (decision
-  [0027](../decisions/0027-void-as-campaign-mechanics.md)).
+  unread, for one release.
 
 ### Currency
 
@@ -110,8 +131,9 @@ in GP.
 - **R14:** The sheet's money card shows the wallet in the campaign
   currency: D&D coins as one count per coin; a custom currency as one
   balance (`$1,234.56`). Adding or spending money takes an amount and a
-  denomination in one step, with the new total previewed. With D&D coins,
-  spending makes change from larger coins.
+  denomination in one step, with the new total previewed and a numeric
+  keypad on phones. With D&D coins, spending makes change from larger
+  coins.
 - **R15:** Character creation puts starting money in the wallet, converted
   to the campaign currency, instead of adding a "Gold Pieces" item.
 - **R16:** A migration sets up money for existing data (decisions
@@ -119,17 +141,33 @@ in GP.
   [0029](../decisions/0029-city-of-stars-dollar-rate.md)):
   - City of Stars gets a custom **Dollars** currency (`$`, `¢`) at
     1 GP = $100. Each character's `currency_dollars` becomes their balance;
-    "Gold Pieces" inventory items are converted at that rate and removed.
-  - Every other campaign gets D&D coins. "Gold Pieces" inventory items
-    move into the GP count and are removed.
+    "Gold Pieces" items are converted at that rate and removed (the
+    developer confirmed the 142 GP becoming $14,200).
+  - Any other campaign gets D&D coins; "Gold Pieces" items move into the
+    GP count and are removed. (None exist in production today; local and
+    future data still need it.)
   - `currency_dollars` stays, unread, for one release.
+
+## Demos
+
+Concept demos, approved before building (decision
+[0034](../decisions/0034-demos-and-four-lens-reviews.md)):
+
+1. **Mechanics page:** meter styles (pips, bar) in the theme colours, the
+   trigger sentence builder, the empty state.
+2. **Ability use:** the player's Use → waiting → outcome, and the DM's
+   request badge and one-tap approve, on a phone.
+3. **Money card:** D&D coins and dollars side by side, adding and
+   spending.
 
 ## In scope
 
 - Migrations: mechanics tables (definitions, character values, party
-  values, ability requests), campaign currency settings, character wallet;
-  the City of Stars and currency backfills. All with RLS: DM writes,
-  campaign members read.
+  values, ability requests, campaign log), campaign currency settings,
+  character wallet; the City of Stars and currency backfills.
+- RLS: campaign members read; only the DM writes definitions. Meter values
+  change only through Postgres functions (ability use, DM set, rest), which
+  run the triggers in one transaction.
 - Realtime for meter values, availability and ability requests.
 - `docs/references/campaign-mechanics.md` for the new module.
 
@@ -145,51 +183,61 @@ in GP.
 ## Constraints
 
 - Migrations are proven locally with `npm run db:reset` and the e2e seed,
-  which gains a City of Stars-like campaign with Void values, notes and
-  "Gold Pieces" items. Production needs the developer's go-ahead.
-- The City of Stars campaign is found by its id in the migration, not by
-  name.
-- Players can't write meter values or mechanics, enforced by RLS, not only
-  hidden in the UI.
+  which gains a City of Stars-like campaign with Void values, notes,
+  dollars and "Gold Pieces" items. Production needs the developer's
+  go-ahead.
+- The City of Stars campaign is found by its id
+  (`e315232d-c261-47de-97d1-a00e48396eb2`) in the migration, not by name.
+- Players can't change meter values or mechanics except through an
+  ability their **who** setting allows; enforced in the database.
+- Money is stored as whole numbers of the smallest denomination, never as
+  decimals.
 - Phone first: the Mechanics page, request prompts and money card pass
-  `verify:responsive` and `verify:android`.
+  `verify:responsive` and `verify:android`. Meters expose their value to
+  screen readers.
 
-## Open questions
+## Review
 
-Resolve with the developer; each answer becomes a decision record.
+Four-lens review of this plan, 2026-12-15 (decision
+[0034](../decisions/0034-demos-and-four-lens-reviews.md)). Blocking
+findings are resolved in the requirements above.
 
-- [ ] Does "a player has their will breached by the Void" mean their Will
-      reaching 5? R10 assumes yes (Will reaching 5 adds 1 to Void
-      Alignment). If it's a separate event, the DM raises Alignment by hand.
-- [ ] Are there other campaigns in production with a non-zero
-      `currency_dollars`? R16 assumes no. If there are, they get a Dollars
-      currency too.
-- [ ] Can the DM use an ability on a character's behalf without a request
-      (e.g. a power the DM narrates)? Recommended: yes, a **Use for…**
-      action on the Mechanics page.
-- [ ] Do requests expire? Recommended: they stay until answered and show
-      as a badge on the campaign page.
+| Lens          | Finding                                                                                                | Kind     | Resolution                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------------------------------------------------- |
+| Product owner | DM-only changes add work at the table; approving must be fast from anywhere.                           | blocking | R7: badge on every page, one-tap approve           |
+| Product owner | An empty Mechanics page gives a new DM nowhere to start.                                               | note     | R1: empty state with one example                   |
+| Product owner | Two characters gain $14,200 from converted gold; players will notice.                                  | note     | Confirmed by developer; mention in release notes   |
+| Head artist   | Free colour and icon choice would break the Polaris look across campaigns.                             | blocking | R2: theme palette and app icon set only            |
+| Head artist   | A generic meter loses the Void's character; it needs more than one style.                              | note     | R2: pips or bar; demo 1                            |
+| Tech lead     | Triggers applied by clients race when two people act at once, and players could write values directly. | blocking | In scope: values change only in Postgres functions |
+| Tech lead     | Money as decimals drifts with rounding.                                                                | blocking | Constraints: whole smallest units                  |
+| Tech lead     | A self-triggering chain could loop forever.                                                            | note     | R5: each trigger fires once per event              |
+| UX engineer   | A trigger editor of dropdowns is hard to read back.                                                    | note     | R5: triggers read as a sentence                    |
+| UX engineer   | Money entry on phones needs the numeric keypad; meters need screen-reader values.                      | note     | R14, Constraints                                   |
+| UX engineer   | The player needs to see a request is waiting and what happened.                                        | note     | R7, demo 2                                         |
 
 ## Test plan
 
-| Req      | Test                                                                               | Layer     |
-| -------- | ---------------------------------------------------------------------------------- | --------- |
-| R5       | `triggers.test.ts`: each event and effect, clamping, dice range, no self-loop      | unit      |
-| R1–R4    | `MechanicEditor.component.test.tsx`: create meter and ability, validation          | component |
-| R6, R7   | `mechanics.db.test.ts`: player can't write values or definitions; DM can           | db        |
-| R7, R8   | `campaign-mechanics.spec.ts`: player requests, DM approves, cost and slot spent    | e2e       |
-| R9       | `triggers.test.ts`: every applied change carries its cause                         | unit      |
-| R10, R16 | `migration-backfill.db.test.ts`: seeded Void, notes, dollars and gold carried over | db        |
-| R11      | `campaign-mechanics.spec.ts`: a campaign without mechanics shows no Void UI        | e2e       |
-| R12, R13 | `currency.test.ts`: denomination maths, GP conversion, rounding, making change     | unit      |
-| R14      | `MoneyCard.component.test.tsx`: add and spend in each currency type                | component |
-| R15      | `createCharacter.test.ts`: starting money lands in the wallet, no Gold Pieces item | unit      |
+| Req      | Test                                                                                         | Layer     |
+| -------- | -------------------------------------------------------------------------------------------- | --------- |
+| R5       | `triggers.test.ts`: each event and effect, clamping, dice range, fires once per event        | unit      |
+| R1–R4    | `MechanicEditor.component.test.tsx`: create meter and ability, validation, trigger sentence  | component |
+| R4, R7   | `mechanics.db.test.ts`: player can't write values or definitions; **who** is enforced        | db        |
+| R5, R7   | `mechanics.db.test.ts`: ability use applies cost and triggers in one transaction             | db        |
+| R7, R8   | `campaign-mechanics.spec.ts`: player requests, badge shows, DM approves, cost and slot spent | e2e       |
+| R9       | `mechanics.db.test.ts`: every applied change is logged with its cause                        | db        |
+| R10, R16 | `migration-backfill.db.test.ts`: seeded Void, notes, dollars and gold carried over           | db        |
+| R11      | `campaign-mechanics.spec.ts`: a campaign without mechanics shows no Void UI                  | e2e       |
+| R12, R13 | `currency.test.ts`: denomination maths, GP conversion, rounding, making change               | unit      |
+| R14      | `MoneyCard.component.test.tsx`: add and spend in each currency type                          | component |
+| R15      | `createCharacter.test.ts`: starting money lands in the wallet, no Gold Pieces item           | unit      |
 
 ## Manual testing
 
 1. On two devices, DM turns a power off: it disappears on the player's
    phone without a reload.
 2. Player requests a Void power in an encounter on Android; DM approves on
-   desktop; the player's Will and action slot update.
-3. After the production migration, open three City of Stars characters and
-   compare Will, notes and dollars with values noted before it.
+   desktop from another page via the badge; the player's Will and action
+   slot update.
+3. Before the production migration, note Will, notes, dollars and Gold
+   Pieces for every City of Stars character; afterwards, compare.

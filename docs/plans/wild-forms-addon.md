@@ -8,14 +8,16 @@
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
   [0030](../decisions/0030-addons-are-first-party-modules.md),
   [0031](../decisions/0031-wild-forms-rules-in-core.md),
-  [0032](../decisions/0032-motion-for-animation.md)
+  [0032](../decisions/0032-motion-for-animation.md),
+  [0034](../decisions/0034-demos-and-four-lens-reviews.md),
+  [0037](../decisions/0037-wild-forms-scope.md)
 
 ## User story
 
 As a Druid player, I want turning into a beast to feel like a moment, with
 my sheet and portrait becoming the beast, so that Wild Shape is as fun in
 the app as at the table. As a DM, I want to add my own forms and build up
-to rare, legendary transformations, so that big story beats get a big
+to rare, powerful transformations, so that big story beats get a big
 payoff.
 
 ## Background
@@ -46,42 +48,57 @@ general name.
 ### Add-on
 
 - **R2:** **Transformation scene.** Shape-shifting plays a short scene
-  (under 2 seconds, skippable, reduced-motion safe): the portrait morphs
-  into the form's art, then the sheet and the character's card (campaign
-  page, encounter) restyle with the form's icon, name and accent colour.
-  Returning plays it in reverse.
+  (under 2 seconds, skippable, instant with reduced motion): the portrait
+  morphs into the form's art, then the sheet and the character's card
+  (campaign page, encounter) restyle with the form's icon, name and accent
+  colour. Returning plays it in reverse. Screen readers hear "Now a Brown
+  Bear" (and "Back to normal").
 - **R3:** **Form art.** A player sets a picture for each known form and
-  for each disguise. Without one, the form's default icon is used.
+  for each disguise. Without one, the form shows a default icon by
+  creature group (e.g. bear, cat, bird, wolf, spider, fish), not one per
+  beast.
 - **R4:** **Custom forms.** The DM adds forms to the campaign, starting
   from any SRD Beast's stat block or from scratch, and chooses which
   Druids may know them. Custom forms obey the same rules as SRD forms
   unless marked as ultimate.
-- **R5:** **Evolution meter.** A character meter (stage 1 mechanics) that
-  the DM fills through triggers or by hand. When it's full, the DM can
-  unlock an **ultimate form** for that character; using it empties the
-  meter.
-- **R6:** **Ultimate forms.** Presets based on the SRD (e.g. a young
-  dragon), plus DM-made ones. An ultimate form can be a full form (its
-  own stat block) or a **hybrid**: the character keeps their stats and
-  gains listed abilities, speeds and attacks (e.g. spider limbs: climb
-  speed and an extra bite). Ultimate forms always need the DM's approval
-  to use.
-- **R7:** **Disguises.** Any character can take on a disguise (Disguise
-  Self, a disguise kit, being polymorphed): their portrait and displayed
-  name change with the same scene, the stats don't. Polymorph changes
-  stats too, reusing the shape-shift maths.
-- **R8:** **Rest scene.** On a short or long rest, a shape-shifted or
-  Druid character sees a short animal-settling-to-sleep animation (a cat
-  or dog curling up).
+- **R5:** **Evolution meter.** A character meter (stage 1), 0–10: +1 for
+  each shape-shift that lasts a whole encounter, plus points the DM awards
+  (decision [0037](../decisions/0037-wild-forms-scope.md)). When it's
+  full, the DM can unlock an **ultimate form** for that character; using
+  it empties the meter.
+- **R6:** **Ultimate forms.** An ultimate extension of Wild Shape that
+  stays within D&D: presets grounded in SRD creatures, plus DM-made ones.
+  An ultimate form is a full form (its own stat block) or a **hybrid**:
+  the character keeps their stats and gains listed abilities, speeds and
+  attacks (e.g. spider limbs: a climb speed and a bite). Using one always
+  needs the DM's approval. No kaiju or giant-monster forms.
+- **R7:** **Polymorph and disguises.** A polymorphed character takes the
+  target creature's stats, reusing the shape-shift maths, with the same
+  scene. A disguise (Disguise Self, a disguise kit) changes only the
+  portrait and the displayed name.
+- **R8:** **Rest scenes.** On a short or long rest, every character in the
+  campaign plays a short rest scene the player picked: animals settling to
+  sleep (cat, dog) and others such as a campfire, a bedroll under the
+  stars, or quiet meditation.
 - **R9:** **Gallery card.** Art, tagline and the list of what the add-on
   adds, on the Add-ons page (stage 2 R3).
+
+## Demos
+
+1. **Transformation scene:** two or three treatments at different timings,
+   on a phone sheet and an encounter card.
+2. **Default form icons and art style:** the creature-group icon set.
+3. **Ultimate forms:** the preset shortlist with art direction. Proposal
+   to review: a young dragon, a giant spider hybrid, and one more chosen
+   in the demo.
+4. **Rest scenes:** the set of options and their style.
 
 ## In scope
 
 - Core: Wild Shape rule checks.
 - Add-on module `src/frontend/addons/wild-forms/`, its art (royalty-free,
-  licences kept in the folder), custom and ultimate form data, migrations
-  for form art.
+  licences kept in the folder), custom and ultimate form data, Polymorph
+  targeting, migrations for form art and rest-scene choice.
 
 ## Out of scope
 
@@ -92,20 +109,23 @@ general name.
 ## Constraints
 
 - Turning the add-on off leaves rules-as-written Wild Shape fully working.
-- Each animation runs at 60 fps on the Android emulator's mid-range
-  profile; check with `verify:android`.
+- Each animation runs smoothly on the Android emulator; check with
+  `verify:android` and a recording.
 
-## Open questions
+## Review
 
-- [ ] Which preset ultimate forms ship first? Proposal: young red dragon,
-      giant ape (kaiju feel), and the spider hybrid.
-- [ ] How does the evolution meter fill by default? Proposal: +1 per
-      shape-shift that lasts a full encounter, +2 for a DM-awarded moment;
-      max 10.
-- [ ] Is Polymorph's stat change in this stage or later? It overlaps with
-      decision 0020's "reuse the column later".
-- [ ] Rest scene: only Druids, or everyone with the add-on on, each with
-      their own animal?
+Four-lens review of this plan, 2026-12-15.
+
+| Lens          | Finding                                                                                           | Kind     | Resolution                                          |
+| ------------- | ------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| Product owner | R1 changes Wild Shape for every Druid, add-on or not; players may be surprised by new blocks.     | note     | Release notes; the button says why                  |
+| Product owner | Ultimate forms must stay rare and D&D-grounded.                                                   | note     | R5, R6; decision 0037                               |
+| Head artist   | Custom art for every SRD Beast is out of reach and would be inconsistent.                         | blocking | R3: creature-group icons; demo 2                    |
+| Head artist   | Rest scenes for everyone need a coherent, larger set.                                             | note     | Demo 4                                              |
+| Tech lead     | Polymorph on any character reuses `characters.wild_shape`, a misleading name for a general state. | note     | Decide the column's shape in a decision before code |
+| Tech lead     | Polymorph is applied to another player's character; needs permission.                             | blocking | R7 use goes through the ability-use function (0036) |
+| UX engineer   | A visual-only change leaves screen-reader users unaware of the new form.                          | blocking | R2: announcement                                    |
+| UX engineer   | The scene must not hold up a turn in an encounter.                                                | note     | R2: under 2 s, skippable                            |
 
 ## Test plan
 
@@ -114,10 +134,10 @@ general name.
 | R1     | `shapeShift.test.ts`: Bonus Action, duration, ends on Incapacitated, rests   | unit      |
 | R2, R3 | `wild-forms.spec.ts`: shape-shift shows form art and name on sheet and card  | e2e       |
 | R4     | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits      | unit      |
-| R5, R6 | `wild-forms.spec.ts`: meter full, DM unlocks, ultimate used, meter empties   | e2e       |
+| R5, R6 | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties  | e2e       |
 | R6     | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks            | unit      |
-| R7     | `disguise.test.ts`: disguise changes art and name, not stats                 | unit      |
-| R2, R8 | `TransformScene.component.test.tsx`: reduced motion skips straight to result | component |
+| R7     | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only | unit      |
+| R2, R8 | `TransformScene.component.test.tsx`: reduced motion skips; announcement read | component |
 
 ## Manual testing
 
