@@ -91,6 +91,21 @@ TypeScript modules shipped with the app (decision
 2. **Transition kit:** the shared `motion` presets (enter, transform,
    rest) at two or three timings, with reduced motion.
 
+### Demo picks
+
+Approved 2026-12-15 from the demo canvas (artifact
+`77df0b49-86a2-4261-8874-5a0008a9f816`):
+
+- **Gallery:** option A, art tiles. A grid of cards with a 16:9 art band,
+  the name in Cinzel, the tagline, chips for what it adds, then Details
+  and the switch or a "Coming soon" label. Opening a card shows a side
+  panel on desktop and a bottom sheet on phones.
+- **Card art:** 16:9, one hue per add-on on a dark ground, emblem
+  centred, a 1 px inset frame 10 px in. Drawn as SVG in code.
+- **Transition kit:** standard timing. Enter 200 ms, transform 600 ms,
+  rest 1800 ms, easing `cubic-bezier(0.2, 0.8, 0.2, 1)`. Reduced motion
+  turns each into a 120 ms fade with no movement.
+
 ## In scope
 
 - Migration: `campaign_addons` (campaign, add-on id, enabled, settings,
