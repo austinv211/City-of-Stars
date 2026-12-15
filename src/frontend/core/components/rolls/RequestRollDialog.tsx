@@ -199,13 +199,16 @@ export function RequestRollDialog({
   onOpenChange,
   characters,
   onSubmit,
+  initial,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   characters: { id: string; name: string }[];
   onSubmit: (f: RollRequestFields) => Promise<void>;
+  /** A head start, such as from a trigger notice. */
+  initial?: Partial<Draft>;
 }) {
-  const [d, setD] = useState<Draft>(START);
+  const [d, setD] = useState<Draft>({ ...START, ...initial });
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
   const who = d.everyone ? characters.map((c) => c.id) : d.chosen;

@@ -6,10 +6,11 @@ import { useAuth } from "@/core/context/AuthContext";
  * The characters a DM can ask for a roll: the campaign's active characters,
  * leaving out the DM's own, which the DM rolls for at the table.
  */
-export function useRollableCharacters(campaignId: string) {
+export function useRollableCharacters(campaignId: string | undefined) {
   const { user } = useAuth();
   const [list, setList] = useState<{ id: string; name: string }[]>([]);
   useEffect(() => {
+    if (!campaignId) return;
     let live = true;
     void supabase
       .from("characters")

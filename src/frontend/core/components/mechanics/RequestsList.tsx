@@ -67,6 +67,7 @@ export function RequestsList({
   names,
   onAnswer,
   onDismiss,
+  onRequestRoll,
 }: {
   isDM: boolean;
   requests: AbilityRequest[];
@@ -74,6 +75,8 @@ export function RequestsList({
   names: RequestNames;
   onAnswer: (requestId: string, approve: boolean) => Promise<void>;
   onDismiss: (noticeId: string) => void;
+  /** Ask the notice's character for a roll (R20); the DM only. */
+  onRequestRoll?: (notice: Notice) => void;
 }) {
   if (requests.length === 0 && notices.length === 0) {
     return <p className="py-4 text-sm text-muted-foreground">Nothing is waiting.</p>;
@@ -96,8 +99,24 @@ export function RequestsList({
         ),
       )}
       {notices.map((n) => (
-        <li key={n.id} className="flex items-center gap-2 border-t border-border py-3">
-          <span className="flex-1 text-sm text-secondary">{n.message}</span>
+        <li
+          key={n.id}
+          className="flex flex-wrap items-center gap-2 border-t border-border py-3"
+        >
+          <span className="min-w-[min(100%,12rem)] flex-1 text-sm text-secondary">
+            {n.message}
+          </span>
+          {onRequestRoll && n.character_id && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="min-h-11"
+              aria-label={`Request a roll from ${names.character(n.character_id)}`}
+              onClick={() => onRequestRoll(n)}
+            >
+              Request a roll
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"

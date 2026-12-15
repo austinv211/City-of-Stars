@@ -70,3 +70,27 @@ export function fields(d: Draft, who: string[]): RollRequestFields {
     message: d.message.trim(),
   };
 }
+
+const SHORT: Record<string, string> = {
+  STR: "strength",
+  DEX: "dexterity",
+  CON: "constitution",
+  INT: "intelligence",
+  WIS: "wisdom",
+  CHA: "charisma",
+};
+
+/**
+ * A request started from a trigger notice (R20): its character chosen, and
+ * the check or save it names ("then WIS check or Unconscious"), if any.
+ */
+export function draftFromNotice(message: string, characterId: string): Partial<Draft> {
+  const base = { everyone: false, chosen: [characterId] };
+  const m = /\b(STR|DEX|CON|INT|WIS|CHA)\s+(check|save|saving throw)\b/i.exec(message);
+  if (!m) return base;
+  return {
+    ...base,
+    kind: m[2].toLowerCase() === "check" ? "check" : "save",
+    ability: SHORT[m[1].toUpperCase()],
+  };
+}

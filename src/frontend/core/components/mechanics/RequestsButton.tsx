@@ -14,6 +14,8 @@ import { useMechanics } from "@/core/hooks/useMechanics";
 import { answerAbilityRequest, dismissNotice } from "@/core/lib/mechanicsApi";
 import { cn } from "@/lib/utils";
 import { RequestsList } from "./RequestsList";
+import { NoticeRollDialog } from "../rolls/NoticeRollDialog";
+import type { Notice } from "@/core/lib/mechanics";
 import { WaitingRolls } from "../rolls/WaitingRolls";
 import { useWaitingRolls } from "@/core/hooks/useWaitingRolls";
 
@@ -27,6 +29,7 @@ export function RequestsButton({ className }: { className?: string }) {
   const { campaign, isDM } = useCampaign();
   const m = useMechanics(campaign?.id);
   const [open, setOpen] = useState(false);
+  const [rollFor, setRollFor] = useState<Notice | null>(null);
   const names = useCharacterNames(campaign?.id, open);
   const rolls = useWaitingRolls();
   const count = m.requests.length + m.notices.length + rolls.length;
@@ -72,11 +75,20 @@ export function RequestsButton({ className }: { className?: string }) {
                   await answerAbilityRequest(id, approve);
                 }}
                 onDismiss={(id) => void dismissNotice(id)}
+              onRequestRoll={isDM && campaign ? setRollFor : undefined}
               />
             )}
           </ResponsiveDialogBody>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
+      {campaign && rollFor && (
+        <NoticeRollDialog
+          key={rollFor.id}
+          campaignId={campaign.id}
+          notice={rollFor}
+          onDone={() => setRollFor(null)}
+        />
+      )}
     </>
   );
 }
