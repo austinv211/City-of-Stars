@@ -15,3 +15,10 @@ export type TriggerEffect = "add" | "subtract" | "reset_min" | "reset_max" | "no
 export type TriggerTarget = "same" | "party" | "all";
 export type Who = "dm" | "approval" | "player";
 export type Slot = "action" | "bonus" | "reaction" | "free";
+
+export const SLOT_LABELS: Record<Slot, string> = {
+  action: "Action",
+  bonus: "Bonus action",
+  reaction: "Reaction",
+  free: "Free",
+};
