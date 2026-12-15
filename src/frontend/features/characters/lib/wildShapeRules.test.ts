@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   durationHours,
-  formEnds,
   knownFormKeys,
   shortRestUses,
   whyCantShift,
@@ -44,22 +43,6 @@ describe("durationHours", () => {
     expect(durationHours(2)).toBe(1);
     expect(durationHours(5)).toBe(2);
     expect(durationHours(20)).toBe(10);
-  });
-});
-
-describe("formEnds", () => {
-  it("R1b: Incapacitated, a condition that includes it, or 0 HP ends the form", () => {
-    expect(formEnds([], 5)).toBe(false);
-    expect(formEnds(["Poisoned", "Prone"], 5)).toBe(false);
-    for (const c of [
-      "Incapacitated",
-      "Paralyzed",
-      "Petrified",
-      "Stunned",
-      "Unconscious",
-    ])
-      expect(formEnds([c], 5)).toBe(true);
-    expect(formEnds([], 0)).toBe(true);
   });
 });
 

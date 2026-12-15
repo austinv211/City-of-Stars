@@ -1,5 +1,6 @@
 import { Separator } from "@/core/components/ui/separator";
 import { useSpellSlots } from "@/features/characters/hooks/useSpellSlots";
+import { wildShapeKey } from "@/features/characters/lib/shapeShift";
 import type {
   CharacterAttack,
   CharacterSpell,
@@ -48,7 +49,7 @@ export function AttackCardList({
               key={atk.id}
               atk={atk}
               view={view}
-              description={atk.notes || (spellDesc.get(atk.name.toLowerCase()) ?? null)}
+              description={orNull(atk.notes) ?? spellDesc.get(atk.name.toLowerCase()) ?? null}
             />
           ))}
           {damageSpells.map((spell) => (
@@ -172,7 +173,7 @@ function DamageSpell({
       name={spell.name}
       typeLabel={spell.level === 0 ? "Cantrip" : "Spell"}
       damageType={spell.damage_type ?? ""}
-      description={spell.description || null}
+      description={orNull(spell.description)}
       about={{ kind: "ability", source, actorId: view.participant.id }}
       attackMod={spell.attack_type ? toHit : null}
       damageLabel={`${dice(dmgCount, sides)}${mod ? sign(mod) : ""}`}
@@ -201,7 +202,11 @@ function DamageSpell({
         );
       }}
       castControl={
-        participant.is_player && spell.level > 0 ? (
+        participant.is_player && wildShapeKey(view.character) ? (
+          <p className="text-[10px] text-muted-foreground">
+            Can&apos;t cast spells in Wild Shape.
+          </p>
+        ) : participant.is_player && spell.level > 0 ? (
           <SpellSlotCast
             minLevel={spell.level}
             slots={slots}
@@ -219,4 +224,9 @@ function DamageSpell({
       }
     />
   );
+}
+
+/** Empty text counts as none. */
+function orNull(text: string | null | undefined): string | null {
+  return text === "" || text === undefined ? null : text;
 }

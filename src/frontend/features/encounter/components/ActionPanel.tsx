@@ -19,6 +19,7 @@ import { EconomyBar } from "./stage/EconomyBar";
 import { MonsterActionList, MonsterTraits } from "./stage/MonsterActionList";
 import { NpcProfile } from "./stage/NpcProfile";
 import { UnarmedStrike } from "./stage/UnarmedStrike";
+import { WildShapeAction } from "./stage/WildShapeAction";
 import { combatantStats } from "./stage/combatantStats";
 import type { ApplyDamage, CombatantView } from "./stage/combatantView";
 import { useCombatRolls, type TurnFlag } from "./stage/useCombatRolls";
@@ -137,6 +138,7 @@ export function ActionPanel({
               onSetTurnFlag={onSetTurnFlag}
               campaignAbilities={campaignAbilities}
             />
+            <WildShapeAction view={view} />
             <Separator />
           </>
         )}

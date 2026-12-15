@@ -54,8 +54,10 @@ general name.
     (decision [0054](../decisions/0054-wild-shape-duration.md)).
   - **R1c:** Assuming a form grants Temporary Hit Points equal to the
     Druid level (kept if higher already).
-  - **R1d:** While in a form, the sheet's and encounter's spellcasting
-    controls are disabled with "Can't cast spells in Wild Shape".
+  - **R1d:** While in a form, the encounter's Cast controls give way to
+    "Can't cast spells in Wild Shape", and the sheet's spells say so too.
+    Slot pips stay usable: they track slots, and features such as Wild
+    Resurgence spend slots in a form.
   - **R1e:** Uses recover one on a short rest and all on a long rest, and
     the button says why when none are left.
   - **R1f:** The form lives in `characters.transformation` (decision

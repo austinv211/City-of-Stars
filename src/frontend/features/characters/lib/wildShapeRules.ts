@@ -48,23 +48,17 @@ export function durationHours(druidLevel: number): number {
   return Math.floor(druidLevel / 2);
 }
 
-/** Whether these conditions or this HP end a Wild Shape form (the database does it too). */
-export function formEnds(conditions: readonly string[], hp: number): boolean {
-  return hp <= 0 || conditions.some((c) => INCAPACITATING.includes(c));
-}
-
 /** A Short Rest gives back one Wild Shape use. */
 export function shortRestUses(current: number, max: number): number {
   return Math.min(max, current + 1);
 }
 
 /** Every Beast form the Druid knows, from its build's Wild Shape picks. */
-export function knownFormKeys(
-  build: { decisions: Record<string, string[] | undefined> } | null,
-): string[] {
-  if (!build) return [];
-  const keys = Object.entries(build.decisions)
+export function knownFormKeys(build: unknown): string[] {
+  const decisions = (build as { decisions?: Record<string, unknown> } | null)?.decisions;
+  if (!decisions) return [];
+  const keys = Object.entries(decisions)
     .filter(([id]) => /\/wild-shape-forms-\d+$/.test(id))
-    .flatMap(([, picked]) => picked ?? []);
+    .flatMap(([, picked]) => (Array.isArray(picked) ? (picked as string[]) : []));
   return [...new Set(keys)];
 }
