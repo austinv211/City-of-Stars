@@ -25,12 +25,12 @@ describe("add-on boundary (R2)", () => {
 
   it("R2: an add-on can't import core directly, but can import the SDK", async () => {
     const direct = await boundaryErrors(
-      "src/frontend/addons/example/listing.tsx",
+      "src/frontend/addons/example/listing.ts",
       'import { cn } from "@/lib/utils";\nexport const c = cn;\n',
     );
     expect(direct).toHaveLength(1);
     const viaSdk = await boundaryErrors(
-      "src/frontend/addons/example/listing.tsx",
+      "src/frontend/addons/example/listing.ts",
       'import { CardArtFrame } from "@/addons/sdk";\nexport const c = CardArtFrame;\n',
     );
     expect(viaSdk).toEqual([]);
