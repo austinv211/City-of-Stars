@@ -27,12 +27,12 @@ Each stage is its own plan, branch and PR, cut from `origin/master` after
 the previous one merges. Each is released on its own (decision
 [0025](../decisions/0025-ship-addons-in-stages.md)).
 
-| #   | Plan                                                                  | Branch                     | What it delivers                                                                        |
-| --- | --------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------- |
-| 1   | [Campaign mechanics and currency](campaign-mechanics-and-currency.md) | `feature/generalization`   | DM-built meters, abilities and triggers; custom currency; City of Stars moved onto both |
-| 2   | [Add-on base](addons-base.md)                                         | `feature/addons-base`      | The add-on contract, registry and the DM's add-on gallery                               |
-| 3   | [Wild Forms add-on](wild-forms-addon.md)                              | `feature/wild-forms-addon` | Transformation spectacle, form art, custom and ultimate forms, the evolution meter      |
-| 4   | [Vampire add-on](vampire-addon.md)                                    | `feature/vampire-addon`    | Hunger, feeding, frenzy and vampire healing                                             |
+| #   | Plan                                                                  | Branch                     | What it delivers                                                                                                               |
+| --- | --------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | [Campaign mechanics and currency](campaign-mechanics-and-currency.md) | `feature/generalization`   | DM-built meters, abilities and triggers; custom currency; guided campaign setup; DM roll requests; City of Stars moved onto it |
+| 2   | [Add-on base](addons-base.md)                                         | `feature/addons-base`      | The add-on contract, registry and the DM's add-on gallery                                                                      |
+| 3   | [Wild Forms add-on](wild-forms-addon.md)                              | `feature/wild-forms-addon` | Transformation spectacle, form art, custom and ultimate forms, the evolution meter                                             |
+| 4   | [Vampire add-on](vampire-addon.md)                                    | `feature/vampire-addon`    | Hunger, feeding, frenzy and vampire healing                                                                                    |
 
 Stage 2 must merge before 3 and 4; 3 and 4 don't depend on each other.
 

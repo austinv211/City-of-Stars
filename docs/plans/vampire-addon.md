@@ -35,8 +35,8 @@ decision [0038](../decisions/0038-vampire-rules.md).
   prominently on the sheet and their card.
 - **R3:** **Frenzy check.** At Hunger 5 the vampire makes a DC 15 Wisdom
   saving throw to resist frenzy: at the start of each of their turns in an
-  encounter, and whenever the DM calls for one. The app prompts the roll
-  and applies the result.
+  encounter, and whenever the DM calls for one. The check is a roll
+  request (stage 1 R20), and the app applies the result.
 - **R4:** **Frenzy.** On a failure the vampire frenzies until they feed or
   the DM ends it: the sheet and card show the frenzy state, and the player
   is told to attack the nearest creature with blood and to feed fully if

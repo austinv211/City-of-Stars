@@ -14,13 +14,15 @@
   [0036](../decisions/0036-addon-action-permissions.md),
   [0039](../decisions/0039-meter-look-and-trigger-entry.md),
   [0040](../decisions/0040-guided-campaign-setup.md),
-  [0041](../decisions/0041-money-storage.md)
+  [0041](../decisions/0041-money-storage.md),
+  [0042](../decisions/0042-roll-requests.md)
 
 ## User story
 
-As a DM, I want to build my campaign's homebrew trackers and abilities and
-choose its money, so that my players' sheets show my rules instead of
-another campaign's.
+As a DM, I want to build my campaign's homebrew trackers and abilities,
+choose its money and ask my players for rolls, so that my players' sheets
+show my rules instead of another campaign's and the table runs through
+the app.
 
 ## Background
 
@@ -169,6 +171,37 @@ Alignment is 0.
     future data still need it.)
   - `currency_dollars` stays, unread, for one release.
 
+### Roll requests
+
+Decision [0042](../decisions/0042-roll-requests.md).
+
+- **R20:** The DM requests a roll from one, several or all player
+  characters, in or out of an encounter: an ability check, a saving throw,
+  a skill check, or custom dice (`1d20+3`, `2d6`, typed as in R5). It can
+  have a DC, with a **Show DC to players** switch (off by default),
+  advantage or disadvantage, and a message of up to 120 characters. The
+  DM starts one from the campaign page, the DM characters page, the
+  encounter screen, or a trigger notice (the Void's "loses control" notice
+  offers **Request WIS save**).
+- **R21:** Each player asked sees it live in the app: a prompt card they
+  can answer from any page and the request badge in the navigation (the
+  same badge as R7). They can put it aside and come back to it from the
+  badge. An unanswered request is still there the next time they open the
+  app. No system or push notifications.
+- **R22:** The player answers with **Roll**, one tap that rolls through
+  the app's dice roller with the modifier the sheet shows for that roll
+  (proficiency, effects, a Wild Shape form's scores), with the advantage
+  asked for; or with **Table dice**, entering the face they rolled, and
+  the app adds the same modifier. The answer is saved in the roll log,
+  linked to the request and marked "rolled in app" or "table dice".
+- **R23:** The DM sees answers arrive live: each character's total, how
+  they rolled, pass or fail when there's a DC, and who is still to answer.
+  The DM can close or cancel the request. Players see their own total,
+  and pass or fail only when the DC is shown.
+- **R24:** Only the campaign's DM creates or closes requests. A player can
+  answer only for their own character, once, while the request is open;
+  enforced in the database.
+
 ### Campaign setup
 
 - **R17:** Creating a campaign is a guided setup (decision
@@ -206,6 +239,9 @@ Concept demos, approved before building (decision
 4. **Campaign setup:** the two-step create flow on phone and desktop,
    the Next steps card, and changing currency in Settings with its
    before-and-after preview.
+5. **Roll requests:** the DM's request form (a group Perception check, a
+   hidden-DC save), the player's prompt with Roll and Table dice, and the
+   DM's live answers.
 
 Developer's picks, 2026-12-15 (decision
 [0039](../decisions/0039-meter-look-and-trigger-entry.md)):
@@ -235,6 +271,11 @@ Every place money or campaign setup touches today, and what changes:
 | `CampaignContext`                                            | Campaign row without currency            | Exposes the currency to the whole app (`useCampaignCurrency`) |
 | e2e `fixtures.ts`, seeds, db fixture                         | Campaigns without currency               | Get the default; one seeded Dollars campaign for specs        |
 | DM character view                                            | Same sheet                               | Same `MoneyCard`; the DM can change money too                 |
+| `QuickRolls`, `checkModifiers`                               | Sheet rolls with the sheet's modifiers   | The same modifiers answer a roll request (R22)                |
+| `DiceContext`, `DiceRollOverlay`                             | The app's dice roller                    | Rolls a request's answer                                      |
+| `dice_rolls`, `RollLog`                                      | The roll log                             | Answers saved with the request id, shown as "Requested"       |
+| `AppShell` navigation                                        | No requests                              | One request badge for ability and roll requests (R7, R21)     |
+| Encounter DM screen, `DmCharactersPage`, campaign page       | No way to ask for a roll                 | **Request a roll** (R20)                                      |
 
 ## In scope
 
@@ -244,7 +285,9 @@ Every place money or campaign setup touches today, and what changes:
 - RLS: campaign members read; only the DM writes definitions. Meter values
   change only through Postgres functions (ability use, DM set, rest), which
   run the triggers in one transaction.
-- Realtime for meter values, availability and ability requests.
+- Realtime for meter values, availability, ability requests and roll
+  requests.
+- Migration: `roll_requests`, `roll_request_targets`, `answer_roll_request`.
 - Theme: the eight meter colours as tokens in `globals.scss`
   (`--meter-indigo` … `--meter-slate`), each checked for contrast on the
   card background.
@@ -258,6 +301,8 @@ Every place money or campaign setup touches today, and what changes:
 - Dropping the old Void and `currency_dollars` columns (next stage).
 - Currency exchange between campaigns, banks, or item prices the DM sets
   per item.
+- System and push notifications for requests (decision
+  [0042](../decisions/0042-roll-requests.md)).
 
 ## Constraints
 
@@ -295,6 +340,17 @@ findings are resolved in the requirements above.
 | UX engineer   | Money entry on phones needs the numeric keypad; meters need screen-reader values.                      | note     | R14, Constraints                                   |
 | UX engineer   | The player needs to see a request is waiting and what happened.                                        | note     | R7, demo 2                                         |
 
+**Roll requests**, four-lens review, 2026-12-15:
+
+| Lens          | Finding                                                                             | Kind     | Resolution                                 |
+| ------------- | ----------------------------------------------------------------------------------- | -------- | ------------------------------------------ |
+| Product owner | The most common ask is the whole party at once ("everyone, Perception").            | note     | R20: all player characters in one tap      |
+| Head artist   | DM-to-player prompts should look like the player-to-DM requests, not a third style. | note     | R21: shared badge and prompt; demo 5       |
+| Tech lead     | If the prompt works out modifiers itself, results drift from the sheet.             | blocking | R22: the sheet's own modifier              |
+| Tech lead     | Answering twice, or for another character, would corrupt results.                   | blocking | R24: database check, once, own character   |
+| UX engineer   | A hidden DC leaks if the player's screen colours the result pass or fail.           | blocking | R23: pass/fail only when the DC is shown   |
+| UX engineer   | A prompt mid-encounter must not cover the player's turn controls.                   | note     | R21: can be put aside, back from the badge |
+
 **Campaign creation**, four-lens review of today's flow, 2026-12-15:
 
 | Lens          | Finding                                                                                        | Kind     | Resolution                           |
@@ -331,6 +387,10 @@ findings are resolved in the requirements above.
 | R12, R19 | `money.db.test.ts`: default currency on insert; `set_money` conflict and permissions; conversion | db        |
 | R17, R18 | `campaign-setup.spec.ts`: create with a preset, Enter doesn't skip, Next steps shown             | e2e       |
 | R19      | `campaign-setup.spec.ts`: change currency, preview, wallets converted                            | e2e       |
+| R22      | `rollRequest.test.ts`: modifier per check, save and skill matches the sheet; table dice total    | unit      |
+| R24      | `roll-requests.db.test.ts`: only the DM creates; owner answers once; a closed request refuses    | db        |
+| R20–R23  | `roll-requests.spec.ts`: DM asks all, players answer (app and table), DM sees pass/fail          | e2e       |
+| R23      | `roll-requests.spec.ts`: a hidden DC shows no pass/fail on the player's screen                   | e2e       |
 
 ## Manual testing
 
