@@ -50,6 +50,12 @@ $panel-highlight: rgb(255 255 255 / 0.06);
   --success: oklch(0.65 0.15 145);
   --surge: oklch(0.72 0.16 305);
 
+  // D&D coin colours on the money card (decision 0039); gold is --secondary.
+  --coin-pp: oklch(0.85 0.02 250);
+  --coin-ep: oklch(0.78 0.08 110);
+  --coin-sp: oklch(0.75 0.01 220);
+  --coin-cp: oklch(0.62 0.12 50);
+
   --border: oklch(0.2487 0.0127 222.2833);
   --input: oklch(0.1861 0.0127 222.2833);
   --ring: oklch(0.6554 0.1151 214.5277);

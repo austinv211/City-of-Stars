@@ -222,7 +222,7 @@ export function SheetCombat({ v }: { v: SheetView }) {
         final={final}
         rules={rules}
         canEdit={canEdit}
-        onSaveCurrency={writes.saveCurrency}
+        onSaveMoney={writes.saveMoney}
         onRefreshInventory={onRefreshInventory}
       />
     </>
