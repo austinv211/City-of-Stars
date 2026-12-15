@@ -43,8 +43,24 @@ describe("MoneyCard", () => {
     const { onSave, user } = setup();
     await user.type(screen.getByLabelText("Amount"), "5000");
     expect(screen.getByTestId("money-after")).toHaveTextContent("Not enough money");
-    expect(screen.getByRole("button", { name: "Spend 5000 GP" })).toBeDisabled();
+    const spend = screen.getByRole("button", { name: "Spend 5000 GP" });
+    expect(spend).toHaveAttribute("aria-disabled", "true");
+    await user.click(spend);
     expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it("decision 0045: a blocked button says why when pressed or hovered", async () => {
+    const { user } = setup();
+    // The first "Spend" is the Spend/Add toggle; the second applies.
+    const empty = screen.getAllByRole("button", { name: "Spend" })[1];
+    expect(empty).toHaveAttribute("title", "Type an amount first.");
+    await user.click(empty);
+    expect(screen.getByRole("alert")).toHaveTextContent("Type an amount first.");
+    await user.type(screen.getByLabelText("Amount"), "5000");
+    await user.click(screen.getByRole("button", { name: "Spend 5000 GP" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Not enough money: this character has 1 PP · 23 GP · 4 SP · 12 CP.",
+    );
   });
 
   it("R14: adding puts the coins in the picked denomination", async () => {

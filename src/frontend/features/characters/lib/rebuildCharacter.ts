@@ -1,3 +1,4 @@
+import type { Wallet } from "@/core/lib/currency";
 import { type CharacterWithScores } from "../types/character.types";
 import { INITIAL_WIZARD_STATE, type WizardState } from "../types/wizard.types";
 
@@ -18,6 +19,7 @@ export function rebuildStart(character: CharacterWithScores): WizardState {
       name: character.name,
       campaignId: character.campaign_id,
       artUrl: character.art_url,
+      money: character.money,
       personality: {
         personality_traits: character.personality_traits,
         ideals: character.ideals,
@@ -33,6 +35,15 @@ export function rebuildStart(character: CharacterWithScores): WizardState {
 export function carriedColumns(state: WizardState) {
   if (!state.rebuild) return {};
   return { art_url: state.rebuild.artUrl, ...state.rebuild.personality };
+}
+
+/**
+ * The new character's money: a rebuild keeps the original's wallet, since
+ * a rebuild changes the build, not the story (decision 0046); a new
+ * character gets its starting gold.
+ */
+export function openingWallet(state: WizardState, startingGold: Wallet): Wallet {
+  return state.rebuild ? state.rebuild.money : startingGold;
 }
 
 /** A rebuild joins the original's campaign, whatever campaign is open. */

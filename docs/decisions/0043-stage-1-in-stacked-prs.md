@@ -1,6 +1,6 @@
 # 0043 — Stage 1 lands as stacked pull requests
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-15)
 - **Date:** 2026-12-15
 - **Plan:** [Campaign mechanics and currency](../plans/campaign-mechanics-and-currency.md)
 
