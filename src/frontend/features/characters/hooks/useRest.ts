@@ -4,6 +4,16 @@ import { abilityModifier, finalAbilityScores } from "../types/character.types";
 import { CLASSES } from "../data/dnd2024.constants";
 import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
+import { restMechanics } from "@/core/lib/mechanicsApi";
+
+// Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
+async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
+  try {
+    await restMechanics(characterId, kind);
+  } catch (e) {
+    console.error("[rest] campaign triggers failed:", e);
+  }
+}
 
 // Reset `current` to `max` for every resource whose recharge matches the rest type.
 // Done row-by-row because PostgREST can't set a column to another column's value.
@@ -38,6 +48,7 @@ export function useRest(
     await supabase.from("characters").update(longRestChanges(character)).eq("id", character.id);
     // Restore every resource that recharges on a short or long rest.
     await restoreResources(character.id, ["short_rest", "long_rest"]);
+    await runRestTriggers(character.id, "long");
     await onSlotsLongRest();
     setResting(false);
   }
@@ -64,8 +75,9 @@ export function useRest(
       hit_dice_current: newHitDiceCurrent,
     }).eq("id", character.id);
 
-    // Restore short-rest resources.
+    // Restore short-rest resources and run the campaign's short rest triggers.
     await restoreResources(character.id, ["short_rest"]);
+    await runRestTriggers(character.id, "short");
 
     // Pact Magic slots come back on a Short Rest.
     if (isWarlock && onSlotsShortRest) {
