@@ -1870,6 +1870,167 @@ export type Database = {
         }
         Relationships: []
       }
+      roll_request_dcs: {
+        Row: {
+          dc: number
+          request_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          dc: number
+          request_id: string
+        }
+        Update: {
+          dc?: number
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roll_request_dcs_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "roll_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roll_request_targets: {
+        Row: {
+          answered_at: string | null
+          campaign_id: string
+          character_id: string
+          face: number | null
+          id: string
+          method: string | null
+          modifier: number | null
+          request_id: string
+          roll_id: string | null
+          status: string
+          total: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string | null
+          campaign_id: string
+          character_id: string
+          face?: number | null
+          id?: string
+          method?: string | null
+          modifier?: number | null
+          request_id: string
+          roll_id?: string | null
+          status?: string
+          total?: number | null
+        }
+        Update: {
+          answered_at?: string | null
+          campaign_id?: string
+          character_id?: string
+          face?: number | null
+          id?: string
+          method?: string | null
+          modifier?: number | null
+          request_id?: string
+          roll_id?: string | null
+          status?: string
+          total?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roll_request_targets_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roll_request_targets_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roll_request_targets_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "roll_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roll_request_targets_roll_id_fkey"
+            columns: ["roll_id"]
+            isOneToOne: false
+            referencedRelation: "dice_rolls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roll_requests: {
+        Row: {
+          ability: string | null
+          advantage: string
+          campaign_id: string
+          created_at: string
+          created_by: string
+          dice: string | null
+          encounter_id: string | null
+          id: string
+          kind: string
+          message: string
+          show_dc: boolean
+          skill: string | null
+          status: string
+          roll_request_range: Record<string, unknown> | null
+        }
+        ComputedFields: "roll_request_range"
+        Insert: {
+          ability?: string | null
+          advantage?: string
+          campaign_id: string
+          created_at?: string
+          created_by?: string
+          dice?: string | null
+          encounter_id?: string | null
+          id?: string
+          kind: string
+          message?: string
+          show_dc?: boolean
+          skill?: string | null
+          status?: string
+        }
+        Update: {
+          ability?: string | null
+          advantage?: string
+          campaign_id?: string
+          created_at?: string
+          created_by?: string
+          dice?: string | null
+          encounter_id?: string | null
+          id?: string
+          kind?: string
+          message?: string
+          show_dc?: boolean
+          skill?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roll_requests_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "roll_requests_encounter_id_fkey"
+            columns: ["encounter_id"]
+            isOneToOne: false
+            referencedRelation: "encounters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ruleset_content: {
         Row: {
           data: Json
@@ -2365,6 +2526,15 @@ export type Database = {
         Args: { p_approve: boolean; p_request_id: string }
         Returns: Json
       }
+      answer_roll_request: {
+        Args: {
+          p_method: string
+          p_modifier: number
+          p_natural: number
+          p_target_id: string
+        }
+        Returns: Json
+      }
       apply_wild_magic_surge: {
         Args: { p_character_id: string; p_roll?: number; p_surge_id?: string }
         Returns: {
@@ -2394,6 +2564,10 @@ export type Database = {
       campaign_from_media_path: { Args: { p_name: string }; Returns: string }
       change_campaign_currency: {
         Args: { p_campaign_id: string; p_currency: Json }
+        Returns: undefined
+      }
+      close_roll_request: {
+        Args: { p_cancel?: boolean; p_request_id: string }
         Returns: undefined
       }
       currency_is_valid: { Args: { c: Json }; Returns: boolean }
@@ -2452,6 +2626,22 @@ export type Database = {
       reorder_initiative: {
         Args: { p_encounter_id: string }
         Returns: undefined
+      }
+      request_roll: {
+        Args: {
+          p_ability?: string
+          p_advantage?: string
+          p_campaign_id: string
+          p_character_ids: string[]
+          p_dc?: number
+          p_dice?: string
+          p_encounter_id?: string
+          p_kind: string
+          p_message?: string
+          p_show_dc?: boolean
+          p_skill?: string
+        }
+        Returns: string
       }
       rest_mechanics: {
         Args: { p_character_id: string; p_kind: string }
