@@ -1,6 +1,6 @@
-# Vampire add-on
+# Crimson Thirst add-on
 
-- **Branch:** `feature/vampire-addon` (from `origin/master`, after stage 2
+- **Branch:** `feature/crimson-thirst-addon` (from `origin/master`, after stage 2
   merges)
 - **Status:** Draft
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
@@ -10,7 +10,8 @@
   [0033](../decisions/0033-becoming-a-vampire.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0036](../decisions/0036-addon-action-permissions.md),
-  [0038](../decisions/0038-vampire-rules.md)
+  [0038](../decisions/0038-vampire-rules.md),
+  [0051](../decisions/0051-crimson-thirst-name.md)
 
 ## User story
 

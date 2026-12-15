@@ -10,7 +10,8 @@
   [0032](../decisions/0032-motion-for-animation.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0036](../decisions/0036-addon-action-permissions.md),
-  [0050](../decisions/0050-addon-gallery-placement-and-notices.md)
+  [0050](../decisions/0050-addon-gallery-placement-and-notices.md),
+  [0051](../decisions/0051-crimson-thirst-name.md)
 
 ## User story
 
@@ -50,7 +51,7 @@ TypeScript modules shipped with the app (decision
   tagline and the list of what it adds. Opening a card shows a preview and
   the full description. Card art follows one spec (size, framing, palette)
   in `docs/references/addons.md`. Until stages 3 and 4 ship, Wild Forms
-  and Vampire appear as **Coming soon** cards that can't be switched on;
+  and Crimson Thirst appear as **Coming soon** cards that can't be switched on;
   the test add-on is registered only in dev and e2e builds (decision
   [0050](../decisions/0050-addon-gallery-placement-and-notices.md)).
 - **R4:** The DM switches an add-on on or off per campaign. On: its
@@ -59,7 +60,7 @@ TypeScript modules shipped with the app (decision
   and its hooks stop; data is kept, and switching it back on restores it.
   Players see a short entry in the campaign's notices feed (stage 1's
   notices and badge) when an add-on is switched on or off, such as "The
-  DM turned on Vampire." (decision
+  DM turned on Crimson Thirst." (decision
   [0050](../decisions/0050-addon-gallery-placement-and-notices.md)).
 - **R5:** The DM edits an add-on's settings from its card. Its mechanics
   can be tuned on the Mechanics page (names, numbers, triggers) but not
