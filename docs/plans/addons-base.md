@@ -11,7 +11,8 @@
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0036](../decisions/0036-addon-action-permissions.md),
   [0050](../decisions/0050-addon-gallery-placement-and-notices.md),
-  [0051](../decisions/0051-crimson-thirst-name.md)
+  [0051](../decisions/0051-crimson-thirst-name.md),
+  [0052](../decisions/0052-addon-base-build-choices.md)
 
 ## User story
 

@@ -39,4 +39,6 @@ and 4), and how players learn that an add-on was switched on or off.
   is identity and art only, with no mechanics, slots or hooks.
 - Wild Forms and Crimson Thirst need gallery art in stage 2, so demo 1 covers
   their cards.
-- The notice reuses stage 1's feed, so it needs no new realtime channel.
+- ~~The notice reuses stage 1's feed, so it needs no new realtime channel.~~
+  Amended by [0052](0052-addon-base-build-choices.md): that feed is
+  DM-only, so players get their own `addon_notices` in the same inbox.
