@@ -15,6 +15,12 @@ import {
  * in place of the character while `wild_shape` names a form.
  */
 
+/** The Wild Shape form the character is in, if any (decision 0053). */
+export function wildShapeKey(character: CharacterWithScores | null): string | null {
+  const t = character?.transformation;
+  return t?.kind === "wild_shape" ? t.form : null;
+}
+
 const PHYSICAL: readonly Ability[] = ["strength", "dexterity", "constitution"];
 
 /** The character as the sheet shows it in `form`. */

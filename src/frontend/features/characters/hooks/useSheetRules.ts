@@ -11,6 +11,7 @@ import { preparedOutsideLimit } from "../lib/preparedLimit";
 import { sheetEffects } from "../lib/sheetEffects";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
+import { wildShapeKey } from "../lib/shapeShift";
 
 const NONE = new Set<string>();
 const NO_OPTIONS: ProficiencyOptions = {
@@ -22,7 +23,7 @@ const NO_OPTIONS: ProficiencyOptions = {
 
 /** The Beast form the character is shape-shifted into, if any. */
 function formOf(ruleset: RulesetIndex | null, character: CharacterWithScores | null) {
-  const key = character?.wild_shape;
+  const key = wildShapeKey(character);
   return key ? (ruleset?.get("monster", key) ?? null) : null;
 }
 

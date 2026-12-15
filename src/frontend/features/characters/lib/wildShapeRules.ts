@@ -4,8 +4,17 @@
  * duration is shown, and the form ends on the events the app can see.
  */
 
+/** The sheet's resource row that counts Wild Shape uses. */
+export const WILD_SHAPE = "Wild Shape";
+
 /** Conditions that are or include Incapacitated: each ends a form. */
-const INCAPACITATING = ["Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious"];
+const INCAPACITATING = [
+  "Incapacitated",
+  "Paralyzed",
+  "Petrified",
+  "Stunned",
+  "Unconscious",
+];
 
 /** Where the character stands in an active encounter, if in one. */
 export interface EncounterTurn {
@@ -26,7 +35,8 @@ export function whyCantShift(s: ShiftState, leaving = false): string | null {
   const blocking = s.conditions.find((c) => INCAPACITATING.includes(c));
   if (blocking) return `You can't shape-shift while ${blocking}.`;
   if (s.hp <= 0) return "You can't shape-shift at 0 HP.";
-  if (!leaving && s.usesLeft !== null && s.usesLeft <= 0) return "No Wild Shape uses left.";
+  if (!leaving && s.usesLeft !== null && s.usesLeft <= 0)
+    return "No Wild Shape uses left.";
   if (s.encounter && !s.encounter.myTurn)
     return "Wait for your turn: Wild Shape takes a Bonus Action.";
   if (s.encounter?.bonusUsed) return "Your Bonus Action is spent this turn.";

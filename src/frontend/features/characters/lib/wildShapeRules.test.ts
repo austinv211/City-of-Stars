@@ -51,7 +51,13 @@ describe("formEnds", () => {
   it("R1b: Incapacitated, a condition that includes it, or 0 HP ends the form", () => {
     expect(formEnds([], 5)).toBe(false);
     expect(formEnds(["Poisoned", "Prone"], 5)).toBe(false);
-    for (const c of ["Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious"])
+    for (const c of [
+      "Incapacitated",
+      "Paralyzed",
+      "Petrified",
+      "Stunned",
+      "Unconscious",
+    ])
       expect(formEnds([c], 5)).toBe(true);
     expect(formEnds([], 0)).toBe(true);
   });
