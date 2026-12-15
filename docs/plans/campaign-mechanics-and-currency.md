@@ -12,7 +12,9 @@
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0035](../decisions/0035-ability-requests-and-void-breach.md),
   [0036](../decisions/0036-addon-action-permissions.md),
-  [0039](../decisions/0039-meter-look-and-trigger-entry.md)
+  [0039](../decisions/0039-meter-look-and-trigger-entry.md),
+  [0040](../decisions/0040-guided-campaign-setup.md),
+  [0041](../decisions/0041-money-storage.md)
 
 ## User story
 
@@ -129,16 +131,19 @@ Alignment is 0.
 
 ### Currency
 
-- **R12:** In campaign settings the DM picks the campaign's currency:
-  **D&D coins** (the default: CP, SP, EP, GP, PP) or **custom**. A custom
+- **R12:** A campaign's currency is **D&D coins** (the default: CP, SP,
+  EP, GP, PP) or **custom**. A custom
   currency has a name, and one or more denominations, each with a name,
   symbol and value in the smallest denomination (e.g. Dollars: `$` = 100,
   `¢` = 1). Presets for common currencies (dollars and cents, credits)
-  fill this in.
+  fill this in. Every campaign has one from the moment it exists,
+  whichever way it was created (decision
+  [0041](../decisions/0041-money-storage.md)).
 - **R13:** A custom currency has an exchange rate: how much one GP is
-  worth. Every rules price (gear, armour, weapons, starting equipment
-  money) shows in the campaign currency, rounded to its smallest
-  denomination.
+  worth. Every rules price shows in the campaign currency, rounded to its
+  smallest denomination: the creator's equipment options ("…and 11 GP"
+  reads "…and $1,100"), background equipment, the item search and the add
+  item dialog.
 - **R14:** The sheet's money card shows the wallet in the campaign
   currency: D&D coins as one count per coin; a custom currency as one
   balance (`$1,234.56`). A Spend/Add toggle sits above one amount field
@@ -147,8 +152,11 @@ Alignment is 0.
   the wallet is blocked, and phones get the numeric keypad. With D&D
   coins, spending uses the named coin, then smaller coins, then breaks a
   larger one; change comes back in the largest coins, never in EP.
-- **R15:** Character creation puts starting money in the wallet, converted
-  to the campaign currency, instead of adding a "Gold Pieces" item.
+- **R15:** Character creation puts starting money from the class and
+  background equipment in the wallet, converted to the currency of the
+  campaign the character joins (for a rebuild, the original's campaign),
+  instead of adding a "Gold Pieces" item. With D&D coins it stays as GP;
+  155 GP in a Dollars campaign is $15,500.
 - **R16:** A migration sets up money for existing data (decisions
   [0028](../decisions/0028-campaign-currency.md),
   [0029](../decisions/0029-city-of-stars-dollar-rate.md)):
@@ -161,6 +169,29 @@ Alignment is 0.
     future data still need it.)
   - `currency_dollars` stays, unread, for one release.
 
+### Campaign setup
+
+- **R17:** Creating a campaign is a guided setup (decision
+  [0040](../decisions/0040-guided-campaign-setup.md)), full screen on
+  phones and a dialog on desktop:
+  1. **Basics:** name (required), icon, description.
+  2. **Money:** D&D coins (selected by default), a preset or custom; a
+     custom currency asks for its name, denominations and how much 1 GP is
+     worth, with a live example ("A longsword costs $1,500").
+
+  Back and Next move between steps; Enter never creates the campaign from
+  step 1. Errors show in plain words next to the field. Creating saves the
+  campaign and its currency together.
+
+- **R18:** After creating, a **Next steps** card on the campaign page
+  offers: invite players, add mechanics, schedule a session. It can be
+  dismissed and goes away once all three are done.
+- **R19:** The DM's campaign page gets a **Settings** section for the
+  name, icon, description and currency. Changing the currency while
+  characters hold money shows each character's money before and after
+  (rounded down to the smallest denomination); confirming converts every
+  wallet and saves the currency in one transaction.
+
 ## Demos
 
 Concept demos, approved before building (decision
@@ -172,6 +203,9 @@ Concept demos, approved before building (decision
    request badge and one-tap approve, on a phone.
 3. **Money card:** D&D coins and dollars side by side, adding and
    spending.
+4. **Campaign setup:** the two-step create flow on phone and desktop,
+   the Next steps card, and changing currency in Settings with its
+   before-and-after preview.
 
 Developer's picks, 2026-12-15 (decision
 [0039](../decisions/0039-meter-look-and-trigger-entry.md)):
@@ -184,6 +218,23 @@ Developer's picks, 2026-12-15 (decision
 - Demo 3: keep the Spend/Add toggle. D&D coins are paid with the named
   coin first, then smaller coins, then by breaking a larger one; change
   comes back in the largest coins, never in EP.
+
+## How it fits the app
+
+Every place money or campaign setup touches today, and what changes:
+
+| Where                                                        | Today                                    | Change                                                        |
+| ------------------------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------- |
+| `DmCampaignsPage` create dialog                              | Name and description; Enter creates      | Guided setup (R17), Next steps (R18), Settings (R19)          |
+| `campaigns` table, `campaigns_auto_add_dm` trigger           | No currency                              | `currency` column with D&D default; trigger unchanged         |
+| `createCharacter.applyEquipment`                             | `gp` grants become a "Gold Pieces" item  | Money to the wallet in the joining campaign's currency (R15)  |
+| `useCharacterMutation`                                       | Applies equipment for create and rebuild | Passes the target campaign's currency (`rebuildCampaign`)     |
+| `options.ts` equipment option hints, background summaries    | "…and 11 GP"                             | Shown through `formatPrices` (R13)                            |
+| `AddItemDialog`, `EquipmentSearch`                           | `cost` as stored ("25 GP")               | Shown through `formatPrices` (R13)                            |
+| `InventoryCard` money row, `useCharacterWrites.saveCurrency` | One `currency_dollars` number, `$`       | `MoneyCard` and `set_money` (R14)                             |
+| `CampaignContext`                                            | Campaign row without currency            | Exposes the currency to the whole app (`useCampaignCurrency`) |
+| e2e `fixtures.ts`, seeds, db fixture                         | Campaigns without currency               | Get the default; one seeded Dollars campaign for specs        |
+| DM character view                                            | Same sheet                               | Same `MoneyCard`; the DM can change money too                 |
 
 ## In scope
 
@@ -244,23 +295,42 @@ findings are resolved in the requirements above.
 | UX engineer   | Money entry on phones needs the numeric keypad; meters need screen-reader values.                      | note     | R14, Constraints                                   |
 | UX engineer   | The player needs to see a request is waiting and what happened.                                        | note     | R7, demo 2                                         |
 
+**Campaign creation**, four-lens review of today's flow, 2026-12-15:
+
+| Lens          | Finding                                                                                        | Kind     | Resolution                           |
+| ------------- | ---------------------------------------------------------------------------------------------- | -------- | ------------------------------------ |
+| Product owner | A new campaign has no money settings, and the DM isn't told what to do next.                   | blocking | R17 step 2, R18                      |
+| Product owner | Icon and description can only be changed after creating, from different places.                | note     | R17 step 1, R19                      |
+| Head artist   | The dialog is a plain form; the campaign's identity (icon) is missing at the moment it's born. | note     | R17 step 1; demo 4                   |
+| Tech lead     | A campaign created anywhere but this dialog (seeds, tests, admin) would have no currency.      | blocking | Column default (0041)                |
+| Tech lead     | Changing currency by updating wallets one by one from the client can half-finish.              | blocking | One transaction (R19, 0041)          |
+| Tech lead     | A rebuild joins the original's campaign, not the open one; money must follow that campaign.    | blocking | R15                                  |
+| UX engineer   | Enter in the name field creates the campaign at once, skipping anything below it.              | blocking | R17: Enter never creates from step 1 |
+| UX engineer   | Raw database errors are shown to the DM.                                                       | note     | R17: plain-word errors               |
+| UX engineer   | A rich text editor inside a small dialog is cramped on phones.                                 | note     | R17: full screen on phones           |
+
 ## Test plan
 
-| Req      | Test                                                                                         | Layer     |
-| -------- | -------------------------------------------------------------------------------------------- | --------- |
-| R5       | `triggers.test.ts`: each event and effect, clamping, dice range, fires once per event        | unit      |
-| R1–R4    | `MechanicEditor.component.test.tsx`: create meter and ability, validation, trigger sentence  | component |
-| R2       | `MeterSegments.component.test.tsx`: one segment per point; a track above 20; palette colour  | component |
-| R5       | `diceInput.test.ts`: `2`, `1d6`, `1d4+1` accepted with their range; bad input explained      | unit      |
-| R4, R7   | `mechanics.db.test.ts`: player can't write values or definitions; **who** is enforced        | db        |
-| R5, R7   | `mechanics.db.test.ts`: ability use applies cost and triggers in one transaction             | db        |
-| R7, R8   | `campaign-mechanics.spec.ts`: player requests, badge shows, DM approves, cost and slot spent | e2e       |
-| R9       | `mechanics.db.test.ts`: every applied change is logged with its cause                        | db        |
-| R10, R16 | `migration-backfill.db.test.ts`: seeded Void, notes, dollars and gold carried over           | db        |
-| R11      | `campaign-mechanics.spec.ts`: a campaign without mechanics shows no Void UI                  | e2e       |
-| R12, R13 | `currency.test.ts`: denomination maths, GP conversion, rounding, making change               | unit      |
-| R14      | `MoneyCard.component.test.tsx`: add and spend in each currency type                          | component |
-| R15      | `createCharacter.test.ts`: starting money lands in the wallet, no Gold Pieces item           | unit      |
+| Req      | Test                                                                                             | Layer     |
+| -------- | ------------------------------------------------------------------------------------------------ | --------- |
+| R5       | `triggers.test.ts`: each event and effect, clamping, dice range, fires once per event            | unit      |
+| R1–R4    | `MechanicEditor.component.test.tsx`: create meter and ability, validation, trigger sentence      | component |
+| R2       | `MeterSegments.component.test.tsx`: one segment per point; a track above 20; palette colour      | component |
+| R5       | `diceInput.test.ts`: `2`, `1d6`, `1d4+1` accepted with their range; bad input explained          | unit      |
+| R4, R7   | `mechanics.db.test.ts`: player can't write values or definitions; **who** is enforced            | db        |
+| R5, R7   | `mechanics.db.test.ts`: ability use applies cost and triggers in one transaction                 | db        |
+| R7, R8   | `campaign-mechanics.spec.ts`: player requests, badge shows, DM approves, cost and slot spent     | e2e       |
+| R9       | `mechanics.db.test.ts`: every applied change is logged with its cause                            | db        |
+| R10, R16 | `migration-backfill.db.test.ts`: seeded Void, notes, dollars and gold carried over               | db        |
+| R11      | `campaign-mechanics.spec.ts`: a campaign without mechanics shows no Void UI                      | e2e       |
+| R12, R13 | `currency.test.ts`: denomination maths, GP conversion, rounding, making change                   | unit      |
+| R14      | `MoneyCard.component.test.tsx`: add and spend in each currency type                              | component |
+| R15      | `startingMoney.test.ts`: class and background gold into the wallet; GP kept; Dollars converted   | unit      |
+| R15      | `character-create.spec.ts`: a new character in a Dollars campaign has $ money, no Gold Pieces    | e2e       |
+| R13      | `currency.test.ts` `formatPrices`: "11 GP", "1,500 GP", "5 SP" in each currency                  | unit      |
+| R12, R19 | `money.db.test.ts`: default currency on insert; `set_money` conflict and permissions; conversion | db        |
+| R17, R18 | `campaign-setup.spec.ts`: create with a preset, Enter doesn't skip, Next steps shown             | e2e       |
+| R19      | `campaign-setup.spec.ts`: change currency, preview, wallets converted                            | e2e       |
 
 ## Manual testing
 
