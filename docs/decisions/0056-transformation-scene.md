@@ -38,7 +38,9 @@ B, as refined in the demo canvas:
   transformation changes while its portrait is on screen. It never blocks
   input. A first render, or a page load, shows the end state.
 - Screen readers hear "Now a Wolf" or "Back to normal" from a polite live
-  region, once, on the screen of the person who changed it.
+  region on the character sheet, the screen where a form is changed. Cards
+  and the encounter play the scene silently, so one change isn't read out
+  several times on one page.
 
 ## Consequences
 

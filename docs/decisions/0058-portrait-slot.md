@@ -24,8 +24,8 @@ scene nor draw an icon.
 ## Decision
 
 B. `portrait` slot props: `campaignId`, `characterId`, `size`
-(`"sheet" | "card" | "avatar"`), `transformation` (`kind`, `form`) or null,
-`form` (`key`, `name`, `type`) or null, and `children`: the app's own
+(`"sheet" | "card" | "avatar"`), `round` (a circle or a square),
+`transformation` (`kind`, `form`) or null, and `children`: the app's own
 portrait, which the add-on draws when it has nothing to change. Core wraps
 each portrait (sheet header, campaign character card, encounter cards) in
 it; with no add-on filling it, `children` render as today.
@@ -33,7 +33,9 @@ it; with no add-on filling it, `children` render as today.
 The slot is optional, so add-ons built for contract 1 keep working and
 `CONTRACT_VERSION` stays 1. The SDK gains `uploadCharacterImage` (the
 `character-portraits` bucket, under the uploader's id, as portraits are
-today) and `useKnownForms(characterId)`, both documented as contract.
+today), `useKnownForms(characterId)`, `useFormNames()` (a form's display
+name from the ruleset) and `useReducedMotion()`, all documented as
+contract.
 
 Form art is the add-on's character data (`useCharacterAddOnData`):
 `{ art: { [formKey]: url } }`, set from a "Form art" sheet panel that lists

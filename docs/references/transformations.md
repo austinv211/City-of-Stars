@@ -49,6 +49,21 @@ The encounter's Druid panel has its own Wild Shape section
 (`encounter/components/stage/WildShapeAction.tsx`); the economy bar no
 longer lists Wild Shape as a plain Bonus Action.
 
+## Wild Forms: the scene and form art
+
+With the Wild Forms add-on on (`src/frontend/addons/wild-forms/`), the
+add-on's `portrait` slot shows the character's form wherever its portrait
+is drawn, and plays the leaf burst (decision 0056) when the form changes on
+screen, on every screen that sees it. A page that opens in a form shows it
+without the scene. `FormPortrait.tsx` keeps the scene in state, set during
+render when the form key changes; the timings live in `scene.css`. The
+sheet's portrait carries the live region that says "Now a Wolf".
+
+A form's picture is the player's (Form art panel, stored as the add-on's
+character data `{ art: { [formKey]: url } }`), else its creature group's
+icon (`groups.ts`, decision 0057). Turned off, nothing of this shows and
+Wild Shape works as above.
+
 ## Gotchas
 
 - Triggers on `characters` fire in name order; the sync (`a_`) must run
@@ -56,5 +71,7 @@ longer lists Wild Shape as a plain Bonus Action.
 - The Wild Shape uses row is a sheet resource named "Wild Shape". A Short
   Rest gives back one use whatever its recharge setting; a Long Rest
   restores all. Without the row, uses aren't counted.
+- In an encounter, leaving a form needs the Druid's turn too: a test that
+  starts an encounter before returning to normal will be refused.
 - In a form the sheet is read-only (decision 0020), and spells can't be
   cast; slot pips stay usable for features that spend slots in a form.

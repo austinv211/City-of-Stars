@@ -154,17 +154,20 @@ Four-lens review of this plan, 2026-12-15.
 
 ## Test plan
 
-| Req      | Test                                                                                         | Layer     |
-| -------- | -------------------------------------------------------------------------------------------- | --------- |
-| R1       | `shapeShift.test.ts`: Bonus Action, duration, temp HP, no spellcasting, rests                | unit      |
-| R1b, R1f | `wild-shape.db.test.ts`: Incapacitated, 0 HP and long rest end it; `wild_shape` kept in step | db        |
-| R1       | `e2e/wild-shape.spec.ts`: shift spends the Bonus Action; spells disabled; temp HP shown      | e2e       |
-| R2, R3   | `wild-forms.spec.ts`: shape-shift shows form art and name on sheet and card                  | e2e       |
-| R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                      | unit      |
-| R5, R6   | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties                  | e2e       |
-| R6       | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks                            | unit      |
-| R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                 | unit      |
-| R2, R8   | `TransformScene.component.test.tsx`: reduced motion skips; announcement read                 | component |
+| Req      | Test                                                                                                          | Layer     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | --------- |
+| R1       | `shapeShift.test.ts`: Bonus Action, duration, temp HP, no spellcasting, rests                                 | unit      |
+| R1b, R1f | `wild-shape.db.test.ts`: Incapacitated, 0 HP and long rest end it; `wild_shape` kept in step                  | db        |
+| R1       | `e2e/wild-shape.spec.ts`: shift spends the Bonus Action; spells disabled; temp HP shown                       | e2e       |
+| R2, R3   | `wild-forms.spec.ts`: shape-shift shows form art and name on sheet, card and encounter; off again, rules only | e2e       |
+| R3       | `groups.test.ts`: every SRD Beast's creature group                                                            | unit      |
+| R2       | `PortraitSlot.component.test.tsx`: the slot wraps, falls back, passes the form                                | component |
+| R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                                       | unit      |
+| R5, R6   | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties                                   | e2e       |
+| R6       | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks                                             | unit      |
+| R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                                  | unit      |
+| R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art                      | component |
+| R8       | `RestScene.component.test.tsx`: reduced motion skips; announcement read                                       | component |
 
 ## Manual testing
 
