@@ -32,8 +32,16 @@ async function stored(id: string) {
 /** A level 3 Druid who knows the Wolf and Rat forms, with 2 of 2 uses. */
 async function makeDruid(id: string) {
   const db = admin();
-  await db.from("character_resources").delete().eq("character_id", id).eq("name", "Wild Shape");
-  await db.from("character_features").delete().eq("character_id", id).eq("name", "Wild Shape");
+  await db
+    .from("character_resources")
+    .delete()
+    .eq("character_id", id)
+    .eq("name", "Wild Shape");
+  await db
+    .from("character_features")
+    .delete()
+    .eq("character_id", id)
+    .eq("name", "Wild Shape");
   // The sheet lists known forms inside the Wild Shape feature's row.
   must(
     await db
@@ -306,7 +314,9 @@ test("R1b, R1d, R1e: every way a form ends on the sheet, and rests", async ({
     must(
       await admin()
         .from("characters")
-        .select("transformation, wild_shape, hp_temp, character_resources(name, current)")
+        .select(
+          "transformation, wild_shape, hp_temp, character_resources(name, current)",
+        )
         .eq("id", druid.id)
         .single(),
       "character",
@@ -318,7 +328,9 @@ test("R1b, R1d, R1e: every way a form ends on the sheet, and rests", async ({
     await shiftInto("Wolf");
     await expect(banner).toContainText("Shape-shifted: Wolf");
     await expect(banner).toContainText("Lasts up to 1 hour.");
-    await expect(page.getByText(/Can't cast spells in Wild Shape\. Spells you were/)).toBeVisible();
+    await expect(
+      page.getByText(/Can't cast spells in Wild Shape\. Spells you were/),
+    ).toBeVisible();
     expect(await current()).toMatchObject({
       transformation: { kind: "wild_shape", form: "wolf" },
       wild_shape: "wolf",
@@ -336,7 +348,9 @@ test("R1b, R1d, R1e: every way a form ends on the sheet, and rests", async ({
     await setCharacter(druid.id, { hp_current: 0 });
     await expect.poll(async () => (await current()).transformation).toBeNull();
     await page.reload();
-    await expect(page.getByRole("button", { name: "Shape-shift into Rat" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Shape-shift into Rat" }),
+    ).toBeVisible();
     await expect(banner).toBeHidden();
   });
 
@@ -358,7 +372,9 @@ test("R1b, R1d, R1e: every way a form ends on the sheet, and rests", async ({
     await expect.poll(uses).toBe(0);
     await page.getByRole("button", { name: "Long Rest" }).click();
     await expect(banner).toBeHidden();
-    await expect.poll(current).toMatchObject({ transformation: null, wild_shape: null });
+    await expect
+      .poll(current)
+      .toMatchObject({ transformation: null, wild_shape: null });
     await expect.poll(uses).toBe(2);
   });
 });
@@ -367,7 +383,10 @@ test("R1b, R1d, R1e: every way a form ends on the sheet, and rests", async ({
  * Plan wild-forms-addon R1f (decision 0053): an app from before this change
  * still writes wild_shape, and the sheet shows that form.
  */
-test("R1f: a form set by an older app shows on the sheet", async ({ openAs, campaign }) => {
+test("R1f: a form set by an older app shows on the sheet", async ({
+  openAs,
+  campaign,
+}) => {
   const druid = campaign.characters.player1;
   await makeDruid(druid.id);
   await setCharacter(druid.id, { wild_shape: "rat" });
@@ -428,11 +447,16 @@ test("R1a: the DM returns a Druid to normal on someone else's turn", async ({
   await banner.getByRole("button", { name: "Return to normal" }).click();
   await expect(banner).toBeHidden();
   await expect
-    .poll(async () =>
-      must(
-        await db.from("characters").select("transformation").eq("id", druid.id).single(),
-        "character",
-      ).transformation,
+    .poll(
+      async () =>
+        must(
+          await db
+            .from("characters")
+            .select("transformation")
+            .eq("id", druid.id)
+            .single(),
+          "character",
+        ).transformation,
     )
     .toBeNull();
 });

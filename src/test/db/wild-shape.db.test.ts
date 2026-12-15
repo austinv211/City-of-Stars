@@ -13,7 +13,12 @@ import { setupRlsFixture, teardownRlsFixture, type RlsFixture } from "./fixture"
 let fx: RlsFixture;
 let player: Client;
 
-const wolf = { kind: "wild_shape", form: "wolf", started_at: "2026-12-15T20:00:00Z", by: USERS.player1.id };
+const wolf = {
+  kind: "wild_shape",
+  form: "wolf",
+  started_at: "2026-12-15T20:00:00Z",
+  by: USERS.player1.id,
+};
 
 async function row() {
   const { data, error } = await service
@@ -26,7 +31,10 @@ async function row() {
 }
 
 async function update(values: TablesUpdate<"characters">) {
-  const { error } = await player.from("characters").update(values).eq("id", fx.characterId);
+  const { error } = await player
+    .from("characters")
+    .update(values)
+    .eq("id", fx.characterId);
   if (error) throw error;
 }
 
@@ -67,7 +75,12 @@ describe("keeping wild_shape in step (R1f)", () => {
 
   it("R1f: a disguise isn't a Wild Shape form, so wild_shape stays empty", async () => {
     await update({
-      transformation: { kind: "disguise", form: { name: "A guard" }, started_at: wolf.started_at, by: wolf.by },
+      transformation: {
+        kind: "disguise",
+        form: { name: "A guard" },
+        started_at: wolf.started_at,
+        by: wolf.by,
+      },
     });
     expect((await row()).wild_shape).toBeNull();
   });
@@ -83,7 +96,13 @@ describe("keeping wild_shape in step (R1f)", () => {
 
 describe("what ends a form (R1b)", () => {
   it("R1b: Incapacitated, or a condition that includes it, ends Wild Shape", async () => {
-    for (const condition of ["Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious"]) {
+    for (const condition of [
+      "Incapacitated",
+      "Paralyzed",
+      "Petrified",
+      "Stunned",
+      "Unconscious",
+    ]) {
       await update({ transformation: wolf });
       await update({ conditions: ["Prone", condition] });
       expect(await row()).toEqual({ wild_shape: null, transformation: null });
