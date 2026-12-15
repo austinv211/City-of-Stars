@@ -1,4 +1,4 @@
-import type { Trigger } from "../types";
+import type { Trigger } from "@/core/lib/mechanics";
 
 /** Looks up display names; an unknown id gets a placeholder. */
 export interface SentenceNames {

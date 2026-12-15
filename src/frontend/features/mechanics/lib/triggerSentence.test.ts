@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { triggerSentence, type SentenceNames } from "./triggerSentence";
-import type { Trigger } from "../types";
+import type { Trigger } from "@/core/lib/mechanics";
 
 const names: SentenceNames = {
   meter: (id) =>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import type { MeterColor } from "../types";
+import type { MeterColor } from "@/core/lib/mechanics";
 
 /** Above this many points, segments would be too thin to read. */
 const MAX_SEGMENTS = 20;
