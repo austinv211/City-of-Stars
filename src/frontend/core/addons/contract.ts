@@ -1,0 +1,141 @@
+import type { ComponentType } from "react";
+
+/**
+ * The add-on contract (stage 2, R1; decision 0030).
+ *
+ * An add-on is two pieces: a small, eager **listing** (identity and gallery
+ * art, enough for the gallery) and a lazy **module** (mechanics, slots,
+ * hooks, settings), loaded only for campaigns that switched it on.
+ *
+ * Bump CONTRACT_VERSION when a change would break existing add-ons; an
+ * add-on built for another version can't be switched on (R9).
+ */
+export const CONTRACT_VERSION = 1;
+
+export type AddOnStatus = "available" | "coming-soon";
+
+export interface AddOnListing {
+  /** Lower-case, digits and dashes: `crimson-thirst`. */
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  /** What it adds, a few words each, shown as chips. */
+  adds: string[];
+  /** The 16:9 card art (spec in docs/references/addons.md). */
+  Art: ComponentType<{ className?: string }>;
+  status: AddOnStatus;
+}
+
+// ── Mechanics bundle (stage 1 format, keys in place of ids) ─────────────────
+
+export interface BundleMeter {
+  key: string;
+  scope: "party" | "character";
+  name: string;
+  description?: string;
+  icon?: string;
+  color?: string;
+  min_value?: number;
+  max_value: number;
+  start_value?: number;
+}
+
+export interface BundleAbility {
+  key: string;
+  name: string;
+  description?: string;
+  cost_meter?: string;
+  cost_amount?: number;
+  /** Who may use it (decision 0036): enforced by the database. */
+  who: "dm" | "approval" | "player";
+  slot?: "action" | "bonus" | "reaction" | "free";
+}
+
+export interface BundleTrigger {
+  event_kind: "ability_used" | "meter_reaches" | "short_rest" | "long_rest";
+  event_ability?: string;
+  event_meter?: string;
+  event_value?: number;
+  effect: "add" | "subtract" | "reset_min" | "reset_max" | "notify";
+  amount?: string;
+  message?: string;
+  target?: "same" | "party" | "all";
+  target_meter?: string;
+}
+
+export interface AddOnBundle {
+  meters?: BundleMeter[];
+  abilities?: BundleAbility[];
+  triggers?: BundleTrigger[];
+}
+
+// ── Slots: named places in the app an add-on can draw into ──────────────────
+
+export interface SlotProps {
+  /** A panel on the character sheet. */
+  sheetPanel: { campaignId: string; characterId: string; canEdit: boolean };
+  /** A small badge on a character card. */
+  characterBadge: { campaignId: string; characterId: string };
+  /** A section in the encounter quick reference. */
+  encounterSection: { campaignId: string; characterId: string };
+  /** A panel on the campaign page. */
+  campaignPanel: { campaignId: string; isDM: boolean };
+  /** The DM's settings for the add-on, in its gallery card. */
+  settings: {
+    campaignId: string;
+    settings: Record<string, unknown>;
+    onChange: (next: Record<string, unknown>) => void;
+  };
+  /** A step in the character creator. */
+  creatorStep: { campaignId: string; characterName: string };
+}
+
+export type SlotName = keyof SlotProps;
+
+export type AddOnSlots = { [K in SlotName]?: ComponentType<SlotProps[K]> };
+
+// ── Hooks: callbacks the app makes ──────────────────────────────────────────
+
+export interface HookContext {
+  onRest: { campaignId: string; characterId: string; kind: "short" | "long" };
+  onTurnStart: { campaignId: string; encounterId: string; characterId: string | null };
+  onAbilityUsed: { campaignId: string; abilityId: string; characterId: string };
+}
+
+export type HookName = keyof HookContext;
+
+export type AddOnHooks = { [K in HookName]?: (ctx: HookContext[K]) => void | Promise<void> } & {
+  /** Swap a character's portrait, or return undefined to keep it. */
+  characterPortrait?: (ctx: { campaignId: string; characterId: string }) => string | undefined;
+};
+
+// ── Settings ────────────────────────────────────────────────────────────────
+
+export type SettingField =
+  | { kind: "boolean"; label: string; default: boolean }
+  | { kind: "number"; label: string; default: number; min?: number; max?: number }
+  | { kind: "choice"; label: string; default: string; options: string[] };
+
+export type SettingsSchema = Record<string, SettingField>;
+
+// ── The module ──────────────────────────────────────────────────────────────
+
+export interface AddOn {
+  id: string;
+  /** The add-on's own version; also the schema version of its stored data. */
+  version: number;
+  contractVersion: number;
+  mechanics: AddOnBundle;
+  slots?: AddOnSlots;
+  hooks?: AddOnHooks;
+  settings?: SettingsSchema;
+  /** Moves stored data from an older version to `version` (R8). */
+  migrate?: (data: unknown, fromVersion: number) => unknown;
+}
+
+/** One registry entry: the eager listing, and the module loader if there is one. */
+export interface AddOnEntry {
+  listing: AddOnListing;
+  load?: () => Promise<{ default: AddOn }>;
+}
