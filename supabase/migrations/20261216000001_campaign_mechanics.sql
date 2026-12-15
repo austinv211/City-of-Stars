@@ -442,6 +442,26 @@ revoke all on function public.set_meter_value(uuid, integer, uuid, text), public
 grant execute on function public.set_meter_value(uuid, integer, uuid, text), public.use_ability(uuid, uuid),
   public.answer_ability_request(uuid, boolean), public.rest_mechanics(uuid, text) to authenticated;
 
+-- ── Live changes players can't see ─────────────────────────────────────────
+
+-- Realtime doesn't tell a player about a row their RLS now hides, so turning
+-- a meter or ability off would never leave their screen (R6). Every change
+-- bumps a timestamp on the campaign row, which every member can see.
+alter table public.campaigns add column if not exists mechanics_changed_at timestamptz;
+
+create or replace function public.touch_campaign_mechanics()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  update public.campaigns set mechanics_changed_at = now()
+  where id = coalesce(new.campaign_id, old.campaign_id);
+  return null;
+end $$;
+
+create trigger campaign_meters_touch after insert or update or delete on public.campaign_meters
+  for each row execute function public.touch_campaign_mechanics();
+create trigger campaign_abilities_touch after insert or update or delete on public.campaign_abilities
+  for each row execute function public.touch_campaign_mechanics();
+
 -- ── Realtime ────────────────────────────────────────────────────────────────
 
 do $$

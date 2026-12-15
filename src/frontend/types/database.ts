@@ -446,6 +446,7 @@ export type Database = {
           description: string | null
           icon: string | null
           id: string
+          mechanics_changed_at: string | null
           name: string
           session_label: string
         }
@@ -457,6 +458,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          mechanics_changed_at?: string | null
           name: string
           session_label?: string
         }
@@ -468,6 +470,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          mechanics_changed_at?: string | null
           name?: string
           session_label?: string
         }

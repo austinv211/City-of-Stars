@@ -110,6 +110,13 @@ export function useMechanics(campaignId: string | undefined) {
         load,
       );
     }
+    // Realtime skips rows RLS now hides, so a meter or ability turned off
+    // would linger on players' screens; the campaign row's bump says to reload.
+    channel = channel.on(
+      "postgres_changes",
+      { event: "UPDATE", schema: "public", table: "campaigns", filter: `id=eq.${campaignId}` },
+      load,
+    );
     // Values carry no campaign id; RLS limits them to meters this user can see.
     channel = channel.on(
       "postgres_changes",
