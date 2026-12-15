@@ -8,7 +8,7 @@
   "measuredAt": "2026-12-15",
   "eslint": {
     "errors": 0,
-    "maxWarnings": 332,
+    "maxWarnings": 330,
     "byRule": {
       "@typescript-eslint/no-unnecessary-condition": 53,
       "@typescript-eslint/no-floating-promises": 42,
@@ -18,7 +18,7 @@
       "@typescript-eslint/restrict-template-expressions": 19,
       "max-lines-per-function": 16,
       "react-hooks/exhaustive-deps": 15,
-      "@typescript-eslint/prefer-nullish-coalescing": 11,
+      "@typescript-eslint/prefer-nullish-coalescing": 9,
       "complexity": 11,
       "@typescript-eslint/no-unsafe-assignment": 8,
       "@typescript-eslint/no-unsafe-argument": 8,
@@ -44,7 +44,7 @@
       "@typescript-eslint/no-unsafe-call": 1
     },
     "_rebaseNote": "975 -> 982 is a REBASE, not new debt. Adding src/test and vitest.config.ts to tsconfig's include broadened the type-aware program, so no-misused-promises (+7) now resolves in pre-existing app files it previously could not type -- all 151 occurrences are in app code (EncounterPage 14, DmCharacterViewPage 12, CharacterViewPage 11, ...). The three test files contribute zero warnings. Verified by measuring with the old include (984) and the new one (982).",
-    "_ratchetNote": "338 -> 332 (2026-12-15): add-on base; CampaignsPage split, CharacterCard avatar, useActiveEncounter promises. 340 -> 338 (2026-12-15): roll requests; SideRegion warnings fixed. 379 -> 340 (2026-12-15): campaign mechanics; VoidPanel deleted (15), PartyStatsPanel, usePartyStats, CharacterAuditLog and campaign tab warnings fixed. 400 -> 379 (2026-12-15): campaign setup; DmCampaignsPage split into a hook, cards and dialogs (its 20 warnings fixed), CampaignHeader. 436 -> 419 (2026-12-12): feature-choices; warnings fixed in touched files (Skills, Defenses, InitiativeRoll, FeaturesPanel, CharacterView). 615 -> 614 (2026-12-11): rebuild feature; homebrew-skill lookup typed honestly. 620 -> 615 (2026-12-11): old feature sync removed; starting armor; rules2024 lint. 664 -> 620 (2026-12-11): warnings fixed in files the character-creator UX pass touched (CharacterSheet, SpellsPanel, FeaturesPanel). 904 -> 706 (2026-12-10): baseline resynced to the measured count; package.json --max-warnings was already 706. 905 -> 904 (2026-10-25): tablet rail moved out of AppShell. 917 -> 905 (2026-10-25). EncounterPage (23 warnings, complexity 48) reduced to data wiring + layout choice; state moved to useEncounterScreen, regions and layouts to ./screen."
+    "_ratchetNote": "332 -> 330 (2026-12-15): Wild Forms 3a; AttackCardList empty-text fallbacks. 338 -> 332 (2026-12-15): add-on base; CampaignsPage split, CharacterCard avatar, useActiveEncounter promises. 340 -> 338 (2026-12-15): roll requests; SideRegion warnings fixed. 379 -> 340 (2026-12-15): campaign mechanics; VoidPanel deleted (15), PartyStatsPanel, usePartyStats, CharacterAuditLog and campaign tab warnings fixed. 400 -> 379 (2026-12-15): campaign setup; DmCampaignsPage split into a hook, cards and dialogs (its 20 warnings fixed), CampaignHeader. 436 -> 419 (2026-12-12): feature-choices; warnings fixed in touched files (Skills, Defenses, InitiativeRoll, FeaturesPanel, CharacterView). 615 -> 614 (2026-12-11): rebuild feature; homebrew-skill lookup typed honestly. 620 -> 615 (2026-12-11): old feature sync removed; starting armor; rules2024 lint. 664 -> 620 (2026-12-11): warnings fixed in files the character-creator UX pass touched (CharacterSheet, SpellsPanel, FeaturesPanel). 904 -> 706 (2026-12-10): baseline resynced to the measured count; package.json --max-warnings was already 706. 905 -> 904 (2026-10-25): tablet rail moved out of AppShell. 917 -> 905 (2026-10-25). EncounterPage (23 warnings, complexity 48) reduced to data wiring + layout choice; state moved to useEncounterScreen, regions and layouts to ./screen."
   },
   "typeCoverage": {
     "atLeast": 99.7,

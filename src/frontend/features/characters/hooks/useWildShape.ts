@@ -1,52 +1,48 @@
 import { useMemo, useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errorMessage";
-import { inForm, shapeShiftUpdate } from "../lib/shapeShift";
+import { useAuth } from "@/core/context/AuthContext";
+import { useCampaign } from "@/core/context/CampaignContext";
+import { inForm, shapeShiftUpdate, wildShapeKey } from "../lib/shapeShift";
+import {
+  encounterTurn,
+  saveForm,
+  spendBonusAction,
+  spendWildShapeUse,
+  wildShapeUses,
+} from "../lib/wildShapeApi";
+import { durationHours, whyCantShift } from "../lib/wildShapeRules";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
 
-const USES = "Wild Shape";
-
-/** Spends a Wild Shape use; false when the sheet tracks uses and none are left. */
-async function spendUse(characterId: string): Promise<boolean> {
-  const { data } = await supabase
-    .from("character_resources")
-    .select("id, current")
-    .eq("character_id", characterId)
-    .eq("name", USES)
-    .maybeSingle();
-  if (!data) return true;
-  if (data.current <= 0) return false;
-  await supabase
-    .from("character_resources")
-    .update({ current: data.current - 1 })
-    .eq("id", data.id);
-  return true;
-}
-
 /**
- * Shape-shifting into a known form and back (decision 0020). `shown` is the
- * character as the sheet should display it: in its form while shape-shifted.
+ * Shape-shifting into a known form and back (decision 0020), by the 2024
+ * rules (plan wild-forms-addon R1). `shown` is the character as the sheet
+ * should display it: in its form while shape-shifted. A DM ending a form
+ * isn't held to the Druid's turn.
  */
 export function useWildShape(
   character: CharacterWithScores | null,
   onChanged: () => void,
+  { asDM = false }: { asDM?: boolean } = {},
 ) {
   const { ruleset } = useRuleset();
+  const { user } = useAuth();
+  const { campaign, activeEncounterId } = useCampaign();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const key = character?.wild_shape ?? null;
+  const key = wildShapeKey(character);
   const form = key ? (ruleset?.get("monster", key) ?? null) : null;
   const shown = useMemo(
     () => (character && form ? inForm(character, form) : character),
     [character, form],
   );
 
-  async function write(work: () => Promise<string | null>) {
+  async function write(work: (c: CharacterWithScores) => Promise<string | null>) {
+    if (!character) return;
     setBusy(true);
     setError(null);
     try {
-      const problem = await work();
+      const problem = await work(character);
       if (problem) setError(problem);
       else onChanged();
     } catch (e) {
@@ -56,32 +52,47 @@ export function useWildShape(
     }
   }
 
+  /** Checks the rules, then spends the Bonus Action in an encounter. */
+  async function checked(
+    c: CharacterWithScores,
+    leaving: boolean,
+    change: () => Promise<void>,
+  ) {
+    const inCampaign = c.campaign_id === campaign?.id;
+    const turn =
+      inCampaign && !asDM ? await encounterTurn(activeEncounterId, c.id) : null;
+    const use = leaving ? null : await wildShapeUses(c.id);
+    const problem = whyCantShift(
+      {
+        usesLeft: use?.current ?? null,
+        encounter: turn,
+        conditions: c.conditions,
+        hp: c.hp_current ?? 0,
+      },
+      leaving,
+    );
+    if (problem && !(asDM && leaving)) return problem;
+    if (use) await spendWildShapeUse(use);
+    await change();
+    if (turn) await spendBonusAction(turn.participantId);
+    return null;
+  }
+
   return {
     form,
     shown,
     busy,
     error,
+    /** "Lasts up to N hours" (R1b). */
+    hours: character ? durationHours(character.level) : 0,
     shift: (formKey: string) =>
-      write(async () => {
-        if (!character) return null;
-        if (!(await spendUse(character.id))) return "No Wild Shape uses left.";
-        const { error: e } = await supabase
-          .from("characters")
-          .update(shapeShiftUpdate(character, formKey, character.level))
-          .eq("id", character.id);
-        if (e) throw e;
-        return null;
-      }),
+      write((c) =>
+        checked(c, false, () =>
+          saveForm(c.id, shapeShiftUpdate(c, formKey, c.level, user?.id ?? null)),
+        ),
+      ),
     revert: () =>
-      write(async () => {
-        if (!character) return null;
-        const { error: e } = await supabase
-          .from("characters")
-          .update({ wild_shape: null })
-          .eq("id", character.id);
-        if (e) throw e;
-        return null;
-      }),
+      write((c) => checked(c, true, () => saveForm(c.id, { transformation: null }))),
   };
 }
 

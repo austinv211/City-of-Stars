@@ -17,6 +17,10 @@ export function ShapeShiftBanner() {
       <PawPrint className="h-5 w-5 shrink-0 text-primary" aria-hidden />
       <div className="min-w-0 flex-1 text-sm">
         <p className="font-semibold">Shape-shifted: {shape.form.name}</p>
+        <p>
+          Lasts up to {shape.hours} {shape.hours === 1 ? "hour" : "hours"}. Ends early on a
+          Long Rest, the Incapacitated condition or 0 HP.
+        </p>
         <p className="text-muted-foreground">
           AC, speed, size, STR, DEX, CON and attacks are the form&apos;s. You keep your
           HP, Hit Dice, INT, WIS, CHA, proficiencies and features, and can&apos;t cast
@@ -25,6 +29,7 @@ export function ShapeShiftBanner() {
       </div>
       {shape.canShift && (
         <Button
+          aria-describedby={shape.error ? "wild-shape-error" : undefined}
           className="h-11"
           variant="outline"
           disabled={shape.busy}
@@ -32,6 +37,11 @@ export function ShapeShiftBanner() {
         >
           Return to normal
         </Button>
+      )}
+      {shape.error && (
+        <p id="wild-shape-error" role="alert" className="basis-full text-sm text-destructive">
+          {shape.error}
+        </p>
       )}
     </section>
   );

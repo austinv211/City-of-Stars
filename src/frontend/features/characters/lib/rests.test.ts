@@ -21,4 +21,9 @@ describe("longRestChanges", () => {
     const c = { level: 3, hp_max: 20, hit_dice_current: 3, exhaustion: 0 };
     expect(longRestChanges(c)).not.toHaveProperty("will_of_void");
   });
+
+  it("Wild Forms R1b: a Long Rest ends any form", () => {
+    const c = { level: 3, hp_max: 20, hit_dice_current: 3, exhaustion: 0 };
+    expect(longRestChanges(c).transformation).toBeNull();
+  });
 });

@@ -86,14 +86,19 @@ describe("formAttacks", () => {
 });
 
 describe("shapeShiftUpdate", () => {
-  it("R2: Temporary HP equal to the Druid level, never lowering what's there", () => {
-    expect(shapeShiftUpdate(druid, "wolf", 3)).toEqual({
-      wild_shape: "wolf",
-      hp_temp: 3,
-    });
-    expect(shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3)).toEqual({
-      wild_shape: "wolf",
-      hp_temp: 7,
+  const at = "2026-12-15T20:00:00.000Z";
+
+  it("R1c: Temporary HP equal to the Druid level, never lowering what's there", () => {
+    expect(shapeShiftUpdate(druid, "wolf", 3, "u1", at).hp_temp).toBe(3);
+    expect(shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3, "u1", at).hp_temp).toBe(7);
+  });
+
+  it("R1f: the form is stored as a wild_shape transformation", () => {
+    expect(shapeShiftUpdate(druid, "wolf", 3, "u1", at).transformation).toEqual({
+      kind: "wild_shape",
+      form: "wolf",
+      started_at: at,
+      by: "u1",
     });
   });
 });

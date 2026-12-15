@@ -4,6 +4,7 @@ import { abilityModifier, finalAbilityScores } from "../types/character.types";
 import { CLASSES } from "../data/dnd2024.constants";
 import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
+import { shortRestUses, WILD_SHAPE } from "../lib/wildShapeRules";
 import { restMechanics } from "@/core/lib/mechanicsApi";
 import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
 
@@ -18,14 +19,19 @@ async function runRestTriggers(characterId: string, kind: "short" | "long"): Pro
 
 // Reset `current` to `max` for every resource whose recharge matches the rest type.
 // Done row-by-row because PostgREST can't set a column to another column's value.
-async function restoreResources(characterId: string, recharges: string[]): Promise<void> {
+// Wild Shape is the exception: a Short Rest gives back one use (2024 rules, R1e).
+async function restoreResources(characterId: string, kind: "short" | "long"): Promise<void> {
+  const recharges = kind === "long" ? ["short_rest", "long_rest"] : ["short_rest"];
   const { data } = await supabase
     .from("character_resources")
-    .select("id, max")
+    .select("id, name, current, max, recharge")
     .eq("character_id", characterId)
-    .in("recharge", recharges);
+    .or(`recharge.in.(${recharges.join(",")}),name.eq.${WILD_SHAPE}`)
+    .overrideTypes<{ id: string; name: string; current: number; max: number }[], { merge: false }>();
   for (const r of data ?? []) {
-    await supabase.from("character_resources").update({ current: r.max as number }).eq("id", r.id as string);
+    const current =
+      kind === "short" && r.name === WILD_SHAPE ? shortRestUses(r.current, r.max) : r.max;
+    await supabase.from("character_resources").update({ current }).eq("id", r.id);
   }
 }
 
@@ -54,7 +60,7 @@ export function useRest(
     setResting(true);
     await supabase.from("characters").update(longRestChanges(character)).eq("id", character.id);
     // Restore every resource that recharges on a short or long rest.
-    await restoreResources(character.id, ["short_rest", "long_rest"]);
+    await restoreResources(character.id, "long");
     await runRestTriggers(character.id, "long");
     await afterRest("long");
     await onSlotsLongRest();
@@ -84,7 +90,7 @@ export function useRest(
     }).eq("id", character.id);
 
     // Restore short-rest resources and run the campaign's short rest triggers.
-    await restoreResources(character.id, ["short_rest"]);
+    await restoreResources(character.id, "short");
     await runRestTriggers(character.id, "short");
     await afterRest("short");
 

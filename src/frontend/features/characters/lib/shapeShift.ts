@@ -4,6 +4,7 @@ import {
   finalAbilityScores,
   type CharacterAttack,
   type CharacterWithScores,
+  type Transformation,
 } from "../types/character.types";
 
 /**
@@ -13,6 +14,12 @@ import {
  * proficiencies and features. Nothing here is stored; the sheet shows this
  * in place of the character while `wild_shape` names a form.
  */
+
+/** The Wild Shape form the character is in, if any (decision 0053). */
+export function wildShapeKey(character: CharacterWithScores | null): string | null {
+  const t = character?.transformation;
+  return t?.kind === "wild_shape" ? t.form : null;
+}
 
 const PHYSICAL: readonly Ability[] = ["strength", "dexterity", "constitution"];
 
@@ -92,14 +99,19 @@ export function formAttacks(
   });
 }
 
-/** What shape-shifting writes: the form, and Temporary HP equal to the Druid level. */
+/**
+ * What shape-shifting writes: the form as a Wild Shape transformation
+ * (decision 0053), and Temporary HP equal to the Druid level (R1c).
+ */
 export function shapeShiftUpdate(
   character: Pick<CharacterWithScores, "hp_temp">,
   formKey: string,
   druidLevel: number,
-) {
+  by: string | null,
+  at: string = new Date().toISOString(),
+): { transformation: Transformation; hp_temp: number } {
   return {
-    wild_shape: formKey,
+    transformation: { kind: "wild_shape", form: formKey, started_at: at, by },
     hp_temp: Math.max(character.hp_temp, druidLevel),
   };
 }

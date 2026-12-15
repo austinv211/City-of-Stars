@@ -7,6 +7,19 @@ export type AbilityName =
 export type ProficiencyType =
   "skill" | "saving_throw" | "tool" | "weapon" | "armor" | "language";
 
+/** Kinds of change a character can be under (decision 0053). */
+export type TransformationKind = "wild_shape" | "polymorph" | "disguise" | "ultimate";
+
+/** A change of form: Wild Shape now; Polymorph, disguises and ultimate forms later. */
+export interface Transformation {
+  kind: TransformationKind;
+  /** A monster key from the ruleset (a disguise's shape comes in stage 3d). */
+  form: string;
+  started_at: string;
+  /** The user who applied it. */
+  by: string | null;
+}
+
 export interface AbilityScores {
   strength: number;
   dexterity: number;
@@ -66,8 +79,13 @@ export interface Character {
   hp_max: number | null;
   hp_current: number | null;
   hp_temp: number;
-  /** The Beast form a Druid is shape-shifted into (decision 0020). */
+  /**
+   * Kept in step with `transformation` for older apps (decision 0053); read
+   * `transformation` instead. Dropped a release after Wild Forms 3a.
+   */
   wild_shape: string | null;
+  /** What the character has changed into, if anything (decision 0053). */
+  transformation: Transformation | null;
   hit_dice_current: number | null;
   // Death saves
   death_save_successes: number;
