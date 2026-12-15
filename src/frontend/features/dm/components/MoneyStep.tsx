@@ -76,10 +76,12 @@ export function MoneyStep({
   value,
   onChange,
   result,
+  intro = "What do characters pay with? Rules prices and starting gold are shown in it. You can change it later.",
 }: {
   value: MoneyChoice;
   onChange: (v: MoneyChoice) => void;
   result: ChoiceResult;
+  intro?: string;
 }) {
   const custom = value.kind === "custom" ? value.custom : BLANK;
   const example = result.currency ? moneyExample(result.currency) : null;
@@ -88,10 +90,7 @@ export function MoneyStep({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">
-        What do characters pay with? Rules prices and starting gold are shown in it. You
-        can change it later.
-      </p>
+      <p className="text-sm text-muted-foreground">{intro}</p>
       <div role="radiogroup" aria-label="Money" className="space-y-2">
         {KINDS.map((k) => {
           const on = value.kind === k.kind;

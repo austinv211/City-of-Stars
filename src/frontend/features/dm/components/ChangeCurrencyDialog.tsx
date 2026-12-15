@@ -111,7 +111,12 @@ export function ChangeCurrencyDialog({
           <ResponsiveDialogTitle>Change money</ResponsiveDialogTitle>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="space-y-5">
-          <MoneyStep value={choice} onChange={setChoice} result={result} />
+          <MoneyStep
+            value={choice}
+            onChange={setChoice}
+            result={result}
+            intro="Pick the new money. Every character's wallet converts to it at the GP rate."
+          />
           {changed && <Preview wallets={wallets} from={from} to={to} />}
           {problem && (
             <p role="alert" className="text-sm text-destructive">
