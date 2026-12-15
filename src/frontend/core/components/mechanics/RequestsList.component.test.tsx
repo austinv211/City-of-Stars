@@ -99,4 +99,21 @@ describe("RequestsList", () => {
     );
     expect(screen.getByText("Nothing is waiting.")).toBeInTheDocument();
   });
+
+  it("R20: a notice about a character offers to request a roll from them", async () => {
+    const onRequestRoll = vi.fn();
+    render(
+      <RequestsList
+        isDM
+        requests={[]}
+        notices={[notice]}
+        names={names}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+        onRequestRoll={onRequestRoll}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Request a roll from Dana Cortez" }));
+    expect(onRequestRoll).toHaveBeenCalledWith(notice);
+  });
 });
