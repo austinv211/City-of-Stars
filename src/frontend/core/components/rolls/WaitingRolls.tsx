@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { Button } from "@/core/components/ui/button";
 import { Dices } from "lucide-react";
 import { aOrAn } from "@/core/lib/rollRequests";
 
@@ -37,11 +39,17 @@ export function WaitingRolls({
   );
 }
 
-/** A line on every page while the DM waits on this player's roll (R21). */
+/**
+ * A line on every page while the DM waits on this player's roll (R21).
+ * Later hides it for the rolls it shows; the badge still has them, and a
+ * new request brings it back.
+ */
 export function RollBanner({ rolls }: { rolls: WaitingRoll[] }) {
-  const first = rolls.at(0);
+  const [aside, setAside] = useState<string[]>([]);
+  const shown = rolls.filter((r) => !aside.includes(r.targetId));
+  const first = shown.at(0);
   if (!first) return null;
-  const more = rolls.length > 1 ? ` (and ${String(rolls.length - 1)} more)` : "";
+  const more = shown.length > 1 ? ` (and ${String(shown.length - 1)} more)` : "";
   return (
     <div
       role="status"
@@ -55,6 +63,14 @@ export function RollBanner({ rolls }: { rolls: WaitingRoll[] }) {
       >
         Answer
       </Link>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="min-h-11"
+        onClick={() => setAside(rolls.map((r) => r.targetId))}
+      >
+        Later
+      </Button>
     </div>
   );
 }
