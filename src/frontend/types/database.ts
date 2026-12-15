@@ -2481,6 +2481,10 @@ export type Database = {
         Args: { p_character_id: string; p_expected: Json; p_next: Json }
         Returns: Json
       }
+      setup_void_mechanics: {
+        Args: { p_campaign_id: string }
+        Returns: undefined
+      }
       tick_encounter_effects: {
         Args: {
           p_encounter_id: string
