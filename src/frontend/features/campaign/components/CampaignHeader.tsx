@@ -5,7 +5,7 @@ import { Users, Pencil, Check, X } from "lucide-react";
 import { RichTextEditor } from "@/core/components/RichTextEditor";
 import { RichText } from "@/core/components/RichText";
 import { CampaignIcon } from "@/core/components/CampaignIcon";
-import { CampaignIconPicker } from "./CampaignIconPicker";
+import { CampaignIconPicker } from "@/core/components/CampaignIconPicker";
 import type { Campaign } from "../types/campaign.types";
 
 interface Props {
@@ -56,7 +56,7 @@ export function CampaignHeader({ campaign, isDM, memberCount, onEditDescription,
             minHeight="5rem"
           />
           <div className="flex items-center gap-2">
-            <Button size="sm" onClick={handleSave} disabled={saving}>
+            <Button size="sm" onClick={() => void handleSave()} disabled={saving}>
               <Check className="h-3.5 w-3.5 mr-1" />
               {saving ? "Saving…" : "Save"}
             </Button>
