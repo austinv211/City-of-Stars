@@ -84,3 +84,10 @@ export function choiceFor(c: Currency): MoneyChoice {
 export function sameCurrency(a: Currency, b: Currency): boolean {
   return same(a, b) || (usesDndCoins(a) && usesDndCoins(b));
 }
+
+/** "D&D coins", or "Dollars · 1 GP = $100". */
+export function currencySummary(c: Currency): string {
+  return usesDndCoins(c)
+    ? "D&D coins"
+    : `${c.name} · 1 GP = ${formatPrices("1 GP", c)}`;
+}

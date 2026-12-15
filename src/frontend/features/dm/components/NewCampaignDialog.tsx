@@ -13,7 +13,7 @@ import {
   ResponsiveDialogTitle,
 } from "@/core/components/ui/responsive-dialog";
 import type { Currency } from "@/core/lib/currency";
-import { CampaignIconPicker } from "./CampaignIconPicker";
+import { CampaignIconPicker } from "@/core/components/CampaignIconPicker";
 import { MoneyStep } from "./MoneyStep";
 import { currencyChoice, type MoneyChoice } from "../lib/campaignSetup";
 
