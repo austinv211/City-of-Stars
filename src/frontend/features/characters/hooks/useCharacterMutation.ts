@@ -37,7 +37,7 @@ export function useCharacterMutation() {
       charId = await insertCharacter(character, campaignId, user.id, portraitUrl);
       await applyScoresAndStats(character, charId);
       await applyGrants(character, charId);
-      await applyEquipment(character, charId);
+      await applyEquipment(character, charId, campaignId);
       await finalizePortrait(user.id, charId, state.portraitFile, uploaded);
       return charId;
     } catch (err) {

@@ -213,6 +213,7 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string
+          currency: Json
           current_session: number
           description: string | null
           icon: string | null
@@ -223,6 +224,7 @@ export type Database = {
         Insert: {
           created_at?: string
           created_by: string
+          currency?: Json
           current_session?: number
           description?: string | null
           icon?: string | null
@@ -233,6 +235,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string
+          currency?: Json
           current_session?: number
           description?: string | null
           icon?: string | null
@@ -765,6 +768,7 @@ export type Database = {
           languages_known: string[]
           level: number
           level_up_pending: boolean
+          money: Json
           name: string
           owner_id: string
           personality_traits: string | null
@@ -828,6 +832,7 @@ export type Database = {
           languages_known?: string[]
           level?: number
           level_up_pending?: boolean
+          money?: Json
           name: string
           owner_id: string
           personality_traits?: string | null
@@ -891,6 +896,7 @@ export type Database = {
           languages_known?: string[]
           level?: number
           level_up_pending?: boolean
+          money?: Json
           name?: string
           owner_id?: string
           personality_traits?: string | null
@@ -1979,7 +1985,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      backfill_campaign_money: {
+        Args: { p_campaign_id: string; p_currency: Json }
+        Returns: undefined
+      }
       campaign_from_media_path: { Args: { p_name: string }; Returns: string }
+      change_campaign_currency: {
+        Args: { p_campaign_id: string; p_currency: Json }
+        Returns: undefined
+      }
+      currency_is_valid: { Args: { c: Json }; Returns: boolean }
       end_wild_magic_surge: { Args: { p_id: string }; Returns: undefined }
       find_user_id_by_email: { Args: { target_email: string }; Returns: string }
       get_campaign_current_session: {
@@ -2029,6 +2044,9 @@ export type Database = {
       is_campaign_member: { Args: { _campaign_id: string }; Returns: boolean }
       is_email_allowed: { Args: { user_email: string }; Returns: boolean }
       level_up_campaign: { Args: { campaign_id: string }; Returns: undefined }
+      money_of: { Args: { c: Json; v: number }; Returns: Json }
+      money_tidy: { Args: { w: Json }; Returns: Json }
+      money_value: { Args: { c: Json; w: Json }; Returns: number }
       reorder_initiative: {
         Args: { p_encounter_id: string }
         Returns: undefined
@@ -2046,6 +2064,10 @@ export type Database = {
       set_campaign_session: {
         Args: { p_campaign_id: string; p_session: number }
         Returns: undefined
+      }
+      set_money: {
+        Args: { p_character_id: string; p_expected: Json; p_next: Json }
+        Returns: Json
       }
       tick_encounter_effects: {
         Args: {

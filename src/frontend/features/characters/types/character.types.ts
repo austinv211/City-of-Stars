@@ -33,7 +33,10 @@ export interface Character {
   is_locked: boolean;
   backstory: string | null;
   alignment: string | null;
+  /** Unread since money moved to `money` (decision 0027, R11); dropped next release. */
   currency_dollars: number;
+  /** Counts per denomination of the campaign's currency (decision 0041). */
+  money: Record<string, number>;
   spellcasting_ability: string | null;
   // Vital stats
   ac: number | null;

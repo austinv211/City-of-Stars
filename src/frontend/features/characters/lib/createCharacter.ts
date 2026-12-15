@@ -7,12 +7,14 @@ import { withBonuses } from "../types/wizard.types";
 import type { AbilityName, AbilityScores } from "../types/character.types";
 import type { WizardState } from "../types/wizard.types";
 import { applySync } from "./applySync";
-import { carriedColumns } from "./rebuildCharacter";
+import { carriedColumns, openingWallet } from "./rebuildCharacter";
 import { EMPTY_HOLDINGS, planSync } from "./buildSync";
 import { nameOf } from "./grantLabels";
 import { startingArmor } from "./armorClass";
 import { sheetEffects } from "./sheetEffects";
 import { equipmentCatalog, matchItem } from "./equipmentCatalog";
+import { startingKit } from "./startingMoney";
+import { loadCampaignCurrency, setMoney } from "@/core/lib/money";
 
 /**
  * The steps of creating a character from the wizard, in order. The rules
@@ -176,17 +178,22 @@ export async function applyGrants(
 /**
  * Starting equipment from the picked A/B options, with its armor put on and
  * the AC that gives. Each item gets its SRD weight and stats line, so
- * carrying capacity counts it. Coins become one Gold Pieces line.
+ * carrying capacity counts it. Starting gold goes into the wallet instead,
+ * unless this is a rebuild, which keeps the original's money.
  */
 export async function applyEquipment(
   { state, built, ruleset }: NewCharacter,
   charId: string,
+  campaignId: string,
 ): Promise<void> {
-  const totals = new Map<string, number>();
-  for (const { value, amount } of built.equipment) {
-    const name = value === "gp" ? "Gold Pieces" : value;
-    totals.set(name, (totals.get(name) ?? 0) + amount);
-  }
+  // Starting gold is money in the campaign's own currency, not an item (R15).
+  const currency = await loadCampaignCurrency(campaignId);
+  const { wallet: startingGold, items: totals } = startingKit(
+    built.equipment,
+    currency,
+  );
+  const wallet = openingWallet(state, startingGold);
+  if (Object.keys(wallet).length > 0) await setMoney(charId, {}, wallet);
   const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
   const { equipped, ac } = startingArmor(
     [...totals.keys()],

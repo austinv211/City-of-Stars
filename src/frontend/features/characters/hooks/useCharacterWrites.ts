@@ -1,4 +1,6 @@
 import { supabase } from "@/lib/supabase";
+import { setMoney } from "@/core/lib/money";
+import type { Wallet } from "@/core/lib/currency";
 import type { AbilityName, CharacterWithScores } from "../types/character.types";
 
 /** The sheet's direct edits to the character row and its scores. */
@@ -29,9 +31,10 @@ export function useCharacterWrites(
         .eq("id", character.id);
       onRefresh();
     },
-    /** Currency is shown from local state, so this doesn't refresh. */
-    saveCurrency: async (dollars: number) => {
-      await characters().update({ currency_dollars: dollars }).eq("id", character.id);
+    /** Refused (40001) if the money changed since `expected` was shown. */
+    saveMoney: async (expected: Wallet, next: Wallet) => {
+      await setMoney(character.id, expected, next);
+      onRefresh();
     },
   };
 }
