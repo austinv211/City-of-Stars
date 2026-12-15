@@ -15,7 +15,10 @@
   [0037](../decisions/0037-wild-forms-scope.md),
   [0053](../decisions/0053-transformation-state.md),
   [0054](../decisions/0054-wild-shape-duration.md),
-  [0055](../decisions/0055-stage-3-stacked-prs.md)
+  [0055](../decisions/0055-stage-3-stacked-prs.md),
+  [0056](../decisions/0056-transformation-scene.md),
+  [0057](../decisions/0057-form-icons.md),
+  [0058](../decisions/0058-portrait-slot.md)
 
 ## User story
 
@@ -66,16 +69,19 @@ general name.
 
 ### Add-on
 
-- **R2:** **Transformation scene.** Shape-shifting plays a short scene
-  (under 2 seconds, skippable, instant with reduced motion): the portrait
-  morphs into the form's art, then the sheet and the character's card
-  (campaign page, encounter) restyle with the form's icon, name and accent
-  colour. Returning plays it in reverse. Screen readers hear "Now a Brown
-  Bear" (and "Back to normal").
-- **R3:** **Form art.** A player sets a picture for each known form and
-  for each disguise. Without one, the form shows a default icon by
-  creature group (e.g. bear, cat, bird, wolf, spider, fish), not one per
-  beast.
+- **R2:** **Transformation scene.** Shape-shifting plays the leaf burst
+  (decision [0056](../decisions/0056-transformation-scene.md)): under 2
+  seconds, skippable, a plain fade with reduced motion. The portrait gives
+  way to the form's art or icon on the sheet, the campaign page's character
+  card and the encounter, each through the add-on's portrait slot (decision
+  [0058](../decisions/0058-portrait-slot.md)), with the form's name and
+  accent colour. Returning plays it in reverse. Screen readers hear "Now a
+  Wolf" (and "Back to normal").
+- **R3:** **Form art.** A player sets a picture for each known form from a
+  Form art panel on the sheet, and removes it again. Without one, the form
+  shows its creature group's icon (decision
+  [0057](../decisions/0057-form-icons.md)), not one per beast. (Disguise
+  art comes with disguises in 3d.)
 - **R4:** **Custom forms.** The DM adds forms to the campaign, starting
   from any SRD Beast's stat block or from scratch, and chooses which
   Druids may know them. Custom forms obey the same rules as SRD forms
