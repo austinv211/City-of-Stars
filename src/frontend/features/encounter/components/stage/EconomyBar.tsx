@@ -1,6 +1,7 @@
 import { Button } from "@/core/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { ActionCategory, EncounterParticipant } from "../../types/encounter.types";
+import type { EncounterParticipant } from "../../types/encounter.types";
+import type { SlotCategory } from "../../lib/encounterAbilities";
 import {
   ACTION_BTN_OVERRIDES,
   CLASS_BONUS_ACTIONS,
@@ -13,7 +14,7 @@ import {
 } from "./actionCatalog";
 import type { CombatRolls, TurnFlag } from "./useCombatRolls";
 
-export type SlotCategory = Exclude<ActionCategory, "free">;
+
 
 /** A campaign ability in a slot's row (R8): using it also spends the slot. */
 export interface CampaignActionEntry extends ActionEntry {
