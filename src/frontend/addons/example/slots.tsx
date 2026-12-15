@@ -54,6 +54,11 @@ export function Settings({ settings, onChange }: SlotProps["settings"]) {
   );
 }
 
+/** Draws the app's portrait untouched, so the example changes nothing visible. */
+export function Portrait({ children }: SlotProps["portrait"]) {
+  return children;
+}
+
 export function CreatorStep({ characterName }: SlotProps["creatorStep"]) {
   return (
     <p className="text-sm">
