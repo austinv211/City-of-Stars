@@ -4,6 +4,7 @@ import { Checkbox } from "@/core/components/ui/checkbox";
 import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
 import { NativeSelect } from "@/core/components/ui/native-select";
+import { ChoiceButton } from "@/core/components/ChoiceButton";
 import { Textarea } from "@/core/components/ui/textarea";
 import {
   ResponsiveDialog,
@@ -20,7 +21,6 @@ import {
   type Slot,
   type Who,
 } from "@/core/lib/mechanics";
-import { cn } from "@/lib/utils";
 import {
   abilityDraft,
   checkAbility,
@@ -33,31 +33,6 @@ const WHO: { id: Who; name: string }[] = [
   { id: "player", name: "Player" },
   { id: "dm", name: "DM only" },
 ];
-
-function Choice({
-  checked,
-  label,
-  onSelect,
-}: {
-  checked: boolean;
-  label: string;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={checked}
-      onClick={onSelect}
-      className={cn(
-        "min-h-11 border px-3 text-left text-sm",
-        checked ? "border-primary bg-primary/10" : "border-border",
-      )}
-    >
-      {label}
-    </button>
-  );
-}
 
 function CostFields({
   d,
@@ -124,12 +99,12 @@ function CharacterFields({
         aria-labelledby="ability-characters"
         className="grid gap-2 sm:grid-cols-2"
       >
-        <Choice
+        <ChoiceButton
           checked={d.allCharacters}
           label="Every character"
           onSelect={() => set({ allCharacters: true })}
         />
-        <Choice
+        <ChoiceButton
           checked={!d.allCharacters}
           label="Chosen characters"
           onSelect={() => set({ allCharacters: false })}
@@ -229,7 +204,7 @@ export function AbilityDialog({
               className="grid gap-2 sm:grid-cols-3"
             >
               {WHO.map((w) => (
-                <Choice
+                <ChoiceButton
                   key={w.id}
                   checked={d.who === w.id}
                   label={w.name}

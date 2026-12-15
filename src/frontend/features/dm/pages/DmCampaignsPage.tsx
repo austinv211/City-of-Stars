@@ -1,3 +1,4 @@
+import { DmRollRequests } from "@/core/components/rolls/DmRollRequests";
 import { useState } from "react";
 import { BookOpen, Plus, TrendingUp } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
@@ -86,6 +87,7 @@ function ActiveCampaign({ campaign, userId }: { campaign: Campaign; userId?: str
         canChange={campaign.created_by === userId}
         onChanged={refreshCampaign}
       />
+      <DmRollRequests campaignId={campaign.id} />
       <CampaignSessionTabs
         currentSession={campaign.current_session}
         sessionLabel={campaign.session_label}
