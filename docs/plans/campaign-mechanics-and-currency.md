@@ -1,6 +1,7 @@
 # Campaign mechanics and currency
 
-- **Branch:** `feature/generalization` (from `origin/master`)
+- **Branch:** `feature/generalization` (from `origin/master`), then stacked
+  `-setup`, `-mechanics` and `-rolls` branches ([0043](../decisions/0043-stage-1-in-stacked-prs.md), proposed)
 - **Status:** Agreed
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 1
