@@ -49,9 +49,13 @@ function BasicsStep({
   const descId = useId();
   return (
     <div className="space-y-5">
-      <div className="flex items-end gap-3">
+      {/* Top-aligned, with Label's own style, so "Icon" sits level with
+          "Name" (issue #30). */}
+      <div className="flex items-start gap-3">
         <div className="space-y-1.5">
-          <span className="block text-xs text-muted-foreground">Icon</span>
+          <div>
+            <span className="text-sm font-medium leading-none">Icon</span>
+          </div>
           <CampaignIconPicker
             icon={icon}
             onChange={(next) => {

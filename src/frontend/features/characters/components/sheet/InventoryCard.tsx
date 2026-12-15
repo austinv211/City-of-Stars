@@ -18,7 +18,7 @@ export function InventoryCard({
   inventory,
   final,
   rules,
-  canEdit,
+  canChangeMoney,
   onSaveMoney,
   onRefreshInventory,
 }: {
@@ -26,7 +26,8 @@ export function InventoryCard({
   inventory: CharacterInventoryItem[];
   final: AbilityScores;
   rules: ReturnType<typeof useSheetRules>;
-  canEdit: boolean;
+  /** The owner and the DM, edit mode or not (decision 0044). */
+  canChangeMoney: boolean;
   onSaveMoney: (expected: Wallet, next: Wallet) => Promise<void>;
   onRefreshInventory: () => void;
 }) {
@@ -38,7 +39,7 @@ export function InventoryCard({
         <MoneyCard
           wallet={character.money}
           currency={currency}
-          canEdit={canEdit}
+          canEdit={canChangeMoney}
           onSave={onSaveMoney}
         />
 

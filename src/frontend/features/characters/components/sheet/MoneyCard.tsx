@@ -191,11 +191,15 @@ export function MoneyCard({
   const [denomId, setDenomId] = useState(() => defaultDenom(currency));
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const headingId = useId();
 
   const change = moneyChange(wallet, currency, mode, text, denomId);
 
   async function apply() {
-    if (!change.next) return;
+    if (!change.next) {
+      setProblem(change.blocked ?? null);
+      return;
+    }
     setSaving(true);
     setProblem(null);
     try {
@@ -213,8 +217,8 @@ export function MoneyCard({
   }
 
   return (
-    <section className="space-y-4">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+    <section aria-labelledby={headingId} className="space-y-4">
+      <h4 id={headingId} className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Money
       </h4>
       <Balance wallet={wallet} currency={currency} />
@@ -257,9 +261,17 @@ export function MoneyCard({
               {problem}
             </p>
           )}
+          {/* Blocked, it stays pressable so a tap can say why (decision
+              0045), and looks muted rather than a dimmed blue. */}
           <Button
-            className="h-12 w-full"
-            disabled={!change.next || saving}
+            className={cn(
+              "h-12 w-full",
+              !change.next &&
+                "cursor-not-allowed bg-border text-muted-foreground hover:bg-border",
+            )}
+            aria-disabled={!change.next}
+            title={change.blocked}
+            disabled={saving}
             onClick={() => void apply()}
           >
             {change.label}

@@ -171,6 +171,8 @@ export function SheetCombat({ v }: { v: SheetView }) {
     expend,
     recover,
     canEdit,
+    isOwn,
+    isDM,
     onRefreshInventory,
     onRefreshAttacks,
     onRefreshSpells,
@@ -226,7 +228,7 @@ export function SheetCombat({ v }: { v: SheetView }) {
         inventory={inventory}
         final={final}
         rules={rules}
-        canEdit={canEdit}
+        canChangeMoney={isOwn || isDM}
         onSaveMoney={writes.saveMoney}
         onRefreshInventory={onRefreshInventory}
       />
