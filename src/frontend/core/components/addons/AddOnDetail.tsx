@@ -51,7 +51,10 @@ export function AddOnDetail({
           >
             <listing.Art />
             <div className="space-y-4 p-6">
-              <SheetTitle data-font="epic" className="text-2xl font-semibold">
+              <SheetTitle
+                data-font="epic"
+                className="bg-none text-2xl font-semibold leading-tight text-foreground"
+              >
                 {listing.name}
               </SheetTitle>
               <SheetDescription className="text-base leading-relaxed text-foreground">
