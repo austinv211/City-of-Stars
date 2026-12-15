@@ -1,3 +1,4 @@
+import type { Wallet } from "@/core/lib/currency";
 import type {
   AbilityName,
   AbilityScoreMethod,
@@ -43,6 +44,8 @@ export interface RebuildSource {
   name: string;
   campaignId: string;
   artUrl: string | null;
+  /** The original's wallet: a rebuild keeps its money (decision 0046). */
+  money: Wallet;
   personality: Pick<
     Character,
     "personality_traits" | "ideals" | "bonds" | "flaws" | "features_notes"

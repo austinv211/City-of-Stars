@@ -16,6 +16,8 @@ export interface MoneyChange {
   after: string;
   /** The apply button: "Spend 15 GP", "Add $20". */
   label: string;
+  /** Why the button is blocked, when `next` is null (decision 0045). */
+  blocked?: string;
 }
 
 /** The smallest denomination: typed decimal amounts are counted in it. */
@@ -26,7 +28,7 @@ const smallestId = (c: Currency) =>
   ).id;
 
 function amountLabel(text: string, count: number | null, denomId: string, c: Currency) {
-  if (count === null) return text.trim();
+  if (count === null || text.trim() === "") return text.trim();
   if (c.kind === "decimal") return formatMoney({ [smallestId(c)]: count }, c);
   const symbol = c.denominations.find((d) => d.id === denomId)?.symbol ?? "";
   return c.symbolAfter ? `${text.trim()} ${symbol}` : `${symbol}${text.trim()}`;
@@ -49,13 +51,27 @@ export function moneyChange(
   const label = `${verb} ${amountLabel(text, count, denomId, c)}`.trim();
   if (count === null) {
     const example = c.kind === "decimal" ? "12.50" : "15";
-    return { next: null, after: `Type an amount like ${example}`, label };
+    const hint = `Type an amount like ${example}`;
+    return { next: null, after: hint, label, blocked: `${hint}.` };
   }
-  if (count === 0) return { next: null, after: formatMoney(wallet, c), label };
+  if (count === 0) {
+    return {
+      next: null,
+      after: formatMoney(wallet, c),
+      label,
+      blocked: "Type an amount first.",
+    };
+  }
   const id = c.kind === "decimal" ? smallestId(c) : denomId;
   const next =
     mode === "spend"
       ? spendMoney(wallet, count, id, c)
       : addMoney(wallet, count, id, c);
-  return { next, after: next ? formatMoney(next, c) : "Not enough money", label };
+  if (next) return { next, after: formatMoney(next, c), label };
+  return {
+    next,
+    after: "Not enough money",
+    label,
+    blocked: `Not enough money: this character has ${formatMoney(wallet, c)}.`,
+  };
 }
