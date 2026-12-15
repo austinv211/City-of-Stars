@@ -39,7 +39,7 @@ describe("rollLabel and outcome", () => {
     expect(rollLabel(req("save", { ability: "wisdom" }))).toBe("Wisdom saving throw");
     expect(rollLabel(req("check", { ability: "strength" }))).toBe("Strength check");
     expect(rollLabel(req("skill", { skill: "Perception" }))).toBe("Perception check");
-    expect(rollLabel(req("custom", { dice: " 2d6+1 " }))).toBe("2d6+1");
+    expect(rollLabel(req("custom", { dice: " 2d6+1 " }))).toBe("2d6+1 roll");
   });
 
   it("R23: meets the DC to pass; no DC, no verdict", () => {

@@ -50,6 +50,11 @@ export interface PoolRollOptions {
   disadvantage: boolean;
   rollType: string;
   context?: RollContext;
+  /**
+   * false: show and broadcast the roll but leave the roll log to the caller.
+   * A roll request's answer is logged by answer_roll_request, linked to it.
+   */
+  record?: boolean;
 }
 
 interface DiceContextValue {
@@ -183,12 +188,12 @@ export function DiceProvider({ children }: { children: React.ReactNode }) {
 
   /** Show, broadcast and record a roll, and count it in the party's tallies. */
   const publish = useCallback(
-    (b: DiceRollBroadcast, campaignId: string, d20?: number) => {
+    (b: DiceRollBroadcast, campaignId: string, d20?: number, record = true) => {
       addToHistory(b);
       if (b.kind !== "action") setAnimQueue((prev) => [...prev, b]);
       void channelRef.current?.send({ type: "broadcast", event: "roll", payload: b });
 
-      if (user) {
+      if (user && record) {
         void supabase
           .from("dice_rolls")
           .insert({
@@ -270,6 +275,7 @@ export function DiceProvider({ children }: { children: React.ReactNode }) {
         },
         opts.campaignId,
         r.d20,
+        opts.record,
       );
       return total;
     },

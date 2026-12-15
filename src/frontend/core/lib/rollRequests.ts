@@ -43,7 +43,7 @@ export const ROLL_SKILLS = [
 
 const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** "Wisdom saving throw", "Perception check", "2d6+1". */
+/** "Wisdom saving throw", "Perception check", "2d6+1 roll". */
 export function rollLabel(r: {
   kind: string;
   ability: string | null;
@@ -58,7 +58,7 @@ export function rollLabel(r: {
     case "skill":
       return `${r.skill ?? ""} check`;
     default:
-      return (r.dice ?? "").trim();
+      return `${(r.dice ?? "").trim()} roll`;
   }
 }
 
