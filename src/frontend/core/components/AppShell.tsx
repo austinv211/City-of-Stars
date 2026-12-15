@@ -14,6 +14,7 @@ import { TitleBar } from "@/core/components/TitleBar";
 import { NavSections } from "@/core/components/nav/NavSections";
 import { MobileNav } from "@/core/components/nav/MobileNav";
 import { RequestsButton } from "@/core/components/mechanics/RequestsButton";
+import { RollRequestBanner } from "@/core/components/rolls/RollRequestBanner";
 import { PhoneAppBar } from "@/core/components/nav/PhoneAppBar";
 import { CampaignSelector } from "@/core/components/nav/CampaignSelector";
 import { TabletRail } from "@/core/components/nav/TabletRail";
@@ -165,6 +166,7 @@ export default function AppShell() {
                 tabIndex={0}
                 className="flex min-w-0 flex-1 flex-col overflow-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40 md:pb-[var(--safe-bottom)] md:pr-[var(--safe-right)] md:pt-[var(--safe-top)]"
               >
+                <RollRequestBanner />
                 <Outlet />
               </main>
             </div>
