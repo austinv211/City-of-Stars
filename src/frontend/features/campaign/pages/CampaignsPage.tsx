@@ -15,6 +15,7 @@ import {
   Radio,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CampaignAddOns } from "../components/CampaignAddOns";
 
 
 export default function CampaignsPage() {
@@ -149,6 +150,8 @@ export default function CampaignsPage() {
                   memberCount={characters.length}
                 />
               </div>
+
+              <CampaignAddOns campaignId={campaign.id} isDM={false} />
 
               <CampaignSessionTabs
                 currentSession={currentSession}

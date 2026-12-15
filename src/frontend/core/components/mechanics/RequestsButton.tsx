@@ -18,12 +18,15 @@ import { NoticeRollDialog } from "../rolls/NoticeRollDialog";
 import type { Notice } from "@/core/lib/mechanics";
 import { WaitingRolls } from "../rolls/WaitingRolls";
 import { useWaitingRolls } from "@/core/hooks/useWaitingRolls";
+import { useAddOnNotices } from "@/core/hooks/useAddOnNotices";
+import { useAddOnRegistry } from "@/core/addons/addOnsState";
+import { AddOnNotices } from "../addons/AddOnNotices";
 
 /**
  * The request badge (R7): on every page, the count of what waits on the DM
  * (ability requests and trigger notices), or on a player (their own
- * requests and the rolls the DM asked them for, R21). Hidden when nothing
- * waits.
+ * requests, the rolls the DM asked them for (R21) and add-on switches,
+ * decision 0052). Hidden when nothing waits.
  */
 export function RequestsButton({ className }: { className?: string }) {
   const { campaign, isDM } = useCampaign();
@@ -32,7 +35,10 @@ export function RequestsButton({ className }: { className?: string }) {
   const [rollFor, setRollFor] = useState<Notice | null>(null);
   const names = useCharacterNames(campaign?.id, open);
   const rolls = useWaitingRolls();
-  const count = m.requests.length + m.notices.length + rolls.length;
+  const addOns = useAddOnNotices(isDM ? undefined : campaign?.id);
+  const registry = useAddOnRegistry();
+  const others = rolls.length + addOns.notices.length;
+  const count = m.requests.length + m.notices.length + others;
   if (count === 0 && !open) return null;
 
   return (
@@ -58,10 +64,15 @@ export function RequestsButton({ className }: { className?: string }) {
             <ResponsiveDialogTitle>Requests</ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody className="space-y-4">
+            <AddOnNotices
+              notices={addOns.notices}
+              listings={registry.map((e) => e.listing)}
+              onDismiss={() => void addOns.dismiss()}
+            />
             {rolls.length > 0 && (
               <WaitingRolls rolls={rolls} onPick={() => setOpen(false)} />
             )}
-            {(rolls.length === 0 || m.requests.length + m.notices.length > 0) && (
+            {(others === 0 || m.requests.length + m.notices.length > 0) && (
               <RequestsList
                 isDM={isDM}
                 requests={m.requests}
