@@ -37,9 +37,10 @@ Campaign currency and character money (decisions 0028, 0029, 0039, 0040,
 
 ## Gotchas
 
-- `formatPrices` leaves text alone when the currency _is_ D&D coins
-  (`usesDndCoins`), even if the DM renamed it, so "11 GP" isn't rewritten
-  as "11 GP" via a lossy round trip.
+- `formatPrices` leaves text exactly as the rules wrote it when the
+  currency has D&D's coins (`usesDndCoins`), even if the DM renamed the
+  currency, and even when it was loaded from the database (a different
+  object from `DND_COINS`).
 - Electrum is `noChange`: it can be spent and added but change is never
   given in it.
 - Converting wallets rounds **down** to whole smallest units, so changing
