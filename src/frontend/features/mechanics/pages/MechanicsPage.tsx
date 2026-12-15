@@ -23,6 +23,8 @@ import {
 import { useMechanicsEditor, type MechanicKind } from "../hooks/useMechanicsEditor";
 import { MechanicRow } from "../components/MechanicRow";
 import { MechanicsEmpty } from "../components/MechanicsEmpty";
+import { CampaignLog } from "../components/CampaignLog";
+import { useCampaignLog } from "../hooks/useCampaignLog";
 import { MeterDialog } from "../components/MeterDialog";
 import { AbilityDialog } from "../components/AbilityDialog";
 import { TriggerEditor } from "../components/TriggerEditor";
@@ -179,6 +181,7 @@ export default function MechanicsPage() {
 
 function MechanicsEditor({ campaignId }: { campaignId: string }) {
   const ed = useMechanicsEditor(campaignId);
+  const log = useCampaignLog(campaignId, ed.values);
   const names = useCharacterNames(campaignId, true);
   const [editing, setEditing] = useState<Editing | null>(null);
   const [deleting, setDeleting] = useState<Deleting | null>(null);
@@ -278,6 +281,7 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
               />
             ))}
           </Section>
+          <CampaignLog entries={log} />
         </>
       )}
 
