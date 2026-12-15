@@ -149,7 +149,7 @@ function OptionButton({
         {selected && <Check className="size-3" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium">{option.label}</span>
+        <span className="block font-medium">{prices(option.label)}</span>
         {option.hint && (
           <span className="line-clamp-2 text-xs text-muted-foreground">
             {prices(plainText(option.hint))}
@@ -232,6 +232,7 @@ export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Prop
   const headingId = useId();
   const steppers = choice.choose === "ability" && choice.count > 1;
   const open = reopened || !done;
+  const prices = usePrices();
 
   return (
     <section
@@ -297,7 +298,7 @@ export function ChoicePicker({ choice, onChange, disabled, abilityTotals }: Prop
         </div>
       ) : (
         <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-sm">{pickedSummary(choice)}</p>
+          <p className="min-w-0 text-sm">{prices(pickedSummary(choice))}</p>
           <Button
             variant="ghost"
             size="sm"
