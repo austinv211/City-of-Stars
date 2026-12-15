@@ -233,7 +233,7 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
               <MechanicRow
                 key={m.id}
                 {...row("meter", m.id, m.name, m.enabled, i, ed.meters.length)}
-                detail={`${m.scope === "party" ? "Party" : "Each character"} · ${String(m.min_value)}–${String(m.max_value)}`}
+                detail={`${m.scope === "party" ? "Party" : "Each character"} · ${String(m.min_value)}–${String(m.max_value)} · starts at ${String(m.start_value)}`}
                 onEdit={() => setEditing({ kind: "meter", item: m })}
               >
                 <MeterSegments

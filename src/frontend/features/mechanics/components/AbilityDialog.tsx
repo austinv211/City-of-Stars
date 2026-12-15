@@ -116,9 +116,12 @@ function CharacterFields({
     });
   return (
     <div className="space-y-2">
+      <p id="ability-characters" className="text-sm font-medium">
+        Which characters have it
+      </p>
       <div
         role="radiogroup"
-        aria-label="Who can use it"
+        aria-labelledby="ability-characters"
         className="grid gap-2 sm:grid-cols-2"
       >
         <Choice
@@ -216,19 +219,24 @@ export function AbilityDialog({
             />
           </div>
           <CostFields d={d} meters={meters} set={set} />
-          <div
-            role="radiogroup"
-            aria-label="Who uses it"
-            className="grid gap-2 sm:grid-cols-3"
-          >
-            {WHO.map((w) => (
-              <Choice
-                key={w.id}
-                checked={d.who === w.id}
-                label={w.name}
-                onSelect={() => set({ who: w.id })}
-              />
-            ))}
+          <div className="space-y-1.5">
+            <p id="ability-who" className="text-sm font-medium">
+              Who uses it
+            </p>
+            <div
+              role="radiogroup"
+              aria-labelledby="ability-who"
+              className="grid gap-2 sm:grid-cols-3"
+            >
+              {WHO.map((w) => (
+                <Choice
+                  key={w.id}
+                  checked={d.who === w.id}
+                  label={w.name}
+                  onSelect={() => set({ who: w.id })}
+                />
+              ))}
+            </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="ability-slot">In an encounter, it uses</Label>

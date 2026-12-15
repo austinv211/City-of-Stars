@@ -35,7 +35,7 @@ export function MechanicRow({
       className={cn("space-y-2 border-t border-border py-3", !enabled && "opacity-60")}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[min(100%,16rem)] flex-1">
           <p className="font-medium">{title}</p>
           {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
         </div>
