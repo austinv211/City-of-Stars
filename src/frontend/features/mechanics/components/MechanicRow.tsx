@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * One meter, ability or trigger in the DM's list: turn it on or off (R6),
- * move it, edit it or delete it (R1).
+ * move it, edit it or delete it (R1). An add-on's own mechanic names the
+ * add-on, and while it's on can be edited but not deleted or switched off
+ * (add-on base R5).
  */
 export function MechanicRow({
   title,
@@ -18,6 +20,8 @@ export function MechanicRow({
   onMove,
   onEdit,
   onDelete,
+  owner,
+  locked = false,
 }: {
   title: string;
   detail?: string;
@@ -29,6 +33,10 @@ export function MechanicRow({
   onMove: (dir: -1 | 1) => void;
   onEdit: () => void;
   onDelete: () => void;
+  /** The add-on this came from. */
+  owner?: string;
+  /** The owning add-on is on. */
+  locked?: boolean;
 }) {
   return (
     <li
@@ -38,6 +46,7 @@ export function MechanicRow({
         <div className="min-w-[min(100%,16rem)] flex-1">
           <p className="font-medium">{title}</p>
           {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
+          {owner && <p className="text-xs text-primary">From {owner}</p>}
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -45,6 +54,7 @@ export function MechanicRow({
             role="switch"
             aria-checked={enabled}
             aria-label={`Show ${title} to players`}
+            disabled={locked}
             onClick={onToggle}
             className={cn(
               "min-h-11 border px-3 text-sm font-medium",
@@ -85,15 +95,17 @@ export function MechanicRow({
             >
               <Pencil className="size-4" />
             </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-11 hover:text-destructive"
-              aria-label={`Delete ${title}`}
-              onClick={onDelete}
-            >
-              <Trash2 className="size-4" />
-            </Button>
+            {!locked && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-11 hover:text-destructive"
+                aria-label={`Delete ${title}`}
+                onClick={onDelete}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            )}
           </div>
         </div>
       </div>

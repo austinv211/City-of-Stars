@@ -30,6 +30,7 @@ import { AbilityDialog } from "../components/AbilityDialog";
 import { TriggerEditor } from "../components/TriggerEditor";
 import { triggerSentence } from "../lib/triggerSentence";
 import { newTrigger } from "../lib/triggerDraft";
+import { useAddOnRegistry, useCurrentAddOns } from "@/core/addons/addOnsState";
 
 type Editing =
   | { kind: "meter"; item?: Meter }
@@ -198,6 +199,12 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
   const run = (p: Promise<void>) =>
     void p.catch(() => toast.error("That didn't save. Try again."));
   const done = () => setEditing(null);
+  const registry = useAddOnRegistry();
+  const addOns = useCurrentAddOns();
+  const addOnName = (id: string) =>
+    registry.find((e) => e.listing.id === id)?.listing.name;
+  const addOnOn = (id: string) =>
+    addOns.rows.some((r) => r.addon_id === id && r.enabled);
   const row = (
     kind: MechanicKind,
     id: string,
@@ -205,8 +212,11 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
     enabled: boolean,
     i: number,
     count: number,
+    addonId: string | null,
   ) => ({
     title: name,
+    owner: addonId ? (addOnName(addonId) ?? addonId) : undefined,
+    locked: addonId ? addOnOn(addonId) : false,
     enabled,
     first: i === 0,
     last: i === count - 1,
@@ -232,7 +242,15 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
             {ed.meters.map((m, i) => (
               <MechanicRow
                 key={m.id}
-                {...row("meter", m.id, m.name, m.enabled, i, ed.meters.length)}
+                {...row(
+                  "meter",
+                  m.id,
+                  m.name,
+                  m.enabled,
+                  i,
+                  ed.meters.length,
+                  m.addon_id,
+                )}
                 detail={`${m.scope === "party" ? "Party" : "Each character"} · ${String(m.min_value)}–${String(m.max_value)} · starts at ${String(m.start_value)}`}
                 onEdit={() => setEditing({ kind: "meter", item: m })}
               >
@@ -250,7 +268,15 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
             {ed.abilities.map((a, i) => (
               <MechanicRow
                 key={a.id}
-                {...row("ability", a.id, a.name, a.enabled, i, ed.abilities.length)}
+                {...row(
+                  "ability",
+                  a.id,
+                  a.name,
+                  a.enabled,
+                  i,
+                  ed.abilities.length,
+                  a.addon_id,
+                )}
                 detail={[
                   a.cost_meter_id && a.cost_amount > 0
                     ? `+${String(a.cost_amount)} ${meterName(a.cost_meter_id)}`
@@ -276,7 +302,15 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
             {ed.triggers.map((t, i) => (
               <MechanicRow
                 key={t.id}
-                {...row("trigger", t.id, sentence(t), t.enabled, i, ed.triggers.length)}
+                {...row(
+                  "trigger",
+                  t.id,
+                  sentence(t),
+                  t.enabled,
+                  i,
+                  ed.triggers.length,
+                  t.addon_id,
+                )}
                 onEdit={() => setEditing({ kind: "trigger", item: t })}
               />
             ))}
