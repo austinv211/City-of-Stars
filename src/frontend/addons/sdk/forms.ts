@@ -65,9 +65,12 @@ export async function uploadCharacterImage(
 ): Promise<string> {
   const problem = imageProblem(file);
   if (problem) throw new Error(problem);
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) throw new Error("Sign in to upload a picture.");
-  const path = `${data.user.id}/${characterId}/${label}-${String(Date.now())}.${TYPES[file.type]}`;
+  // The local session, as the app's own uploads use; Storage checks the
+  // token itself, so no round trip to the auth server is needed.
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user) throw new Error("Sign in to upload a picture.");
+  const path = `${user.id}/${characterId}/${label}-${String(Date.now())}.${TYPES[file.type]}`;
   const bucket = supabase.storage.from("character-portraits");
   const { error } = await bucket.upload(path, file, { contentType: file.type });
   if (error) throw new Error(error.message);
