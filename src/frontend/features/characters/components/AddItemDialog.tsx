@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/core/components/ui/dialog";
 import { Input } from "@/core/components/ui/input";
+import { usePrices } from "@/core/context/currency";
 import { Label } from "@/core/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/tabs";
 import { Textarea } from "@/core/components/ui/textarea";
@@ -111,6 +112,7 @@ function ItemSearch({
   const [query, setQuery] = useState("");
   const campaignItems = useCampaignItemSearch(campaignId, query);
   const ruleResults = searchEquipment(catalog, query, 8);
+  const prices = usePrices();
   const pick = (item: NewItem) => {
     onPick(item);
     setQuery("");
@@ -152,7 +154,7 @@ function ItemSearch({
             <ResultButton
               key={`${entry.kind}:${entry.key}`}
               name={entry.name}
-              detail={`${entry.summary}${entry.cost ? ` · ${entry.cost}` : ""}`}
+              detail={prices(`${entry.summary}${entry.cost ? ` · ${entry.cost}` : ""}`)}
               onClick={() => pick(fromRules(entry))}
             />
           ))}

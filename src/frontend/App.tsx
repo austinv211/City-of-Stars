@@ -8,6 +8,7 @@ import {
 import { Toaster } from "@/core/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/core/context/AuthContext";
 import { CampaignProvider, useCampaign } from "@/core/context/CampaignContext";
+import { CampaignCurrencyProvider } from "@/core/context/CurrencyContext";
 import ProtectedRoute from "@/core/components/ProtectedRoute";
 import { ErrorBoundary } from "@/core/components/ErrorBoundary";
 import AppShell from "@/core/components/AppShell";
@@ -65,7 +66,9 @@ const router = createBrowserRouter(
         <Route
           element={
             <CampaignProvider>
-              <AppShell />
+              <CampaignCurrencyProvider>
+                <AppShell />
+              </CampaignCurrencyProvider>
             </CampaignProvider>
           }
         >
