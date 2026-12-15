@@ -70,3 +70,8 @@ export function outcome(
   if (total === null || dc === null) return null;
   return total >= dc ? "pass" : "fail";
 }
+
+/** "an Insight check", "a Wisdom saving throw". Labels start with a word or dice. */
+export function aOrAn(label: string): string {
+  return `${/^[aeiou]/i.test(label) ? "an" : "a"} ${label}`;
+}

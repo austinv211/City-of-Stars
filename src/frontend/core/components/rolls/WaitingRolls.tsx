@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Dices } from "lucide-react";
+import { aOrAn } from "@/core/lib/rollRequests";
 
 export interface WaitingRoll {
   targetId: string;
@@ -47,7 +48,7 @@ export function RollBanner({ rolls }: { rolls: WaitingRoll[] }) {
       className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-primary/10 px-4 py-2 text-sm"
     >
       <Dices className="size-4 text-primary" aria-hidden />
-      <span className="flex-1">{`The DM asks ${first.characterName} for a ${first.label}${more}.`}</span>
+      <span className="flex-1">{`The DM asks ${first.characterName} for ${aOrAn(first.label)}${more}.`}</span>
       <Link
         to={sheet(first)}
         className="min-h-11 content-center font-medium text-primary underline-offset-2 hover:underline"

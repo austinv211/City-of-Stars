@@ -3,7 +3,7 @@ import { Dices } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
 import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
-import { outcome, type Advantage } from "@/core/lib/rollRequests";
+import { aOrAn, outcome, type Advantage } from "@/core/lib/rollRequests";
 import { checkFace, type AnswerPlan } from "../../lib/rollAnswer";
 
 export interface RollPromptProps {
@@ -96,7 +96,7 @@ export function RollPrompt(p: RollPromptProps) {
     >
       <h2 id={titleId} className="flex items-center gap-2 font-semibold">
         <Dices className="size-4 text-primary" aria-hidden />
-        {`The DM asks for a ${p.label}`}
+        {`The DM asks for ${aOrAn(p.label)}`}
       </h2>
       {p.message && <p className="text-sm italic">{`“${p.message}”`}</p>}
       <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">

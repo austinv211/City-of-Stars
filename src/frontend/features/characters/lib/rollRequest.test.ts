@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ROLL_SKILLS, outcome, rollLabel } from "@/core/lib/rollRequests";
+import { ROLL_SKILLS, aOrAn, outcome, rollLabel } from "@/core/lib/rollRequests";
 import { SKILLS } from "../data/dnd2024.constants";
 import { answerPlan, checkFace } from "./rollAnswer";
 import type { CheckModifiers } from "./checkModifiers";
@@ -40,6 +40,12 @@ describe("rollLabel and outcome", () => {
     expect(rollLabel(req("check", { ability: "strength" }))).toBe("Strength check");
     expect(rollLabel(req("skill", { skill: "Perception" }))).toBe("Perception check");
     expect(rollLabel(req("custom", { dice: " 2d6+1 " }))).toBe("2d6+1 roll");
+  });
+
+  it("R21: reads as English before a vowel", () => {
+    expect(aOrAn("Insight check")).toBe("an Insight check");
+    expect(aOrAn("Wisdom saving throw")).toBe("a Wisdom saving throw");
+    expect(aOrAn("1d8 roll")).toBe("a 1d8 roll");
   });
 
   it("R23: meets the DC to pass; no DC, no verdict", () => {
