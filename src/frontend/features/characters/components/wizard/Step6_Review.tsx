@@ -1,3 +1,4 @@
+import { initialsOf } from "@/lib/initials";
 import { Button } from "@/core/components/ui/button";
 import { Separator } from "@/core/components/ui/separator";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
@@ -49,6 +50,14 @@ interface Props {
   built: BuiltCharacter;
 }
 
+/** The campaign's add-ons can ask for a choice here (add-on base R1). */
+function AddOnCreatorStep({ characterName }: { characterName: string }) {
+  // A new character joins the current campaign.
+  const { campaign } = useCampaign();
+  if (!campaign) return null;
+  return <AddOnSlot name="creatorStep" props={{ campaignId: campaign.id, characterName }} />;
+}
+
 export function Step6_Review({
   state,
   onCommit,
@@ -68,15 +77,8 @@ export function Step6_Review({
     ),
   );
   const hp = startingHitPoints(built, final.constitution);
-  // A new character joins the current campaign.
-  const { campaign } = useCampaign();
 
-  const initials = state.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+  const initials = initialsOf(state.name);
 
   return (
     <div className="space-y-6">
@@ -167,13 +169,7 @@ export function Step6_Review({
         </>
       )}
 
-      {/* The campaign's add-ons can ask for a choice here (R1, creator step). */}
-      {campaign && (
-        <AddOnSlot
-          name="creatorStep"
-          props={{ campaignId: campaign.id, characterName: state.name }}
-        />
-      )}
+      <AddOnCreatorStep characterName={state.name} />
 
       {error && (
         <div

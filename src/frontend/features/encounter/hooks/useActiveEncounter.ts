@@ -30,7 +30,7 @@ export function useActiveEncounter() {
       setLoading(false);
     }
 
-    load();
+    void load();
 
     const channel = supabase
       .channel(`encounter:${activeEncounterId}`)
@@ -56,7 +56,7 @@ export function useActiveEncounter() {
       });
 
     return () => {
-      supabase.removeChannel(channel);
+      void supabase.removeChannel(channel);
     };
   }, [activeEncounterId]);
 
