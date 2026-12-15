@@ -83,7 +83,7 @@ describe("keeping wild_shape in step (R1f)", () => {
 
 describe("what ends a form (R1b)", () => {
   it("R1b: Incapacitated, or a condition that includes it, ends Wild Shape", async () => {
-    for (const condition of ["Incapacitated", "Unconscious", "Stunned"]) {
+    for (const condition of ["Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious"]) {
       await update({ transformation: wolf });
       await update({ conditions: ["Prone", condition] });
       expect(await row()).toEqual({ wild_shape: null, transformation: null });
