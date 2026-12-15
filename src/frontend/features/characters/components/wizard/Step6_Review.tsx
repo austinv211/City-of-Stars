@@ -9,6 +9,8 @@ import { deriveStats, passiveScore } from "../../types/character.types";
 import { withBonuses } from "../../types/wizard.types";
 import type { WizardState } from "../../types/wizard.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useCampaign } from "@/core/context/CampaignContext";
 
 const ABILITY_LABELS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 const ABILITIES = [
@@ -66,6 +68,8 @@ export function Step6_Review({
     ),
   );
   const hp = startingHitPoints(built, final.constitution);
+  // A new character joins the current campaign.
+  const { campaign } = useCampaign();
 
   const initials = state.name
     .split(" ")
@@ -161,6 +165,14 @@ export function Step6_Review({
             </p>
           </div>
         </>
+      )}
+
+      {/* The campaign's add-ons can ask for a choice here (R1, creator step). */}
+      {campaign && (
+        <AddOnSlot
+          name="creatorStep"
+          props={{ campaignId: campaign.id, characterName: state.name }}
+        />
       )}
 
       {error && (

@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { useCampaign } from "@/core/context/CampaignContext";
 import { runHook } from "./addons";
 import { useCurrentAddOns } from "./addOnsState";
 import type { HookContext, HookName } from "./contract";
@@ -15,7 +16,8 @@ export function useAddOnHooks() {
 /** A character's portrait, swapped by the first add-on that has one (R1). */
 export function useAddOnPortrait(campaignId: string | undefined, characterId: string) {
   const { modules } = useCurrentAddOns();
-  if (!campaignId) return undefined;
+  const { campaign } = useCampaign();
+  if (!campaignId || campaignId !== campaign?.id) return undefined;
   for (const addon of modules) {
     try {
       const url = addon.hooks?.characterPortrait?.({ campaignId, characterId });

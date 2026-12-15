@@ -10,6 +10,8 @@ import { Card, CardContent } from "@/core/components/ui/card";
 import { LevelBadge } from "./LevelBadge";
 import { Trash2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useAddOnPortrait } from "@/core/addons/useAddOnHooks";
 import type { Character } from "../types/character.types";
 
 interface Props {
@@ -34,6 +36,9 @@ export function CharacterCard({
   onView,
 }: Props) {
   const navigate = useNavigate();
+  const portrait =
+    useAddOnPortrait(character.campaign_id ?? undefined, character.id) ??
+    character.portrait_url;
 
   const initials = character.name
     .split(" ")
@@ -54,9 +59,9 @@ export function CharacterCard({
     >
       <CardContent className="p-4 flex items-center gap-4">
         <Avatar className="h-14 w-14 border-2 border-border shrink-0">
-          {character.portrait_url && (
+          {portrait && (
             <AvatarImage
-              src={character.portrait_url}
+              src={portrait}
               alt={character.name}
               className="object-cover"
             />
@@ -77,6 +82,12 @@ export function CharacterCard({
             >
               {character.status}
             </Badge>
+            {character.campaign_id && (
+              <AddOnSlot
+                name="characterBadge"
+                props={{ campaignId: character.campaign_id, characterId: character.id }}
+              />
+            )}
             {character.level_up_pending && (
               <Badge variant="secondary" className="text-xs animate-pulse">
                 Level Up! →

@@ -1,4 +1,5 @@
 import { ErrorBoundary } from "@/core/components/ErrorBoundary";
+import { useCampaign } from "@/core/context/CampaignContext";
 import { collectSlots } from "./addons";
 import { useAddOnRegistry, useCurrentAddOns } from "./addOnsState";
 import type { AddOn, SlotName, SlotProps } from "./contract";
@@ -38,7 +39,10 @@ export function AddOnSlotView<K extends SlotName>({
   );
 }
 
-/** A named place add-ons draw into, for the current campaign's add-ons (R1). */
+/**
+ * A named place add-ons draw into, for the current campaign's add-ons (R1).
+ * A character from another campaign gets nothing: its add-ons aren't loaded.
+ */
 export function AddOnSlot<K extends SlotName>({
   name,
   props,
@@ -48,6 +52,8 @@ export function AddOnSlot<K extends SlotName>({
 }) {
   const { modules } = useCurrentAddOns();
   const registry = useAddOnRegistry();
+  const { campaign } = useCampaign();
+  if (props.campaignId !== campaign?.id) return null;
   const names = Object.fromEntries(registry.map((e) => [e.listing.id, e.listing.name]));
   return <AddOnSlotView modules={modules} names={names} name={name} props={props} />;
 }
