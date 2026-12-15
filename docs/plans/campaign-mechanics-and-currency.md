@@ -11,7 +11,8 @@
   [0029](../decisions/0029-city-of-stars-dollar-rate.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0035](../decisions/0035-ability-requests-and-void-breach.md),
-  [0036](../decisions/0036-addon-action-permissions.md)
+  [0036](../decisions/0036-addon-action-permissions.md),
+  [0039](../decisions/0039-meter-look-and-trigger-entry.md)
 
 ## User story
 
@@ -52,9 +53,14 @@ Alignment is 0.
   and lets the DM create, edit, reorder and delete them. With none yet, it
   shows a short empty state with one example to start from.
 - **R2:** A **party meter** has a name, short description, icon (from the
-  app's icon set), colour (from the theme palette), style (pips or bar),
-  minimum, maximum and starting value. It shows on the campaign page for
-  everyone in the campaign.
+  app's icon set), colour, minimum, maximum and starting value. It shows on
+  the campaign page for everyone in the campaign. Every meter is drawn as
+  segments, one per point; ranges over 20 points draw as one filled track
+  in the same style. The DM picks the colour from the theme's meter
+  palette (Indigo, Rose, Copper, Gold, Moss, Teal, Steel, Slate), shown
+  with a live preview. Violet stays for Wild Magic surges and isn't
+  offered (decision
+  [0039](../decisions/0039-meter-look-and-trigger-entry.md)).
 - **R3:** A **character meter** has the same settings, is defined once per
   campaign, and every character in the campaign has its own value and
   notes. It shows on the character sheet and on the character's card on
@@ -73,8 +79,12 @@ Alignment is 0.
   - Targets: the same character's meter, a party meter, or every
     character's meter.
 
-  Meters clamp to their range. Each trigger fires at most once per event,
-  so chains can't loop.
+  The DM taps a part of the sentence to change it. Amounts and dice are
+  typed in place (`2`, `1d6`, `1d4+1`), checked as they're typed, with
+  the possible range shown ("Rolls 1–6") or a short example when it's not
+  valid. A DM message is typed in place too, up to 120 characters, with a
+  count. Meters clamp to their range. Each trigger fires at most once per
+  event, so chains can't loop.
 
 - **R6:** The DM turns each meter and ability on or off at any time.
   Players see the change live, without reloading. Turned-off mechanics are
@@ -100,6 +110,7 @@ Alignment is 0.
   campaign mechanics (decisions
   [0027](../decisions/0027-void-as-campaign-mechanics.md),
   [0035](../decisions/0035-ability-requests-and-void-breach.md)):
+  - Both Void meters in Indigo.
   - Party meter **Void Alignment**, 0–10, with its current value.
   - Character meter **Will of the Void**, 0–5, with each character's
     current value and notes.
@@ -130,10 +141,12 @@ Alignment is 0.
   denomination.
 - **R14:** The sheet's money card shows the wallet in the campaign
   currency: D&D coins as one count per coin; a custom currency as one
-  balance (`$1,234.56`). Adding or spending money takes an amount and a
-  denomination in one step, with the new total previewed and a numeric
-  keypad on phones. With D&D coins, spending makes change from larger
-  coins.
+  balance (`$1,234.56`). A Spend/Add toggle sits above one amount field
+  (with a coin picker for D&D coins, quick amounts for a custom currency);
+  the total after is previewed before it's applied, a spend larger than
+  the wallet is blocked, and phones get the numeric keypad. With D&D
+  coins, spending uses the named coin, then smaller coins, then breaks a
+  larger one; change comes back in the largest coins, never in EP.
 - **R15:** Character creation puts starting money in the wallet, converted
   to the campaign currency, instead of adding a "Gold Pieces" item.
 - **R16:** A migration sets up money for existing data (decisions
@@ -153,12 +166,24 @@ Alignment is 0.
 Concept demos, approved before building (decision
 [0034](../decisions/0034-demos-and-four-lens-reviews.md)):
 
-1. **Mechanics page:** meter styles (pips, bar) in the theme colours, the
-   trigger sentence builder, the empty state.
+1. **Mechanics page:** meter styles, the trigger sentence builder, the
+   empty state.
 2. **Ability use:** the player's Use → waiting → outcome, and the DM's
    request badge and one-tap approve, on a phone.
 3. **Money card:** D&D coins and dollars side by side, adding and
    spending.
+
+Developer's picks, 2026-12-15 (decision
+[0039](../decisions/0039-meter-look-and-trigger-entry.md)):
+
+- Demo 1: segment meters (style C); the DM chooses each meter's colour
+  from a theme palette, and the Void gets its own colour (Indigo), not
+  the surge violet. Trigger sentences are fine as long as amounts, dice
+  and messages are typed in place comfortably.
+- Demo 2: accepted as shown.
+- Demo 3: keep the Spend/Add toggle. D&D coins are paid with the named
+  coin first, then smaller coins, then by breaking a larger one; change
+  comes back in the largest coins, never in EP.
 
 ## In scope
 
@@ -169,6 +194,9 @@ Concept demos, approved before building (decision
   change only through Postgres functions (ability use, DM set, rest), which
   run the triggers in one transaction.
 - Realtime for meter values, availability and ability requests.
+- Theme: the eight meter colours as tokens in `globals.scss`
+  (`--meter-indigo` … `--meter-slate`), each checked for contrast on the
+  card background.
 - `docs/references/campaign-mechanics.md` for the new module.
 
 ## Out of scope
@@ -222,6 +250,8 @@ findings are resolved in the requirements above.
 | -------- | -------------------------------------------------------------------------------------------- | --------- |
 | R5       | `triggers.test.ts`: each event and effect, clamping, dice range, fires once per event        | unit      |
 | R1–R4    | `MechanicEditor.component.test.tsx`: create meter and ability, validation, trigger sentence  | component |
+| R2       | `MeterSegments.component.test.tsx`: one segment per point; a track above 20; palette colour  | component |
+| R5       | `diceInput.test.ts`: `2`, `1d6`, `1d4+1` accepted with their range; bad input explained      | unit      |
 | R4, R7   | `mechanics.db.test.ts`: player can't write values or definitions; **who** is enforced        | db        |
 | R5, R7   | `mechanics.db.test.ts`: ability use applies cost and triggers in one transaction             | db        |
 | R7, R8   | `campaign-mechanics.spec.ts`: player requests, badge shows, DM approves, cost and slot spent | e2e       |
