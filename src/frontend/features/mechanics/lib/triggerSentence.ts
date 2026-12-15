@@ -69,6 +69,7 @@ export function triggerSentence(t: Trigger, n: SentenceNames): SentencePart[] {
       );
   }
   const last = parts[parts.length - 1];
-  last.text += ".";
+  // A message already ending in . ! or ? closes the sentence itself.
+  if (!/[.!?]"$/.test(last.text)) last.text += ".";
   return parts;
 }

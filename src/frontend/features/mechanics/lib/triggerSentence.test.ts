@@ -85,6 +85,12 @@ describe("triggerSentence", () => {
     ).toBe('When a long rest ends, tell the DM "loses control for 1 turn".');
   });
 
+  it("R5: a message that ends its own sentence isn't given a second full stop", () => {
+    expect(
+      text(t({ effect: "notify", message: "The ritual completes.", target_meter_id: null })),
+    ).toBe('When a long rest ends, tell the DM "The ritual completes."');
+  });
+
   it("R5: each part can be tapped to change it", () => {
     expect(
       triggerSentence(t({}), names)
