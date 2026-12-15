@@ -2,6 +2,7 @@ import {
   CURRENCY_PRESETS,
   DND_COINS,
   formatPrices,
+  usesDndCoins,
   type Currency,
 } from "@/core/lib/currency";
 
@@ -60,4 +61,26 @@ export function currencyChoice(choice: MoneyChoice): ChoiceResult {
 /** The live "how it reads" lines on the Money step. */
 export function moneyExample(c: Currency): { longsword: string; fighter: string } {
   return { longsword: formatPrices("15 GP", c), fighter: formatPrices("155 GP", c) };
+}
+
+const same = (a: Currency, b: Currency) => JSON.stringify(a) === JSON.stringify(b);
+
+/** The Money step's choice that gives `c`: how a stored currency is edited. */
+export function choiceFor(c: Currency): MoneyChoice {
+  if (usesDndCoins(c)) return { kind: "dnd" };
+  if (same(c, CURRENCY_PRESETS.dollars)) return { kind: "dollars" };
+  if (same(c, CURRENCY_PRESETS.credits)) return { kind: "credits" };
+  return {
+    kind: "custom",
+    custom: {
+      name: c.name,
+      symbol: c.denominations[0].symbol,
+      gpValue: String(c.gpValue),
+    },
+  };
+}
+
+/** Whether a choice gives the currency the campaign already has. */
+export function sameCurrency(a: Currency, b: Currency): boolean {
+  return same(a, b) || (usesDndCoins(a) && usesDndCoins(b));
 }
