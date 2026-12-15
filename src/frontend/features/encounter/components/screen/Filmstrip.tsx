@@ -70,6 +70,7 @@ export function Filmstrip({
           >
             <CombatantThumb
               participant={p}
+              round
               className={cn(
                 "h-8 w-8 rounded-full text-[11px]",
                 active && "ring-2 ring-primary",

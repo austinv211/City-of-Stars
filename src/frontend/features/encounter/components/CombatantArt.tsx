@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { PortraitSlot } from "@/core/addons/PortraitSlot";
+import { useCharacterForms } from "../context/CharacterForms";
 import { cn } from "@/lib/utils";
 import { hpFraction } from "../lib/attack";
 import { bannerImage, initialsOf, thumbImage } from "../lib/combatantImage";
@@ -32,7 +34,14 @@ export function CombatantBanner({
   const image = bannerImage(p);
   const caption = (
     <div className="min-w-0 space-y-1">
-      <p className={cn("truncate font-bold leading-tight", compact ? "text-base" : "text-lg")}>{p.name}</p>
+      <p
+        className={cn(
+          "truncate font-bold leading-tight",
+          compact ? "text-base" : "text-lg",
+        )}
+      >
+        {p.name}
+      </p>
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         {children}
         {!showHp && <WoundBadge participant={p} />}
@@ -48,7 +57,11 @@ export function CombatantBanner({
           compact ? "aspect-[3/1] max-h-36" : "aspect-[5/2] max-h-60",
         )}
       >
-        <img src={art} alt={`${p.name}, full art`} className="h-full w-full object-cover" />
+        <img
+          src={art}
+          alt={`${p.name}, full art`}
+          className="h-full w-full object-cover"
+        />
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-3 pt-10 text-white">
           {caption}
         </figcaption>
@@ -61,7 +74,9 @@ export function CombatantBanner({
     <figure
       className={cn(
         "relative flex w-full items-center gap-3 overflow-hidden border border-border/60 p-3",
-        image ? "bg-muted" : "bg-gradient-to-r from-primary/15 via-card to-secondary/15",
+        image
+          ? "bg-muted"
+          : "bg-gradient-to-r from-primary/15 via-card to-secondary/15",
       )}
     >
       {image && (
@@ -74,7 +89,10 @@ export function CombatantBanner({
       )}
       <CombatantThumb
         participant={p}
-        className={cn("relative border border-border/60", compact ? "h-14 w-14 text-base" : "h-20 w-20 text-xl")}
+        className={cn(
+          "relative border border-border/60",
+          compact ? "h-14 w-14 text-base" : "h-20 w-20 text-xl",
+        )}
       />
       <figcaption className="relative min-w-0 flex-1">{caption}</figcaption>
       {showHp && <HpStrip participant={p} />}
@@ -82,18 +100,56 @@ export function CombatantBanner({
   );
 }
 
-/** A small square picture: portrait first, art second, initials last. */
+/**
+ * A small picture: portrait first, art second, initials last. A player
+ * character's goes through the add-ons' portrait slot, so it can show the
+ * character's form (decision 0058).
+ */
 export function CombatantThumb({
+  participant: p,
+  className,
+  round = false,
+}: {
+  participant: Pick<EncounterParticipant, "name" | "portrait_url" | "art_url"> &
+    Partial<Pick<EncounterParticipant, "character_id">>;
+  /** Size and shape, e.g. "h-10 w-10 rounded-full". */
+  className?: string;
+  /** A circle (with `rounded-full`) rather than a square. */
+  round?: boolean;
+}) {
+  const { campaignId, forms } = useCharacterForms();
+  const characterId = p.character_id ?? null;
+  const thumb = <ThumbImage participant={p} className={className} />;
+  if (!characterId || !campaignId) return thumb;
+  return (
+    <PortraitSlot
+      campaignId={campaignId}
+      characterId={characterId}
+      size={round ? "avatar" : "card"}
+      round={round}
+      transformation={forms.get(characterId) ?? null}
+    >
+      {thumb}
+    </PortraitSlot>
+  );
+}
+
+function ThumbImage({
   participant: p,
   className,
 }: {
   participant: Pick<EncounterParticipant, "name" | "portrait_url" | "art_url">;
-  /** Size and shape, e.g. "h-10 w-10 rounded-full". */
   className?: string;
 }) {
   const image = thumbImage(p);
   if (image) {
-    return <img src={image} alt={p.name} className={cn("shrink-0 object-cover", className)} />;
+    return (
+      <img
+        src={image}
+        alt={p.name}
+        className={cn("shrink-0 object-cover", className)}
+      />
+    );
   }
   return (
     <span

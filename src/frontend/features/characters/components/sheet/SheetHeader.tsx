@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/core/components/ui/button";
 import { Badge } from "@/core/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/core/components/ui/avatar";
+import { PortraitSlot } from "@/core/addons/PortraitSlot";
 import { PortraitUpload } from "../PortraitUpload";
 import { LevelBadge } from "../LevelBadge";
 import type { CharacterWithScores } from "../../types/character.types";
@@ -27,29 +28,36 @@ export function SheetHeader({
   onLevelUp: () => void;
 }) {
   const [portraitUrl, setPortraitUrl] = useState(character.portrait_url);
+  const portrait = canEdit ? (
+    <PortraitUpload
+      characterId={character.id}
+      portraitUrl={portraitUrl}
+      name={character.name}
+      onUpdated={setPortraitUrl}
+    />
+  ) : (
+    <Avatar className="h-32 w-32 border-4 border-border">
+      {portraitUrl && (
+        <AvatarImage src={portraitUrl} alt={character.name} className="object-cover" />
+      )}
+      <AvatarFallback className="text-3xl">{initials(character.name)}</AvatarFallback>
+    </Avatar>
+  );
   return (
     <div className="flex items-start gap-6">
       <div className="relative pb-10">
-        {canEdit ? (
-          <PortraitUpload
+        {character.campaign_id ? (
+          <PortraitSlot
+            campaignId={character.campaign_id}
             characterId={character.id}
-            portraitUrl={portraitUrl}
-            name={character.name}
-            onUpdated={setPortraitUrl}
-          />
+            size="sheet"
+            round
+            transformation={character.transformation}
+          >
+            {portrait}
+          </PortraitSlot>
         ) : (
-          <Avatar className="h-32 w-32 border-4 border-border">
-            {portraitUrl && (
-              <AvatarImage
-                src={portraitUrl}
-                alt={character.name}
-                className="object-cover"
-              />
-            )}
-            <AvatarFallback className="text-3xl">
-              {initials(character.name)}
-            </AvatarFallback>
-          </Avatar>
+          portrait
         )}
       </div>
       <div className="min-w-0 flex-1 pt-1">
