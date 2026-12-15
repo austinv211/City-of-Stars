@@ -13,6 +13,7 @@ import { Separator } from "@/core/components/ui/separator";
 import { TitleBar } from "@/core/components/TitleBar";
 import { NavSections } from "@/core/components/nav/NavSections";
 import { MobileNav } from "@/core/components/nav/MobileNav";
+import { RequestsButton } from "@/core/components/mechanics/RequestsButton";
 import { PhoneAppBar } from "@/core/components/nav/PhoneAppBar";
 import { CampaignSelector } from "@/core/components/nav/CampaignSelector";
 import { TabletRail } from "@/core/components/nav/TabletRail";
@@ -135,8 +136,11 @@ export default function AppShell() {
 
               {/* ── Desktop: full sidebar ──────────────────────────────────── */}
               <aside className="hidden w-56 shrink-0 flex-col border-r border-border/40 bg-card pl-[var(--safe-left)] pt-[var(--safe-top)] lg:flex">
-                <div className="flex h-12 items-center border-b border-border/40 px-4">
-                  <CampaignSelector />
+                <div className="flex h-12 items-center gap-1 border-b border-border/40 pl-4 pr-1">
+                  <div className="min-w-0 flex-1">
+                    <CampaignSelector />
+                  </div>
+                  <RequestsButton />
                 </div>
                 <div data-scroll-container className="flex-1 overflow-y-auto p-2 pt-3">
                   <NavSections variant="full" />

@@ -1,0 +1,73 @@
+import { useState } from "react";
+import { Inbox } from "lucide-react";
+import { Button } from "@/core/components/ui/button";
+import {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from "@/core/components/ui/responsive-dialog";
+import { useCampaign } from "@/core/context/CampaignContext";
+import { useCharacterNames } from "@/core/hooks/useCharacterNames";
+import { useMechanics } from "@/core/hooks/useMechanics";
+import { answerAbilityRequest, dismissNotice } from "@/core/lib/mechanicsApi";
+import { cn } from "@/lib/utils";
+import { RequestsList } from "./RequestsList";
+
+/**
+ * The request badge (R7): on every page, the count of what waits on the DM
+ * (ability requests and trigger notices), or on a player (their own
+ * requests). Hidden when nothing waits.
+ */
+export function RequestsButton({ className }: { className?: string }) {
+  const { campaign, isDM } = useCampaign();
+  const m = useMechanics(campaign?.id);
+  const [open, setOpen] = useState(false);
+  const names = useCharacterNames(campaign?.id, open);
+  const count = m.requests.length + m.notices.length;
+  if (count === 0 && !open) return null;
+
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        className={cn("relative size-11", className)}
+        aria-label={`Requests: ${String(count)} waiting`}
+        onClick={() => setOpen(true)}
+      >
+        <Inbox className="size-5" />
+        <span
+          aria-hidden="true"
+          className="absolute right-1 top-1 grid min-w-5 place-items-center bg-secondary px-1 text-xs font-bold text-secondary-foreground"
+        >
+          {count}
+        </span>
+      </Button>
+      <ResponsiveDialog open={open} onOpenChange={setOpen}>
+        <ResponsiveDialogContent>
+          <ResponsiveDialogHeader>
+            <ResponsiveDialogTitle>Requests</ResponsiveDialogTitle>
+          </ResponsiveDialogHeader>
+          <ResponsiveDialogBody>
+            <RequestsList
+              isDM={isDM}
+              requests={m.requests}
+              notices={m.notices}
+              names={{
+                ability: (id) =>
+                  m.abilities.find((a) => a.id === id)?.name ?? "an ability",
+                character: (id) => (id ? names[id] : undefined) ?? "A character",
+              }}
+              onAnswer={async (id, approve) => {
+                await answerAbilityRequest(id, approve);
+              }}
+              onDismiss={(id) => void dismissNotice(id)}
+            />
+          </ResponsiveDialogBody>
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
+    </>
+  );
+}
