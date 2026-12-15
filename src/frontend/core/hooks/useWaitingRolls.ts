@@ -1,5 +1,4 @@
 import { useCampaign } from "@/core/context/CampaignContext";
-import { useCharacterNames } from "@/core/hooks/useCharacterNames";
 import { useRollRequests } from "@/core/hooks/useRollRequests";
 import { rollLabel } from "@/core/lib/rollRequests";
 import type { WaitingRoll } from "@/core/components/rolls/WaitingRolls";
@@ -15,11 +14,10 @@ export function useWaitingRolls(): WaitingRoll[] {
   const waiting = requests.flatMap((r) =>
     r.targets.filter((t) => t.status === "waiting").map((t) => ({ r, t })),
   );
-  const names = useCharacterNames(campaign?.id, waiting.length > 0);
   return waiting.map(({ r, t }) => ({
     targetId: t.id,
     characterId: t.character_id,
-    characterName: names[t.character_id] ?? "Your character",
+    characterName: t.characterName ?? "Your character",
     label: rollLabel(r),
   }));
 }
