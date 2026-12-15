@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CURRENCY_PRESETS, DND_COINS } from "@/core/lib/currency";
 import {
+  choiceFor,
   currencyChoice,
   moneyExample,
   type CustomMoney,
@@ -65,5 +66,15 @@ describe("moneyExample", () => {
       longsword: "180 cr",
       fighter: "1,860 cr",
     });
+  });
+});
+
+describe("choiceFor", () => {
+  it("R19: a stored currency opens on its own choice, so it round-trips", () => {
+    expect(choiceFor(DND_COINS)).toEqual({ kind: "dnd" });
+    expect(choiceFor(CURRENCY_PRESETS.dollars)).toEqual({ kind: "dollars" });
+    const crowns = currencyChoice(custom()).currency ?? DND_COINS;
+    expect(choiceFor(crowns)).toEqual(custom());
+    expect(currencyChoice(choiceFor(crowns)).currency).toEqual(crowns);
   });
 });
