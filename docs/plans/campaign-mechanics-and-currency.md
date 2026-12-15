@@ -22,7 +22,8 @@
   [0045](../decisions/0045-blocked-spend-button.md),
   [0046](../decisions/0046-rebuild-keeps-money.md),
   [0047](../decisions/0047-new-campaign-dialog-answers.md),
-  [0048](../decisions/0048-mechanics-ui-answers.md)
+  [0048](../decisions/0048-mechanics-ui-answers.md),
+  [0049](../decisions/0049-roll-request-ui-answers.md)
 
 ## User story
 
