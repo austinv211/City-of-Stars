@@ -1,24 +1,8 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { useCampaign } from "@/core/context/CampaignContext";
+import { CurrentContext, RegistryContext } from "./addOnsState";
 import type { AddOnEntry } from "./contract";
-import { useCampaignAddOns, type CampaignAddOns } from "./useCampaignAddOns";
-
-/**
- * The add-on registry, handed in from the app level (decision 0052) so core
- * and features never import `src/frontend/addons/` (R2).
- */
-const RegistryContext = createContext<AddOnEntry[]>([]);
-
-const NONE: CampaignAddOns = {
-  rows: [],
-  modules: [],
-  paused: [],
-  loading: false,
-  reload: () => undefined,
-};
-
-/** The current campaign's add-ons, fetched once for every slot on the page. */
-const CurrentContext = createContext<CampaignAddOns>(NONE);
+import { useCampaignAddOns } from "./useCampaignAddOns";
 
 function CurrentCampaignAddOns({ children }: { children: ReactNode }) {
   const { campaign } = useCampaign();
@@ -27,7 +11,7 @@ function CurrentCampaignAddOns({ children }: { children: ReactNode }) {
   return <CurrentContext.Provider value={value}>{children}</CurrentContext.Provider>;
 }
 
-/** Wrap inside CampaignProvider. */
+/** The add-on registry and the current campaign's add-ons. Wrap inside CampaignProvider. */
 export function AddOnsProvider({
   registry,
   children,
@@ -40,13 +24,4 @@ export function AddOnsProvider({
       <CurrentCampaignAddOns>{children}</CurrentCampaignAddOns>
     </RegistryContext.Provider>
   );
-}
-
-export function useAddOnRegistry(): AddOnEntry[] {
-  return useContext(RegistryContext);
-}
-
-/** The current campaign's add-ons, from AddOnsProvider. */
-export function useCurrentAddOns(): CampaignAddOns {
-  return useContext(CurrentContext);
 }

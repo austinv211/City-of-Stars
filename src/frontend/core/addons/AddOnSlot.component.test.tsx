@@ -17,10 +17,15 @@ describe("AddOnSlot (R9)", () => {
     const Broken = () => {
       throw new Error("boom");
     };
-    const Fine = ({ characterId }: { characterId: string }) => <p>Panel for {characterId}</p>;
+    const Fine = ({ characterId }: { characterId: string }) => (
+      <p>Panel for {characterId}</p>
+    );
     render(
       <AddOnSlotView
-        modules={[addon("broken", { sheetPanel: Broken }), addon("fine", { sheetPanel: Fine })]}
+        modules={[
+          addon("broken", { sheetPanel: Broken }),
+          addon("fine", { sheetPanel: Fine }),
+        ]}
         names={{ broken: "Broken Thing" }}
         name="sheetPanel"
         props={{ campaignId: "c", characterId: "x", canEdit: true }}

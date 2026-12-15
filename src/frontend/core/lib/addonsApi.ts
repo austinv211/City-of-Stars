@@ -29,12 +29,14 @@ async function call(p: PromiseLike<{ error: { code?: string } | null }>) {
   if (error) throw new Error(addOnError(error.code));
 }
 
-export async function fetchCampaignAddOns(campaignId: string): Promise<CampaignAddOnRow[]> {
+export async function fetchCampaignAddOns(
+  campaignId: string,
+): Promise<CampaignAddOnRow[]> {
   const { data } = await supabase
     .from("campaign_addons")
     .select("addon_id, enabled, settings, data, data_version")
     .eq("campaign_id", campaignId);
-  return (data ?? []) as CampaignAddOnRow[];
+  return data ?? [];
 }
 
 /** Switches an add-on on, installing its mechanics the first time (R4). */
@@ -88,7 +90,7 @@ export async function fetchUnseenAddOnNotices(
     .order("created_at");
   if (read) query = query.gt("created_at", read.seen_at);
   const { data } = await query;
-  return (data ?? []) as AddOnNotice[];
+  return data ?? [];
 }
 
 export function markAddOnNoticesSeen(campaignId: string, userId: string) {

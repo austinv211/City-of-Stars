@@ -105,9 +105,14 @@ export interface HookContext {
 
 export type HookName = keyof HookContext;
 
-export type AddOnHooks = { [K in HookName]?: (ctx: HookContext[K]) => void | Promise<void> } & {
+export type AddOnHooks = {
+  [K in HookName]?: (ctx: HookContext[K]) => void | Promise<void>;
+} & {
   /** Swap a character's portrait, or return undefined to keep it. */
-  characterPortrait?: (ctx: { campaignId: string; characterId: string }) => string | undefined;
+  characterPortrait?: (ctx: {
+    campaignId: string;
+    characterId: string;
+  }) => string | undefined;
 };
 
 // ── Settings ────────────────────────────────────────────────────────────────

@@ -36,9 +36,11 @@ export interface CampaignAddOns {
 }
 
 function useAddOnRows(campaignId: string | undefined) {
-  const [state, setState] = useState<{ campaignId?: string; rows: CampaignAddOnRow[] }>({
-    rows: [],
-  });
+  const [state, setState] = useState<{ campaignId?: string; rows: CampaignAddOnRow[] }>(
+    {
+      rows: [],
+    },
+  );
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -53,7 +55,12 @@ function useAddOnRows(campaignId: string | undefined) {
       .channel(`addons:${campaignId}:${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "campaign_addons", filter: `campaign_id=eq.${campaignId}` },
+        {
+          event: "*",
+          schema: "public",
+          table: "campaign_addons",
+          filter: `campaign_id=eq.${campaignId}`,
+        },
         load,
       )
       .subscribe();
@@ -77,11 +84,13 @@ export function useCampaignAddOns(
   registry: AddOnEntry[],
 ): CampaignAddOns {
   const { rows, loading, reload } = useAddOnRows(campaignId);
-  const [mods, setMods] = useState<{ key: string; modules: AddOn[]; paused: string[] }>({
-    key: "",
-    modules: [],
-    paused: [],
-  });
+  const [mods, setMods] = useState<{ key: string; modules: AddOn[]; paused: string[] }>(
+    {
+      key: "",
+      modules: [],
+      paused: [],
+    },
+  );
   const onIds = rows.filter((r) => r.enabled).map((r) => r.addon_id);
   const key = onIds.join(",");
 

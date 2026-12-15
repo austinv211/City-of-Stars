@@ -21,7 +21,10 @@ describe("stored data (R8)", () => {
   it("R8: older data runs through migrate; current data is left alone", () => {
     const migrate = vi.fn((data: unknown) => ({ ...(data as object), moved: true }));
     const addon = base({ version: 3, migrate });
-    expect(readData(addon, { data: { a: 1 }, data_version: 1 })).toEqual({ a: 1, moved: true });
+    expect(readData(addon, { data: { a: 1 }, data_version: 1 })).toEqual({
+      a: 1,
+      moved: true,
+    });
     expect(migrate).toHaveBeenCalledWith({ a: 1 }, 1);
     migrate.mockClear();
     expect(readData(addon, { data: { a: 2 }, data_version: 3 })).toEqual({ a: 2 });
@@ -29,7 +32,9 @@ describe("stored data (R8)", () => {
   });
 
   it("R8: older data with no migrate is kept as it is", () => {
-    expect(readData(base({ version: 2 }), { data: { a: 1 }, data_version: 1 })).toEqual({ a: 1 });
+    expect(readData(base({ version: 2 }), { data: { a: 1 }, data_version: 1 })).toEqual(
+      { a: 1 },
+    );
   });
 });
 
@@ -56,7 +61,14 @@ describe("slots and hooks (R1, R9)", () => {
   it("R9: one add-on's failing hook doesn't stop the others", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const good = vi.fn();
-    const a = base({ id: "a", hooks: { onRest: () => { throw new Error("boom"); } } });
+    const a = base({
+      id: "a",
+      hooks: {
+        onRest: () => {
+          throw new Error("boom");
+        },
+      },
+    });
     const b = base({ id: "b", hooks: { onRest: good } });
     const ctx = { campaignId: "c", characterId: "x", kind: "long" as const };
     await runHook([a, b], "onRest", ctx);

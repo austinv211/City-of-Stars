@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { runHook } from "./addons";
-import { useCurrentAddOns } from "./AddOnsContext";
+import { useCurrentAddOns } from "./addOnsState";
 import type { HookContext, HookName } from "./contract";
 
 /** Calls a hook on each of the current campaign's add-ons (R1). */

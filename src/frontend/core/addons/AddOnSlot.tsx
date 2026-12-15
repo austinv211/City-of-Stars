@@ -1,6 +1,6 @@
 import { ErrorBoundary } from "@/core/components/ErrorBoundary";
 import { collectSlots } from "./addons";
-import { useAddOnRegistry, useCurrentAddOns } from "./AddOnsContext";
+import { useAddOnRegistry, useCurrentAddOns } from "./addOnsState";
 import type { AddOn, SlotName, SlotProps } from "./contract";
 
 interface ViewProps<K extends SlotName> {
@@ -12,7 +12,12 @@ interface ViewProps<K extends SlotName> {
 }
 
 /** Each add-on's component for one slot, each in its own error boundary (R9). */
-export function AddOnSlotView<K extends SlotName>({ modules, names, name, props }: ViewProps<K>) {
+export function AddOnSlotView<K extends SlotName>({
+  modules,
+  names,
+  name,
+  props,
+}: ViewProps<K>) {
   const slots = collectSlots(modules, name);
   if (slots.length === 0) return null;
   return (
@@ -34,7 +39,13 @@ export function AddOnSlotView<K extends SlotName>({ modules, names, name, props 
 }
 
 /** A named place add-ons draw into, for the current campaign's add-ons (R1). */
-export function AddOnSlot<K extends SlotName>({ name, props }: { name: K; props: SlotProps[K] }) {
+export function AddOnSlot<K extends SlotName>({
+  name,
+  props,
+}: {
+  name: K;
+  props: SlotProps[K];
+}) {
   const { modules } = useCurrentAddOns();
   const registry = useAddOnRegistry();
   const names = Object.fromEntries(registry.map((e) => [e.listing.id, e.listing.name]));
