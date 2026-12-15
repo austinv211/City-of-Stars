@@ -152,7 +152,9 @@ function UseDialog({
  */
 export function CharacterMechanics(p: Props) {
   const [using, setUsing] = useState<Ability | null>(null);
-  const [asked, setAsked] = useState<string[]>([]);
+  // A request just sent shows as waiting until the next load, which then
+  // carries it (or its answer) from the database.
+  const [asked, setAsked] = useState<{ abilityId: string; during: AbilityRequest[] }[]>([]);
   const mine = p.meters.filter((m) => m.enabled && m.scope === "character");
   const abilities = p.abilities.filter(
     (a) => a.enabled && (a.all_characters || a.character_ids.includes(p.characterId)),
@@ -169,12 +171,14 @@ export function CharacterMechanics(p: Props) {
     return `${m.name} ${String(now)} → ${String(Math.min(m.max_value, now + a.cost_amount))}`;
   };
   const waiting = (a: Ability) =>
-    asked.includes(a.id) ||
+    asked.some((x) => x.abilityId === a.id && x.during === p.requests) ||
     p.requests.some((r) => r.ability_id === a.id && r.character_id === p.characterId);
 
   async function confirm(a: Ability) {
     const r = await p.onUse(a.id);
-    if (r.status === "requested") setAsked((x) => [...x, a.id]);
+    if (r.status === "requested") {
+      setAsked((x) => [...x, { abilityId: a.id, during: p.requests }]);
+    }
     setUsing(null);
   }
 

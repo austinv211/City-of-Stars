@@ -31,6 +31,7 @@ import DmMembersPage from "@/features/dm/pages/DmMembersPage";
 import DmCharactersPage from "@/features/dm/pages/DmCharactersPage";
 import DmCharacterViewPage from "@/features/dm/pages/DmCharacterViewPage";
 import DmWildMagicPage from "@/features/wildmagic/pages/DmWildMagicPage";
+import MechanicsPage from "@/features/mechanics/pages/MechanicsPage";
 import SchedulePage from "@/features/schedule/pages/SchedulePage";
 import AdminWhitelistPage from "@/features/admin/pages/AdminWhitelistPage";
 import AdminCampaignsPage from "@/features/admin/pages/AdminCampaignsPage";
@@ -131,6 +132,7 @@ const router = createBrowserRouter(
             />
             <Route path="/dm/monsters" element={<DmMonstersPage />} />
             <Route path="/dm/wild-magic" element={<DmWildMagicPage />} />
+            <Route path="/dm/mechanics" element={<MechanicsPage />} />
           </Route>
           {/* Admin-only routes */}
           <Route element={<AdminGuard />}>
