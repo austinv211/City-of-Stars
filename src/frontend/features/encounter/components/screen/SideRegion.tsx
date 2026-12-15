@@ -1,5 +1,6 @@
 import { Dices, History, User } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/core/components/ui/tabs";
+import { DmRollRequests } from "@/core/components/rolls/DmRollRequests";
 import { CharacterQuickRef } from "../CharacterQuickRef";
 import { RollLog } from "../RollLog";
 import { HistoryLog } from "./HistoryLog";
@@ -8,8 +9,19 @@ import type { EncounterScreen } from "../../hooks/useEncounterScreen";
 const trigger = "flex h-9 w-full items-center gap-1 text-xs";
 const content = "mt-0 flex-1 overflow-y-auto p-3";
 
+/** The DM's roll requests, tied to this encounter (R20). */
+function EncounterRollRequests({ screen }: { screen: EncounterScreen }) {
+  if (!screen.campaign || !screen.encounterId) return null;
+  return (
+    <div className="mb-4">
+      <DmRollRequests campaignId={screen.campaign.id} encounterId={screen.encounterId} />
+    </div>
+  );
+}
+
 /**
- * The roll log; for the DM, the encounter history with undo; and a character
+ * The roll log, with the DM's roll requests above it (R20); for the DM, the
+ * encounter history with undo; and a character
  * tab -- the viewer's own sheet for a player, the selected combatant's for
  * the DM.
  */
@@ -49,6 +61,7 @@ export function SideRegion({ screen }: { screen: EncounterScreen }) {
         )}
       </TabsList>
       <TabsContent value="rolls" className={content}>
+        {isDM && <EncounterRollRequests screen={screen} />}
         <RollLog entries={screen.history} participants={screen.participants} viewerIsDM={isDM} />
       </TabsContent>
       {isDM && (
@@ -68,9 +81,9 @@ export function SideRegion({ screen }: { screen: EncounterScreen }) {
             onApplyDamage={(amount, type, opts) =>
               combat.applyDamage(participant.id, amount, type, opts)
             }
-            onHeal={(amount) => combat.applyHealing(participant.id, amount)}
+            onHeal={(amount) => void combat.applyHealing(participant.id, amount)}
             onSetConcentration={(spell) =>
-              combat.setConcentration(participant.id, spell)
+              void combat.setConcentration(participant.id, spell)
             }
           />
         </TabsContent>

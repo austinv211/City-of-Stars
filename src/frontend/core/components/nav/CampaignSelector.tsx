@@ -26,7 +26,9 @@ export function CampaignSelector() {
         <button
           type="button"
           aria-label={`Switch campaign (current: ${campaign?.name ?? "none"})`}
-          className="group flex min-w-0 items-center gap-2.5 text-left"
+          // A button sizes to its content; max-w-full lets a long name
+          // truncate instead of running under the request badge.
+          className="group flex min-w-0 max-w-full items-center gap-2.5 text-left"
         >
           {identity}
         </button>

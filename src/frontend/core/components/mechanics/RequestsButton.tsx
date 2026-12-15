@@ -14,18 +14,25 @@ import { useMechanics } from "@/core/hooks/useMechanics";
 import { answerAbilityRequest, dismissNotice } from "@/core/lib/mechanicsApi";
 import { cn } from "@/lib/utils";
 import { RequestsList } from "./RequestsList";
+import { NoticeRollDialog } from "../rolls/NoticeRollDialog";
+import type { Notice } from "@/core/lib/mechanics";
+import { WaitingRolls } from "../rolls/WaitingRolls";
+import { useWaitingRolls } from "@/core/hooks/useWaitingRolls";
 
 /**
  * The request badge (R7): on every page, the count of what waits on the DM
  * (ability requests and trigger notices), or on a player (their own
- * requests). Hidden when nothing waits.
+ * requests and the rolls the DM asked them for, R21). Hidden when nothing
+ * waits.
  */
 export function RequestsButton({ className }: { className?: string }) {
   const { campaign, isDM } = useCampaign();
   const m = useMechanics(campaign?.id);
   const [open, setOpen] = useState(false);
+  const [rollFor, setRollFor] = useState<Notice | null>(null);
   const names = useCharacterNames(campaign?.id, open);
-  const count = m.requests.length + m.notices.length;
+  const rolls = useWaitingRolls();
+  const count = m.requests.length + m.notices.length + rolls.length;
   if (count === 0 && !open) return null;
 
   return (
@@ -50,24 +57,38 @@ export function RequestsButton({ className }: { className?: string }) {
           <ResponsiveDialogHeader>
             <ResponsiveDialogTitle>Requests</ResponsiveDialogTitle>
           </ResponsiveDialogHeader>
-          <ResponsiveDialogBody>
-            <RequestsList
-              isDM={isDM}
-              requests={m.requests}
-              notices={m.notices}
-              names={{
-                ability: (id) =>
-                  m.abilities.find((a) => a.id === id)?.name ?? "an ability",
-                character: (id) => (id ? names[id] : undefined) ?? "A character",
-              }}
-              onAnswer={async (id, approve) => {
-                await answerAbilityRequest(id, approve);
-              }}
-              onDismiss={(id) => void dismissNotice(id)}
-            />
+          <ResponsiveDialogBody className="space-y-4">
+            {rolls.length > 0 && (
+              <WaitingRolls rolls={rolls} onPick={() => setOpen(false)} />
+            )}
+            {(rolls.length === 0 || m.requests.length + m.notices.length > 0) && (
+              <RequestsList
+                isDM={isDM}
+                requests={m.requests}
+                notices={m.notices}
+                names={{
+                  ability: (id) =>
+                    m.abilities.find((a) => a.id === id)?.name ?? "an ability",
+                  character: (id) => (id ? names[id] : undefined) ?? "A character",
+                }}
+                onAnswer={async (id, approve) => {
+                  await answerAbilityRequest(id, approve);
+                }}
+                onDismiss={(id) => void dismissNotice(id)}
+              onRequestRoll={isDM && campaign ? setRollFor : undefined}
+              />
+            )}
           </ResponsiveDialogBody>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
+      {campaign && rollFor && (
+        <NoticeRollDialog
+          key={rollFor.id}
+          campaignId={campaign.id}
+          notice={rollFor}
+          onDone={() => setRollFor(null)}
+        />
+      )}
     </>
   );
 }
