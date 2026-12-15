@@ -1126,6 +1126,7 @@ export type Database = {
           updated_at: string
           weapon_proficiencies: string[]
           wild_shape: string | null
+          transformation: Json | null
           will_of_void: number
           will_of_void_notes: string | null
         }
@@ -1190,6 +1191,7 @@ export type Database = {
           updated_at?: string
           weapon_proficiencies?: string[]
           wild_shape?: string | null
+          transformation?: Json | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
@@ -1254,6 +1256,7 @@ export type Database = {
           updated_at?: string
           weapon_proficiencies?: string[]
           wild_shape?: string | null
+          transformation?: Json | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
