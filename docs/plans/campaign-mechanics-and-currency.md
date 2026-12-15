@@ -1,7 +1,7 @@
 # Campaign mechanics and currency
 
 - **Branch:** `feature/generalization` (from `origin/master`), then stacked
-  `-setup`, `-mechanics` and `-rolls` branches ([0043](../decisions/0043-stage-1-in-stacked-prs.md), proposed)
+  `-setup`, `-mechanics` and `-rolls` branches ([0043](../decisions/0043-stage-1-in-stacked-prs.md))
 - **Status:** Agreed
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 1
@@ -16,7 +16,11 @@
   [0039](../decisions/0039-meter-look-and-trigger-entry.md),
   [0040](../decisions/0040-guided-campaign-setup.md),
   [0041](../decisions/0041-money-storage.md),
-  [0042](../decisions/0042-roll-requests.md)
+  [0042](../decisions/0042-roll-requests.md),
+  [0043](../decisions/0043-stage-1-in-stacked-prs.md),
+  [0044](../decisions/0044-money-without-edit-mode.md),
+  [0045](../decisions/0045-blocked-spend-button.md),
+  [0046](../decisions/0046-rebuild-keeps-money.md)
 
 ## User story
 
