@@ -1,19 +1,25 @@
-import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/core/components/ui/avatar";
 import { Card, CardContent } from "@/core/components/ui/card";
-import { cn } from "@/lib/utils";
+import { MeterSegments } from "@/core/components/MeterSegments";
+import { meterValue } from "@/core/hooks/useMechanics";
+import type { Meter, MeterColor, MeterValue } from "@/core/lib/mechanics";
 import type { Character } from "@/features/characters/types/character.types";
 
-interface Props {
+/** A character's card on the campaign page, with their meters (R3). */
+export function CharacterStatMeter({
+  character,
+  meters,
+  values,
+}: {
   character: Character;
-}
-
-export function CharacterStatMeter({ character }: Props) {
+  meters: Meter[];
+  values: MeterValue[];
+}) {
   const initials = character.name.slice(0, 2).toUpperCase();
-  const voidLevel = character.will_of_void ?? 0;
-
+  const own = meters.filter((m) => m.enabled && m.scope === "character");
   return (
     <Card>
-      <CardContent className="p-4 space-y-3">
+      <CardContent className="space-y-3 p-4">
         <div className="flex items-center gap-3">
           <Avatar className="h-9 w-9">
             {character.portrait_url && (
@@ -22,31 +28,33 @@ export function CharacterStatMeter({ character }: Props) {
             <AvatarFallback className="text-xs">{initials}</AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-semibold text-sm">{character.name}</p>
+            <p className="text-sm font-semibold">{character.name}</p>
             <p className="text-xs text-muted-foreground">
               {character.class} · Lv. {character.level}
             </p>
           </div>
         </div>
-
-        {/* Will of the Void gauge (0-5, read-only) */}
-        <div className="space-y-1">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Will of the Void</span>
-            <span className="font-medium text-foreground">{voidLevel} / 5</span>
-          </div>
-          <div className="flex gap-1">
-            {Array.from({ length: 5 }, (_, i) => (
-              <div
-                key={i + 1}
-                className={cn(
-                  "flex-1 h-2 rounded-sm",
-                  i + 1 <= voidLevel ? "bg-primary" : "bg-muted-foreground/20"
-                )}
+        {own.map((m) => {
+          const v = meterValue(values, m, character.id).value;
+          return (
+            <div key={m.id} className="space-y-1">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>{m.name}</span>
+                <span className="font-medium tabular-nums text-foreground">
+                  {v} / {m.max_value}
+                </span>
+              </div>
+              <MeterSegments
+                label={`${character.name}: ${m.name}`}
+                value={v}
+                min={m.min_value}
+                max={m.max_value}
+                color={m.color as MeterColor}
+                className="h-2"
               />
-            ))}
-          </div>
-        </div>
+            </div>
+          );
+        })}
       </CardContent>
     </Card>
   );

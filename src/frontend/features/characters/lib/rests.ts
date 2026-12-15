@@ -7,8 +7,8 @@ type RestInput = Pick<
 
 /**
  * What a 2024 Long Rest resets on the character row: all HP, all Hit Point
- * Dice, death saves, one level of Exhaustion, and the homebrew Will of the
- * Void gauge. Spell slots and resources are reset separately.
+ * Dice, death saves and one level of Exhaustion. Spell slots, resources and
+ * campaign meters (through the campaign's rest triggers) are reset separately.
  */
 export function longRestChanges(c: RestInput) {
   return {
@@ -17,6 +17,5 @@ export function longRestChanges(c: RestInput) {
     death_save_successes: 0,
     death_save_failures: 0,
     exhaustion: Math.max(0, c.exhaustion - 1),
-    will_of_void: 0,
   };
 }

@@ -16,4 +16,9 @@ describe("longRestChanges", () => {
     });
     expect(longRestChanges({ ...c, exhaustion: 0 }).exhaustion).toBe(0);
   });
+
+  it("R11: leaves the old Will column alone; the campaign's rest triggers change meters", () => {
+    const c = { level: 3, hp_max: 20, hit_dice_current: 3, exhaustion: 0 };
+    expect(longRestChanges(c)).not.toHaveProperty("will_of_void");
+  });
 });

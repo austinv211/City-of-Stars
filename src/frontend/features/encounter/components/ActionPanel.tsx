@@ -22,6 +22,7 @@ import { UnarmedStrike } from "./stage/UnarmedStrike";
 import { combatantStats } from "./stage/combatantStats";
 import type { ApplyDamage, CombatantView } from "./stage/combatantView";
 import { useCombatRolls, type TurnFlag } from "./stage/useCombatRolls";
+import { useEncounterAbilities } from "../hooks/useEncounterAbilities";
 
 interface Props {
   participant: EncounterParticipant;
@@ -76,6 +77,7 @@ export function ActionPanel({
     targetId: target?.participant.id ?? null,
     onSetTurnFlag,
   });
+  const campaignAbilities = useEncounterAbilities(campaignId, participant, isDM);
 
   // Players see only portrait + description for NPCs.
   if (!isDM && !participant.is_player) return <NpcProfile participant={participant} />;
@@ -133,6 +135,7 @@ export function ActionPanel({
               rolls={rolls}
               locked={view.locked}
               onSetTurnFlag={onSetTurnFlag}
+              campaignAbilities={campaignAbilities}
             />
             <Separator />
           </>

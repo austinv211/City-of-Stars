@@ -1,4 +1,5 @@
 import { RulesButton } from "@/features/rules/components/RulesButton";
+import { RequestsButton } from "@/core/components/mechanics/RequestsButton";
 import { CampaignSelector } from "./CampaignSelector";
 
 /**
@@ -20,7 +21,10 @@ export function PhoneAppBar() {
     >
       <div className="flex h-14 items-center justify-between gap-2 pl-4 pr-1">
         <CampaignSelector />
-        <RulesButton />
+        <div className="flex items-center">
+          <RequestsButton />
+          <RulesButton />
+        </div>
       </div>
       <div aria-hidden="true" className="ctp-accent-bar h-[2px] w-full" />
     </header>

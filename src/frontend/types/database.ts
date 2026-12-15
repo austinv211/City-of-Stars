@@ -30,6 +30,64 @@ export type Database = {
   }
   public: {
     Tables: {
+      ability_requests: {
+        Row: {
+          ability_id: string
+          answered_at: string | null
+          answered_by: string | null
+          campaign_id: string
+          character_id: string
+          created_at: string
+          id: string
+          requested_by: string
+          status: string
+        }
+        Insert: {
+          ability_id: string
+          answered_at?: string | null
+          answered_by?: string | null
+          campaign_id: string
+          character_id: string
+          created_at?: string
+          id?: string
+          requested_by: string
+          status?: string
+        }
+        Update: {
+          ability_id?: string
+          answered_at?: string | null
+          answered_by?: string | null
+          campaign_id?: string
+          character_id?: string
+          created_at?: string
+          id?: string
+          requested_by?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ability_requests_ability_id_fkey"
+            columns: ["ability_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_abilities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ability_requests_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ability_requests_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ability_scores: {
         Row: {
           background_bonus_primary: string | null
@@ -104,6 +162,69 @@ export type Database = {
         }
         Relationships: []
       }
+      campaign_abilities: {
+        Row: {
+          all_characters: boolean
+          campaign_id: string
+          character_ids: string[]
+          cost_amount: number
+          cost_meter_id: string | null
+          created_at: string
+          description: string | null
+          enabled: boolean
+          id: string
+          name: string
+          position: number
+          slot: string | null
+          who: string
+        }
+        Insert: {
+          all_characters?: boolean
+          campaign_id: string
+          character_ids?: string[]
+          cost_amount?: number
+          cost_meter_id?: string | null
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          name: string
+          position?: number
+          slot?: string | null
+          who?: string
+        }
+        Update: {
+          all_characters?: boolean
+          campaign_id?: string
+          character_ids?: string[]
+          cost_amount?: number
+          cost_meter_id?: string | null
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          name?: string
+          position?: number
+          slot?: string | null
+          who?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_abilities_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_abilities_cost_meter_id_fkey"
+            columns: ["cost_meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_invites: {
         Row: {
           campaign_id: string
@@ -177,6 +298,57 @@ export type Database = {
           },
         ]
       }
+      campaign_log: {
+        Row: {
+          campaign_id: string
+          cause: string
+          changed_at: string
+          changed_by: string | null
+          id: string
+          meter_id: string | null
+          meter_name: string
+          new_value: number
+          old_value: number
+        }
+        Insert: {
+          campaign_id: string
+          cause: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          meter_id?: string | null
+          meter_name: string
+          new_value: number
+          old_value: number
+        }
+        Update: {
+          campaign_id?: string
+          cause?: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          meter_id?: string | null
+          meter_name?: string
+          new_value?: number
+          old_value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_log_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_log_meter_id_fkey"
+            columns: ["meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_members: {
         Row: {
           campaign_id: string
@@ -209,6 +381,62 @@ export type Database = {
           },
         ]
       }
+      campaign_meters: {
+        Row: {
+          campaign_id: string
+          color: string
+          created_at: string
+          description: string | null
+          enabled: boolean
+          icon: string | null
+          id: string
+          max_value: number
+          min_value: number
+          name: string
+          position: number
+          scope: string
+          start_value: number
+        }
+        Insert: {
+          campaign_id: string
+          color?: string
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          icon?: string | null
+          id?: string
+          max_value: number
+          min_value?: number
+          name: string
+          position?: number
+          scope: string
+          start_value?: number
+        }
+        Update: {
+          campaign_id?: string
+          color?: string
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          icon?: string | null
+          id?: string
+          max_value?: number
+          min_value?: number
+          name?: string
+          position?: number
+          scope?: string
+          start_value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_meters_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaigns: {
         Row: {
           created_at: string
@@ -218,6 +446,7 @@ export type Database = {
           description: string | null
           icon: string | null
           id: string
+          mechanics_changed_at: string | null
           name: string
           session_label: string
         }
@@ -229,6 +458,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          mechanics_changed_at?: string | null
           name: string
           session_label?: string
         }
@@ -240,6 +470,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          mechanics_changed_at?: string | null
           name?: string
           session_label?: string
         }
@@ -315,6 +546,7 @@ export type Database = {
       }
       character_audit_log: {
         Row: {
+          cause: string | null
           changed_at: string
           changed_by: string
           character_id: string
@@ -324,6 +556,7 @@ export type Database = {
           old_value: string | null
         }
         Insert: {
+          cause?: string | null
           changed_at?: string
           changed_by: string
           character_id: string
@@ -333,6 +566,7 @@ export type Database = {
           old_value?: string | null
         }
         Update: {
+          cause?: string | null
           changed_at?: string
           changed_by?: string
           character_id?: string
@@ -1422,6 +1656,170 @@ export type Database = {
           },
         ]
       }
+      mechanic_notices: {
+        Row: {
+          campaign_id: string
+          character_id: string | null
+          created_at: string
+          id: string
+          message: string
+          seen: boolean
+        }
+        Insert: {
+          campaign_id: string
+          character_id?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          seen?: boolean
+        }
+        Update: {
+          campaign_id?: string
+          character_id?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          seen?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mechanic_notices_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mechanic_notices_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mechanic_triggers: {
+        Row: {
+          amount: string | null
+          campaign_id: string
+          created_at: string
+          effect: string
+          enabled: boolean
+          event_ability_id: string | null
+          event_kind: string
+          event_meter_id: string | null
+          event_value: number | null
+          id: string
+          message: string | null
+          position: number
+          target: string
+          target_meter_id: string | null
+        }
+        Insert: {
+          amount?: string | null
+          campaign_id: string
+          created_at?: string
+          effect: string
+          enabled?: boolean
+          event_ability_id?: string | null
+          event_kind: string
+          event_meter_id?: string | null
+          event_value?: number | null
+          id?: string
+          message?: string | null
+          position?: number
+          target?: string
+          target_meter_id?: string | null
+        }
+        Update: {
+          amount?: string | null
+          campaign_id?: string
+          created_at?: string
+          effect?: string
+          enabled?: boolean
+          event_ability_id?: string | null
+          event_kind?: string
+          event_meter_id?: string | null
+          event_value?: number | null
+          id?: string
+          message?: string | null
+          position?: number
+          target?: string
+          target_meter_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mechanic_triggers_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mechanic_triggers_event_ability_id_fkey"
+            columns: ["event_ability_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_abilities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mechanic_triggers_event_meter_id_fkey"
+            columns: ["event_meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mechanic_triggers_target_meter_id_fkey"
+            columns: ["target_meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meter_values: {
+        Row: {
+          character_id: string | null
+          id: string
+          meter_id: string
+          notes: string | null
+          updated_at: string
+          value: number
+        }
+        Insert: {
+          character_id?: string | null
+          id?: string
+          meter_id: string
+          notes?: string | null
+          updated_at?: string
+          value: number
+        }
+        Update: {
+          character_id?: string | null
+          id?: string
+          meter_id?: string
+          notes?: string | null
+          updated_at?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meter_values_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meter_values_meter_id_fkey"
+            columns: ["meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       party_stats: {
         Row: {
           campaign_id: string
@@ -1963,6 +2361,10 @@ export type Database = {
         Args: { p_encounter_id: string }
         Returns: undefined
       }
+      answer_ability_request: {
+        Args: { p_approve: boolean; p_request_id: string }
+        Returns: Json
+      }
       apply_wild_magic_surge: {
         Args: { p_character_id: string; p_roll?: number; p_surge_id?: string }
         Returns: {
@@ -2051,6 +2453,10 @@ export type Database = {
         Args: { p_encounter_id: string }
         Returns: undefined
       }
+      rest_mechanics: {
+        Args: { p_character_id: string; p_kind: string }
+        Returns: Json
+      }
       search_campaign_candidates: {
         Args: { cid: string; q?: string }
         Returns: {
@@ -2065,9 +2471,22 @@ export type Database = {
         Args: { p_campaign_id: string; p_session: number }
         Returns: undefined
       }
+      set_meter_value: {
+        Args: {
+          p_character_id?: string
+          p_meter_id: string
+          p_notes?: string
+          p_value: number
+        }
+        Returns: Json
+      }
       set_money: {
         Args: { p_character_id: string; p_expected: Json; p_next: Json }
         Returns: Json
+      }
+      setup_void_mechanics: {
+        Args: { p_campaign_id: string }
+        Returns: undefined
       }
       tick_encounter_effects: {
         Args: {
@@ -2078,6 +2497,10 @@ export type Database = {
           p_wrapped: boolean
         }
         Returns: undefined
+      }
+      use_ability: {
+        Args: { p_ability_id: string; p_character_id: string }
+        Returns: Json
       }
     }
     Enums: {

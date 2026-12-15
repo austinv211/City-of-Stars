@@ -39,6 +39,10 @@ test("R17, R18: a DM makes a Dollars campaign in two steps and sees what to do n
     expect(created.currency).toMatchObject({ kind: "decimal", name: "Dollars", gpValue: 10000 });
     const next = page.getByRole("region", { name: "Next steps" });
     await expect(next.getByRole("link", { name: /Invite players/ })).toBeVisible();
+    await expect(next.getByRole("link", { name: /Add mechanics/ })).toHaveAttribute(
+      "href",
+      "/dm/mechanics",
+    );
     await expect(page.getByText(/Dollars · 1 GP = \$100/)).toBeVisible();
   } finally {
     await admin().from("campaigns").delete().eq("id", created.id);

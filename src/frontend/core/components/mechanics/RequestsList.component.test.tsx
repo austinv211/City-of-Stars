@@ -1,0 +1,102 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import type { AbilityRequest, Notice } from "@/core/lib/mechanics";
+import { RequestsList } from "./RequestsList";
+
+const request: AbilityRequest = {
+  id: "r1",
+  campaign_id: "c",
+  ability_id: "jump",
+  character_id: "dana",
+  requested_by: "u",
+  status: "open",
+  created_at: "",
+  answered_at: null,
+  answered_by: null,
+};
+const notice: Notice = {
+  id: "n1",
+  campaign_id: "c",
+  character_id: "dana",
+  message: "Dana Cortez loses control for 1 turn, then WIS check or Unconscious",
+  seen: false,
+  created_at: "",
+};
+const names = {
+  ability: (id: string) => (id === "jump" ? "Jump-Cut" : "an ability"),
+  character: (id: string | null) => (id === "dana" ? "Dana Cortez" : "Someone"),
+};
+
+describe("RequestsList", () => {
+  it("R7: the DM approves or declines each request in one tap", async () => {
+    const onAnswer = vi.fn(() => Promise.resolve());
+    render(
+      <RequestsList
+        isDM
+        requests={[request]}
+        notices={[]}
+        names={names}
+        onAnswer={onAnswer}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Dana Cortez wants to use Jump-Cut")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Approve Jump-Cut for Dana Cortez" }),
+    );
+    expect(onAnswer).toHaveBeenCalledWith("r1", true);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Decline Jump-Cut for Dana Cortez" }),
+    );
+    expect(onAnswer).toHaveBeenCalledWith("r1", false);
+  });
+
+  it("R5: trigger notices are shown to the DM and can be dismissed", async () => {
+    const onDismiss = vi.fn();
+    render(
+      <RequestsList
+        isDM
+        requests={[]}
+        notices={[notice]}
+        names={names}
+        onAnswer={vi.fn()}
+        onDismiss={onDismiss}
+      />,
+    );
+    expect(screen.getByText(/loses control for 1 turn/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onDismiss).toHaveBeenCalledWith("n1");
+  });
+
+  it("R7: a player sees their requests waiting, with nothing to answer", () => {
+    render(
+      <RequestsList
+        isDM={false}
+        requests={[request]}
+        notices={[]}
+        names={names}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Jump-Cut for Dana Cortez: waiting for the DM"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Approve/ })).toBeNull();
+  });
+
+  it("R7: says so when nothing is waiting", () => {
+    render(
+      <RequestsList
+        isDM
+        requests={[]}
+        notices={[]}
+        names={names}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Nothing is waiting.")).toBeInTheDocument();
+  });
+});

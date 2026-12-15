@@ -18,10 +18,16 @@ import {
   FooterSection,
 } from "./quickref/QuickRefKit";
 import { useQuickRefView, type QuickRefProps } from "./quickref/useQuickRefView";
+import { CampaignAbilitiesSection } from "./quickref/CampaignAbilitiesSection";
+import { useMechanics } from "@/core/hooks/useMechanics";
+import { useCampaign } from "@/core/context/CampaignContext";
+import { abilitiesBySlot } from "../lib/encounterAbilities";
 
 /** A character's numbers at a glance during an encounter. */
 export function CharacterQuickRef(props: QuickRefProps) {
   const v = useQuickRefView(props);
+  const { isDM } = useCampaign();
+  const { abilities } = useMechanics(props.character.campaign_id);
   return (
     <div className="space-y-3 text-xs">
       <HpSection v={v} />
@@ -42,6 +48,9 @@ export function CharacterQuickRef(props: QuickRefProps) {
       <PreparedSpellsSection v={v} />
       <ResourcesSection v={v} />
       <FeaturesSection v={v} />
+      <CampaignAbilitiesSection
+        bySlot={abilitiesBySlot(abilities, props.character.id, isDM)}
+      />
       <Separator />
       <FooterSection v={v} />
     </div>

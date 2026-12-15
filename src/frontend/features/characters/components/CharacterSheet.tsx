@@ -5,12 +5,12 @@ import { ProficienciesPanel } from "./ProficienciesPanel";
 import { DefensesPanel } from "./DefensesPanel";
 import { ResourcesPanel } from "./ResourcesPanel";
 import { FeaturesPanel } from "./FeaturesPanel";
-import { VoidPanel } from "./VoidPanel";
 import { LevelUpWizard } from "./levelup/LevelUpWizard";
 import { ChoicesPrompt } from "./ChoicesPrompt";
 import { ArtUpload } from "./ArtUpload";
 import { SheetHeader } from "./sheet/SheetHeader";
 import { SheetAbilities, SheetCombat, SheetVitals } from "./sheet/SheetSections";
+import { SheetMechanics } from "./sheet/SheetMechanics";
 import { useSheetView, type Props } from "./sheet/useSheetView";
 
 /** A character's full sheet (the page's body, under the edit controls). */
@@ -74,13 +74,12 @@ export function CharacterSheet(props: Props) {
         onRefresh={onRefreshCharacter}
       />
 
-      {/* ── Will of the Void ── */}
-      <VoidPanel
-        character={character}
+      {/* ── The campaign's meters and abilities (R3, R11) ── */}
+      <SheetMechanics
+        characterId={character.id}
+        campaignId={character.campaign_id}
         isOwn={isOwn}
         isDM={isDM}
-        canEdit={canEdit}
-        onRefresh={onRefreshCharacter}
       />
 
       <Separator />
