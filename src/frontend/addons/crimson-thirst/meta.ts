@@ -5,6 +5,8 @@ export const meta = { id: "crimson-thirst", version: 1 };
 export const HUNGER = "hunger";
 export const HEAL = "heal";
 export const FRENZY = "frenzy";
+export const FEED = "feed";
+export const BLOOD = "blood";
 /** The campaign signal that plays a vampire's coffin rest (decision 0085). */
 export const COFFIN = "coffin";
 

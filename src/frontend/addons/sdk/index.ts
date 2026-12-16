@@ -64,6 +64,18 @@ export { SkipButton } from "./SkipButton";
 export { burstSet, jitter, type BurstParticle } from "./burstSet";
 export { requestRoll, type NewRollRequest } from "@/core/lib/rollRequestsApi";
 export {
+  feedBloodOutcome,
+  feedDeep,
+  feedStop,
+  readFight,
+  useFeeds,
+  type Combatant,
+  type Fight,
+  type VampireFeed,
+} from "./feeds";
+export { useSaveRoll } from "./rolls";
+export { RollPrompt } from "@/features/characters/components/sheet/RollPrompt";
+export {
   uploadCharacterImage,
   useFormNames,
   useKnownForms,

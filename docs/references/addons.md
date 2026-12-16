@@ -46,13 +46,17 @@ The module holds:
   may also give `requires_meter`/`requires_value`, `transforms`,
   `targets_others`, `spell_slot`, `concentration` and `heals` (decision
   0078: details `{heal: n}`, HP applied with the cost; refused, not
-  clamped, past the meter's maximum). A meter or ability with
+  clamped, past the meter's maximum) and `effect` (decision 0083:
+  `feed` or `give_blood`, run by the database; it checks the details,
+  writes a `summary` the DM's inbox shows, and core's ability lists leave
+  the ability to its add-on). A meter or ability with
   `members: true` applies only to the characters chosen for it (decision
   0077, below); a trigger
   `encounter_ended` with `event_condition: "wild_shape"`. `enable_addon`
   installs it **once**, the first time the add-on is switched on;
   `sync_addon_bundle` covers an add-on that was on before it had a bundle,
-  and adds abilities missing by key. Changing an existing row in a later
+  and adds meters and abilities missing by key; a new `members` row takes
+  the add-on's current members (decision 0083). Changing an existing row in a later
   version needs a migration.
   New optional fields don't bump `CONTRACT_VERSION`.
 - **`slots`**: components for named places. Each renders inside its own
@@ -74,7 +78,7 @@ The module holds:
 | ------------------ | ---------------------------------------------------- | ---------------------------------------------------------------- |
 | `sheetPanel`       | Character sheet, after the campaign mechanics        | `campaignId, characterId, canEdit`                               |
 | `characterBadge`   | Character cards and encounter rows, beside the name  | `campaignId, characterId`                                        |
-| `encounterSection` | Encounter quick reference, after campaign abilities  | `campaignId, characterId`                                        |
+| `encounterSection` | Encounter quick reference, after campaign abilities  | `campaignId, characterId, canEdit` (the DM or the owner)         |
 | `campaignPanel`    | Players' campaign page; DM's Add-ons page            | `campaignId, isDM`                                               |
 | `settings`         | The add-on's card in the DM's gallery                | `campaignId, settings, onChange`                                 |
 | `creatorStep`      | Character creator, on the review step                | `campaignId, characterName, choice, setChoice`                   |
@@ -119,6 +123,14 @@ characterId)` for their meter values by key, each with whether it
 applies. `requestRoll(request)` sends a roll request as the DM; it may
 carry `onFail` (a character meter the database sets when the total misses
 the DC) and a `key` that makes a repeat send nothing (decision 0081).
+`useCharacterBasics` also gives `hpCurrent`, `hpMax` and `wisdomSave`.
+
+For an add-on's own saves (decision 0083): `useSaveRoll()` rolls a d20
+save in the app or takes table dice, logging it in the roll log either
+way, and `RollPrompt` (with a `title`) is the sheet's usual prompt.
+`readFight(campaignId, isDM)` reads the running fight's combatants (with
+`size` from the stat block, decision 0082). Crimson Thirst's feeds:
+`useFeeds`, `feedDeep`, `feedStop`, `feedBloodOutcome`.
 
 The transition kit (decisions 0056, 0080): `Burst`, `burstSet(count,
 scale, { colours, aspect })` and `jitter` draw the particle burst Wild
