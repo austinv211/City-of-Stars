@@ -182,6 +182,6 @@ describe("FormPortrait: Polymorph and disguises (R7)", () => {
       p.getAttribute("fill"),
     );
     expect(fills.length).toBeGreaterThan(0);
-    expect(fills.every((f) => f?.includes(" 290)") || f?.includes(" 300)") || f?.includes(" 310)"))).toBe(true);
+    expect(fills.every((f) => / (290|300|310)\)$/.test(f ?? ""))).toBe(true);
   });
 });
