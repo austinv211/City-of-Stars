@@ -12,13 +12,16 @@ import { FrenzyPortrait } from "./FrenzyPortrait";
 import { frenzyCheck } from "./frenzyCheck";
 import { HungerBadge } from "./HungerBadge";
 import { HungerPanel } from "./HungerPanel";
-import { FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
+import { BLOOD, FEED, FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
 import { Settings } from "./Settings";
 import { StartAsVampire } from "./StartAsVampire";
+import { VampireEncounterSection } from "./VampireEncounterSection";
 
 /**
- * Hunger and healing paid in it (decisions 0038, 0073, 0074, 0077, 0078):
- * both apply only to the characters the DM turns, or who start as vampires.
+ * Hunger, healing paid in it, frenzy and feeding (decisions 0038, 0073,
+ * 0074, 0077, 0078, 0081, 0083): all apply only to the characters the DM
+ * turns, or who start as vampires. Feeding and giving blood need the DM;
+ * the database checks and runs them as effects.
  */
 const mechanics: AddOnBundle = {
   meters: [
@@ -55,6 +58,22 @@ const mechanics: AddOnBundle = {
       cost_meter: HUNGER,
       cost_amount: 1,
       heals: true,
+      members: true,
+    },
+    {
+      key: FEED,
+      name: "Feed",
+      description: "Feed on a creature to lower Hunger. The DM approves.",
+      who: "approval",
+      effect: "feed",
+      members: true,
+    },
+    {
+      key: BLOOD,
+      name: "Give your blood",
+      description: "Give a dying victim your blood. If they die, they rise as a vampire.",
+      who: "approval",
+      effect: "give_blood",
       members: true,
     },
   ],
@@ -102,7 +121,7 @@ async function onCharacterCreated({
 
 /**
  * Crimson Thirst (plan crimson-thirst-addon): becoming a vampire, Hunger,
- * healing and frenzy. Feeding and the coffin scene follow (0071).
+ * healing, frenzy and feeding. The coffin scene follows (0071).
  */
 const crimsonThirst: AddOn = {
   ...meta,
@@ -122,6 +141,7 @@ const crimsonThirst: AddOn = {
     creatorStep: StartAsVampire,
     settings: Settings,
     portrait: FrenzyPortrait,
+    encounterSection: VampireEncounterSection,
   },
   hooks: { restLimit, onCharacterCreated, onTurnStartDM },
 };

@@ -20,6 +20,11 @@ describe("abilitiesBySlot", () => {
     expect(slots.bonus).toBeUndefined();
   });
 
+  it("Crimson Thirst R5: an ability with an add-on effect is left to its add-on (0083)", () => {
+    const slots = abilitiesBySlot([ability({ effect: "feed" })], "char", false);
+    expect(slots.bonus).toBeUndefined();
+  });
+
   it("Wild Forms R6: an ability that takes a form is left to its add-on", () => {
     const slots = abilitiesBySlot([ability({ transforms: true })], "char", false);
     expect(slots.bonus).toBeUndefined();

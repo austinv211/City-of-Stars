@@ -4,6 +4,7 @@ import { meterValue, useMechanics } from "@/core/hooks/useMechanics";
 import { appliesTo, type AbilityDetails } from "@/core/lib/mechanics";
 import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
 import { CLASSES } from "@/features/characters/data/dnd2024.constants";
+import { exhaustionD20Penalty } from "@/features/characters/data/rules2024";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
 import { finalAbilityScores } from "@/features/characters/types/character.types";
 import { abilityModifier } from "@/lib/abilityScore";
@@ -70,9 +71,9 @@ export function useIsDM(): boolean {
 }
 
 /**
- * A character's numbers an add-on works from, live: name, level, walking
- * speed, Wisdom and Constitution modifiers, proficiency bonus, Hit Die size
- * and current form.
+ * A character's numbers an add-on works from, live: name, level, HP,
+ * walking speed, Wisdom and Constitution modifiers, Wisdom saving throw,
+ * proficiency bonus, Hit Die size and current form.
  */
 export function useCharacterBasics(characterId: string) {
   const { character } = useCharacter(characterId);
@@ -85,8 +86,16 @@ export function useCharacterBasics(characterId: string) {
     return {
       name: character.name,
       level: character.level,
+      hpCurrent: character.hp_current ?? 0,
+      hpMax: character.hp_max ?? 0,
       walkSpeed: character.speed,
       wisdomMod: abilityModifier(final?.wisdom ?? 10),
+      wisdomSave:
+        abilityModifier(final?.wisdom ?? 10) +
+        (character.saving_throw_proficiencies.includes("wisdom")
+          ? proficiencyBonus(character.level)
+          : 0) +
+        exhaustionD20Penalty(character.exhaustion),
       conMod: abilityModifier(final?.constitution ?? 10),
       hitDie: CLASSES.find((c) => c.name === character.class)?.hitDie ?? 8,
       proficiency: proficiencyBonus(character.level),

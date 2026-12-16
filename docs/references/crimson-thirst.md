@@ -4,7 +4,7 @@ The vampire add-on (plan [crimson-thirst-addon](../plans/crimson-thirst-addon.md
 in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
 0071); this file grows with them.
 
-## What 4a and 4b hold
+## What 4a, 4b and 4c hold
 
 - **Bundle** (`index.ts`): the `hunger` meter (character, 0 to 5, start 1)
   and the `heal` ability (player, costs 1 Hunger, `heals`), both
@@ -33,6 +33,21 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
     for the crimson border.
   - **`FrenzyPortrait`** (`portrait`): the frenzy art or a crimson tint,
     with the pulsing ring, and the droplet burst when frenzy starts live.
+- **Feeding** (4c, decisions 0072, 0082, 0083): the `feed` and `blood`
+  abilities (approval, members only) carry the database effects `feed`
+  and `give_blood`; `vampire_feeds` holds each feed.
+  - **Feed** on the Vampire panel and in the encounter quick reference
+    (`VampireEncounterSection`, `encounterSection`) opens `FeedDialog`:
+    pick a combatant (`readFight`) or name one and pick a size, wait for
+    the DM, then Drink deep or Stop.
+  - The DM approves in the Requests inbox, which shows the database's
+    summary ("on Bandit (Medium, up to 2 Hunger)").
+  - Stop rolls a Wisdom save (DC 10 + Hunger, disadvantage below half HP)
+    through `useSaveRoll`, logged in the roll log; the client then calls
+    `feed_stop` on a pass or `feed_deep` on a failure.
+  - After a deep feed on a combatant, Give your blood; the DM marks the
+    victim They died or They lived on the vampire's panel or quick
+    reference (`SiredVictims`). A risen character joins the add-on.
 
 ## Rules that must hold
 
@@ -40,6 +55,10 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
 - Healing rolls one Hit Die + CON, at least 1, on the client; the database
   applies HP and the cost together and refuses it at Hunger 5.
 - In-app text stays short and non-graphic (R12).
+- A feed takes at most the size's limit in all: Tiny or Small 1, Medium 2,
+  Large or bigger 3 (decision 0082). Light takes 1 and 1 Exhaustion;
+  deep takes the rest and drops the victim to 0 HP.
+- A frenzied feed can't stop; any finished feed ends the frenzy.
 
 ## Gotchas
 
@@ -51,3 +70,11 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   for one from the sheet.
 - `isAddOnMember` reads the meter rows, so it answers only while the
   add-on is on.
+- Feeding checks run twice: when the player asks and again when the DM
+  approves, so a victim healed or downed in between is caught.
+- The victim's name in a feed is the one players see (the nickname, if
+  any), since the player reads the request too.
+- A sired character also turns on their third failed death save (a
+  trigger on `characters`); a monster's fate is only the DM's word.
+- Combatants added before 4c have no size; the player picks one, and the
+  DM sees it in the request.

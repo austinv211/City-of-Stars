@@ -28,7 +28,11 @@ export type AbilityDetails =
       transformation: { kind: "ultimate" | "polymorph"; form: string; hp?: number };
       target?: string;
     }
-  | { heal: number };
+  | { heal: number }
+  // Effects the database checks and sums up for the DM (decision 0083).
+  | { participant: string; size?: string }
+  | { name: string; size: string }
+  | { feed: string };
 
 /** The form a transforming ability's request asks for, and for whom. */
 export function requestedForm(

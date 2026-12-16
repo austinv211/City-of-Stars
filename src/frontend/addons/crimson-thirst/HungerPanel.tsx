@@ -9,6 +9,7 @@ import {
   useIsDM,
   type SlotProps,
 } from "@/addons/sdk";
+import { FeedButton, SiredVictims } from "./FeedControls";
 import { DmFrenzy, FrenzyArt, FrenzyBanner } from "./FrenzyControls";
 import { frenzyCheck } from "./frenzyCheck";
 import { HungerDrops } from "./HungerDrops";
@@ -51,8 +52,8 @@ function useRunner() {
 }
 
 /**
- * A vampire's Hunger, healing and frenzy on their sheet (plan
- * crimson-thirst-addon R1–R4, R8, R9). The DM turns and cures characters here; other players see
+ * A vampire's Hunger, healing, frenzy and feeding on their sheet (plan
+ * crimson-thirst-addon R1–R9). The DM turns and cures characters here; other players see
  * nothing on a character who isn't a vampire.
  */
 export function HungerPanel(props: Props) {
@@ -137,13 +138,16 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
         {isDM && <DmHunger hunger={hunger} busy={act.busy} onSet={act.setHunger} />}
       </div>
       {canEdit && (
-        <HealRow
-          full={hunger >= HUNGER_MAX}
-          busy={act.busy}
-          hitDie={basics?.hitDie ?? 8}
-          conMod={basics?.conMod ?? 0}
-          onHeal={act.heal}
-        />
+        <>
+          <FeedButton campaignId={campaignId} characterId={characterId} />
+          <HealRow
+            full={hunger >= HUNGER_MAX}
+            busy={act.busy}
+            hitDie={basics?.hitDie ?? 8}
+            conMod={basics?.conMod ?? 0}
+            onHeal={act.heal}
+          />
+        </>
       )}
       <p className="text-sm text-muted-foreground">
         Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and
@@ -152,6 +156,7 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
       {canEdit && hasFrenzy && (
         <FrenzyArt characterId={characterId} onProblem={act.problem} />
       )}
+      <SiredVictims campaignId={campaignId} characterId={characterId} />
       {isDM && (
         <div className="flex flex-wrap gap-3">
           {hasFrenzy && (
