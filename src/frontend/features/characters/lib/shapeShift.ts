@@ -16,22 +16,26 @@ import {
  */
 
 /**
- * What the character's change means for the sheet (decisions 0020, 0061):
- * Wild Shape and a full ultimate form take a stat block; a hybrid keeps the
- * character's own numbers. None of them can cast spells.
+ * What the character's change means for the sheet (decisions 0020, 0061,
+ * 0069): Wild Shape, a full ultimate form and Polymorph take a stat block;
+ * a hybrid keeps the character's own numbers. None of them can cast spells.
+ * A disguise changes no numbers (decision 0070).
  */
 export function transformed(character: CharacterWithScores | null): {
-  kind: "wild_shape" | "ultimate";
+  kind: "wild_shape" | "ultimate" | "polymorph";
   statBlock: string | null;
   noSpells: true;
 } | null {
   const t = character?.transformation;
-  if (t?.kind !== "wild_shape" && t?.kind !== "ultimate") return null;
+  if (t?.kind !== "wild_shape" && t?.kind !== "ultimate" && t?.kind !== "polymorph") {
+    return null;
+  }
   const hybrid = t.form.startsWith(HYBRID_PREFIX);
   return { kind: t.kind, statBlock: hybrid ? null : t.form, noSpells: true };
 }
 
 const PHYSICAL: readonly Ability[] = ["strength", "dexterity", "constitution"];
+const ALL: readonly Ability[] = [...PHYSICAL, "intelligence", "wisdom", "charisma"];
 
 /** The character as the sheet shows it in `form`. */
 export function inForm(
@@ -48,15 +52,24 @@ export function inForm(
     fly_speed: speeds.fly ?? 0,
     burrow_speed: speeds.burrow ?? 0,
     size: form.size,
-    ability_scores: physicalScores(character, form),
+    // Polymorph replaces every score; Wild Shape keeps the mind (decision 0069).
+    ability_scores: formScores(
+      character,
+      form,
+      character.transformation?.kind === "polymorph" ? ALL : PHYSICAL,
+    ),
   };
 }
 
 /**
  * Stored scores are base scores with the background's split added on top;
- * the base is set so the final physical scores equal the form's.
+ * the base is set so the final scores named equal the form's.
  */
-function physicalScores(character: CharacterWithScores, form: MonsterContent) {
+function formScores(
+  character: CharacterWithScores,
+  form: MonsterContent,
+  abilities: readonly Ability[],
+) {
   const scores = character.ability_scores;
   if (!scores) return scores;
   const final = finalAbilityScores(
@@ -65,7 +78,7 @@ function physicalScores(character: CharacterWithScores, form: MonsterContent) {
     scores.background_bonus_secondary,
   );
   const next = { ...scores };
-  for (const a of PHYSICAL) next[a] = form.scores[a] - (final[a] - scores[a]);
+  for (const a of abilities) next[a] = form.scores[a] - (final[a] - scores[a]);
   return next;
 }
 

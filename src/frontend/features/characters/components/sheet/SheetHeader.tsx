@@ -1,3 +1,4 @@
+import { DisguiseNote } from "../DisguiseNote";
 import { useState } from "react";
 import { Button } from "@/core/components/ui/button";
 import { Badge } from "@/core/components/ui/badge";
@@ -86,6 +87,7 @@ export function SheetHeader({
             </Badge>
           )}
         </div>
+        <DisguiseNote transformation={character.transformation} className="mt-1" />
         <p className="mt-1 text-muted-foreground">
           {character.species} {character.class}
           {character.subclass ? ` · ${character.subclass}` : ""}

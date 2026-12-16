@@ -238,6 +238,7 @@ export type Database = {
           all_characters: boolean
           campaign_id: string
           character_ids: string[]
+          concentration: boolean
           cost_amount: number
           cost_meter_id: string | null
           created_at: string
@@ -249,6 +250,8 @@ export type Database = {
           requires_meter_id: string | null
           requires_value: number | null
           slot: string | null
+          spell_slot: number | null
+          targets_others: boolean
           transforms: boolean
           who: string
         }
@@ -259,6 +262,7 @@ export type Database = {
           all_characters?: boolean
           campaign_id: string
           character_ids?: string[]
+          concentration?: boolean
           cost_amount?: number
           cost_meter_id?: string | null
           created_at?: string
@@ -270,6 +274,8 @@ export type Database = {
           requires_meter_id?: string | null
           requires_value?: number | null
           slot?: string | null
+          spell_slot?: number | null
+          targets_others?: boolean
           transforms?: boolean
           who?: string
         }
@@ -279,6 +285,7 @@ export type Database = {
           all_characters?: boolean
           campaign_id?: string
           character_ids?: string[]
+          concentration?: boolean
           cost_amount?: number
           cost_meter_id?: string | null
           created_at?: string
@@ -290,6 +297,8 @@ export type Database = {
           requires_meter_id?: string | null
           requires_value?: number | null
           slot?: string | null
+          spell_slot?: number | null
+          targets_others?: boolean
           transforms?: boolean
           who?: string
         }

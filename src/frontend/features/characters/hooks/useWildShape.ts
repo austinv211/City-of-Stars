@@ -30,10 +30,11 @@ export function useWildShape(
   const { campaign, activeEncounterId } = useCampaign();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Wild Shape, or an ultimate form (decision 0061): a hybrid has no stat block.
+  // Wild Shape, an ultimate form (decision 0061) or Polymorph (0069): a
+  // hybrid has no stat block. A disguise's name isn't a form (0070).
   const change = transformed(character);
   const key = change?.statBlock ?? null;
-  const shownKey = character?.transformation?.form ?? null;
+  const shownKey = change ? (character?.transformation?.form ?? null) : null;
   const blocks = useFormBlocks([shownKey]);
   const form = key ? blocks.block(key) : null;
   const label = shownKey ? blocks.label(shownKey) : null;
@@ -107,8 +108,13 @@ export function useWildShape(
           saveForm(c.id, shapeShiftUpdate(c, formKey, c.level, user?.id ?? null)),
         ),
       ),
+    // Polymorph isn't Wild Shape: ending it spends no Bonus Action (0069).
     revert: () =>
-      write((c) => checked(c, true, () => saveForm(c.id, { transformation: null }))),
+      write((c) =>
+        c.transformation?.kind === "polymorph"
+          ? saveForm(c.id, { transformation: null }).then(() => null)
+          : checked(c, true, () => saveForm(c.id, { transformation: null })),
+      ),
   };
 }
 

@@ -10,14 +10,19 @@ export type ProficiencyType =
 /** Kinds of change a character can be under (decision 0053). */
 export type TransformationKind = "wild_shape" | "polymorph" | "disguise" | "ultimate";
 
-/** A change of form: Wild Shape now; Polymorph, disguises and ultimate forms later. */
+/** A change of form: Wild Shape, Polymorph, a disguise or an ultimate form. */
 export interface Transformation {
   kind: TransformationKind;
-  /** A monster key from the ruleset (a disguise's shape comes in stage 3d). */
+  /** A monster or form key; for a disguise, the name others see (decision 0070). */
   form: string;
   started_at: string;
   /** The user who applied it. */
   by: string | null;
+  /** A disguise's picture. */
+  art?: string;
+  /** Who holds it by concentrating, and on what (decision 0069). */
+  caster?: string;
+  spell?: string;
 }
 
 export interface AbilityScores {
