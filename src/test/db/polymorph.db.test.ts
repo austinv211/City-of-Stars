@@ -235,6 +235,17 @@ describe("Polymorph (R7)", () => {
     expect((await row(fx.characterId)).concentrating_on).toBeNull();
   });
 
+  it("R7: another change of form ends it, its Temporary Hit Points and the concentration", async () => {
+    await cast(toad(), dm);
+    expect((await row(targetId)).hp_temp).toBe(39);
+    await dm
+      .from("characters")
+      .update({ transformation: { kind: "disguise", form: "Old Wen" } })
+      .eq("id", targetId);
+    expect((await row(targetId)).hp_temp).toBe(0);
+    expect((await row(fx.characterId)).concentrating_on).toBeNull();
+  });
+
   it("R7: a caster can polymorph themselves", async () => {
     await cast(toad(fx.characterId), dm);
     const me = await row(fx.characterId);

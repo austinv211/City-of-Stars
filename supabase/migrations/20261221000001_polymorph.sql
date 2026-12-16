@@ -278,8 +278,8 @@ end $$;
 
 -- On the character's own row: a Polymorph ends at 0 Temporary Hit Points; a
 -- caster who stops concentrating ends the form they hold on themselves; a
--- cast form that ends takes its Temporary Hit Points with it, and the
--- caster's concentration if they are the one in it.
+-- Polymorph that ends or is replaced takes its Temporary Hit Points with it;
+-- a cast form that ends takes the caster's concentration if they are in it.
 create function public.end_cast_form()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -294,7 +294,9 @@ begin
   end if;
   if old.transformation ->> 'caster' is not null
      and new.transformation is distinct from old.transformation then
-    if old.transformation ->> 'kind' = 'polymorph' and new.transformation is null then
+    -- Its Temporary Hit Points go with it, unless Wild Shape just set its own.
+    if old.transformation ->> 'kind' = 'polymorph'
+       and new.transformation ->> 'kind' is distinct from 'wild_shape' then
       new.hp_temp := 0;
     end if;
     if old.transformation ->> 'caster' = new.id::text
