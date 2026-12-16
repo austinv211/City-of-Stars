@@ -11,7 +11,7 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
   useBeasts,
-  type CampaignDruid,
+  type CampaignCharacter,
 } from "@/addons/sdk";
 import {
   blankForm,
@@ -47,7 +47,7 @@ export function FormEditorDialog({
 }: {
   form: CustomForm;
   isNew: boolean;
-  druids: readonly CampaignDruid[];
+  druids: readonly CampaignCharacter[];
   data: CampaignForms;
   save: (next: CampaignForms) => Promise<void>;
   onClose: () => void;

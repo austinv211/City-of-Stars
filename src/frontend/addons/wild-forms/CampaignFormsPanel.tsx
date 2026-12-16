@@ -6,7 +6,7 @@ import {
   Label,
   useBeasts,
   useCampaignDruids,
-  type CampaignDruid,
+  type CampaignCharacter,
   type SlotProps,
 } from "@/addons/sdk";
 import { blankForm, toggleHidden, type CustomForm } from "./customForms";
@@ -15,7 +15,7 @@ import { GOLD, PRESETS, type Preset } from "./presets";
 import { useCampaignForms } from "./useCampaignForms";
 
 /** "From Elk · CR 1/4 · Isolde, Corin" */
-function formLine(form: CustomForm, druids: readonly CampaignDruid[], beast?: string) {
+function formLine(form: CustomForm, druids: readonly CampaignCharacter[], beast?: string) {
   const who = druids.filter((d) => form.granted.includes(d.id)).map((d) => d.name);
   return [
     form.from ? `From ${beast ?? form.from}` : "From scratch",

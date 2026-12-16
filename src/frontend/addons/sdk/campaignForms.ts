@@ -39,15 +39,15 @@ export function useCampaignAddOnData<T>(
 }
 
 /** A character in the campaign, as a picker lists them. */
-export interface CampaignDruid {
+export interface CampaignCharacter {
   id: string;
   name: string;
   level: number;
 }
 
 /** The campaign's characters by name, or only its Druids. */
-function useRoster(campaignId: string, druidsOnly: boolean): CampaignDruid[] {
-  const [roster, setRoster] = useState<CampaignDruid[]>([]);
+function useRoster(campaignId: string, druidsOnly: boolean): CampaignCharacter[] {
+  const [roster, setRoster] = useState<CampaignCharacter[]>([]);
   useEffect(() => {
     let live = true;
     let query = supabase
@@ -66,12 +66,12 @@ function useRoster(campaignId: string, druidsOnly: boolean): CampaignDruid[] {
 }
 
 /** The campaign's Druids, by name. */
-export function useCampaignDruids(campaignId: string): CampaignDruid[] {
+export function useCampaignDruids(campaignId: string): CampaignCharacter[] {
   return useRoster(campaignId, true);
 }
 
 /** Every character in the campaign, by name: Polymorph's targets (0069). */
-export function useCampaignCharacters(campaignId: string): CampaignDruid[] {
+export function useCampaignCharacters(campaignId: string): CampaignCharacter[] {
   return useRoster(campaignId, false);
 }
 

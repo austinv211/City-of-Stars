@@ -12,7 +12,7 @@ import {
   ResponsiveDialogTitle,
   formHint,
   useBeasts,
-  type CampaignDruid,
+  type CampaignCharacter,
   type MonsterContent,
 } from "@/addons/sdk";
 import { polymorphBeasts } from "./polymorph";
@@ -32,7 +32,7 @@ export function PolymorphDialog({
   onClose,
 }: {
   casterId: string;
-  roster: readonly CampaignDruid[];
+  roster: readonly CampaignCharacter[];
   isDM: boolean;
   onCast: (beast: MonsterContent, targetId: string) => Promise<void>;
   onClose: () => void;

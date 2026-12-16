@@ -52,7 +52,7 @@ export {
   useCampaignCharacters,
   useCampaignDruids,
   useKnowsSpell,
-  type CampaignDruid,
+  type CampaignCharacter,
 } from "./campaignForms";
 export { requestedForm, type AbilityDetails } from "@/core/lib/mechanics";
 export { useAddOnMechanics, useCharacterBasics, useIsDM } from "./mechanics";

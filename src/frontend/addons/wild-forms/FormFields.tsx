@@ -5,7 +5,7 @@ import {
   Input,
   Label,
   NativeSelect,
-  type CampaignDruid,
+  type CampaignCharacter,
   type MonsterContent,
 } from "@/addons/sdk";
 import { limitWarnings, type CustomForm } from "./customForms";
@@ -234,7 +234,7 @@ export function DruidFields({
   onChange,
 }: {
   draft: FormDraft;
-  druids: readonly CampaignDruid[];
+  druids: readonly CampaignCharacter[];
   onChange: (granted: string[]) => void;
 }) {
   const id = useId();
