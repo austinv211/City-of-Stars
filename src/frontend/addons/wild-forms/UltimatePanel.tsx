@@ -11,8 +11,10 @@ import {
   useIsDM,
   type SlotProps,
 } from "@/addons/sdk";
+import type { CampaignForms } from "./customForms";
 import { meta, type FormArtData } from "./meta";
 import { GOLD, hybridLimbs, PRESETS, presetForm, type Preset } from "./presets";
+import { useCampaignForms } from "./useCampaignForms";
 
 /** The bundle's keys (index.ts). */
 const EVOLUTION = "evolution";
@@ -24,6 +26,52 @@ type Props = SlotProps["sheetPanel"] & {
 };
 
 /**
+ * An ultimate form on offer: a preset, which the DM unlocks here, or a
+ * custom form, granted in the campaign's forms (decisions 0063, 0064).
+ */
+interface Choice {
+  id: string;
+  form: string;
+  label: string;
+  blurb: string;
+  preset: Preset | null;
+  unlocked: boolean;
+}
+
+/** The presets the DM didn't hide, then the custom forms granted to this Druid. */
+function choicesFor(
+  campaign: CampaignForms,
+  characterId: string,
+  level: number,
+  unlocked: readonly string[],
+  nameOf: (key: string) => string,
+): Choice[] {
+  const presets = PRESETS.filter((p) => !campaign.hidden.includes(p.id)).map((p) => {
+    const form = presetForm(p.id, level);
+    const label = nameOf(form);
+    return {
+      id: p.id,
+      form,
+      label,
+      blurb: p.blurb,
+      preset: p,
+      unlocked: unlocked.includes(p.id),
+    };
+  });
+  const custom = campaign.forms
+    .filter((f) => f.kind === "ultimate" && f.granted.includes(characterId))
+    .map((f) => ({
+      id: f.id,
+      form: f.block.key,
+      label: f.block.name,
+      blurb: `${f.block.size} · CR ${f.block.cr} · made by the DM`,
+      preset: null,
+      unlocked: true,
+    }));
+  return [...presets, ...custom];
+}
+
+/**
  * Ultimate forms (R6; decisions 0059–0061): the DM unlocks presets per
  * character; with Evolution full, the player asks for one and the DM
  * approves. A hybrid lists what its limbs add.
@@ -33,10 +81,13 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const mech = useAddOnMechanics(campaignId, meta.id);
   const basics = useCharacterBasics(characterId);
   const nameOf = usePresetNames(basics);
+  const campaign = useCampaignForms().data;
   const [error, setError] = useState<string | null>(null);
   const unlocked = data.unlocked ?? [];
   if (!basics || mech.loading || !mech.ability(ULTIMATE)) return null;
-  if (!isDM && unlocked.length === 0) return null;
+  const choices = choicesFor(campaign, characterId, basics.level, unlocked, nameOf);
+  const shown = isDM ? choices : choices.filter((c) => c.unlocked);
+  if (!isDM && shown.length === 0) return null;
 
   const { evolution, needed, max, asked, ready } = ultimateState(
     mech,
@@ -44,8 +95,6 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
     // From Wild Shape the ultimate form replaces it; not one ultimate on another.
     basics.transformation?.kind === "ultimate",
   );
-  const shown = isDM ? PRESETS : PRESETS.filter((p) => unlocked.includes(p.id));
-
   async function act(work: () => Promise<unknown>) {
     setError(null);
     try {
@@ -89,22 +138,17 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
         <SpiderLimbs basics={basics} />
       )}
       <ul className="space-y-2">
-        {shown.map((p) => {
-          const form = presetForm(p.id, basics.level);
-          return (
-            <PresetRow
-              key={p.id}
-              preset={p}
-              label={nameOf(form)}
-              isDM={isDM}
-              unlocked={unlocked.includes(p.id)}
-              canBecome={canEdit && unlocked.includes(p.id)}
-              ready={ready}
-              onToggle={(on) => void toggle(p, on)}
-              onBecome={() => void become(form)}
-            />
-          );
-        })}
+        {shown.map((c) => (
+          <ChoiceRow
+            key={c.id}
+            choice={c}
+            isDM={isDM}
+            canBecome={canEdit && c.unlocked}
+            ready={ready}
+            onToggle={(p, on) => void toggle(p, on)}
+            onBecome={() => void become(c.form)}
+          />
+        ))}
       </ul>
       {error && (
         <p role="alert" className="text-sm text-destructive">
@@ -142,31 +186,31 @@ function ultimateState(
   };
 }
 
-function PresetRow(p: {
-  preset: Preset;
-  label: string;
+function ChoiceRow(p: {
+  choice: Choice;
   isDM: boolean;
-  unlocked: boolean;
   canBecome: boolean;
   ready: boolean;
-  onToggle: (on: boolean) => void;
+  onToggle: (preset: Preset, on: boolean) => void;
   onBecome: () => void;
 }) {
   const id = useId();
+  const { choice, isDM } = p;
+  const { preset } = choice;
   return (
     <li className="flex flex-wrap items-center gap-3">
-      {p.isDM && (
+      {isDM && preset && (
         <Checkbox
           id={id}
           className="h-5 w-5"
-          checked={p.unlocked}
-          aria-label={`Unlock ${p.preset.name}`}
-          onCheckedChange={(on) => p.onToggle(on === true)}
+          checked={choice.unlocked}
+          aria-label={`Unlock ${preset.name}`}
+          onCheckedChange={(on) => p.onToggle(preset, on === true)}
         />
       )}
       <span className="min-w-0 flex-1">
-        <span className="block font-medium">{p.label}</span>
-        <span className="block text-xs text-muted-foreground">{p.preset.blurb}</span>
+        <span className="block font-medium">{choice.label}</span>
+        <span className="block text-xs text-muted-foreground">{choice.blurb}</span>
       </span>
       {p.canBecome && (
         <Button
@@ -176,7 +220,7 @@ function PresetRow(p: {
           disabled={!p.ready}
           onClick={p.onBecome}
         >
-          Become {p.label}
+          Become {choice.label}
         </Button>
       )}
     </li>
