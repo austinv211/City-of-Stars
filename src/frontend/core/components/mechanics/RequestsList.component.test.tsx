@@ -74,36 +74,6 @@ describe("RequestsList", () => {
     ).toBeInTheDocument();
   });
 
-  it("Wild Forms R7: a Polymorph request names its target, form and Temporary HP", () => {
-    render(
-      <RequestsList
-        isDM
-        requests={[
-          {
-            ...request,
-            details: {
-              transformation: { kind: "polymorph", form: "giant-toad", hp: 39 },
-              target: "corin",
-            },
-          },
-        ]}
-        notices={[]}
-        names={{
-          ability: () => "Polymorph",
-          character: (id) => (id === "corin" ? "Corin" : "Dana Cortez"),
-          form: (key) => (key === "giant-toad" ? "Giant Toad" : key),
-        }}
-        onAnswer={vi.fn()}
-        onDismiss={vi.fn()}
-      />,
-    );
-    expect(
-      screen.getByText(
-        "Dana Cortez wants to use Polymorph on Corin as Giant Toad (39 Temporary HP)",
-      ),
-    ).toBeInTheDocument();
-  });
-
   it("R5: trigger notices are shown to the DM and can be dismissed", async () => {
     const onDismiss = vi.fn();
     render(
@@ -169,5 +139,37 @@ describe("RequestsList", () => {
       screen.getByRole("button", { name: "Request a roll from Dana Cortez" }),
     );
     expect(onRequestRoll).toHaveBeenCalledWith(notice);
+  });
+});
+
+describe("RequestsList for Wild Forms", () => {
+  it("Wild Forms R7: a Polymorph request names its target, form and Temporary HP", () => {
+    render(
+      <RequestsList
+        isDM
+        requests={[
+          {
+            ...request,
+            details: {
+              transformation: { kind: "polymorph", form: "giant-toad", hp: 39 },
+              target: "corin",
+            },
+          },
+        ]}
+        notices={[]}
+        names={{
+          ability: () => "Polymorph",
+          character: (id) => (id === "corin" ? "Corin" : "Dana Cortez"),
+          form: (key) => (key === "giant-toad" ? "Giant Toad" : key),
+        }}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText(
+        "Dana Cortez wants to use Polymorph on Corin as Giant Toad (39 Temporary HP)",
+      ),
+    ).toBeInTheDocument();
   });
 });

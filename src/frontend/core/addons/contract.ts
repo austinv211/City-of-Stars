@@ -128,8 +128,10 @@ export type PortraitSize = "sheet" | "card" | "avatar";
 /** The character's current form, if any (decision 0053). */
 export interface PortraitTransformation {
   kind: "wild_shape" | "polymorph" | "disguise" | "ultimate";
-  /** The form's ruleset key. */
+  /** The form's ruleset key; a disguise's name (decision 0070). */
   form: string;
+  /** A disguise's picture. */
+  art?: string;
 }
 
 export type SlotName = keyof SlotProps;

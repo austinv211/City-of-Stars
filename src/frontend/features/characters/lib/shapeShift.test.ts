@@ -155,7 +155,7 @@ describe("inForm under Polymorph", () => {
     {
       ...druid,
       transformation: { kind: "polymorph", form: "wolf", started_at: "", by: null },
-    } as CharacterWithScores,
+    },
     wolf,
   );
 

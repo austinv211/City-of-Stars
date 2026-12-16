@@ -46,9 +46,12 @@ export {
 } from "@/lib/ruleset/wildShape";
 export type { MonsterContent } from "@/lib/ruleset/schema";
 export {
+  setDisguise,
   useBeasts,
   useCampaignAddOnData,
+  useCampaignCharacters,
   useCampaignDruids,
+  useKnowsSpell,
   type CampaignDruid,
 } from "./campaignForms";
 export { requestedForm, type AbilityDetails } from "@/core/lib/mechanics";
