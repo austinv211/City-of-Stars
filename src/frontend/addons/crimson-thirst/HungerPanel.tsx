@@ -72,7 +72,12 @@ function TurnPanel({ campaignId, characterId }: Props) {
     });
   return (
     <Section>
-      <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={turn}>
+      <Button
+        variant="outline"
+        className="h-11 self-start"
+        disabled={busy}
+        onClick={turn}
+      >
         Turn into a vampire
       </Button>
       <SaidLine said={said} />
@@ -80,42 +85,48 @@ function TurnPanel({ campaignId, characterId }: Props) {
   );
 }
 
+/** What the vampire panel's buttons do, one at a time. */
+function useVampireActions(campaignId: string, characterId: string, name: string) {
+  const mech = useAddOnMechanics(campaignId, meta.id);
+  const runner = useRunner();
+  const { run } = runner;
+  const frenzyMeter = mech.meter(FRENZY);
+  const done = (work: () => Promise<unknown>, said: string | null = null) =>
+    run(async () => {
+      await work();
+      return said;
+    });
+  return {
+    ...runner,
+    setHunger: (value: number) => done(() => mech.setValue(HUNGER, characterId, value)),
+    heal: (amount: number) =>
+      done(
+        () => mech.use(HEAL, characterId, { heal: amount }),
+        `Healed ${String(amount)} HP.`,
+      ),
+    endFrenzy: () => done(() => mech.setValue(FRENZY, characterId, 0)),
+    callFrenzyCheck: () => {
+      if (!frenzyMeter) return;
+      const key = `frenzy:call:${characterId}:${String(Date.now())}`;
+      done(
+        () =>
+          requestRoll(frenzyCheck(campaignId, characterId, frenzyMeter.id, { key })),
+        `Frenzy check sent to ${name}.`,
+      );
+    },
+    cure: () => done(() => setAddOnMember(campaignId, meta.id, characterId, false)),
+  };
+}
+
 function VampirePanel({ campaignId, characterId, canEdit }: Props) {
   const isDM = useIsDM();
   const mech = useAddOnMechanics(campaignId, meta.id);
   const basics = useCharacterBasics(characterId);
-  const { busy, said, run, problem } = useRunner();
-  const hunger = mech.value(HUNGER, characterId);
-  const frenzyMeter = mech.meter(FRENZY);
-  const frenzied = !!frenzyMeter && mech.value(FRENZY, characterId) > 0;
   const name = basics?.name ?? "this character";
-  const setHunger = (value: number) =>
-    run(async () => {
-      await mech.setValue(HUNGER, characterId, value);
-      return null;
-    });
-  const heal = (amount: number) =>
-    run(async () => {
-      await mech.use(HEAL, characterId, { heal: amount });
-      return `Healed ${String(amount)} HP.`;
-    });
-  const endFrenzy = () =>
-    run(async () => {
-      await mech.setValue(FRENZY, characterId, 0);
-      return null;
-    });
-  const callFrenzyCheck = () =>
-    run(async () => {
-      if (!frenzyMeter) return null;
-      const key = `frenzy:call:${characterId}:${String(Date.now())}`;
-      await requestRoll(frenzyCheck(campaignId, characterId, frenzyMeter.id, { key }));
-      return `Frenzy check sent to ${name}.`;
-    });
-  const cure = () =>
-    run(async () => {
-      await setAddOnMember(campaignId, meta.id, characterId, false);
-      return null;
-    });
+  const act = useVampireActions(campaignId, characterId, name);
+  const hunger = mech.value(HUNGER, characterId);
+  const hasFrenzy = !!mech.meter(FRENZY);
+  const frenzied = hasFrenzy && mech.value(FRENZY, characterId) > 0;
 
   return (
     <Section>
@@ -123,31 +134,45 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <HungerDrops value={hunger} max={HUNGER_MAX} />
         <HungerReadout hunger={hunger} frenzied={frenzied} />
-        {isDM && <DmHunger hunger={hunger} busy={busy} onSet={setHunger} />}
+        {isDM && <DmHunger hunger={hunger} busy={act.busy} onSet={act.setHunger} />}
       </div>
       {canEdit && (
         <HealRow
           full={hunger >= HUNGER_MAX}
-          busy={busy}
+          busy={act.busy}
           hitDie={basics?.hitDie ?? 8}
           conMod={basics?.conMod ?? 0}
-          onHeal={heal}
+          onHeal={act.heal}
         />
       )}
       <p className="text-sm text-muted-foreground">
-        Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and features
-        still reset.
+        Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and
+        features still reset.
       </p>
-      {canEdit && frenzyMeter && <FrenzyArt characterId={characterId} onProblem={problem} />}
-      {isDM && frenzyMeter && (
-        <DmFrenzy frenzied={frenzied} busy={busy} onEnd={endFrenzy} onCall={callFrenzyCheck} />
+      {canEdit && hasFrenzy && (
+        <FrenzyArt characterId={characterId} onProblem={act.problem} />
       )}
       {isDM && (
-        <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={cure}>
-          Cure {name}
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          {hasFrenzy && (
+            <DmFrenzy
+              frenzied={frenzied}
+              busy={act.busy}
+              onEnd={act.endFrenzy}
+              onCall={act.callFrenzyCheck}
+            />
+          )}
+          <Button
+            variant="outline"
+            className="h-11"
+            disabled={act.busy}
+            onClick={act.cure}
+          >
+            Cure {name}
+          </Button>
+        </div>
       )}
-      <SaidLine said={said} />
+      <SaidLine said={act.said} />
     </Section>
   );
 }
@@ -159,7 +184,9 @@ function HungerReadout({ hunger, frenzied }: { hunger: number; frenzied: boolean
       <span className="font-semibold">
         Hunger {hunger} / {HUNGER_MAX}
       </span>
-      <span className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
+      <span
+        className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}
+      >
         {hungerStatus(hunger, frenzied)}
       </span>
     </div>
@@ -234,7 +261,10 @@ function HealRow({
 
 function Section({ children }: { children: ReactNode }) {
   return (
-    <section aria-label="Vampire" className="flex flex-col gap-3 border border-border p-3">
+    <section
+      aria-label="Vampire"
+      className="flex flex-col gap-3 border border-border p-3"
+    >
       <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Vampire
       </h3>

@@ -15,7 +15,11 @@ vi.mock("@/addons/sdk", async (original) => ({
     appliesTo: () => sdk.member,
     value: () => sdk.frenzy,
   }),
-  useCharacterAddOnData: () => ({ data: { art: sdk.art }, loaded: true, save: vi.fn() }),
+  useCharacterAddOnData: () => ({
+    data: { art: sdk.art },
+    loaded: true,
+    save: vi.fn(),
+  }),
   useReducedMotion: () => sdk.reduced,
 }));
 
@@ -91,6 +95,9 @@ describe("FrenzyPortrait", () => {
     sdk.frenzy = 1;
     sdk.art = "https://img/frenzy.png";
     render(view());
-    expect(screen.getByAltText("Frenzied")).toHaveAttribute("src", "https://img/frenzy.png");
+    expect(screen.getByAltText("Frenzied")).toHaveAttribute(
+      "src",
+      "https://img/frenzy.png",
+    );
   });
 });

@@ -12,7 +12,11 @@ export function FrenzyBanner() {
       className="flex gap-3 border p-3"
       style={{ borderColor: CRIMSON, background: "oklch(0.22 0.07 25)" }}
     >
-      <Flame aria-hidden="true" className="size-5 shrink-0" style={{ color: CRIMSON }} />
+      <Flame
+        aria-hidden="true"
+        className="size-5 shrink-0"
+        style={{ color: CRIMSON }}
+      />
       <div className="flex flex-col gap-1">
         <strong>Frenzied</strong>
         <span className="text-sm">{FRENZY_RULE}</span>
@@ -34,11 +38,11 @@ export function DmFrenzy({
   onCall: () => void;
 }) {
   return frenzied ? (
-    <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={onEnd}>
+    <Button variant="outline" className="h-11" disabled={busy} onClick={onEnd}>
       End the frenzy
     </Button>
   ) : (
-    <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={onCall}>
+    <Button variant="outline" className="h-11" disabled={busy} onClick={onCall}>
       Call for a frenzy check
     </Button>
   );
@@ -56,7 +60,11 @@ export function FrenzyArt({
   onProblem: (message: string) => void;
 }) {
   const inputId = useId();
-  const { data, save } = useCharacterAddOnData<FrenzyArtData>(meta, characterId, NO_ART);
+  const { data, save } = useCharacterAddOnData<FrenzyArtData>(
+    meta,
+    characterId,
+    NO_ART,
+  );
 
   async function pick(file: File | null) {
     try {

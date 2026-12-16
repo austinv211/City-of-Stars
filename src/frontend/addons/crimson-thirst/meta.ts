@@ -28,6 +28,7 @@ export const NO_ART: FrenzyArtData = { art: null };
 /** What Hunger means right now, in a few words (decision 0075; R12: short). */
 export function hungerStatus(hunger: number, frenzied = false): string {
   if (frenzied) return "Frenzied";
-  if (hunger >= HUNGER_MAX) return `Frenzy save each turn (DC ${String(FRENZY_DC)} Wisdom)`;
+  if (hunger >= HUNGER_MAX)
+    return `Frenzy save each turn (DC ${String(FRENZY_DC)} Wisdom)`;
   return hunger >= 3 ? "Hungry" : "Fed";
 }

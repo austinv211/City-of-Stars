@@ -2,13 +2,33 @@
    from round the portrait, cover it while it changes, and scatter. 1.1 s;
    a scene may set --burst-ms to stretch it. */
 @keyframes addon-burst {
-  0% { opacity: 0; transform: rotate(calc(var(--burst-angle) - 140deg)) translateX(var(--burst-from)) rotate(var(--burst-spin)) scale(0.3); }
-  28% { opacity: 1; transform: rotate(var(--burst-angle)) translateX(var(--burst-cover)) rotate(calc(var(--burst-spin) + 80deg)) scale(1); }
-  55% { opacity: 1; }
-  85% { opacity: 0; }
-  100% { opacity: 0; transform: rotate(calc(var(--burst-angle) + 35deg)) translateX(var(--burst-to)) rotate(calc(var(--burst-spin) + 200deg)) scale(0.7); }
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--burst-angle) - 140deg)) translateX(var(--burst-from))
+      rotate(var(--burst-spin)) scale(0.3);
+  }
+  28% {
+    opacity: 1;
+    transform: rotate(var(--burst-angle)) translateX(var(--burst-cover))
+      rotate(calc(var(--burst-spin) + 80deg)) scale(1);
+  }
+  55% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--burst-angle) + 35deg)) translateX(var(--burst-to))
+      rotate(calc(var(--burst-spin) + 200deg)) scale(0.7);
+  }
 }
 .addon-burst-particle {
-  position: absolute; left: 0; top: 0; opacity: 0;
-  animation: addon-burst var(--burst-ms, 1100ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--burst-delay) both;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  animation: addon-burst var(--burst-ms, 1100ms) cubic-bezier(0.2, 0.7, 0.2, 1)
+    var(--burst-delay) both;
 }

@@ -43,7 +43,11 @@ vi.mock("@/addons/sdk", async (original) => ({
   setAddOnMember: sdk.setMember,
   requestRoll: sdk.requestRoll,
   uploadCharacterImage: sdk.upload,
-  useCharacterAddOnData: () => ({ data: { art: sdk.art }, loaded: true, save: sdk.save }),
+  useCharacterAddOnData: () => ({
+    data: { art: sdk.art },
+    loaded: true,
+    save: sdk.save,
+  }),
 }));
 
 function setup(canEdit = true) {
@@ -74,7 +78,9 @@ describe("HungerPanel", () => {
   it("R2: at 5 it warns of the frenzy save each turn", () => {
     sdk.hunger = 5;
     setup();
-    expect(screen.getByText("Frenzy save each turn (DC 15 Wisdom)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Frenzy save each turn (DC 15 Wisdom)"),
+    ).toBeInTheDocument();
   });
 
   it("R8: healing raises Hunger by 1 and heals one Hit Die + CON, at least 1", async () => {
@@ -121,7 +127,9 @@ describe("HungerPanel", () => {
 
   it("R1: players see nothing on a character who isn't a vampire", () => {
     sdk.member = false;
-    const { container } = render(<HungerPanel campaignId="c" characterId="me" canEdit />);
+    const { container } = render(
+      <HungerPanel campaignId="c" characterId="me" canEdit />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -129,6 +137,18 @@ describe("HungerPanel", () => {
     setup(false);
     expect(screen.getByRole("meter", { name: "Hunger" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+/** Plan crimson-thirst-addon R3, R4, R9; decisions 0076, 0080, 0081. */
+describe("HungerPanel: frenzy", () => {
+  beforeEach(() => {
+    sdk.isDM = false;
+    sdk.member = true;
+    sdk.hunger = 1;
+    sdk.frenzy = 0;
+    sdk.art = null;
+    vi.clearAllMocks();
   });
 
   it("R4: a frenzied vampire's sheet says what frenzy means and how it ends", () => {
@@ -143,7 +163,9 @@ describe("HungerPanel", () => {
   it("R4: only the DM ends a frenzy", async () => {
     sdk.frenzy = 1;
     setup();
-    expect(screen.queryByRole("button", { name: "End the frenzy" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "End the frenzy" }),
+    ).not.toBeInTheDocument();
     sdk.isDM = true;
     cleanup();
     setup();
@@ -153,11 +175,15 @@ describe("HungerPanel", () => {
 
   it("R3: the DM calls for a frenzy check whenever they like; a failure frenzies", async () => {
     setup();
-    expect(screen.queryByRole("button", { name: "Call for a frenzy check" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Call for a frenzy check" }),
+    ).not.toBeInTheDocument();
     sdk.isDM = true;
     cleanup();
     setup();
-    await userEvent.click(screen.getByRole("button", { name: "Call for a frenzy check" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Call for a frenzy check" }),
+    );
     expect(sdk.requestRoll).toHaveBeenCalledWith(
       expect.objectContaining({
         campaignId: "c",
@@ -169,7 +195,9 @@ describe("HungerPanel", () => {
         onFail: { meter_id: "m-frenzy", value: 1 },
       }),
     );
-    expect(await screen.findByRole("status")).toHaveTextContent("Frenzy check sent to Isolde.");
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Frenzy check sent to Isolde.",
+    );
   });
 
   it("R9: the player sets a frenzy portrait, and can take it off", async () => {
@@ -181,7 +209,9 @@ describe("HungerPanel", () => {
     sdk.art = "https://img/frenzy.png";
     cleanup();
     setup();
-    await userEvent.click(screen.getByRole("button", { name: "Remove the frenzy portrait" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove the frenzy portrait" }),
+    );
     expect(sdk.save).toHaveBeenLastCalledWith({ art: null });
   });
 });

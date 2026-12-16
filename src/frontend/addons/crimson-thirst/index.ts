@@ -26,7 +26,8 @@ const mechanics: AddOnBundle = {
       key: HUNGER,
       scope: "character",
       name: "Hunger",
-      description: "A vampire's hunger. Healing raises it; feeding lowers it. At 5, frenzy threatens.",
+      description:
+        "A vampire's hunger. Healing raises it; feeding lowers it. At 5, frenzy threatens.",
       color: "rose",
       min_value: 0,
       max_value: HUNGER_MAX,
@@ -61,7 +62,13 @@ const mechanics: AddOnBundle = {
 };
 
 /** A vampire's rests restore no HP or Hit Dice (R8). */
-async function restLimit({ campaignId, characterId }: { campaignId: string; characterId: string }) {
+async function restLimit({
+  campaignId,
+  characterId,
+}: {
+  campaignId: string;
+  characterId: string;
+}) {
   const vampire = await isAddOnMember(campaignId, meta.id, characterId);
   return vampire ? "A vampire heals only with Hunger." : null;
 }
@@ -79,11 +86,17 @@ async function onTurnStartDM(turn: HookContext["onTurnStartDM"]) {
   if (!hunger?.applies || !frenzy?.applies) return;
   if (hunger.value < HUNGER_MAX || frenzy.value > 0) return;
   const key = `frenzy:${encounterId}:${String(round)}:${participantId}`;
-  await requestRoll(frenzyCheck(campaignId, characterId, frenzy.id, { encounterId, key }));
+  await requestRoll(
+    frenzyCheck(campaignId, characterId, frenzy.id, { encounterId, key }),
+  );
 }
 
 /** A character created as a vampire is turned at once (R1, decision 0079). */
-async function onCharacterCreated({ campaignId, characterId, choice }: HookContext["onCharacterCreated"]) {
+async function onCharacterCreated({
+  campaignId,
+  characterId,
+  choice,
+}: HookContext["onCharacterCreated"]) {
   if (choice === true) await setAddOnMember(campaignId, meta.id, characterId, true);
 }
 

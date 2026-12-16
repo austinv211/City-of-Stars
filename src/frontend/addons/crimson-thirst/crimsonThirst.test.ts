@@ -68,15 +68,26 @@ describe("Crimson Thirst module", () => {
   });
 
   it("R1: a character created as a vampire is turned; any other is left alone", async () => {
-    await crimsonThirst.hooks?.onCharacterCreated?.({ campaignId: "c", characterId: "new", choice: true });
+    await crimsonThirst.hooks?.onCharacterCreated?.({
+      campaignId: "c",
+      characterId: "new",
+      choice: true,
+    });
     expect(sdk.setMember).toHaveBeenCalledWith("c", "crimson-thirst", "new", true);
     sdk.setMember.mockClear();
-    await crimsonThirst.hooks?.onCharacterCreated?.({ campaignId: "c", characterId: "new", choice: undefined });
+    await crimsonThirst.hooks?.onCharacterCreated?.({
+      campaignId: "c",
+      characterId: "new",
+      choice: undefined,
+    });
     expect(sdk.setMember).not.toHaveBeenCalled();
   });
 
   it("R1: players can start as a vampire only when the DM allows it (off by default)", () => {
-    expect(crimsonThirst.settings?.players_may_join).toMatchObject({ kind: "boolean", default: false });
+    expect(crimsonThirst.settings?.players_may_join).toMatchObject({
+      kind: "boolean",
+      default: false,
+    });
   });
 
   it("R4: frenzy is a vampire's own on/off meter, off to begin with", () => {
@@ -92,7 +103,13 @@ describe("Crimson Thirst module", () => {
     );
   });
 
-  const turn = { campaignId: "c", encounterId: "e", round: 3, participantId: "p", characterId: "me" };
+  const turn = {
+    campaignId: "c",
+    encounterId: "e",
+    round: 3,
+    participantId: "p",
+    characterId: "me",
+  };
 
   it("R3: a turn at Hunger 5 sends one keyed DC 15 Wisdom save that frenzies on a failure", async () => {
     await crimsonThirst.hooks?.onTurnStartDM?.(turn);
@@ -114,9 +131,18 @@ describe("Crimson Thirst module", () => {
 
   it("R3: no check below Hunger 5, while frenzied, for non-vampires or monsters", async () => {
     const cases = [
-      { hunger: { id: "h", value: 4, applies: true }, frenzy: { id: "f", value: 0, applies: true } },
-      { hunger: { id: "h", value: 5, applies: true }, frenzy: { id: "f", value: 1, applies: true } },
-      { hunger: { id: "h", value: 5, applies: false }, frenzy: { id: "f", value: 0, applies: false } },
+      {
+        hunger: { id: "h", value: 4, applies: true },
+        frenzy: { id: "f", value: 0, applies: true },
+      },
+      {
+        hunger: { id: "h", value: 5, applies: true },
+        frenzy: { id: "f", value: 1, applies: true },
+      },
+      {
+        hunger: { id: "h", value: 5, applies: false },
+        frenzy: { id: "f", value: 0, applies: false },
+      },
     ];
     for (const meters of cases) {
       sdk.meters.mockResolvedValueOnce(meters);

@@ -12,7 +12,8 @@ import { CRIMSON, FRENZY, meta, NO_ART, type FrenzyArtData } from "./meta";
 import "./frenzy.css";
 
 /** Lucide's droplet, the drop Hunger is drawn with. */
-const DROP = "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z";
+const DROP =
+  "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z";
 const BLOODS = [CRIMSON, "oklch(0.5 0.19 25)", "oklch(0.7 0.16 28)"];
 const options = { colours: BLOODS, aspect: 1 };
 const SHEET_DROPS = burstSet(18, 0.8, options);
@@ -64,14 +65,18 @@ export function FrenzyPortrait({
   children,
 }: SlotProps["portrait"]) {
   const mech = useAddOnMechanics(campaignId, meta.id);
-  const frenzied = mech.appliesTo(FRENZY, characterId) && mech.value(FRENZY, characterId) > 0;
+  const frenzied =
+    mech.appliesTo(FRENZY, characterId) && mech.value(FRENZY, characterId) > 0;
   const reduced = useReducedMotion();
   const scene = useFrenzyScene(frenzied, reduced);
   const { data } = useCharacterAddOnData<FrenzyArtData>(meta, characterId, NO_ART);
   const art = frenzied ? data.art : null;
 
   return (
-    <div className="relative inline-block shrink-0 align-top" data-frenzied={frenzied || undefined}>
+    <div
+      className="relative inline-block shrink-0 align-top"
+      data-frenzied={frenzied || undefined}
+    >
       <div className={art ? "invisible" : undefined}>{children}</div>
       {frenzied && (
         <FrenzyFace

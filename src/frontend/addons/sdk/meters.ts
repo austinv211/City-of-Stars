@@ -9,6 +9,15 @@ export interface CharacterMeter {
   applies: boolean;
 }
 
+interface MeterRow {
+  id: string;
+  addon_key: string | null;
+  start_value: number;
+  enabled: boolean;
+  all_characters: boolean;
+  character_ids: string[];
+}
+
 /**
  * A character's values of an add-on's meters, by bundle key, read once
  * outside React: for a hook such as onTurnStartDM.
@@ -17,13 +26,14 @@ export async function readAddOnMeters(
   campaignId: string,
   addonId: string,
   characterId: string,
-): Promise<Record<string, CharacterMeter>> {
+): Promise<Partial<Record<string, CharacterMeter>>> {
   const { data: meters } = await supabase
     .from("campaign_meters")
     .select("id, addon_key, start_value, enabled, all_characters, character_ids")
     .eq("campaign_id", campaignId)
     .eq("addon_id", addonId)
-    .eq("scope", "character");
+    .eq("scope", "character")
+    .overrideTypes<MeterRow[], { merge: false }>();
   const rows = meters ?? [];
   if (rows.length === 0) return {};
   const { data: values } = await supabase
@@ -33,7 +43,8 @@ export async function readAddOnMeters(
     .in(
       "meter_id",
       rows.map((m) => m.id),
-    );
+    )
+    .overrideTypes<{ meter_id: string; value: number }[], { merge: false }>();
   const stored = new Map((values ?? []).map((v) => [v.meter_id, v.value]));
   return Object.fromEntries(
     rows

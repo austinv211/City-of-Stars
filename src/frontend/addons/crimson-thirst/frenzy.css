@@ -3,13 +3,34 @@
    entering, the frenzied face fades in under the droplet burst: from
    180 ms over 240 ms, or 150 ms at once with reduced motion. */
 @keyframes ct-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.62 0.21 25 / 0.55); }
-  50% { box-shadow: 0 0 0 6px oklch(0.62 0.21 25 / 0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.62 0.21 25 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px oklch(0.62 0.21 25 / 0);
+  }
 }
-@keyframes ct-show { from { opacity: 0; } to { opacity: 1; } }
-.ct-pulse { animation: ct-pulse 1.6s ease-in-out infinite; }
-.ct-enter { animation: ct-show 240ms ease 180ms both; }
-.ct-enter.ct-quick { animation-duration: 150ms; animation-delay: 0ms; }
+@keyframes ct-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ct-pulse {
+  animation: ct-pulse 1.6s ease-in-out infinite;
+}
+.ct-enter {
+  animation: ct-show 240ms ease 180ms both;
+}
+.ct-enter.ct-quick {
+  animation-duration: 150ms;
+  animation-delay: 0ms;
+}
 @media (prefers-reduced-motion: reduce) {
-  .ct-pulse { animation: none; }
+  .ct-pulse {
+    animation: none;
+  }
 }

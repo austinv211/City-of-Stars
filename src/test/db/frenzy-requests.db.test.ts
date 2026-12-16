@@ -121,9 +121,9 @@ describe("a failure's effect (R3, R4)", () => {
 
   it("R4: the effect needs a DC and a character meter of the campaign", async () => {
     expect((await ask({ p_dc: null })).error?.code).toBe("22023");
-    expect((await ask({ p_on_fail: { meter_id: fx.campaignId, value: 1 } })).error?.code).toBe(
-      "22023",
-    );
+    expect(
+      (await ask({ p_on_fail: { meter_id: fx.campaignId, value: 1 } })).error?.code,
+    ).toBe("22023");
     expect((await ask({ p_on_fail: { meter_id: meterId } })).error?.code).toBe("22023");
   });
 
@@ -142,7 +142,10 @@ describe("a failure's effect (R3, R4)", () => {
 
 describe("sending once (R3)", () => {
   it("R3: asking again with a used key returns the first request and sends nothing", async () => {
-    const [a, b] = await Promise.all([ask({ p_key: "turn:1" }), ask({ p_key: "turn:1" })]);
+    const [a, b] = await Promise.all([
+      ask({ p_key: "turn:1" }),
+      ask({ p_key: "turn:1" }),
+    ]);
     expect(a.error).toBeNull();
     expect(b.error).toBeNull();
     expect(a.data).toBe(b.data);
