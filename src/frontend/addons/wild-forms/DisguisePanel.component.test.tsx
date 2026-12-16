@@ -57,4 +57,11 @@ describe("DisguisePanel (R7)", () => {
     expect(screen.getByText("Disguised as Old Wen")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Drop the disguise" })).toBeNull();
   });
+
+  it("R7: in another form, it won't replace it with a disguise (one at a time)", () => {
+    sdk.transformation = { kind: "wild_shape", form: "wolf" };
+    setup();
+    expect(screen.queryByRole("button", { name: "Put it on" })).toBeNull();
+    expect(screen.getByText(/Return to normal first/)).toBeInTheDocument();
+  });
 });

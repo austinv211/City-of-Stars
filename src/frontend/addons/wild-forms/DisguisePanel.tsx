@@ -61,6 +61,16 @@ export function DisguisePanel({ characterId, canEdit }: SlotProps["sheetPanel"])
     );
   }
   if (!canEdit) return null;
+  // One transformation at a time (0070): don't quietly replace a form.
+  if (t) {
+    return (
+      <Section>
+        <p className="text-sm text-muted-foreground">
+          A disguise can't go over another form. Return to normal first.
+        </p>
+      </Section>
+    );
+  }
   return (
     <Section>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
