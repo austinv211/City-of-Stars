@@ -8,7 +8,7 @@ export function HungerBadge({ campaignId, characterId }: SlotProps["characterBad
   if (!mech.appliesTo(HUNGER, characterId)) return null;
   const hunger = mech.value(HUNGER, characterId);
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium">
       <HungerDrops value={hunger} max={HUNGER_MAX} small />
       Hunger {hunger}
     </span>
