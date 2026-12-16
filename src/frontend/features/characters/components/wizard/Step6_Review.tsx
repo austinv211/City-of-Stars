@@ -89,8 +89,7 @@ export function Step6_Review({
   error,
   ruleset,
   built,
-  addOnChoices,
-  onAddOnChoice,
+  addOnChoices, onAddOnChoice,
 }: Props) {
   const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
   const derived = deriveStats(final, 1);
@@ -195,11 +194,7 @@ export function Step6_Review({
         </>
       )}
 
-      <AddOnCreatorStep
-        characterName={state.name}
-        choices={addOnChoices}
-        onChoice={onAddOnChoice}
-      />
+      <AddOnCreatorStep characterName={state.name} choices={addOnChoices} onChoice={onAddOnChoice} />
 
       {error && (
         <div

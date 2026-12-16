@@ -24,10 +24,12 @@ interface Props {
   onRefresh: () => void;
 }
 
-function Pip({ filled, onClick }: { filled: boolean; onClick: () => void }) {
+function Pip({ filled, label, onClick }: { filled: boolean; label: string; onClick: () => void }) {
   return (
     <button
       type="button"
+      aria-label={label}
+      aria-pressed={filled}
       onClick={onClick}
       className={`w-5 h-5 rounded-full border-2 transition-colors ${
         filled
@@ -44,7 +46,7 @@ export function HPPanel({
   onSlotsLongRest, onSlotsShortRest, onRefresh,
 }: Props) {
   const { user } = useAuth();
-  const canEdit = canEditProp !== undefined ? canEditProp : (isOwn || !!isDM);
+  const canEdit = canEditProp ?? (isOwn || !!isDM);
 
   const [hpCurrent, setHpCurrent] = useState(character.hp_current ?? character.hp_max ?? 0);
   const [hpMax, setHpMax] = useState(character.hp_max ?? 0);
@@ -138,7 +140,7 @@ export function HPPanel({
     const newVal = successes > idx ? idx : idx + 1;
     const clamped = Math.min(3, newVal);
     setSuccesses(clamped);
-    save({ death_save_successes: clamped });
+    void save({ death_save_successes: clamped });
   }
 
   function toggleFailure(idx: number) {
@@ -146,13 +148,13 @@ export function HPPanel({
     const newVal = failures > idx ? idx : idx + 1;
     const clamped = Math.min(3, newVal);
     setFailures(clamped);
-    save({ death_save_failures: clamped });
+    void save({ death_save_failures: clamped });
   }
 
   function clearDeathSaves() {
     setSuccesses(0);
     setFailures(0);
-    save({ death_save_successes: 0, death_save_failures: 0 });
+    void save({ death_save_successes: 0, death_save_failures: 0 });
   }
 
   function useHitDie() {
@@ -163,12 +165,12 @@ export function HPPanel({
     const newDice = hitDiceCurrent - 1;
     setHpCurrent(newHp);
     setHitDiceCurrent(newDice);
-    save({ hp_current: newHp, hit_dice_current: newDice });
+    void save({ hp_current: newHp, hit_dice_current: newDice });
   }
 
   function resetHitDice() {
     setHitDiceCurrent(character.level);
-    save({ hit_dice_current: character.level });
+    void save({ hit_dice_current: character.level });
   }
 
   return (
@@ -199,7 +201,7 @@ export function HPPanel({
                   variant="outline"
                   className="h-7 text-xs"
                   disabled={resting || saving || checking}
-                  onClick={handleLongRest}
+                  onClick={() => void handleLongRest()}
                 >
                   {resting ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Moon className="h-3 w-3 mr-1" />}
                   Long Rest
@@ -216,7 +218,7 @@ export function HPPanel({
             <div className="flex items-center gap-3">
               <p className="w-16 text-center text-[10px] uppercase tracking-wide text-muted-foreground">Current</p>
               <span className="w-5" />
-              <p className="w-16 text-center text-[10px] uppercase tracking-wide text-muted-foreground" title={canEdit ? `Suggested: ${suggestedMaxHp}` : undefined}>Max</p>
+              <p className="w-16 text-center text-[10px] uppercase tracking-wide text-muted-foreground" title={canEdit ? `Suggested: ${String(suggestedMaxHp)}` : undefined}>Max</p>
               <p className="border-l border-border/40 pl-3 ml-1 w-14 text-center text-[10px] uppercase tracking-wide text-muted-foreground">Temp</p>
             </div>
 
@@ -231,9 +233,9 @@ export function HPPanel({
                     value={hpCurrent}
                     autoFocus
                     onChange={(e) => setHpCurrent(parseInt(e.target.value) || 0)}
-                    onBlur={() => { save({ hp_current: hpCurrent }); setEditingHp(false); }}
+                    onBlur={() => { void save({ hp_current: hpCurrent }); setEditingHp(false); }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") { save({ hp_current: hpCurrent }); setEditingHp(false); }
+                      if (e.key === "Enter") { void save({ hp_current: hpCurrent }); setEditingHp(false); }
                       if (e.key === "Escape") { setHpCurrent(character.hp_current ?? 0); setEditingHp(false); }
                     }}
                   />
@@ -251,7 +253,7 @@ export function HPPanel({
               <span className="w-5 text-center text-2xl font-light text-muted-foreground leading-none">/</span>
 
               {/* Max */}
-              <div className="w-16 text-center" title={canEdit ? `Suggested: ${suggestedMaxHp}` : undefined}>
+              <div className="w-16 text-center" title={canEdit ? `Suggested: ${String(suggestedMaxHp)}` : undefined}>
                 {editingMax && canEdit ? (
                   <Input
                     type="number"
@@ -259,9 +261,9 @@ export function HPPanel({
                     value={hpMax}
                     autoFocus
                     onChange={(e) => setHpMax(parseInt(e.target.value) || 0)}
-                    onBlur={() => { save({ hp_max: hpMax }); setEditingMax(false); }}
+                    onBlur={() => { void save({ hp_max: hpMax }); setEditingMax(false); }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") { save({ hp_max: hpMax }); setEditingMax(false); }
+                      if (e.key === "Enter") { void save({ hp_max: hpMax }); setEditingMax(false); }
                       if (e.key === "Escape") { setHpMax(character.hp_max ?? 0); setEditingMax(false); }
                     }}
                   />
@@ -284,9 +286,9 @@ export function HPPanel({
                     value={hpTemp}
                     autoFocus
                     onChange={(e) => setHpTemp(parseInt(e.target.value) || 0)}
-                    onBlur={() => { save({ hp_temp: hpTemp }); setEditingTemp(false); }}
+                    onBlur={() => { void save({ hp_temp: hpTemp }); setEditingTemp(false); }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") { save({ hp_temp: hpTemp }); setEditingTemp(false); }
+                      if (e.key === "Enter") { void save({ hp_temp: hpTemp }); setEditingTemp(false); }
                       if (e.key === "Escape") { setHpTemp(character.hp_temp ?? 0); setEditingTemp(false); }
                     }}
                   />
@@ -295,7 +297,7 @@ export function HPPanel({
                     className={`text-xl font-bold leading-none text-primary ${canEdit ? "cursor-pointer hover:text-primary/70 transition-colors" : ""}`}
                     onClick={() => canEdit && setEditingTemp(true)}
                   >
-                    {hpTemp > 0 ? `+${hpTemp}` : "—"}
+                    {hpTemp > 0 ? `+${String(hpTemp)}` : "—"}
                   </p>
                 )}
               </div>
@@ -321,7 +323,7 @@ export function HPPanel({
                   disabled={hitDiceCurrent <= 0 || saving}
                   onClick={useHitDie}
                 >
-                  Use (1d{hitDieSize}{conMod >= 0 ? `+${conMod}` : conMod})
+                  Use (1d{hitDieSize}{conMod >= 0 ? `+${String(conMod)}` : conMod})
                 </Button>
               )}
               {isDM && (
@@ -355,7 +357,7 @@ export function HPPanel({
                 <span className="text-xs w-16 text-success font-medium">Success</span>
                 <div className="flex gap-1.5">
                   {[0, 1, 2].map((i) => (
-                    <Pip key={i} filled={successes > i} onClick={() => toggleSuccess(i)} />
+                    <Pip key={i} label={`Death save success ${String(i + 1)}`} filled={successes > i} onClick={() => toggleSuccess(i)} />
                   ))}
                 </div>
                 {successes >= 3 && <span className="text-xs text-success font-semibold">Stable!</span>}
@@ -364,7 +366,7 @@ export function HPPanel({
                 <span className="text-xs w-16 text-destructive font-medium">Failure</span>
                 <div className="flex gap-1.5">
                   {[0, 1, 2].map((i) => (
-                    <Pip key={i} filled={failures > i} onClick={() => toggleFailure(i)} />
+                    <Pip key={i} label={`Death save failure ${String(i + 1)}`} filled={failures > i} onClick={() => toggleFailure(i)} />
                   ))}
                 </div>
                 {failures >= 3 && <span className="text-xs text-destructive font-semibold">Dead!</span>}
