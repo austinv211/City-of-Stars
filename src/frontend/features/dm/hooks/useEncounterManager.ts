@@ -9,6 +9,8 @@ import type { Database } from "@/types/database";
 
 export interface NpcDraft {
   name: string;
+  /** From the stat block; feeding reads it (Crimson Thirst, decision 0082). */
+  size?: string;
   hp: number;
   ac: number;
   initiative: number;
@@ -49,6 +51,7 @@ const nullable = <T>(v: T | undefined): T | null => v ?? null;
 function rowToNpc(n: ParticipantRow): NpcDraft {
   return {
     name: n.name,
+    size: absent(n.size),
     hp: n.hp_max,
     ac: n.ac,
     initiative: n.initiative_score,
@@ -125,6 +128,7 @@ export function useEncounterManager() {
     return {
       encounter_id: encounterId,
       name: npc.name,
+      size: nullable(npc.size),
       hp_current: npc.hp,
       hp_max: npc.hp,
       hp_temp: 0,

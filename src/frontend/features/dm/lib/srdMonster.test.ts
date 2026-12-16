@@ -65,4 +65,9 @@ describe("monsterNpc", () => {
     expect(dragon.legendary_actions?.length).toBeGreaterThan(0);
     expect(dragon.damage_immunities).toEqual(["Fire"]);
   });
+
+  it("R5: keeps the creature's size, the first of a choice, for feeding", () => {
+    expect(monsterNpc(get("goblin-warrior")).size).toBe("Small");
+    expect(monsterNpc(get("adult-red-dragon")).size).toBe("Huge");
+  });
 });
