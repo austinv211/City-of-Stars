@@ -1,5 +1,6 @@
 /** The fields behind each part of a trigger sentence (R5). */
 import type { ReactNode } from "react";
+import { Checkbox } from "@/core/components/ui/checkbox";
 import { Input } from "@/core/components/ui/input";
 import { Label } from "@/core/components/ui/label";
 import { NativeSelect } from "@/core/components/ui/native-select";
@@ -21,6 +22,7 @@ const EVENTS: [TriggerEvent, string][] = [
   ["meter_reaches", "A meter reaches a value"],
   ["short_rest", "A short rest ends"],
   ["long_rest", "A long rest ends"],
+  ["encounter_ended", "An encounter ends"],
 ];
 const EFFECTS: [TriggerEffect, string][] = [
   ["add", "Add"],
@@ -88,6 +90,18 @@ export function EventFields({
             ))}
           </NativeSelect>
         </Field>
+      )}
+      {t.event_kind === "encounter_ended" && (
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id="trigger-condition"
+            checked={t.event_condition === "wild_shape"}
+            onCheckedChange={(on) =>
+              set({ event_condition: on === true ? "wild_shape" : null })
+            }
+          />
+          <Label htmlFor="trigger-condition">Only for a character in Wild Shape</Label>
+        </div>
       )}
       {t.event_kind === "meter_reaches" && (
         <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-3">

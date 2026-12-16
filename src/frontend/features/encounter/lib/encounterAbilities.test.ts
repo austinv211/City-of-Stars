@@ -15,6 +15,11 @@ const ability = (over: Partial<Ability>): Ability =>
   }) as Ability;
 
 describe("abilitiesBySlot", () => {
+  it("Wild Forms R6: an ability that takes a form is left to its add-on", () => {
+    const slots = abilitiesBySlot([ability({ transforms: true })], "char", false);
+    expect(slots.bonus).toBeUndefined();
+  });
+
   it("R8: groups a character's abilities under their encounter slot", () => {
     const slots = abilitiesBySlot(
       [

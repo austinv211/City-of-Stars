@@ -39,12 +39,20 @@ export function setMeterValue(
   );
 }
 
-/** Uses an ability: applied now, or a request when it needs the DM (R4, R7). */
-export function activateAbility(abilityId: string, characterId: string) {
+/**
+ * Uses an ability: applied now, or a request when it needs the DM (R4, R7).
+ * A transforming ability takes the form to apply (decision 0060).
+ */
+export function activateAbility(
+  abilityId: string,
+  characterId: string,
+  details?: { transformation: { kind: "ultimate" | "polymorph"; form: string } },
+) {
   return call<{ status: "applied" | "requested"; request_id?: string }>(
     supabase.rpc("use_ability", {
       p_ability_id: abilityId,
       p_character_id: characterId,
+      p_details: details,
     }),
   );
 }

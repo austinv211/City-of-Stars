@@ -154,10 +154,16 @@ export function CharacterMechanics(p: Props) {
   const [using, setUsing] = useState<Ability | null>(null);
   // A request just sent shows as waiting until the next load, which then
   // carries it (or its answer) from the database.
-  const [asked, setAsked] = useState<{ abilityId: string; during: AbilityRequest[] }[]>([]);
+  const [asked, setAsked] = useState<{ abilityId: string; during: AbilityRequest[] }[]>(
+    [],
+  );
   const mine = p.meters.filter((m) => m.enabled && m.scope === "character");
+  // One that takes a form is drawn by its add-on (decision 0060).
   const abilities = p.abilities.filter(
-    (a) => a.enabled && (a.all_characters || a.character_ids.includes(p.characterId)),
+    (a) =>
+      a.enabled &&
+      !a.transforms &&
+      (a.all_characters || a.character_ids.includes(p.characterId)),
   );
   if (mine.length === 0 && abilities.length === 0) return null;
 

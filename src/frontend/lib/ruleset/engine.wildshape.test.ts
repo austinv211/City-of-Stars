@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadRulesetFromDisk } from "./disk";
 import { buildCharacter, indexContent } from "./engine";
+import { formLabel } from "./wildShape";
 
 /** Wild Shape's known forms (plan choices-follow-ups R1; decision 0020). */
 
@@ -25,6 +26,14 @@ const crOf = (key: string) => {
   const [n, d] = cr.split("/").map(Number);
   return d ? n / d : n;
 };
+
+describe("form labels", () => {
+  it("Wild Forms R6: a form reads as its creature; a hybrid says so", () => {
+    expect(formLabel(ruleset, "owlbear")).toBe("Owlbear");
+    expect(formLabel(ruleset, "hybrid:giant-spider")).toBe("Giant Spider hybrid");
+    expect(formLabel(ruleset, "no-such-beast")).toBe("no-such-beast");
+  });
+});
 
 describe("Wild Shape forms", () => {
   it("R1: known forms follow the Beast Shapes table: 4, 6, 8", () => {

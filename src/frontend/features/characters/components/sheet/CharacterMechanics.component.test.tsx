@@ -93,6 +93,17 @@ describe("CharacterMechanics", () => {
     expect(screen.getByText("Heard the static")).toBeInTheDocument();
   });
 
+  it("Wild Forms R6: an ability that takes a form isn't offered here; its add-on draws it", () => {
+    setup({
+      abilities: [
+        ability({}),
+        ability({ id: "ult", name: "Ultimate form", transforms: true }),
+      ],
+    });
+    expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Use Ultimate form" })).toBeNull();
+  });
+
   it("R11: with no mechanics for this character, nothing shows", () => {
     const { container } = render(
       <CharacterMechanics

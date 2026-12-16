@@ -55,6 +55,7 @@ function fieldsOf(t: Trigger): TriggerFields {
     event_ability_id: t.event_kind === "ability_used" ? t.event_ability_id : null,
     event_meter_id: reaches ? t.event_meter_id : null,
     event_value: reaches ? t.event_value : null,
+    event_condition: t.event_kind === "encounter_ended" ? t.event_condition : null,
     effect: t.effect,
     amount: usesAmount(t) ? (t.amount ?? "").trim() : null,
     message: notify ? (t.message ?? "").trim() : null,

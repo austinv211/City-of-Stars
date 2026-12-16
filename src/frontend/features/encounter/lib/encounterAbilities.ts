@@ -8,6 +8,7 @@ const SLOTS: readonly string[] = ["action", "bonus", "reaction"];
 /**
  * A character's campaign abilities by encounter slot (R8). Free abilities
  * spend nothing, so they stay on the sheet; DM-only ones show to the DM.
+ * One that takes a form is drawn by its add-on (decision 0060).
  */
 export function abilitiesBySlot(
   abilities: Ability[],
@@ -18,6 +19,7 @@ export function abilitiesBySlot(
   for (const a of abilities) {
     const usable =
       a.enabled &&
+      !a.transforms &&
       a.slot !== null &&
       SLOTS.includes(a.slot) &&
       (a.all_characters || a.character_ids.includes(characterId)) &&
