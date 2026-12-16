@@ -83,6 +83,21 @@ by key. An add-on switched on before its module had a bundle gets it from
 `sync_addon_bundle`, which the DM's app calls once a session; it installs
 only while nothing of the add-on exists.
 
+## Members
+
+A meter or ability applies to every character (`all_characters`) or only
+to those in `character_ids` (decision 0077). A bundle row with
+`members: true` installs with nobody in it; `set_addon_member` adds or
+removes a character from every such row of the add-on at once. The DM can
+change anyone; an owner can only add their own character, while the
+add-on's `players_may_join` setting is on and within an hour of the
+character's creation. Joining sets the add-on's character meters to their
+start values; leaving keeps them. Use `appliesTo(row, characterId)` from
+`core/lib/mechanics.ts` wherever meters or abilities are listed.
+
+A `heals` ability (decision 0078) is drawn by its add-on, like a
+`transforms` one; the sheet and encounter lists skip both.
+
 ## Gotchas
 
 - **Realtime doesn't tell a client about a row RLS now hides.** Turning a

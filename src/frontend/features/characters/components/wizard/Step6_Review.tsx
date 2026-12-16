@@ -48,14 +48,38 @@ interface Props {
   error: string | null;
   ruleset: RulesetIndex;
   built: BuiltCharacter;
+  addOnChoices: AddOnChoices;
+  onAddOnChoice: (addonId: string, choice: unknown) => void;
 }
 
+/** Each add-on's choice in the creator, kept until the character exists (0079). */
+export type AddOnChoices = Record<string, unknown>;
+
 /** The campaign's add-ons can ask for a choice here (add-on base R1). */
-function AddOnCreatorStep({ characterName }: { characterName: string }) {
+function AddOnCreatorStep({
+  characterName,
+  choices,
+  onChoice,
+}: {
+  characterName: string;
+  choices: AddOnChoices;
+  onChoice: (addonId: string, choice: unknown) => void;
+}) {
   // A new character joins the current campaign.
   const { campaign } = useCampaign();
   if (!campaign) return null;
-  return <AddOnSlot name="creatorStep" props={{ campaignId: campaign.id, characterName }} />;
+  const base = { campaignId: campaign.id, characterName, choice: undefined, setChoice: () => undefined };
+  return (
+    <AddOnSlot
+      name="creatorStep"
+      props={base}
+      propsFor={(id) => ({
+        ...base,
+        choice: choices[id],
+        setChoice: (choice) => onChoice(id, choice),
+      })}
+    />
+  );
 }
 
 export function Step6_Review({
@@ -65,6 +89,7 @@ export function Step6_Review({
   error,
   ruleset,
   built,
+  addOnChoices, onAddOnChoice,
 }: Props) {
   const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
   const derived = deriveStats(final, 1);
@@ -169,7 +194,7 @@ export function Step6_Review({
         </>
       )}
 
-      <AddOnCreatorStep characterName={state.name} />
+      <AddOnCreatorStep characterName={state.name} choices={addOnChoices} onChoice={onAddOnChoice} />
 
       {error && (
         <div

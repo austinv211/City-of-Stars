@@ -14,10 +14,6 @@ test("R3, R4, R5: the DM switches the example on, tunes it, then off and on agai
   const dm = await openAs("dm");
   await dm.goto("/dm/addons");
   await expect(dm.getByRole("heading", { name: "Add-ons", level: 1 })).toBeVisible();
-  const soon = dm.getByRole("article", { name: "Crimson Thirst" });
-  await expect(soon.getByText("Coming soon")).toBeVisible();
-  await expect(soon.getByRole("switch")).toHaveCount(0);
-
   const example = dm.getByRole("switch", { name: "Example" });
   await example.click();
   await expect(example).toHaveAttribute("aria-checked", "true");

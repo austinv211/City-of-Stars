@@ -6,7 +6,7 @@ import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
 import { shortRestUses, WILD_SHAPE } from "../lib/wildShapeRules";
 import { restMechanics } from "@/core/lib/mechanicsApi";
-import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
+import { useAddOnHooks, useRestLimit } from "@/core/addons/useAddOnHooks";
 
 // Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
 async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
@@ -42,6 +42,8 @@ export function useRest(
 ) {
   const [resting, setResting] = useState(false);
   const runAddOnHook = useAddOnHooks();
+  // An add-on can say this character's rests heal nothing (decision 0079).
+  const { reason: limit, checking, check } = useRestLimit(character.campaign_id, character.id);
   // Add-ons hear about each rest after the campaign triggers (R1).
   const afterRest = (kind: "short" | "long") =>
     character.campaign_id
@@ -56,26 +58,34 @@ export function useRest(
   const hitDie = classData?.hitDie ?? 8;
   const isWarlock = character.class.toLowerCase() === "warlock";
 
-  async function longRest(): Promise<void> {
+  // Resolves to whether an add-on kept the rest from healing.
+  async function longRest(): Promise<boolean> {
     setResting(true);
-    await supabase.from("characters").update(longRestChanges(character)).eq("id", character.id);
+    const limited = await check();
+    await supabase
+      .from("characters")
+      .update(longRestChanges(character, { heals: !limited }))
+      .eq("id", character.id);
     // Restore every resource that recharges on a short or long rest.
     await restoreResources(character.id, "long");
     await runRestTriggers(character.id, "long");
     await afterRest("long");
     await onSlotsLongRest();
     setResting(false);
+    return limited !== null;
   }
 
   // Short Rest: spend Hit Point Dice to heal. Warlocks also recover all spell slots.
-  // Returns total HP healed.
-  async function shortRest(diceToSpend: number): Promise<number> {
-    if (diceToSpend <= 0) return 0;
+  // Resolves to the HP healed and the dice spent.
+  async function shortRest(diceToSpend: number): Promise<{ healed: number; spent: number }> {
+    // Limited, the rest spends no dice but still resets what it resets.
+    if (diceToSpend <= 0 && !limit) return { healed: 0, spent: 0 };
     setResting(true);
+    const limited = await check();
 
     let healed = 0;
     const currentHitDice = character.hit_dice_current ?? 0;
-    const toSpend = Math.min(diceToSpend, currentHitDice);
+    const toSpend = limited ? 0 : Math.min(diceToSpend, currentHitDice);
     for (let i = 0; i < toSpend; i++) {
       const roll = Math.floor(Math.random() * hitDie) + 1;
       healed += Math.max(1, roll + conMod);
@@ -100,8 +110,8 @@ export function useRest(
     }
 
     setResting(false);
-    return healed;
+    return { healed, spent: toSpend };
   }
 
-  return { longRest, shortRest, resting, hitDie, conMod };
+  return { longRest, shortRest, resting, hitDie, conMod, limit, checking, checkLimit: check };
 }

@@ -13,6 +13,8 @@ import type { EncounterParticipant } from "../types/encounter.types";
 import type { DamageResult } from "../hooks/useEncounterParticipants";
 import { woundState } from "../lib/attack";
 import { QuickThumb } from "./quickview/QuickThumb";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useCampaign } from "@/core/context/CampaignContext";
 
 interface Props {
   participant: EncounterParticipant;
@@ -92,6 +94,13 @@ export function ParticipantCard(props: Props) {
   );
 }
 
+/** A character's add-on badges, as on their card (decision 0079). */
+function AddOnBadge({ characterId }: { characterId: string }) {
+  const { campaign } = useCampaign();
+  if (!campaign) return null;
+  return <AddOnSlot name="characterBadge" props={{ campaignId: campaign.id, characterId }} />;
+}
+
 /** Clicks inside don't select the card. */
 function StopClick({ className, children, ...rest }: { className: string; children: ReactNode; "data-testid"?: string }) {
   const stop = (e: { stopPropagation: () => void }) => {
@@ -162,7 +171,7 @@ function CardHeader({ participant: p, isActive, showAC, isTarget, onTarget, onEd
             </Button>
           )}
         </div>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap text-xs text-muted-foreground">
           {showAC && (
             <>
               <Shield className="h-3 w-3" />
@@ -175,6 +184,8 @@ function CardHeader({ participant: p, isActive, showAC, isTarget, onTarget, onEd
             </>
           )}
           <span>Init {p.initiative_score}</span>
+          {/* Beside the numbers, not the name, which needs the room. */}
+          {p.character_id && <AddOnBadge characterId={p.character_id} />}
         </div>
       </div>
     </div>

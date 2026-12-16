@@ -1,6 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { CONTRACT_VERSION, type AddOn } from "./contract";
-import { collectSlots, isSupported, readData, runHook, withDefaults } from "./addons";
+import {
+  collectSlots,
+  drawnByAddOn,
+  isSupported,
+  readData,
+  restLimit,
+  runCreatedHooks,
+  runHook,
+  withDefaults,
+} from "./addons";
 
 const base = (over: Partial<AddOn> = {}): AddOn => ({
   id: "test",
@@ -75,5 +84,50 @@ describe("slots and hooks (R1, R9)", () => {
     expect(good).toHaveBeenCalledWith(ctx);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe("meters an add-on draws (Crimson Thirst; decision 0079)", () => {
+  const meter = (addon_id: string | null, addon_key: string | null) => ({ addon_id, addon_key });
+
+  it("R2: core leaves a meter to the add-on that says it draws it", () => {
+    const addons = [base({ id: "ct", drawsMeters: ["hunger"] })];
+    expect(drawnByAddOn(addons, meter("ct", "hunger"))).toBe(true);
+    expect(drawnByAddOn(addons, meter("ct", "other"))).toBe(false);
+    expect(drawnByAddOn(addons, meter("wf", "hunger"))).toBe(false);
+    expect(drawnByAddOn(addons, meter(null, null))).toBe(false);
+  });
+});
+
+describe("rest limits (Crimson Thirst R8; decision 0079)", () => {
+  const ctx = { campaignId: "c", characterId: "me" };
+
+  it("R8: the first add-on with a reason stops the rest healing", async () => {
+    const addons = [
+      base({ id: "a", hooks: { restLimit: () => Promise.resolve(null) } }),
+      base({ id: "b", hooks: { restLimit: () => Promise.resolve("A vampire heals only with Hunger.") } }),
+    ];
+    expect(await restLimit(addons, ctx)).toBe("A vampire heals only with Hunger.");
+  });
+
+  it("R8: with no reason, or a hook that fails, the rest heals as usual", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const addons = [base({ hooks: { restLimit: () => Promise.reject(new Error("x")) } }), base()];
+    expect(await restLimit(addons, ctx)).toBeNull();
+    warn.mockRestore();
+  });
+});
+
+describe("creator choices (Crimson Thirst R1; decision 0079)", () => {
+  it("R1: each add-on hears about the new character with its own choice only", async () => {
+    const a = vi.fn();
+    const b = vi.fn();
+    await runCreatedHooks(
+      [base({ id: "a", hooks: { onCharacterCreated: a } }), base({ id: "b", hooks: { onCharacterCreated: b } })],
+      { campaignId: "c", characterId: "new" },
+      { a: true },
+    );
+    expect(a).toHaveBeenCalledWith({ campaignId: "c", characterId: "new", choice: true });
+    expect(b).toHaveBeenCalledWith({ campaignId: "c", characterId: "new", choice: undefined });
   });
 });
