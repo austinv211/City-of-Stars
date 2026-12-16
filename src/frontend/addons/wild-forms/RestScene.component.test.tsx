@@ -96,6 +96,10 @@ describe("rest scenes on the portrait (R8)", () => {
     const { container } = render(<Sheet />);
     hear({ characterId: "x", kind: "long", scene: "campfire" });
     expect(container.querySelectorAll("[data-bit]")).toHaveLength(0);
+    // #50: reduced motion cuts every animation to its last, invisible frame,
+    // so the veil and emblem must be drawn still, without their fades.
+    expect(container.querySelector("[data-rest] svg")).not.toBeNull();
+    expect(container.querySelector(".wf-rest-veil, .wf-rest-emblem")).toBeNull();
     act(() => {
       vi.advanceTimersByTime(900);
     });
