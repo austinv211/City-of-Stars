@@ -1,0 +1,226 @@
+import { useState, type ReactNode } from "react";
+import { HeartPulse } from "lucide-react";
+import {
+  Button,
+  setAddOnMember,
+  useAddOnMechanics,
+  useCharacterBasics,
+  useIsDM,
+  type SlotProps,
+} from "@/addons/sdk";
+import { HungerDrops } from "./HungerDrops";
+import { HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
+
+type Props = SlotProps["sheetPanel"];
+type Said = { text: string; problem: boolean } | null;
+
+/** Rolls one Hit Die + CON modifier, at least 1 (decision 0078). */
+function healRoll(hitDie: number, conMod: number): number {
+  return Math.max(1, Math.floor(Math.random() * hitDie) + 1 + conMod);
+}
+
+const signed = (n: number) => (n >= 0 ? `+ ${String(n)}` : `- ${String(-n)}`);
+
+/** Runs one action at a time and keeps what it said, or what went wrong. */
+function useRunner() {
+  const [busy, setBusy] = useState(false);
+  const [said, setSaid] = useState<Said>(null);
+  async function run(work: () => Promise<string | null>) {
+    setBusy(true);
+    setSaid(null);
+    try {
+      const text = await work();
+      if (text) setSaid({ text, problem: false });
+    } catch (e) {
+      setSaid({ text: e instanceof Error ? e.message : String(e), problem: true });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { busy, said, run: (work: () => Promise<string | null>) => void run(work) };
+}
+
+/**
+ * A vampire's Hunger and healing on their sheet (plan crimson-thirst-addon
+ * R1, R2, R8). The DM turns and cures characters here; other players see
+ * nothing on a character who isn't a vampire.
+ */
+export function HungerPanel(props: Props) {
+  const isDM = useIsDM();
+  const mech = useAddOnMechanics(props.campaignId, meta.id);
+  if (!mech.meter(HUNGER)) return null;
+  if (mech.appliesTo(HUNGER, props.characterId)) return <VampirePanel {...props} />;
+  return isDM && props.canEdit ? <TurnPanel {...props} /> : null;
+}
+
+function TurnPanel({ campaignId, characterId }: Props) {
+  const { busy, said, run } = useRunner();
+  const turn = () =>
+    run(async () => {
+      await setAddOnMember(campaignId, meta.id, characterId, true);
+      return null;
+    });
+  return (
+    <Section>
+      <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={turn}>
+        Turn into a vampire
+      </Button>
+      <SaidLine said={said} />
+    </Section>
+  );
+}
+
+function VampirePanel({ campaignId, characterId, canEdit }: Props) {
+  const isDM = useIsDM();
+  const mech = useAddOnMechanics(campaignId, meta.id);
+  const basics = useCharacterBasics(characterId);
+  const { busy, said, run } = useRunner();
+  const hunger = mech.value(HUNGER, characterId);
+  const setHunger = (value: number) =>
+    run(async () => {
+      await mech.setValue(HUNGER, characterId, value);
+      return null;
+    });
+  const heal = (amount: number) =>
+    run(async () => {
+      await mech.use(HEAL, characterId, { heal: amount });
+      return `Healed ${String(amount)} HP.`;
+    });
+  const cure = () =>
+    run(async () => {
+      await setAddOnMember(campaignId, meta.id, characterId, false);
+      return null;
+    });
+
+  return (
+    <Section>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <HungerDrops value={hunger} max={HUNGER_MAX} />
+        <HungerReadout hunger={hunger} />
+        {isDM && <DmHunger hunger={hunger} busy={busy} onSet={setHunger} />}
+      </div>
+      {canEdit && (
+        <HealRow
+          full={hunger >= HUNGER_MAX}
+          busy={busy}
+          hitDie={basics?.hitDie ?? 8}
+          conMod={basics?.conMod ?? 0}
+          onHeal={heal}
+        />
+      )}
+      <p className="text-sm text-muted-foreground">
+        Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and features
+        still reset.
+      </p>
+      {isDM && (
+        <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={cure}>
+          Cure {basics?.name ?? "this character"}
+        </Button>
+      )}
+      <SaidLine said={said} />
+    </Section>
+  );
+}
+
+function HungerReadout({ hunger }: { hunger: number }) {
+  const full = hunger >= HUNGER_MAX;
+  return (
+    <div className="flex flex-col">
+      <span className="font-semibold">
+        Hunger {hunger} / {HUNGER_MAX}
+      </span>
+      <span className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
+        {hungerStatus(hunger)}
+      </span>
+    </div>
+  );
+}
+
+/** The DM sets Hunger by hand (decision 0073). */
+function DmHunger({
+  hunger,
+  busy,
+  onSet,
+}: {
+  hunger: number;
+  busy: boolean;
+  onSet: (value: number) => void;
+}) {
+  return (
+    <div className="flex gap-2">
+      <Button
+        variant="outline"
+        className="size-11"
+        aria-label="Lower Hunger"
+        disabled={busy || hunger <= 0}
+        onClick={() => onSet(hunger - 1)}
+      >
+        −
+      </Button>
+      <Button
+        variant="outline"
+        className="size-11"
+        aria-label="Raise Hunger"
+        disabled={busy || hunger >= HUNGER_MAX}
+        onClick={() => onSet(hunger + 1)}
+      >
+        +
+      </Button>
+    </div>
+  );
+}
+
+function HealRow({
+  full,
+  busy,
+  hitDie,
+  conMod,
+  onHeal,
+}: {
+  full: boolean;
+  busy: boolean;
+  hitDie: number;
+  conMod: number;
+  onHeal: (amount: number) => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button
+        className="h-11"
+        disabled={busy || full}
+        onClick={() => onHeal(healRoll(hitDie, conMod))}
+      >
+        <HeartPulse aria-hidden="true" className="size-4" />
+        Heal: +1 Hunger
+      </Button>
+      <span className="text-sm text-muted-foreground">
+        {full
+          ? "Hunger is full: feed first."
+          : `Regain one Hit Die (1d${String(hitDie)}) ${signed(conMod)} HP.`}
+      </span>
+    </div>
+  );
+}
+
+function Section({ children }: { children: ReactNode }) {
+  return (
+    <section aria-label="Vampire" className="flex flex-col gap-3 border border-border p-3">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        Vampire
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+function SaidLine({ said }: { said: Said }) {
+  if (!said) return null;
+  return (
+    <p
+      role={said.problem ? "alert" : "status"}
+      className={said.problem ? "text-sm text-destructive" : "text-sm"}
+    >
+      {said.text}
+    </p>
+  );
+}
