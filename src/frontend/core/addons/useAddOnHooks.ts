@@ -43,8 +43,8 @@ export function useCharacterCreatedHooks() {
  * Why the character's rests restore no HP or Hit Dice, from the current
  * campaign's add-ons, or null (decision 0079).
  */
-export function useRestLimit(campaignId: string | null, characterId: string): string | null {
-  const { modules } = useCurrentAddOns();
+export function useRestLimit(campaignId: string | null, characterId: string) {
+  const { modules, loading } = useCurrentAddOns();
   const { campaign } = useCampaign();
   const [reason, setReason] = useState<string | null>(null);
   const current = campaignId !== null && campaignId === campaign?.id;
@@ -58,5 +58,20 @@ export function useRestLimit(campaignId: string | null, characterId: string): st
       live = false;
     };
   }, [current, modules, campaignId, characterId]);
-  return current ? reason : null;
+  /**
+   * Asks again, as a rest begins: the DM may have changed things since the
+   * sheet loaded, and a rest must never heal someone it shouldn't.
+   */
+  const check = useCallback(async () => {
+    if (!current || !campaignId) return null;
+    const r = await restLimit(modules, { campaignId, characterId });
+    setReason(r);
+    return r;
+  }, [current, modules, campaignId, characterId]);
+  return {
+    reason: current ? reason : null,
+    /** The campaign's add-ons are still loading, so the answer isn't known yet. */
+    checking: current && loading,
+    check,
+  };
 }

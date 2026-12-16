@@ -89,7 +89,7 @@ export function HPPanel({
   const suggestedMaxHp =
     hitDieSize + conMod + (character.level - 1) * (Math.ceil(hitDieSize / 2) + conMod);
 
-  const { longRest, shortRest, resting, limit } = useRest(
+  const { longRest, shortRest, resting, limit, checking, checkLimit } = useRest(
     character,
     onSlotsLongRest,
     onSlotsShortRest,
@@ -114,8 +114,8 @@ export function HPPanel({
   }
 
   async function handleLongRest() {
-    await longRest();
-    if (!limit) {
+    const limited = await longRest();
+    if (!limited) {
       const recovered = Math.max(1, Math.floor(character.level / 2));
       const newHitDice = Math.min(character.level, hitDiceCurrent + recovered);
       setHpCurrent(hpMax);
@@ -127,9 +127,9 @@ export function HPPanel({
   }
 
   async function handleShortRest(dice: number) {
-    const healed = await shortRest(dice);
+    const { healed, spent } = await shortRest(dice);
     setHpCurrent(Math.min(hpMax, hpCurrent + healed));
-    setHitDiceCurrent(Math.max(0, hitDiceCurrent - Math.min(dice, hitDiceCurrent)));
+    setHitDiceCurrent(Math.max(0, hitDiceCurrent - spent));
     return healed;
   }
 
@@ -185,8 +185,11 @@ export function HPPanel({
                   size="sm"
                   variant="outline"
                   className="h-7 text-xs"
-                  disabled={resting || saving || (!limit && hitDiceCurrent <= 0)}
-                  onClick={() => setShowShortRest(true)}
+                  disabled={resting || saving || checking || (!limit && hitDiceCurrent <= 0)}
+                  onClick={() => {
+                    void checkLimit();
+                    setShowShortRest(true);
+                  }}
                 >
                   {resting ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Sun className="h-3 w-3 mr-1" />}
                   Short Rest
@@ -195,7 +198,7 @@ export function HPPanel({
                   size="sm"
                   variant="outline"
                   className="h-7 text-xs"
-                  disabled={resting || saving}
+                  disabled={resting || saving || checking}
                   onClick={handleLongRest}
                 >
                   {resting ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Moon className="h-3 w-3 mr-1" />}
