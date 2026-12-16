@@ -21,8 +21,14 @@ import {
   type CampaignForms,
   type CustomForm,
 } from "./customForms";
-import { draftOf, formOf, refill, SIZES, type FormDraft } from "./formDraft";
-import { DruidFields, KindFields, NumberFields, TraitFields } from "./FormFields";
+import { draftOf, formOf, refill, type FormDraft } from "./formDraft";
+import {
+  DruidFields,
+  KindFields,
+  NumberFields,
+  SizeField,
+  TraitFields,
+} from "./FormFields";
 
 const SCRATCH = "";
 
@@ -114,18 +120,7 @@ export function FormEditorDialog({
             </div>
           </div>
           <KindFields kind={draft.form.kind} onChange={(kind) => setForm({ kind })} />
-          <div className="space-y-1.5">
-            <Label htmlFor="wf-form-size">Size</Label>
-            <NativeSelect
-              id="wf-form-size"
-              value={draft.size}
-              onChange={(e) => set({ size: e.target.value })}
-            >
-              {SIZES.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </NativeSelect>
-          </div>
+          <SizeField size={draft.size} onChange={(size) => set({ size })} />
           <NumberFields draft={draft} set={set} />
           <TraitFields
             block={draft.form.block}

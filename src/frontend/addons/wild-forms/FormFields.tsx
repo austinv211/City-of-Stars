@@ -4,12 +4,13 @@ import {
   Checkbox,
   Input,
   Label,
+  NativeSelect,
   Textarea,
   type CampaignDruid,
   type MonsterContent,
 } from "@/addons/sdk";
 import { limitWarnings, type CustomForm } from "./customForms";
-import { formOf, SCORES, SPEEDS, type FormDraft } from "./formDraft";
+import { formOf, SCORES, SIZES, SPEEDS, type FormDraft } from "./formDraft";
 
 const KINDS: { id: CustomForm["kind"]; label: string }[] = [
   { id: "form", label: "Form" },
@@ -42,6 +43,29 @@ export function KindFields({
           </Button>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function SizeField({
+  size,
+  onChange,
+}: {
+  size: string;
+  onChange: (size: string) => void;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor="wf-form-size">Size</Label>
+      <NativeSelect
+        id="wf-form-size"
+        value={size}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        {SIZES.map((s) => (
+          <option key={s}>{s}</option>
+        ))}
+      </NativeSelect>
     </div>
   );
 }
