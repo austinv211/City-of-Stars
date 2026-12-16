@@ -2,14 +2,17 @@ import { useState, type ReactNode } from "react";
 import { HeartPulse } from "lucide-react";
 import {
   Button,
+  requestRoll,
   setAddOnMember,
   useAddOnMechanics,
   useCharacterBasics,
   useIsDM,
   type SlotProps,
 } from "@/addons/sdk";
+import { DmFrenzy, FrenzyArt, FrenzyBanner } from "./FrenzyControls";
+import { frenzyCheck } from "./frenzyCheck";
 import { HungerDrops } from "./HungerDrops";
-import { HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
+import { FRENZY, HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
 
 type Props = SlotProps["sheetPanel"];
 type Said = { text: string; problem: boolean } | null;
@@ -37,12 +40,19 @@ function useRunner() {
       setBusy(false);
     }
   }
-  return { busy, said, run: (work: () => Promise<string | null>) => void run(work) };
+  return {
+    busy,
+    said,
+    run: (work: () => Promise<string | null>) => void run(work),
+    problem: (text: string) => {
+      setSaid({ text, problem: true });
+    },
+  };
 }
 
 /**
- * A vampire's Hunger and healing on their sheet (plan crimson-thirst-addon
- * R1, R2, R8). The DM turns and cures characters here; other players see
+ * A vampire's Hunger, healing and frenzy on their sheet (plan
+ * crimson-thirst-addon R1–R4, R8, R9). The DM turns and cures characters here; other players see
  * nothing on a character who isn't a vampire.
  */
 export function HungerPanel(props: Props) {
@@ -74,8 +84,11 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
   const isDM = useIsDM();
   const mech = useAddOnMechanics(campaignId, meta.id);
   const basics = useCharacterBasics(characterId);
-  const { busy, said, run } = useRunner();
+  const { busy, said, run, problem } = useRunner();
   const hunger = mech.value(HUNGER, characterId);
+  const frenzyMeter = mech.meter(FRENZY);
+  const frenzied = !!frenzyMeter && mech.value(FRENZY, characterId) > 0;
+  const name = basics?.name ?? "this character";
   const setHunger = (value: number) =>
     run(async () => {
       await mech.setValue(HUNGER, characterId, value);
@@ -86,6 +99,18 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
       await mech.use(HEAL, characterId, { heal: amount });
       return `Healed ${String(amount)} HP.`;
     });
+  const endFrenzy = () =>
+    run(async () => {
+      await mech.setValue(FRENZY, characterId, 0);
+      return null;
+    });
+  const callFrenzyCheck = () =>
+    run(async () => {
+      if (!frenzyMeter) return null;
+      const key = `frenzy:call:${characterId}:${String(Date.now())}`;
+      await requestRoll(frenzyCheck(campaignId, characterId, frenzyMeter.id, { key }));
+      return `Frenzy check sent to ${name}.`;
+    });
   const cure = () =>
     run(async () => {
       await setAddOnMember(campaignId, meta.id, characterId, false);
@@ -94,9 +119,10 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
 
   return (
     <Section>
+      {frenzied && <FrenzyBanner />}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <HungerDrops value={hunger} max={HUNGER_MAX} />
-        <HungerReadout hunger={hunger} />
+        <HungerReadout hunger={hunger} frenzied={frenzied} />
         {isDM && <DmHunger hunger={hunger} busy={busy} onSet={setHunger} />}
       </div>
       {canEdit && (
@@ -112,9 +138,13 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
         Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and features
         still reset.
       </p>
+      {canEdit && frenzyMeter && <FrenzyArt characterId={characterId} onProblem={problem} />}
+      {isDM && frenzyMeter && (
+        <DmFrenzy frenzied={frenzied} busy={busy} onEnd={endFrenzy} onCall={callFrenzyCheck} />
+      )}
       {isDM && (
         <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={cure}>
-          Cure {basics?.name ?? "this character"}
+          Cure {name}
         </Button>
       )}
       <SaidLine said={said} />
@@ -122,15 +152,15 @@ function VampirePanel({ campaignId, characterId, canEdit }: Props) {
   );
 }
 
-function HungerReadout({ hunger }: { hunger: number }) {
-  const full = hunger >= HUNGER_MAX;
+function HungerReadout({ hunger, frenzied }: { hunger: number; frenzied: boolean }) {
+  const full = hunger >= HUNGER_MAX || frenzied;
   return (
     <div className="flex flex-col">
       <span className="font-semibold">
         Hunger {hunger} / {HUNGER_MAX}
       </span>
       <span className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
-        {hungerStatus(hunger)}
+        {hungerStatus(hunger, frenzied)}
       </span>
     </div>
   );

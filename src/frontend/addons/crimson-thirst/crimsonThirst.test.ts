@@ -4,12 +4,21 @@ const sdk = vi.hoisted(() => ({
   member: false,
   isMember: vi.fn(() => Promise.resolve(false)),
   setMember: vi.fn(() => Promise.resolve()),
+  meters: vi.fn(() =>
+    Promise.resolve({
+      hunger: { id: "m-hunger", value: 5, applies: true },
+      frenzy: { id: "m-frenzy", value: 0, applies: true },
+    }),
+  ),
+  requestRoll: vi.fn(() => Promise.resolve("req")),
 }));
 
 vi.mock("@/addons/sdk", async (original) => ({
   ...(await original<typeof import("@/addons/sdk")>()),
   isAddOnMember: sdk.isMember,
   setAddOnMember: sdk.setMember,
+  readAddOnMeters: sdk.meters,
+  requestRoll: sdk.requestRoll,
 }));
 
 const { default: crimsonThirst } = await import("./index");

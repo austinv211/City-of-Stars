@@ -23,6 +23,7 @@ describe("registry (R1, R3, R10)", () => {
     expect(Object.keys(addon?.slots ?? {}).sort()).toEqual([
       "characterBadge",
       "creatorStep",
+      "portrait",
       "settings",
       "sheetPanel",
     ]);

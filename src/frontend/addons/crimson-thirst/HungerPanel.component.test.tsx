@@ -7,6 +7,11 @@ const sdk = vi.hoisted(() => ({
   isDM: false,
   member: true,
   hunger: 1,
+  frenzy: 0,
+  art: null as string | null,
+  requestRoll: vi.fn(() => Promise.resolve("req")),
+  upload: vi.fn(() => Promise.resolve("https://img/frenzy.png")),
+  save: vi.fn(() => Promise.resolve()),
   use: vi.fn(() => Promise.resolve({ status: "applied" })),
   setValue: vi.fn(() => Promise.resolve()),
   setMember: vi.fn(() => Promise.resolve()),
@@ -36,6 +41,9 @@ vi.mock("@/addons/sdk", async (original) => ({
     setValue: sdk.setValue,
   }),
   setAddOnMember: sdk.setMember,
+  requestRoll: sdk.requestRoll,
+  uploadCharacterImage: sdk.upload,
+  useCharacterAddOnData: () => ({ data: { art: sdk.art }, loaded: true, save: sdk.save }),
 }));
 
 function setup(canEdit = true) {
@@ -48,6 +56,8 @@ describe("HungerPanel", () => {
     sdk.isDM = false;
     sdk.member = true;
     sdk.hunger = 1;
+    sdk.frenzy = 0;
+    sdk.art = null;
     vi.clearAllMocks();
   });
 
