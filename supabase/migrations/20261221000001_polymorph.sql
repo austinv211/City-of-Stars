@@ -276,6 +276,26 @@ end $$;
 
 -- ── Ending a cast form ──────────────────────────────────────────────────────
 
+-- Only the engine links a form to a caster's concentration. A form a client
+-- writes directly loses `caster` and `spell`, so nobody can forge a link that
+-- would end someone else's concentration. (Inside the engine's SECURITY
+-- DEFINER functions, current_user is their owner, not `authenticated`.)
+create function public.guard_cast_form()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if current_user in ('authenticated', 'anon')
+     and new.transformation is not null
+     and (tg_op = 'INSERT' or new.transformation is distinct from old.transformation) then
+    new.transformation := new.transformation - 'caster' - 'spell';
+  end if;
+  return new;
+end $$;
+
+-- Named to run after b_end_wild_shape and before c_end_cast_form.
+create trigger bb_guard_cast_form
+  before insert or update on public.characters
+  for each row execute function public.guard_cast_form();
+
 -- On the character's own row: a Polymorph ends at 0 Temporary Hit Points; a
 -- caster who stops concentrating ends the form they hold on themselves; a
 -- Polymorph that ends or is replaced takes its Temporary Hit Points with it;
@@ -344,6 +364,7 @@ create trigger end_cast_form_links
 revoke all on function public.install_bundle_ability(uuid, text, jsonb, jsonb, integer),
   public.mechanics_target(public.campaign_abilities, uuid, jsonb),
   public.mechanics_spend_slot(uuid, smallint),
+  public.guard_cast_form(),
   public.end_cast_form(),
   public.end_cast_form_links()
   from public, anon, authenticated;

@@ -246,6 +246,19 @@ describe("Polymorph (R7)", () => {
     expect((await row(fx.characterId)).concentrating_on).toBeNull();
   });
 
+  it("R7: a player can't forge a link to someone else's concentration", async () => {
+    await service.from("characters").update({ concentrating_on: "Bless" }).eq("id", targetId);
+    await player
+      .from("characters")
+      .update({
+        transformation: { kind: "ultimate", form: "owlbear", caster: targetId, spell: "Bless" },
+      })
+      .eq("id", fx.characterId);
+    expect((await row(fx.characterId)).transformation?.caster).toBeUndefined();
+    await player.from("characters").update({ transformation: null }).eq("id", fx.characterId);
+    expect((await row(targetId)).concentrating_on).toBe("Bless");
+  });
+
   it("R7: a caster can polymorph themselves", async () => {
     await cast(toad(fx.characterId), dm);
     const me = await row(fx.characterId);
