@@ -2866,6 +2866,16 @@ export type Database = {
         Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
         Returns: undefined
       }
+      install_bundle_ability: {
+        Args: {
+          ids: Json
+          item: Json
+          p_addon_id: string
+          p_campaign_id: string
+          p_position: number
+        }
+        Returns: string
+      }
       is_app_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_campaign_dm: { Args: { _campaign_id: string }; Returns: boolean }
       is_campaign_member: { Args: { _campaign_id: string }; Returns: boolean }
@@ -2937,6 +2947,21 @@ export type Database = {
           p_value: number
         }
         Returns: string[]
+      }
+      mechanics_spend_slot: {
+        Args: { p_character_id: string; p_level: number }
+        Returns: undefined
+      }
+      mechanics_target: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: string
       }
       mechanics_use: {
         Args: {
