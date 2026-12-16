@@ -125,6 +125,12 @@ describe("CharacterMechanics", () => {
     expect(screen.queryByText("Heal with Hunger")).toBeNull();
   });
 
+  it("Crimson Thirst R5: Feed isn't offered here; its add-on draws it (0083)", () => {
+    setup({ abilities: [ability({}), ability({ id: "feed", name: "Feed", effect: "feed" })] });
+    expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
+    expect(screen.queryByText("Feed")).toBeNull();
+  });
+
   it("R11: with no mechanics for this character, nothing shows", () => {
     const { container } = render(
       <CharacterMechanics

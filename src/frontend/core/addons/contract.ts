@@ -69,6 +69,12 @@ export interface BundleAbility {
   concentration?: boolean;
   /** Heals its user by `{ heal: n }` in its details; core leaves it to the add-on (0078). */
   heals?: boolean;
+  /**
+   * An effect the database runs (decision 0083): it checks the details,
+   * writes the summary the DM reads, and applies it. Core leaves it to the
+   * add-on.
+   */
+  effect?: "feed" | "give_blood";
   /** Only for characters `set_addon_member` added (decision 0077). */
   members?: boolean;
 }
