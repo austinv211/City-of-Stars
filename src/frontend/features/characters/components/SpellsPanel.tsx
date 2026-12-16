@@ -80,10 +80,11 @@ export function SpellsPanel({
         onAdd={isOwn ? () => setOpen(true) : undefined}
       />
 
-      {shape?.form && (
+      {shape?.change && (
         <p className="border border-primary/40 bg-primary/5 p-2 text-sm">
-          Can&apos;t cast spells in Wild Shape. Spells you were concentrating on keep
-          going.
+          Can&apos;t cast spells in{" "}
+          {shape.change.kind === "ultimate" ? "an ultimate form" : "Wild Shape"}. Spells
+          you were concentrating on keep going.
         </p>
       )}
 

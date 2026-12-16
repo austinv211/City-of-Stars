@@ -124,7 +124,7 @@ function CharacterPage({
     viewer,
     userId === character.owner_id,
     lock,
-    shape.form !== null,
+    shape.change !== null,
   );
   const showBar = flow.showBar || startFromBar;
   const onEdit = startFromBar ? () => void lock.enter() : undefined;

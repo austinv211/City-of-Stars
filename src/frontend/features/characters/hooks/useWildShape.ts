@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { errorMessage } from "@/lib/errorMessage";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { inForm, shapeShiftUpdate, wildShapeKey } from "../lib/shapeShift";
+import { formLabel } from "@/lib/ruleset/wildShape";
+import { inForm, shapeShiftUpdate, transformed } from "../lib/shapeShift";
 import {
   encounterTurn,
   saveForm,
@@ -30,8 +31,13 @@ export function useWildShape(
   const { campaign, activeEncounterId } = useCampaign();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const key = wildShapeKey(character);
+  // Wild Shape, or an ultimate form (decision 0061): a hybrid has no stat block.
+  const change = transformed(character);
+  const key = change?.statBlock ?? null;
   const form = key ? (ruleset?.get("monster", key) ?? null) : null;
+  const label = character?.transformation
+    ? formLabel(ruleset, character.transformation.form)
+    : null;
   const shown = useMemo(
     () => (character && form ? inForm(character, form) : character),
     [character, form],
@@ -80,6 +86,10 @@ export function useWildShape(
 
   return {
     form,
+    /** Wild Shape or an ultimate form, with or without a stat block. */
+    change,
+    /** The form's display name: "Wolf", "Giant Spider hybrid". */
+    label,
     shown,
     busy,
     error,

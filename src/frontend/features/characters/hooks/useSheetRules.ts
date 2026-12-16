@@ -11,7 +11,7 @@ import { preparedOutsideLimit } from "../lib/preparedLimit";
 import { sheetEffects } from "../lib/sheetEffects";
 import type { CharacterWithScores } from "../types/character.types";
 import { useRuleset } from "./useRuleset";
-import { wildShapeKey } from "../lib/shapeShift";
+import { transformed } from "../lib/shapeShift";
 
 const NONE = new Set<string>();
 const NO_OPTIONS: ProficiencyOptions = {
@@ -21,9 +21,9 @@ const NO_OPTIONS: ProficiencyOptions = {
   languages: [],
 };
 
-/** The Beast form the character is shape-shifted into, if any. */
+/** The stat block the character has taken, if any: Wild Shape or an ultimate form. */
 function formOf(ruleset: RulesetIndex | null, character: CharacterWithScores | null) {
-  const key = wildShapeKey(character);
+  const key = transformed(character)?.statBlock;
   return key ? (ruleset?.get("monster", key) ?? null) : null;
 }
 
@@ -51,7 +51,7 @@ export function useSheetRules(character: CharacterWithScores | null) {
       spells: ruleset?.all("spell") ?? [],
       /** Suggestions for the Proficiencies pickers. */
       proficiencyOptions: ruleset ? proficiencyOptions(ruleset) : NO_OPTIONS,
-      /** The Beast form the character is shape-shifted into (decision 0020). */
+      /** The stat block the character has taken (decisions 0020, 0061). */
       form: formOf(ruleset, character),
     };
     const build = ruleset && character ? characterBuild(ruleset, character) : null;
