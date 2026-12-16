@@ -6,7 +6,7 @@ import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
 import { shortRestUses, WILD_SHAPE } from "../lib/wildShapeRules";
 import { restMechanics } from "@/core/lib/mechanicsApi";
-import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
+import { useAddOnHooks, useRestLimit } from "@/core/addons/useAddOnHooks";
 
 // Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
 async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
@@ -42,6 +42,8 @@ export function useRest(
 ) {
   const [resting, setResting] = useState(false);
   const runAddOnHook = useAddOnHooks();
+  // An add-on can say this character's rests heal nothing (decision 0079).
+  const limit = useRestLimit(character.campaign_id, character.id);
   // Add-ons hear about each rest after the campaign triggers (R1).
   const afterRest = (kind: "short" | "long") =>
     character.campaign_id
@@ -58,7 +60,10 @@ export function useRest(
 
   async function longRest(): Promise<void> {
     setResting(true);
-    await supabase.from("characters").update(longRestChanges(character)).eq("id", character.id);
+    await supabase
+      .from("characters")
+      .update(longRestChanges(character, { heals: !limit }))
+      .eq("id", character.id);
     // Restore every resource that recharges on a short or long rest.
     await restoreResources(character.id, "long");
     await runRestTriggers(character.id, "long");
@@ -70,12 +75,13 @@ export function useRest(
   // Short Rest: spend Hit Point Dice to heal. Warlocks also recover all spell slots.
   // Returns total HP healed.
   async function shortRest(diceToSpend: number): Promise<number> {
-    if (diceToSpend <= 0) return 0;
+    // Limited, the rest spends no dice but still resets what it resets.
+    if (diceToSpend <= 0 && !limit) return 0;
     setResting(true);
 
     let healed = 0;
     const currentHitDice = character.hit_dice_current ?? 0;
-    const toSpend = Math.min(diceToSpend, currentHitDice);
+    const toSpend = limit ? 0 : Math.min(diceToSpend, currentHitDice);
     for (let i = 0; i < toSpend; i++) {
       const roll = Math.floor(Math.random() * hitDie) + 1;
       healed += Math.max(1, roll + conMod);
@@ -103,5 +109,5 @@ export function useRest(
     return healed;
   }
 
-  return { longRest, shortRest, resting, hitDie, conMod };
+  return { longRest, shortRest, resting, hitDie, conMod, limit };
 }
