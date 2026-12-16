@@ -1,6 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { runHook } from "./addons";
+import { restLimit, runCreatedHooks, runHook } from "./addons";
 import { useCurrentAddOns } from "./addOnsState";
 import type { HookContext, HookName } from "./contract";
 
@@ -27,4 +27,36 @@ export function useAddOnPortrait(campaignId: string | undefined, characterId: st
     }
   }
   return undefined;
+}
+
+/** Runs each add-on's onCharacterCreated with its creator choice (decision 0079). */
+export function useCharacterCreatedHooks() {
+  const { modules } = useCurrentAddOns();
+  return useCallback(
+    (ctx: { campaignId: string; characterId: string }, choices: Record<string, unknown>) =>
+      runCreatedHooks(modules, ctx, choices),
+    [modules],
+  );
+}
+
+/**
+ * Why the character's rests restore no HP or Hit Dice, from the current
+ * campaign's add-ons, or null (decision 0079).
+ */
+export function useRestLimit(campaignId: string | null, characterId: string): string | null {
+  const { modules } = useCurrentAddOns();
+  const { campaign } = useCampaign();
+  const [reason, setReason] = useState<string | null>(null);
+  const current = campaignId !== null && campaignId === campaign?.id;
+  useEffect(() => {
+    if (!current || !campaignId) return;
+    let live = true;
+    void restLimit(modules, { campaignId, characterId }).then((r) => {
+      if (live) setReason(r);
+    });
+    return () => {
+      live = false;
+    };
+  }, [current, modules, campaignId, characterId]);
+  return current ? reason : null;
 }

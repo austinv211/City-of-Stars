@@ -10,6 +10,8 @@ interface ViewProps<K extends SlotName> {
   names: Record<string, string>;
   name: K;
   props: SlotProps[K];
+  /** Props for one add-on, when they differ by add-on (the creator step's choice). */
+  propsFor?: (addonId: string) => SlotProps[K];
 }
 
 /** Each add-on's component for one slot, each in its own error boundary (R9). */
@@ -18,6 +20,7 @@ export function AddOnSlotView<K extends SlotName>({
   names,
   name,
   props,
+  propsFor,
 }: ViewProps<K>) {
   const slots = collectSlots(modules, name);
   if (slots.length === 0) return null;
@@ -32,7 +35,7 @@ export function AddOnSlotView<K extends SlotName>({
             </p>
           }
         >
-          <Component {...props} />
+          <Component {...(propsFor ? propsFor(id) : props)} />
         </ErrorBoundary>
       ))}
     </>
@@ -46,14 +49,18 @@ export function AddOnSlotView<K extends SlotName>({
 export function AddOnSlot<K extends SlotName>({
   name,
   props,
+  propsFor,
 }: {
   name: K;
   props: SlotProps[K];
+  propsFor?: (addonId: string) => SlotProps[K];
 }) {
   const { modules } = useCurrentAddOns();
   const registry = useAddOnRegistry();
   const { campaign } = useCampaign();
   if (props.campaignId !== campaign?.id) return null;
   const names = Object.fromEntries(registry.map((e) => [e.listing.id, e.listing.name]));
-  return <AddOnSlotView modules={modules} names={names} name={name} props={props} />;
+  return (
+    <AddOnSlotView modules={modules} names={names} name={name} props={props} propsFor={propsFor} />
+  );
 }
