@@ -59,6 +59,7 @@ export function ParticipantCard(props: Props) {
       aria-current={isActive ? "step" : undefined}
       onClick={onClick}
       data-testid={`enc-participant:${p.id}`}
+      data-addon-accent-host
     >
       <CardContent className="p-3 space-y-2">
         <CardHeader {...props} />

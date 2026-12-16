@@ -3,6 +3,7 @@ import { REALTIME_SUBSCRIBE_STATES } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
+import { useDmTurnStart } from "./useDmTurnStart";
 import type { Encounter } from "../types/encounter.types";
 
 export function useActiveEncounter() {
@@ -10,6 +11,7 @@ export function useActiveEncounter() {
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [loading, setLoading] = useState(true);
   const runAddOnHook = useAddOnHooks();
+  useDmTurnStart(encounter);
 
   useEffect(() => {
     if (!activeEncounterId) {

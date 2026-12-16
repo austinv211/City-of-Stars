@@ -31,7 +31,7 @@ describe("Crimson Thirst module", () => {
         members: true,
       }),
     );
-    expect(crimsonThirst.drawsMeters).toEqual(["hunger"]);
+    expect(crimsonThirst.drawsMeters).toEqual(["hunger", "frenzy"]);
   });
 
   it("R8: healing costs 1 Hunger, is the player's to use and needs no approval", () => {
@@ -68,5 +68,52 @@ describe("Crimson Thirst module", () => {
 
   it("R1: players can start as a vampire only when the DM allows it (off by default)", () => {
     expect(crimsonThirst.settings?.players_may_join).toMatchObject({ kind: "boolean", default: false });
+  });
+
+  it("R4: frenzy is a vampire's own on/off meter, off to begin with", () => {
+    expect(crimsonThirst.mechanics.meters).toContainEqual(
+      expect.objectContaining({
+        key: "frenzy",
+        scope: "character",
+        min_value: 0,
+        max_value: 1,
+        start_value: 0,
+        members: true,
+      }),
+    );
+  });
+
+  const turn = { campaignId: "c", encounterId: "e", round: 3, participantId: "p", characterId: "me" };
+
+  it("R3: a turn at Hunger 5 sends one keyed DC 15 Wisdom save that frenzies on a failure", async () => {
+    await crimsonThirst.hooks?.onTurnStartDM?.(turn);
+    expect(sdk.meters).toHaveBeenCalledWith("c", "crimson-thirst", "me");
+    expect(sdk.requestRoll).toHaveBeenCalledWith(
+      expect.objectContaining({
+        campaignId: "c",
+        characterIds: ["me"],
+        encounterId: "e",
+        kind: "save",
+        ability: "wisdom",
+        dc: 15,
+        showDc: true,
+        key: "frenzy:e:3:p",
+        onFail: { meter_id: "m-frenzy", value: 1 },
+      }),
+    );
+  });
+
+  it("R3: no check below Hunger 5, while frenzied, for non-vampires or monsters", async () => {
+    const cases = [
+      { hunger: { id: "h", value: 4, applies: true }, frenzy: { id: "f", value: 0, applies: true } },
+      { hunger: { id: "h", value: 5, applies: true }, frenzy: { id: "f", value: 1, applies: true } },
+      { hunger: { id: "h", value: 5, applies: false }, frenzy: { id: "f", value: 0, applies: false } },
+    ];
+    for (const meters of cases) {
+      sdk.meters.mockResolvedValueOnce(meters);
+      await crimsonThirst.hooks?.onTurnStartDM?.(turn);
+    }
+    await crimsonThirst.hooks?.onTurnStartDM?.({ ...turn, characterId: null });
+    expect(sdk.requestRoll).not.toHaveBeenCalled();
   });
 });
