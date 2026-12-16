@@ -10,7 +10,7 @@ import {
 import type { MonsterContent } from "@/lib/ruleset/schema";
 import { formHint } from "@/lib/ruleset/wildShape";
 import { useWildShapeContext } from "../../context/wildShape";
-import { useFormBlocks } from "../../hooks/useFormBlocks";
+import { useFormList } from "../../hooks/useFormBlocks";
 import { BeastStatBlock } from "./BeastStatBlock";
 
 /**
@@ -21,12 +21,7 @@ import { BeastStatBlock } from "./BeastStatBlock";
 export function KnownForms({ keys }: { keys: readonly string[] }) {
   const shape = useWildShapeContext();
   const [open, setOpen] = useState<MonsterContent | null>(null);
-  const all = [...new Set([...keys, ...(shape?.granted ?? [])])];
-  const { block } = useFormBlocks(all);
-  const forms = all.flatMap((k) => {
-    const m = block(k);
-    return m ? [m] : [];
-  });
+  const forms = useFormList([...keys, ...(shape?.granted ?? [])]);
   if (forms.length === 0) return null;
   return (
     <div className="mt-2 space-y-1">

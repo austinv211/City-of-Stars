@@ -134,6 +134,14 @@ describe("CampaignFormsPanel (R4)", () => {
     expect(saved().forms[0].block.hp).toBe(15);
   });
 
+  it("R4: the DM deletes a form they made", async () => {
+    sdk.data = { forms: [formFrom("stag", elk)], hidden: ["owlbear"] };
+    render(<CampaignFormsPanel campaignId="c" isDM />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit Elk" }));
+    await userEvent.click(screen.getByRole("button", { name: "Delete form" }));
+    expect(saved()).toEqual({ forms: [], hidden: ["owlbear"] });
+  });
+
   it("R4: the DM hides a preset from the campaign (decision 0063)", async () => {
     render(<CampaignFormsPanel campaignId="c" isDM />);
     await userEvent.click(screen.getByRole("checkbox", { name: "Offer Owlbear" }));

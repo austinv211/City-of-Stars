@@ -146,8 +146,8 @@ export function TraitFields({
     <div className="space-y-2">
       <p className="text-sm font-medium">Attacks and traits</p>
       <ul className="space-y-1 text-sm">
-        {block.actions.map((a) => (
-          <li key={a.name} className="border border-border p-2">
+        {block.actions.map((a, i) => (
+          <li key={`${a.name}-${String(i)}`} className="border border-border p-2">
             <span className="font-semibold">{a.name}.</span> {a.desc}
           </li>
         ))}

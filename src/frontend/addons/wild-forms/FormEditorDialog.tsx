@@ -16,6 +16,7 @@ import {
 import {
   blankForm,
   formFrom,
+  removeForm,
   upsertForm,
   type CampaignForms,
   type CustomForm,
@@ -59,22 +60,23 @@ export function FormEditorDialog({
     setDraft((d) => refill(d, beast ? formFrom(id, beast) : blankForm(id)));
   };
 
-  async function submit() {
-    const next = formOf(draft);
-    if (typeof next === "string") {
-      setError(next);
-      return;
-    }
+  async function commit(next: CampaignForms) {
     setBusy(true);
     setError(null);
     try {
-      await save(upsertForm(data, next));
+      await save(next);
       onClose();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
+  }
+
+  function submit() {
+    const next = formOf(draft);
+    if (typeof next === "string") setError(next);
+    else void commit(upsertForm(data, next));
   }
 
   return (
@@ -141,10 +143,20 @@ export function FormEditorDialog({
           )}
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
+          {!isNew && (
+            <Button
+              variant="destructive"
+              className="h-11 sm:mr-auto"
+              disabled={busy}
+              onClick={() => void commit(removeForm(data, form.id))}
+            >
+              Delete form
+            </Button>
+          )}
           <Button variant="outline" className="h-11" onClick={onClose}>
             Cancel
           </Button>
-          <Button className="h-11" disabled={busy} onClick={() => void submit()}>
+          <Button className="h-11" disabled={busy} onClick={submit}>
             Save form
           </Button>
         </ResponsiveDialogFooter>

@@ -62,3 +62,16 @@ export function useFormBlocks(keys: readonly (string | null | undefined)[]) {
     };
   }, [ruleset, custom, fetched]);
 }
+
+/**
+ * Forms by key, once each and in order, as stat blocks: a Druid's picks and
+ * the forms an add-on granted them (decision 0064). Unread keys are left out.
+ */
+export function useFormList(keys: readonly string[]): MonsterContent[] {
+  const unique = [...new Set(keys)];
+  const { block } = useFormBlocks(unique);
+  return unique.flatMap((k) => {
+    const m = block(k);
+    return m ? [m] : [];
+  });
+}

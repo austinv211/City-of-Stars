@@ -215,6 +215,14 @@ export function upsertForm(data: CampaignForms, form: CustomForm): CampaignForms
   };
 }
 
+/**
+ * Takes a form out of the campaign. A character in it still shows it until
+ * they return to normal (decision 0064).
+ */
+export function removeForm(data: CampaignForms, id: string): CampaignForms {
+  return { ...data, forms: data.forms.filter((f) => f.id !== id) };
+}
+
 /** Hides a preset from the campaign, or shows it again. */
 export function toggleHidden(data: CampaignForms, presetId: string): CampaignForms {
   const hidden = data.hidden.includes(presetId)
