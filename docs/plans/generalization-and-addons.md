@@ -2,7 +2,7 @@
 
 - **Branch:** none of its own. Four branches, each with its own plan
   (below).
-- **Status:** Draft
+- **Status:** Done: all four stages merged (see each plan)
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),
   [0030](../decisions/0030-addons-are-first-party-modules.md),
   [0034](../decisions/0034-demos-and-four-lens-reviews.md)

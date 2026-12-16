@@ -1,7 +1,7 @@
 # Every lookup from our own 2024 data
 
 - **Branch:** `feature/ruleset-2024-data` (stacked on `feature/rebuild-character`, #22)
-- **Status:** Agreed
+- **Status:** Done: merged in #23, released in v0.11.0
 - **Decisions:** [0012](../decisions/0012-no-outside-rules-lookups.md), [0013](../decisions/0013-weapons-as-live-attacks.md), [0014](../decisions/0014-keep-stored-2014-rows.md)
 
 ## User story
