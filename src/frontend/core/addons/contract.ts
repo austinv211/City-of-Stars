@@ -111,8 +111,11 @@ export interface SlotProps {
    * colour (decision 0081).
    */
   characterBadge: { campaignId: string; characterId: string };
-  /** A section in the encounter quick reference. */
-  encounterSection: { campaignId: string; characterId: string };
+  /**
+   * A section in the encounter quick reference. `canEdit`: the viewer is
+   * the DM or the character's owner.
+   */
+  encounterSection: { campaignId: string; characterId: string; canEdit: boolean };
   /** A panel on the campaign page. */
   campaignPanel: { campaignId: string; isDM: boolean };
   /** The DM's settings for the add-on, in its gallery card. */

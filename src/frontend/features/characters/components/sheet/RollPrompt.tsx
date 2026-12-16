@@ -8,6 +8,8 @@ import { checkFace, type AnswerPlan } from "../../lib/rollAnswer";
 
 export interface RollPromptProps {
   label: string;
+  /** The heading, when the DM didn't ask: an add-on's own save. */
+  title?: string;
   message: string;
   /** Only when the DM shows it. */
   dc: number | null;
@@ -96,7 +98,7 @@ export function RollPrompt(p: RollPromptProps) {
     >
       <h2 id={titleId} className="flex items-center gap-2 font-semibold">
         <Dices className="size-4 text-primary" aria-hidden />
-        {`The DM asks for ${aOrAn(p.label)}`}
+        {p.title ?? `The DM asks for ${aOrAn(p.label)}`}
       </h2>
       {p.message && <p className="text-sm italic">{`“${p.message}”`}</p>}
       <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">

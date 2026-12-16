@@ -23,11 +23,14 @@ import { useMechanics } from "@/core/hooks/useMechanics";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { abilitiesBySlot } from "../lib/encounterAbilities";
 import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useAuth } from "@/core/context/AuthContext";
 
 /** A character's numbers at a glance during an encounter. */
 export function CharacterQuickRef(props: QuickRefProps) {
   const v = useQuickRefView(props);
   const { isDM } = useCampaign();
+  const { user } = useAuth();
+  const canEdit = isDM || props.character.owner_id === user?.id;
   const { abilities } = useMechanics(props.character.campaign_id);
   return (
     <div className="space-y-3 text-xs">
@@ -54,7 +57,11 @@ export function CharacterQuickRef(props: QuickRefProps) {
       />
       <AddOnSlot
         name="encounterSection"
-        props={{ campaignId: props.character.campaign_id, characterId: props.character.id }}
+        props={{
+          campaignId: props.character.campaign_id,
+          characterId: props.character.id,
+          canEdit,
+        }}
       />
       <Separator />
       <FooterSection v={v} />
