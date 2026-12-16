@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { knownFormKeys } from "@/features/characters/lib/wildShapeRules";
 import { useFormBlocks } from "@/features/characters/hooks/useFormBlocks";
+import { grantedForms, useAddOnForms } from "@/core/addons/addOnForms";
 
 /** A form a character knows, by key and display name. */
 export interface KnownForm {
@@ -20,9 +21,17 @@ export function useFormNames(
   return useFormBlocks(keys).label;
 }
 
-/** The Wild Shape forms a character has picked (decision 0058). */
+/**
+ * The Wild Shape forms a character knows: their picks (decision 0058) and
+ * any an add-on's DM granted (decision 0064).
+ */
 export function useKnownForms(characterId: string): KnownForm[] {
-  const [keys, setKeys] = useState<string[]>([]);
+  const [picked, setKeys] = useState<string[]>([]);
+  const addOnForms = useAddOnForms();
+  const keys = useMemo(
+    () => [...new Set([...picked, ...grantedForms(addOnForms, characterId, "form")])],
+    [picked, addOnForms, characterId],
+  );
   const nameOf = useFormNames();
   useEffect(() => {
     let live = true;

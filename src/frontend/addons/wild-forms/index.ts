@@ -1,4 +1,6 @@
 import { CONTRACT_VERSION, type AddOn, type AddOnBundle } from "@/addons/sdk";
+import { CampaignFormsPanel } from "./CampaignFormsPanel";
+import { readCampaignForms, toAddOnForms } from "./customForms";
 import { FormPortrait } from "./FormPortrait";
 import { meta } from "./meta";
 import { WildFormsPanel } from "./WildFormsPanel";
@@ -63,9 +65,11 @@ const wildForms: AddOn = {
   contractVersion: CONTRACT_VERSION,
   mechanics,
   slots: {
+    campaignPanel: CampaignFormsPanel,
     portrait: FormPortrait,
     sheetPanel: WildFormsPanel,
   },
+  forms: (data) => toAddOnForms(readCampaignForms(data)),
 };
 
 export default wildForms;

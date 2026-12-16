@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UltimatePanel } from "./UltimatePanel";
+import { blankForm, formFrom } from "./customForms";
 import type { FormArtData } from "./meta";
 
 const sdk = vi.hoisted(() => ({
@@ -10,6 +11,7 @@ const sdk = vi.hoisted(() => ({
   request: null as null | { details: unknown },
   transformation: null as null | { kind: string; form: string },
   use: vi.fn(() => Promise.resolve({ status: "requested" })),
+  campaign: {},
 }));
 
 vi.mock("@/addons/sdk", async (original) => ({
@@ -29,6 +31,7 @@ vi.mock("@/addons/sdk", async (original) => ({
     proficiency: 4,
     transformation: sdk.transformation,
   }),
+  useCampaignAddOnData: () => ({ data: sdk.campaign, save: vi.fn() }),
   useAddOnMechanics: () => ({
     loading: false,
     meter: () => ({ max_value: 10 }),
@@ -38,6 +41,8 @@ vi.mock("@/addons/sdk", async (original) => ({
     use: sdk.use,
   }),
 }));
+
+const owlbearLike = { ...blankForm("x").block, key: "drake-base", cr: "3" };
 
 function setup(data: FormArtData = { art: {}, unlocked: ["owlbear", "young-dragon"] }) {
   const save = vi.fn(() => Promise.resolve());
@@ -54,6 +59,7 @@ describe("UltimatePanel (R6)", () => {
     sdk.evolution = 10;
     sdk.request = null;
     sdk.transformation = null;
+    sdk.campaign = {};
     sdk.use.mockClear();
   });
 
@@ -123,6 +129,35 @@ describe("UltimatePanel (R6)", () => {
       art: { wolf: "w.png" },
       unlocked: ["owlbear"],
     });
+  });
+
+  it("R4: a preset the DM hid isn't offered, even if it was unlocked", () => {
+    sdk.campaign = { forms: [], hidden: ["owlbear"] };
+    setup();
+    expect(screen.queryByRole("button", { name: "Become Owlbear" })).toBeNull();
+    sdk.isDM = true;
+    setup({ art: {}, unlocked: [] });
+    expect(screen.queryByRole("checkbox", { name: "Unlock Owlbear" })).toBeNull();
+  });
+
+  it("R4: a custom ultimate form granted to the Druid is asked for by its key", async () => {
+    const drake = formFrom("drake", { ...owlbearLike, name: "Ember Drake" });
+    sdk.campaign = {
+      forms: [{ ...drake, kind: "ultimate", granted: ["me"] }],
+      hidden: [],
+    };
+    setup({ art: {} });
+    await userEvent.click(screen.getByRole("button", { name: "Become Ember Drake" }));
+    expect(sdk.use).toHaveBeenCalledWith("ultimate", "me", {
+      transformation: { kind: "ultimate", form: "custom:drake" },
+    });
+  });
+
+  it("R4: a custom ultimate form granted to someone else isn't offered", () => {
+    const drake = formFrom("drake", { ...owlbearLike, name: "Ember Drake" });
+    sdk.campaign = { forms: [{ ...drake, kind: "ultimate", granted: ["corin"] }] };
+    setup({ art: {} });
+    expect(screen.queryByText("Ember Drake")).toBeNull();
   });
 
   it("R6: as a spider hybrid, the panel lists what the limbs add", () => {

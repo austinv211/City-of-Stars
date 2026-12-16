@@ -8,6 +8,7 @@ export {
   type AddOn,
   type AddOnBundle,
   type AddOnEntry,
+  type AddOnForm,
   type AddOnHooks,
   type AddOnListing,
   type AddOnSlots,
@@ -22,8 +23,33 @@ export { CardArtFrame } from "./CardArtFrame";
 export { useCharacterAddOnData } from "./useAddOnData";
 export { Button } from "@/core/components/ui/button";
 export { Checkbox } from "@/core/components/ui/checkbox";
+export { Input } from "@/core/components/ui/input";
+export { Label } from "@/core/components/ui/label";
+export { NativeSelect } from "@/core/components/ui/native-select";
+export { Textarea } from "@/core/components/ui/textarea";
+export {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from "@/core/components/ui/responsive-dialog";
 export { useReducedMotion } from "@/core/hooks/useFeelPrefs";
-export { HYBRID_PREFIX } from "@/lib/ruleset/wildShape";
+export {
+  HYBRID_PREFIX,
+  beastShapes,
+  crValue,
+  formHint,
+  formSpeeds,
+} from "@/lib/ruleset/wildShape";
+export type { MonsterContent } from "@/lib/ruleset/schema";
+export {
+  useBeasts,
+  useCampaignAddOnData,
+  useCampaignDruids,
+  type CampaignDruid,
+} from "./campaignForms";
 export { requestedForm, type AbilityDetails } from "@/core/lib/mechanics";
 export { useAddOnMechanics, useCharacterBasics, useIsDM } from "./mechanics";
 export {

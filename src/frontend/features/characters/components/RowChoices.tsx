@@ -5,7 +5,8 @@ import { pickedSummary } from "./choices/picks";
 import { KnownForms } from "./wildshape/KnownForms";
 
 /** Wild Shape forms show as a list with stat blocks once picked (decision 0020). */
-const isForms = (c: ChoiceState) => c.choose === "beast-form" && c.picked.length > 0;
+const isFormChoice = (c: ChoiceState) => c.choose === "beast-form";
+const isForms = (c: ChoiceState) => isFormChoice(c) && c.picked.length > 0;
 
 /**
  * A feature's choices (decision 0015): pickers while editing, the picks
@@ -25,7 +26,9 @@ export function RowChoices({
   return (
     <>
       <PickList choices={choices.filter((c) => !isForms(c))} />
-      <KnownForms keys={choices.filter(isForms).flatMap((c) => c.picked)} />
+      {choices.some(isFormChoice) && (
+        <KnownForms keys={choices.filter(isForms).flatMap((c) => c.picked)} />
+      )}
     </>
   );
 }

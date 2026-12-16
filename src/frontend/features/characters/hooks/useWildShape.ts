@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { grantedForms, useAddOnForms } from "@/core/addons/addOnForms";
 import { errorMessage } from "@/lib/errorMessage";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
@@ -39,6 +40,11 @@ export function useWildShape(
   const shown = useMemo(
     () => (character && form ? inForm(character, form) : character),
     [character, form],
+  );
+  const addOnForms = useAddOnForms();
+  const granted = useMemo(
+    () => (character ? grantedForms(addOnForms, character.id, "form") : []),
+    [addOnForms, character],
   );
 
   async function write(work: (c: CharacterWithScores) => Promise<string | null>) {
@@ -88,6 +94,8 @@ export function useWildShape(
     change,
     /** The form's display name: "Wolf", "Giant Spider hybrid". */
     label,
+    /** Forms an add-on's DM granted, known on top of the Druid's picks (0064). */
+    granted,
     shown,
     busy,
     error,

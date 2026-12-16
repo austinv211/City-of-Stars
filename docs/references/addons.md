@@ -55,6 +55,10 @@ The module holds:
   skipped.
 - **`settings`** (a schema with defaults) and an optional **`migrate`**
   for stored data.
+- **`forms(data)`** (optional, decision 0064): the forms in the add-on's
+  campaign data, each `{ key, block, kind, granted }`. Core resolves their
+  keys in `useFormBlocks` and lists a `form` on the Wild Shape row of each
+  character granted it; data that doesn't read gives no forms.
 
 ## Slots
 
@@ -63,7 +67,7 @@ The module holds:
 | `sheetPanel`       | Character sheet, after the campaign mechanics        | `campaignId, characterId, canEdit`                               |
 | `characterBadge`   | Character cards, beside the status badge             | `campaignId, characterId`                                        |
 | `encounterSection` | Encounter quick reference, after campaign abilities  | `campaignId, characterId`                                        |
-| `campaignPanel`    | Players' campaign page, under "Add-ons in play"      | `campaignId, isDM`                                               |
+| `campaignPanel`    | Players' campaign page; DM's Add-ons page            | `campaignId, isDM`                                               |
 | `settings`         | The add-on's card in the DM's gallery                | `campaignId, settings, onChange`                                 |
 | `creatorStep`      | Character creator, on the review step                | `campaignId, characterName`                                      |
 | `portrait`         | Wraps a character's portrait: sheet, card, encounter | `campaignId, characterId, size, round, transformation, children` |
@@ -84,7 +88,12 @@ are read), `uploadCharacterImage(characterId, label, file)` (the
 `useReducedMotion()`, `useAddOnMechanics(campaignId, addonId)` (the
 add-on's own meters and abilities by bundle key: values, open requests,
 `use` with a form), `useCharacterBasics(characterId)`, `useIsDM()`,
-`requestedForm(details)` and `HYBRID_PREFIX`.
+`requestedForm(details)` and `HYBRID_PREFIX`. For campaign data and
+forms: `useCampaignAddOnData(meta, fallback)` (the current campaign's
+data and a save for the DM), `useCampaignDruids(campaignId)`,
+`useBeasts()`, the Wild Shape limits `beastShapes`, `crValue`,
+`formSpeeds` and `formHint`, and the form controls `Input`, `Label`,
+`NativeSelect`, `Textarea` and `ResponsiveDialog`.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.
@@ -105,7 +114,8 @@ every screen, so a hook that writes data writes it once.
 
 - **Campaign:** `campaign_addons` (one row per add-on per campaign):
   `enabled`, `settings`, `data`, `data_version`. Members read it; only the
-  DM updates it. Switching goes through `enable_addon` and `disable_addon`.
+  DM updates it. Read and save `data` with `useCampaignAddOnData`; the last
+  save wins. Switching goes through `enable_addon` and `disable_addon`.
 - **Character:** `character_addon_data` (one row per character per add-on).
   The owner or the campaign's DM writes it (R7); campaign members read it.
   Use `useCharacterAddOnData(meta, characterId, fallback)` from the SDK; it

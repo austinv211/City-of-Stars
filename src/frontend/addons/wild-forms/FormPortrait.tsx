@@ -6,7 +6,6 @@ import {
   useReducedMotion,
   type SlotProps,
 } from "@/addons/sdk";
-import { groupOf } from "./groups";
 import {
   CARD_GOLD_LEAVES,
   CARD_LEAVES,
@@ -17,6 +16,7 @@ import {
 import { meta, NO_ART, type FormArtData } from "./meta";
 import { GOLD } from "./presets";
 import { crestFrame, crestOf } from "./crest";
+import { useGroupOf } from "./useCampaignForms";
 import { CrestSparks, HybridMark } from "./UltimateMarks";
 import "./scene.css";
 
@@ -256,8 +256,8 @@ function FormFace({
   settling: boolean;
 }) {
   const { data } = useCharacterAddOnData<FormArtData>(meta, characterId, NO_ART);
-  const group = groupOf(formKey);
-  const emblem = crest ? crestOf(formKey) : null;
+  const group = useGroupOf()(formKey);
+  const emblem = crest ? crestOf(formKey, group) : null;
   const Icon = emblem?.Icon ?? group.Icon;
   const url = data.art[formKey];
   const hue = String(group.hue);
