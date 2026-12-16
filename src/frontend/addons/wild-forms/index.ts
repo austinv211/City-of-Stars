@@ -1,8 +1,16 @@
-import { CONTRACT_VERSION, type AddOn, type AddOnBundle } from "@/addons/sdk";
+import {
+  CONTRACT_VERSION,
+  readCharacterAddOnData,
+  sendCampaignSignal,
+  type AddOn,
+  type AddOnBundle,
+  type HookContext,
+} from "@/addons/sdk";
 import { CampaignFormsPanel } from "./CampaignFormsPanel";
 import { readCampaignForms, toAddOnForms } from "./customForms";
 import { FormPortrait } from "./FormPortrait";
-import { meta } from "./meta";
+import { meta, NO_ART, type FormArtData } from "./meta";
+import type { RestSignal } from "./restScenes";
 import { WildFormsPanel } from "./WildFormsPanel";
 
 /**
@@ -55,9 +63,16 @@ const mechanics: AddOnBundle = {
   ],
 };
 
+/** Tells the campaign's screens to play the character's rest scene (R8, decision 0068). */
+async function onRest({ campaignId, characterId, kind }: HookContext["onRest"]) {
+  const data = await readCharacterAddOnData<FormArtData>(meta, characterId, NO_ART);
+  const signal: RestSignal = { characterId, kind, scene: data.restScene };
+  sendCampaignSignal(campaignId, "rest", signal);
+}
+
 /**
  * Wild Forms (plan wild-forms-addon): the transformation scene and form art
- * (3b), Evolution and ultimate forms (3c). Turned off, Wild Shape works by
+ * (3b), Evolution and ultimate forms (3c), rest scenes (3d). Turned off, Wild Shape works by
  * the rules alone (decision 0031).
  */
 const wildForms: AddOn = {
@@ -70,6 +85,7 @@ const wildForms: AddOn = {
     sheetPanel: WildFormsPanel,
   },
   forms: (data) => toAddOnForms(readCampaignForms(data)),
+  hooks: { onRest },
 };
 
 export default wildForms;

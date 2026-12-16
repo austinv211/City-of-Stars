@@ -18,6 +18,9 @@ import { GOLD } from "./presets";
 import { crestFrame, crestOf } from "./crest";
 import { useGroupOf } from "./useCampaignForms";
 import { CrestSparks, HybridMark } from "./UltimateMarks";
+import { RestLayer } from "./RestScene";
+import { SkipButton } from "./SkipButton";
+import { useRestScene } from "./useRestScene";
 import "./scene.css";
 
 /** "a Wolf", "an Elk". */
@@ -91,9 +94,12 @@ function useFormScene(formKey: string | null, gold: boolean, reduced: boolean) {
  * A character's portrait while in a form (R3), with the leaf burst when the
  * form changes on screen (R2). A page that opens in a form shows it without
  * the scene. An ultimate form wears a gold crest; a hybrid keeps the
- * portrait and adds the creature's sigil (R6, decision 0059).
+ * portrait and adds the creature's sigil (R6, decision 0059). When the
+ * character rests, their rest scene plays here (R8, decision 0065), unless
+ * a change of form is playing.
  */
 export function FormPortrait({
+  campaignId,
   characterId,
   size,
   round,
@@ -105,6 +111,7 @@ export function FormPortrait({
   const reduced = useReducedMotion();
   const { scene, said, skip, nameOf } = useFormScene(formKey, ultimate, reduced);
   const { shownKey, covered, crest } = shown(formKey, ultimate, scene);
+  const rest = useRestScene(campaignId, characterId, reduced);
 
   return (
     <div
@@ -135,10 +142,25 @@ export function FormPortrait({
           {children}
         </SceneLayer>
       )}
+      {!scene && rest.playing && (
+        <RestLayer
+          key={rest.playing.run}
+          playing={rest.playing}
+          size={size}
+          round={round}
+          reduced={reduced}
+          onSkip={size === "avatar" ? null : rest.skip}
+        />
+      )}
       {size === "sheet" && (
-        <span role="status" className="sr-only">
-          {said}
-        </span>
+        <>
+          <span role="status" className="sr-only">
+            {said}
+          </span>
+          <span aria-live="polite" className="sr-only">
+            {rest.said}
+          </span>
+        </>
       )}
     </div>
   );
@@ -224,18 +246,6 @@ function SceneLayer({
       {!reduced && <Leaves leaves={leaves} />}
       {onSkip && <SkipButton onSkip={onSkip} />}
     </div>
-  );
-}
-
-/** The whole portrait is the Skip target, so it's big enough to tap. */
-function SkipButton({ onSkip }: { onSkip: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label="Skip"
-      className="pointer-events-auto absolute inset-0 cursor-pointer bg-transparent"
-      onClick={onSkip}
-    />
   );
 }
 
