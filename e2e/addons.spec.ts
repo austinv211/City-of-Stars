@@ -14,11 +14,9 @@ test("R3, R4, R5: the DM switches the example on, tunes it, then off and on agai
   const dm = await openAs("dm");
   await dm.goto("/dm/addons");
   await expect(dm.getByRole("heading", { name: "Add-ons", level: 1 })).toBeVisible();
-  for (const name of ["Wild Forms", "Crimson Thirst"]) {
-    const card = dm.getByRole("article", { name });
-    await expect(card.getByText("Coming soon")).toBeVisible();
-    await expect(card.getByRole("switch")).toHaveCount(0);
-  }
+  const soon = dm.getByRole("article", { name: "Crimson Thirst" });
+  await expect(soon.getByText("Coming soon")).toBeVisible();
+  await expect(soon.getByRole("switch")).toHaveCount(0);
 
   const example = dm.getByRole("switch", { name: "Example" });
   await example.click();
@@ -31,7 +29,10 @@ test("R3, R4, R5: the DM switches the example on, tunes it, then off and on agai
 
   await dm.goto("/dm/addons");
   await dm.getByRole("switch", { name: "Example" }).click();
-  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute("aria-checked", "false");
+  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute(
+    "aria-checked",
+    "false",
+  );
   const { data: hidden } = await admin()
     .from("campaign_meters")
     .select("enabled")
@@ -40,7 +41,10 @@ test("R3, R4, R5: the DM switches the example on, tunes it, then off and on agai
   expect(hidden).toEqual([{ enabled: false }]);
 
   await dm.getByRole("switch", { name: "Example" }).click();
-  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute("aria-checked", "true");
+  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
   const { data: back } = await admin()
     .from("campaign_meters")
     .select("enabled")
@@ -56,7 +60,10 @@ test("R4, R6, R7: a player is told, sees the add-on in play, and uses its sheet 
   const dm = await openAs("dm");
   await dm.goto("/dm/addons");
   await dm.getByRole("switch", { name: "Example" }).click();
-  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute("aria-checked", "true");
+  await expect(dm.getByRole("switch", { name: "Example" })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
 
   const player = await openAs("player1");
   await player.goto("/campaigns");
@@ -68,7 +75,9 @@ test("R4, R6, R7: a player is told, sees the add-on in play, and uses its sheet 
   const inPlay = player.getByRole("region", { name: "Add-ons in play" });
   await expect(inPlay.getByRole("article", { name: "Example" })).toBeVisible();
   await expect(inPlay.getByRole("switch")).toHaveCount(0);
-  await expect(player.getByRole("region", { name: "Example campaign panel" })).toBeVisible();
+  await expect(
+    player.getByRole("region", { name: "Example campaign panel" }),
+  ).toBeVisible();
 
   await player.goto(`/characters/${campaign.characters.player1.id}`);
   const panel = player.getByRole("region", { name: "Example panel" });
@@ -76,5 +85,7 @@ test("R4, R6, R7: a player is told, sees the add-on in play, and uses its sheet 
   await panel.getByRole("button", { name: "Tap" }).click();
   await expect(panel.getByText("Example taps: 1")).toBeVisible();
   await player.reload();
-  await expect(player.getByRole("region", { name: "Example panel" }).getByText("Example taps: 1")).toBeVisible();
+  await expect(
+    player.getByRole("region", { name: "Example panel" }).getByText("Example taps: 1"),
+  ).toBeVisible();
 });

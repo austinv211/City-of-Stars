@@ -5,6 +5,7 @@ import {
   CampaignPanel,
   CreatorStep,
   EncounterSection,
+  Portrait,
   Settings,
   SheetPanel,
 } from "./slots";
@@ -54,6 +55,7 @@ const example: AddOn = {
     campaignPanel: CampaignPanel,
     settings: Settings,
     creatorStep: CreatorStep,
+    portrait: Portrait,
   },
   hooks: {
     onRest: record("onRest"),

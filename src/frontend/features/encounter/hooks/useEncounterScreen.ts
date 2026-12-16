@@ -28,7 +28,7 @@ export function useEncounterScreen(playerMode: boolean) {
   const { user, displayName } = useAuth();
   const { campaign, isDM: contextIsDM, activeEncounterId } = useCampaign();
   // playerMode forces player behaviour regardless of campaign role (/encounter).
-  const isDM = playerMode ? false : contextIsDM;
+  const isDM = !playerMode && contextIsDM;
   const active = useActiveEncounter();
   const combat = useEncounterParticipants(activeEncounterId, campaign?.id);
   const effects = useEncounterEffects(activeEncounterId);
@@ -51,15 +51,15 @@ export function useEncounterScreen(playerMode: boolean) {
   const ownParticipantId = ownParticipant?.id ?? null;
 
   const encounter = active.encounter;
-  const stage = encounter
-    ? deriveStage({
-        isDM,
-        encounter,
-        participants,
-        ownParticipantId,
-        effects: effects.effects,
-      })
-    : null;
+  const stage =
+    encounter &&
+    deriveStage({
+      isDM,
+      encounter,
+      participants,
+      ownParticipantId,
+      effects: effects.effects,
+    });
   const selection = usePanelSelection({
     isDM,
     participants,
@@ -69,32 +69,23 @@ export function useEncounterScreen(playerMode: boolean) {
   });
   const { panelParticipant, targetParticipant } = selection;
 
-  const { character: panelCharacter } = useCharacter(
-    panelParticipant?.character_id ?? undefined,
-  );
+  const { panelCharacter, attacks } = usePanelCharacter(panelParticipant);
   // The viewer's own character with full scores, for the quick reference.
   const { character: ownCharacterFull } = useCharacter(
-    !isDM ? ownCharacter?.id : undefined,
-  );
-  // The panel character's attacks, with a live row per carried weapon.
-  const panelDetails = useCharacterDetails(panelParticipant?.character_id ?? undefined);
-  const attacks = useAttackList(
-    panelCharacter ?? null,
-    panelDetails.attacks,
-    panelDetails.inventory,
+    isDM ? undefined : ownCharacter?.id,
   );
 
   const rollDeathSave = useDeathSaveRoll(isDM, participants, combat.applyDeathSaveRoll);
+  const forms = useForms(campaign?.id, characters);
 
   return {
     isDM,
     playerMode,
+    forms,
     campaign,
     encounterId: activeEncounterId,
     encounter,
     loading: active.loading,
-    /** Players wait for their own combatant before choosing a screen. */
-    waitingForPlayerData: !isDM && (combat.loading || charsLoading),
     endEncounter: active.endEncounter,
     advanceTurn: active.advanceTurn,
     setLairInitiative: active.setLairInitiative,
@@ -108,26 +99,90 @@ export function useEncounterScreen(playerMode: boolean) {
     ownCharacter,
     ownCharacterFull,
     ownParticipant,
-    /** A non-DM with no combatant: can watch and make basic rolls. */
-    isSpectator: !isDM && !ownParticipant,
-    spectatorName: ownCharacter?.name ?? displayName,
+    ...viewerRole({
+      isDM,
+      ownCharacter,
+      ownParticipant,
+      panelParticipant,
+      displayName,
+      loading: combat.loading || charsLoading,
+    }),
 
     ...selection,
     panelCharacter,
     attacks,
-    /** DMs control anyone; players only their own combatant. */
-    canControlPanel:
-      isDM || (!!panelParticipant && panelParticipant.id === ownParticipantId),
 
-    targetId: targetParticipant?.id ?? null,
-    target: targetParticipant ? targetInfo(isDM, targetParticipant) : null,
-    canTarget: isDM || !!ownParticipant,
+    ...targeting(isDM, targetParticipant, ownParticipant),
 
     stage,
   };
 }
 
 export type EncounterScreen = ReturnType<typeof useEncounterScreen>;
+
+/** Each character's form, for the portraits (decision 0058). */
+function useForms(campaignId: string | undefined, characters: Character[]) {
+  return useMemo(
+    () => ({
+      campaignId: campaignId ?? null,
+      forms: new Map(characters.map((c) => [c.id, c.transformation])),
+    }),
+    [campaignId, characters],
+  );
+}
+
+/** The selected combatant's character and its attacks, a live row per carried weapon. */
+function usePanelCharacter(panelParticipant: EncounterParticipant | null) {
+  const characterId = panelParticipant?.character_id ?? undefined;
+  const { character: panelCharacter } = useCharacter(characterId);
+  const details = useCharacterDetails(characterId);
+  const attacks = useAttackList(
+    panelCharacter ?? null,
+    details.attacks,
+    details.inventory,
+  );
+  return { panelCharacter, attacks };
+}
+
+/** What the viewer may do, and whether a player is still waiting for data. */
+function viewerRole({
+  isDM,
+  ownCharacter,
+  ownParticipant,
+  panelParticipant,
+  displayName,
+  loading,
+}: {
+  isDM: boolean;
+  ownCharacter: Character | null;
+  ownParticipant: EncounterParticipant | null;
+  panelParticipant: EncounterParticipant | null;
+  displayName: string;
+  loading: boolean;
+}) {
+  return {
+    /** Players wait for their own combatant before choosing a screen. */
+    waitingForPlayerData: !isDM && loading,
+    /** A non-DM with no combatant: can watch and make basic rolls. */
+    isSpectator: !isDM && !ownParticipant,
+    spectatorName: ownCharacter?.name ?? displayName,
+    /** DMs control anyone; players only their own combatant. */
+    canControlPanel:
+      isDM || (!!panelParticipant && panelParticipant.id === ownParticipant?.id),
+  };
+}
+
+function targeting(
+  isDM: boolean,
+  target: EncounterParticipant | null,
+  ownParticipant: EncounterParticipant | null,
+) {
+  return {
+    targetId: target?.id ?? null,
+    target: target ? targetInfo(isDM, target) : null,
+    canTarget: isDM || !!ownParticipant,
+  };
+}
 
 /**
  * Death saves roll through the dice system so the 3D die and result card

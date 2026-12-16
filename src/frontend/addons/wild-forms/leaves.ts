@@ -1,0 +1,49 @@
+/** One leaf of the burst: its size and path through the scene (decision 0056). */
+export interface Leaf {
+  width: number;
+  height: number;
+  /** Angle around the portrait, in degrees. */
+  angle: number;
+  spin: number;
+  /** Distance from the centre at the start, when covering, and at the end. */
+  from: number;
+  cover: number;
+  to: number;
+  delay: number;
+  colour: string;
+}
+
+const COLOURS = [
+  "oklch(0.72 0.14 150)",
+  "oklch(0.62 0.13 145)",
+  "oklch(0.8 0.13 135)",
+  "oklch(0.78 0.14 80)",
+];
+
+/** A fixed jitter, not Math.random, so every play is the same scene. */
+const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
+
+const tenth = (n: number) => Math.round(n * 10) / 10;
+
+/** The burst's leaves, `scale` 1 for the sheet's 128 px portrait. */
+export function leafSet(count: number, scale: number): Leaf[] {
+  return Array.from({ length: count }, (_, i) => {
+    const width = tenth((18 + jitter(i, 1) * 12) * scale);
+    return {
+      width,
+      height: tenth(width * 0.62),
+      angle: Math.round((360 / count) * i + jitter(i, 2) * 20),
+      spin: Math.round(jitter(i, 3) * 360),
+      from: Math.round((70 + jitter(i, 4) * 20) * scale),
+      cover: Math.round((8 + jitter(i, 5) * 40) * scale),
+      to: Math.round((95 + jitter(i, 6) * 45) * scale),
+      delay: Math.round(jitter(i, 7) * 90),
+      // One leaf in seven is autumn gold; the rest cycle three greens.
+      colour: COLOURS[i % 7 === 3 ? 3 : i % 3],
+    };
+  });
+}
+
+/** The sheet's big burst and the smaller one for cards and avatars. */
+export const SHEET_LEAVES = leafSet(18, 1);
+export const CARD_LEAVES = leafSet(7, 0.45);

@@ -8,7 +8,10 @@ import { listing as wildForms } from "./wild-forms/listing";
  * load only for campaigns that switch them on. The app passes this to
  * AddOnsProvider; nothing else imports it.
  */
-const released: AddOnEntry[] = [{ listing: wildForms }, { listing: crimsonThirst }];
+const released: AddOnEntry[] = [
+  { listing: wildForms, load: () => import("./wild-forms") },
+  { listing: crimsonThirst },
+];
 
 /** The test add-on is registered in dev and e2e builds only (decision 0050). */
 const showExample = import.meta.env.DEV || import.meta.env.MODE === "e2e";

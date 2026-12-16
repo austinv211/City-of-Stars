@@ -54,14 +54,29 @@ The module holds:
 
 ## Slots
 
-| Slot               | Where it renders                                    | Props                              |
-| ------------------ | --------------------------------------------------- | ---------------------------------- |
-| `sheetPanel`       | Character sheet, after the campaign mechanics       | `campaignId, characterId, canEdit` |
-| `characterBadge`   | Character cards, beside the status badge            | `campaignId, characterId`          |
-| `encounterSection` | Encounter quick reference, after campaign abilities | `campaignId, characterId`          |
-| `campaignPanel`    | Players' campaign page, under "Add-ons in play"     | `campaignId, isDM`                 |
-| `settings`         | The add-on's card in the DM's gallery               | `campaignId, settings, onChange`   |
-| `creatorStep`      | Character creator, on the review step               | `campaignId, characterName`        |
+| Slot               | Where it renders                                     | Props                                                            |
+| ------------------ | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `sheetPanel`       | Character sheet, after the campaign mechanics        | `campaignId, characterId, canEdit`                               |
+| `characterBadge`   | Character cards, beside the status badge             | `campaignId, characterId`                                        |
+| `encounterSection` | Encounter quick reference, after campaign abilities  | `campaignId, characterId`                                        |
+| `campaignPanel`    | Players' campaign page, under "Add-ons in play"      | `campaignId, isDM`                                               |
+| `settings`         | The add-on's card in the DM's gallery                | `campaignId, settings, onChange`                                 |
+| `creatorStep`      | Character creator, on the review step                | `campaignId, characterName`                                      |
+| `portrait`         | Wraps a character's portrait: sheet, card, encounter | `campaignId, characterId, size, round, transformation, children` |
+
+`portrait` (decision 0058) is the one slot that wraps rather than adds:
+`children` is the app's own portrait, which the add-on draws when it has
+nothing to change. Core renders it through `core/addons/PortraitSlot.tsx`
+(not `AddOnSlot`); several add-ons nest, and one that throws falls back to
+the portrait it was given. `size` is `"sheet"`, `"card"` or `"avatar"`; an
+avatar may sit inside another button, so draw no controls on one. On the
+encounter screen each character's form comes from
+`encounter/context/CharacterForms.tsx`.
+
+Beyond `useCharacterAddOnData`, the SDK offers `useKnownForms(characterId)`,
+`useFormNames()`, `uploadCharacterImage(characterId, label, file)` (the
+`character-portraits` bucket, under the uploader's id) and
+`useReducedMotion()`.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.

@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 /**
  * The add-on contract (stage 2, R1; decision 0030).
@@ -89,6 +89,29 @@ export interface SlotProps {
   };
   /** A step in the character creator. */
   creatorStep: { campaignId: string; characterName: string };
+  /**
+   * Wraps a character's portrait (decision 0058). `children` is the app's own
+   * portrait: draw it when there is nothing to change.
+   */
+  portrait: {
+    campaignId: string;
+    characterId: string;
+    size: PortraitSize;
+    /** The portrait is a circle (most avatars) rather than a square. */
+    round: boolean;
+    transformation: PortraitTransformation | null;
+    children: ReactNode;
+  };
+}
+
+/** Where a portrait is drawn: the sheet header, a card, or a small avatar. */
+export type PortraitSize = "sheet" | "card" | "avatar";
+
+/** The character's current form, if any (decision 0053). */
+export interface PortraitTransformation {
+  kind: "wild_shape" | "polymorph" | "disguise" | "ultimate";
+  /** The form's ruleset key. */
+  form: string;
 }
 
 export type SlotName = keyof SlotProps;
