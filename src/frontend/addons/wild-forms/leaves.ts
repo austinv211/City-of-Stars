@@ -1,3 +1,5 @@
+import type { PortraitSize } from "@/addons/sdk";
+
 /** One leaf of the burst: its size and path through the scene (decision 0056). */
 export interface Leaf {
   width: number;
@@ -52,3 +54,18 @@ export const SHEET_LEAVES = leafSet(18, 1);
 export const CARD_LEAVES = leafSet(7, 0.45);
 export const SHEET_GOLD_LEAVES = leafSet(18, 1, true);
 export const CARD_GOLD_LEAVES = leafSet(7, 0.45, true);
+
+/** Polymorph's burst is arcane: the same leaves in three violets (decision 0069). */
+const ARCANE = ["oklch(0.72 0.15 300)", "oklch(0.62 0.14 290)", "oklch(0.82 0.11 310)"];
+const arcane = (leaves: Leaf[]) =>
+  leaves.map((leaf, i) => ({ ...leaf, colour: ARCANE[i % 3] }));
+export const SHEET_ARCANE_LEAVES = arcane(SHEET_LEAVES);
+export const CARD_ARCANE_LEAVES = arcane(CARD_LEAVES);
+
+/** The burst's leaves for the portrait's size: gold, arcane or green. */
+export function leavesFor(size: PortraitSize, gold: boolean, arcane: boolean): Leaf[] {
+  const sheet = size === "sheet";
+  if (gold) return sheet ? SHEET_GOLD_LEAVES : CARD_GOLD_LEAVES;
+  if (arcane) return sheet ? SHEET_ARCANE_LEAVES : CARD_ARCANE_LEAVES;
+  return sheet ? SHEET_LEAVES : CARD_LEAVES;
+}

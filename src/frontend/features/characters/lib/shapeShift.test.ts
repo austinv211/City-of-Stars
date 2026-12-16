@@ -76,6 +76,18 @@ describe("transformed", () => {
     });
   });
 
+  it("Wild Forms R7: Polymorph takes the Beast's stat block and blocks spells", () => {
+    expect(transformed(as("polymorph", "giant-toad"))).toEqual({
+      kind: "polymorph",
+      statBlock: "giant-toad",
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R7: a disguise changes no numbers", () => {
+    expect(transformed(as("disguise", "Old Wen"))).toBeNull();
+  });
+
   it("Wild Forms R6: as themselves, nothing changes", () => {
     expect(transformed({ ...druid, transformation: null })).toBeNull();
   });
@@ -135,5 +147,30 @@ describe("shapeShiftUpdate", () => {
       started_at: at,
       by: "u1",
     });
+  });
+});
+
+describe("inForm under Polymorph", () => {
+  const polymorphed = inForm(
+    {
+      ...druid,
+      transformation: { kind: "polymorph", form: "wolf", started_at: "", by: null },
+    },
+    wolf,
+  );
+
+  it("Wild Forms R7: all six ability scores are the Beast's", () => {
+    expect(final(polymorphed)).toMatchObject({
+      strength: wolf.scores.strength,
+      dexterity: wolf.scores.dexterity,
+      constitution: wolf.scores.constitution,
+      intelligence: wolf.scores.intelligence,
+      wisdom: wolf.scores.wisdom,
+      charisma: wolf.scores.charisma,
+    });
+  });
+
+  it("Wild Forms R7: the target keeps their own HP", () => {
+    expect(polymorphed).toMatchObject({ hp_max: 24, hp_current: 20 });
   });
 });

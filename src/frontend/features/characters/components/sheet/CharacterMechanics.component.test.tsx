@@ -48,6 +48,9 @@ const ability = (p: Partial<Ability>): Ability => ({
   requires_meter_id: null,
   requires_value: null,
   transforms: false,
+  targets_others: false,
+  spell_slot: null,
+  concentration: false,
   ...p,
 });
 

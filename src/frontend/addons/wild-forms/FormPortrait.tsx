@@ -6,13 +6,9 @@ import {
   useReducedMotion,
   type SlotProps,
 } from "@/addons/sdk";
-import {
-  CARD_GOLD_LEAVES,
-  CARD_LEAVES,
-  SHEET_GOLD_LEAVES,
-  SHEET_LEAVES,
-  type Leaf,
-} from "./leaves";
+import { Leaves } from "./LeafBurst";
+import { leavesFor, type Leaf } from "./leaves";
+import { DisguiseFace } from "./DisguiseFace";
 import { meta, NO_ART, type FormArtData } from "./meta";
 import { GOLD } from "./presets";
 import { crestFrame, crestOf } from "./crest";
@@ -106,8 +102,8 @@ export function FormPortrait({
   transformation,
   children,
 }: SlotProps["portrait"]) {
-  const formKey = transformation?.form ?? null;
-  const ultimate = transformation?.kind === "ultimate";
+  const { disguise, formKey, ultimate, arcane } = kindsOf(transformation);
+  const skippable = size !== "avatar";
   const reduced = useReducedMotion();
   const { scene, said, skip, nameOf } = useFormScene(formKey, ultimate, reduced);
   const { shownKey, covered, crest } = shown(formKey, ultimate, scene);
@@ -118,7 +114,10 @@ export function FormPortrait({
       className="relative inline-block shrink-0 align-top"
       data-form={formKey ?? undefined}
     >
-      <div className={covered ? "invisible" : undefined}>{children}</div>
+      <div className={covered || disguise ? "invisible" : undefined}>{children}</div>
+      {disguise && (
+        <DisguiseFace name={disguise.form} art={disguise.art} size={size} round={round} />
+      )}
       {shownKey && (
         <FormMarks
           characterId={characterId}
@@ -136,8 +135,8 @@ export function FormPortrait({
           gold={scene.gold}
           round={round}
           reduced={reduced}
-          leaves={leavesFor(size, scene.gold)}
-          onSkip={size === "avatar" ? null : skip}
+          leaves={leavesFor(size, scene.gold, arcane)}
+          onSkip={skippable ? skip : null}
         >
           {children}
         </SceneLayer>
@@ -149,20 +148,39 @@ export function FormPortrait({
           size={size}
           round={round}
           reduced={reduced}
-          onSkip={size === "avatar" ? null : rest.skip}
+          onSkip={skippable ? rest.skip : null}
         />
       )}
-      {size === "sheet" && (
-        <>
-          <span role="status" className="sr-only">
-            {said}
-          </span>
-          <span aria-live="polite" className="sr-only">
-            {rest.said}
-          </span>
-        </>
-      )}
+      {size === "sheet" && <Announcements form={said} rest={rest.said} />}
     </div>
+  );
+}
+
+/**
+ * What the change is. A disguise isn't a form: it swaps the picture with no
+ * scene (decision 0070). Polymorph's burst is arcane (0069).
+ */
+function kindsOf(t: SlotProps["portrait"]["transformation"]) {
+  const disguise = t?.kind === "disguise" ? t : null;
+  return {
+    disguise,
+    formKey: disguise ? null : (t?.form ?? null),
+    ultimate: t?.kind === "ultimate",
+    arcane: t?.kind === "polymorph",
+  };
+}
+
+/** On the sheet, screen readers hear changes of form and rests. */
+function Announcements({ form, rest }: { form: string; rest: string }) {
+  return (
+    <>
+      <span role="status" className="sr-only">
+        {form}
+      </span>
+      <span aria-live="polite" className="sr-only">
+        {rest}
+      </span>
+    </>
   );
 }
 
@@ -178,11 +196,6 @@ function shown(formKey: string | null, ultimate: boolean, scene: Scene | null) {
     covered: shownKey !== null && !isHybrid(shownKey),
     crest: formKey ? ultimate : (scene?.fromGold ?? false),
   };
-}
-
-function leavesFor(size: SlotProps["portrait"]["size"], gold: boolean): Leaf[] {
-  if (size === "sheet") return gold ? SHEET_GOLD_LEAVES : SHEET_LEAVES;
-  return gold ? CARD_GOLD_LEAVES : CARD_LEAVES;
 }
 
 /** A form's face over the portrait, or a hybrid's marks on it. */
@@ -304,45 +317,5 @@ function FormFace({
       {face}
       {emblem && <CrestSparks />}
     </>
-  );
-}
-
-function Leaves({ leaves }: { leaves: Leaf[] }) {
-  return (
-    <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-0 w-0">
-      {leaves.map((leaf, i) => (
-        <svg
-          key={i}
-          data-leaf
-          className="wf-leaf"
-          width={leaf.width}
-          height={leaf.height}
-          viewBox="0 0 16 10"
-          style={
-            {
-              margin: `${String(-leaf.height / 2)}px 0 0 ${String(-leaf.width / 2)}px`,
-              "--wf-angle": `${String(leaf.angle)}deg`,
-              "--wf-spin": `${String(leaf.spin)}deg`,
-              "--wf-from": `${String(leaf.from)}px`,
-              "--wf-cover": `${String(leaf.cover)}px`,
-              "--wf-to": `${String(leaf.to)}px`,
-              "--wf-delay": `${String(leaf.delay)}ms`,
-            } as CSSProperties
-          }
-        >
-          <path
-            d="M0.5 5C3.5-.5 11.5-.5 15.5 5 11.5 10.5 3.5 10.5.5 5Z"
-            fill={leaf.colour}
-          />
-          <path
-            d="M2 5h11"
-            stroke="oklch(0.25 0.05 150)"
-            strokeWidth="0.8"
-            strokeLinecap="round"
-            opacity="0.55"
-          />
-        </svg>
-      ))}
-    </div>
   );
 }

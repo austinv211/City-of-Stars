@@ -1,3 +1,4 @@
+import { DisguiseNote } from "./DisguiseNote";
 import { initialsOf } from "@/lib/initials";
 import { useNavigate } from "react-router";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
@@ -103,6 +104,7 @@ export function CharacterCard({
               </Badge>
             )}
           </div>
+          <DisguiseNote transformation={character.transformation} className="mt-0.5 text-sm" />
           <p className="mt-0.5 truncate text-sm text-muted-foreground">
             {character.species} {character.class}
             {character.subclass ? ` · ${character.subclass}` : ""}

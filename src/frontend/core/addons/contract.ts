@@ -59,6 +59,12 @@ export interface BundleAbility {
    * passes the form with the SDK's `useAddOnMechanics().use` (decision 0060).
    */
   transforms?: boolean;
+  /** Its details may name another character in the campaign (decision 0069). */
+  targets_others?: boolean;
+  /** Spends one of the user's spell slots of at least this level. */
+  spell_slot?: number;
+  /** The user concentrates on it; ending either ends the other. */
+  concentration?: boolean;
 }
 
 export interface BundleTrigger {
@@ -122,8 +128,10 @@ export type PortraitSize = "sheet" | "card" | "avatar";
 /** The character's current form, if any (decision 0053). */
 export interface PortraitTransformation {
   kind: "wild_shape" | "polymorph" | "disguise" | "ultimate";
-  /** The form's ruleset key. */
+  /** The form's ruleset key; a disguise's name (decision 0070). */
   form: string;
+  /** A disguise's picture. */
+  art?: string;
 }
 
 export type SlotName = keyof SlotProps;

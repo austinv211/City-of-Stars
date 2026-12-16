@@ -41,6 +41,7 @@ after Wild Forms 3a.
 | Shape-shifting again                            | replaces `transformation`                         |
 | Long Rest                                       | `longRestChanges` (any kind)                      |
 | Incapacitated or a condition including it, 0 HP | `b_end_wild_shape` trigger (Wild Shape, ultimate) |
+| Polymorph: 0 Temporary HP, caster's concentration ends | `c_end_cast_form`, `end_cast_form_links` triggers |
 
 There's no game clock, so "lasts up to half the Druid level in hours" is
 shown, not counted (decision 0054).
@@ -97,6 +98,25 @@ forms panel. An ordinary form outside a granted Druid's limits (CR cap,
 flying before level 8) warns in the editor and still saves. `hidden`
 holds preset ids the DM stopped offering. A custom form shows its Beast's
 creature group (`useGroupOf`).
+
+## Wild Forms: Polymorph and disguises
+
+**Polymorph** (decision 0069) is the bundle ability `polymorph`. Its panel
+on the sheet shows for a character with Polymorph among their spells, or
+for the DM. The dialog picks a target in the campaign and a Beast of CR at
+most the target's level (`polymorphBeasts`), and sends
+`{ transformation: { kind: "polymorph", form, hp }, target }`. The DM's
+request reads "… on Corin as Giant Toad (39 Temporary HP)". The sheet maths
+(`transformed`, `inForm`) treat it like Wild Shape but replace all six
+ability scores; the banner says "Polymorphed" and only the DM gets Return
+to normal (the caster ends it by dropping concentration). The scene is the
+leaf burst in violets.
+
+A **disguise** (decision 0070) is `{ kind: "disguise", form: <name>,
+art? }`, set with the SDK's `setDisguise`. No numbers change, so
+`transformed` ignores it and `useWildShape` doesn't read its name as a form.
+Core's `DisguiseNote` shows "Disguised as …" under the real name on the
+sheet and cards; the portrait shows the picture or initials with a mask.
 
 ## Wild Forms: rest scenes
 

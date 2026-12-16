@@ -155,3 +155,33 @@ describe("FormPortrait (R2, R3)", () => {
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 });
+
+describe("FormPortrait: Polymorph and disguises (R7)", () => {
+  it("R7: a disguise shows its initials with a mask, and plays no scene", () => {
+    const { container, rerender } = render(<Sheet form={null} />);
+    rerender(<Sheet form={{ kind: "disguise", form: "Old Wen" }} />);
+    expect(screen.getByRole("img", { name: "Disguised as Old Wen" })).toHaveTextContent("OW");
+    expect(container.querySelector("[data-disguise]")).not.toBeNull();
+    expect(container.querySelector("[data-scene]")).toBeNull();
+  });
+
+  it("R7: a disguise's picture replaces the portrait", () => {
+    render(
+      <Sheet form={{ kind: "disguise", form: "Old Wen", art: "https://example.test/wen.png" }} />,
+    );
+    expect(screen.getByRole("img", { name: "Disguised as Old Wen" })).toHaveAttribute(
+      "src",
+      "https://example.test/wen.png",
+    );
+  });
+
+  it("R7: becoming a Beast by Polymorph plays the burst in arcane violets", () => {
+    const { container, rerender } = render(<Sheet form={null} />);
+    rerender(<Sheet form={{ kind: "polymorph", form: "wolf" }} />);
+    const fills = [...container.querySelectorAll("[data-leaf] path:first-child")].map((p) =>
+      p.getAttribute("fill"),
+    );
+    expect(fills.length).toBeGreaterThan(0);
+    expect(fills.every((f) => / (290|300|310)\)$/.test(f ?? ""))).toBe(true);
+  });
+});

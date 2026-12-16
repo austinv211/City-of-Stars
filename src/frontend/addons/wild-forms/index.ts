@@ -43,6 +43,18 @@ const mechanics: AddOnBundle = {
       requires_value: 10,
       transforms: true,
     },
+    {
+      key: "polymorph",
+      name: "Polymorph",
+      description:
+        "Turn a character into a Beast of CR up to their level, with the DM's approval. Spends a level 4+ slot and Concentration (decision 0069).",
+      who: "approval",
+      slot: "action",
+      transforms: true,
+      targets_others: true,
+      spell_slot: 4,
+      concentration: true,
+    },
   ],
   triggers: [
     {
@@ -72,7 +84,8 @@ async function onRest({ campaignId, characterId, kind }: HookContext["onRest"]) 
 
 /**
  * Wild Forms (plan wild-forms-addon): the transformation scene and form art
- * (3b), Evolution and ultimate forms (3c), rest scenes (3d). Turned off, Wild Shape works by
+ * (3b), Evolution and ultimate forms (3c), rest scenes (3d), Polymorph and
+ * disguises (3d2). Turned off, Wild Shape works by
  * the rules alone (decision 0031).
  */
 const wildForms: AddOn = {

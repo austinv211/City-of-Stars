@@ -10,6 +10,15 @@ export interface RequestNames {
   form?: (key: string) => string;
 }
 
+/** " on Corin as Giant Toad (39 Temporary HP)": what a form request asks for. */
+function requestedWording(details: unknown, names: RequestNames): string {
+  const form = requestedForm(details);
+  if (!form) return "";
+  const on = form.target ? ` on ${names.character(form.target)}` : "";
+  const hp = form.hp ? ` (${String(form.hp)} Temporary HP)` : "";
+  return `${on} as ${names.form?.(form.form) ?? form.form}${hp}`;
+}
+
 function RequestRow({
   request,
   names,
@@ -22,8 +31,7 @@ function RequestRow({
   const [busy, setBusy] = useState(false);
   const ability = names.ability(request.ability_id);
   const who = names.character(request.character_id);
-  const form = requestedForm(request.details);
-  const as = form ? ` as ${names.form?.(form.form) ?? form.form}` : "";
+  const what = requestedWording(request.details, names);
   async function answer(approve: boolean) {
     setBusy(true);
     try {
@@ -36,7 +44,7 @@ function RequestRow({
     <li className="flex items-center gap-2 border-t border-border py-3">
       <span className="flex-1 text-sm">
         {who} wants to use {ability}
-        {as}
+        {what}
       </span>
       <Button
         size="icon"

@@ -38,32 +38,88 @@ export function useCampaignAddOnData<T>(
   return { data, save };
 }
 
-/** A Druid in the campaign. */
-export interface CampaignDruid {
+/** A character in the campaign, as a picker lists them. */
+export interface CampaignCharacter {
   id: string;
   name: string;
   level: number;
 }
 
+/** The campaign's characters by name, or only its Druids. */
+function useRoster(campaignId: string, druidsOnly: boolean): CampaignCharacter[] {
+  const [roster, setRoster] = useState<CampaignCharacter[]>([]);
+  useEffect(() => {
+    let live = true;
+    let query = supabase
+      .from("characters")
+      .select("id, name, level")
+      .eq("campaign_id", campaignId);
+    if (druidsOnly) query = query.ilike("class", "druid");
+    void query.order("name").then(({ data }) => {
+      if (live) setRoster(data ?? []);
+    });
+    return () => {
+      live = false;
+    };
+  }, [campaignId, druidsOnly]);
+  return roster;
+}
+
 /** The campaign's Druids, by name. */
-export function useCampaignDruids(campaignId: string): CampaignDruid[] {
-  const [druids, setDruids] = useState<CampaignDruid[]>([]);
+export function useCampaignDruids(campaignId: string): CampaignCharacter[] {
+  return useRoster(campaignId, true);
+}
+
+/** Every character in the campaign, by name: Polymorph's targets (0069). */
+export function useCampaignCharacters(campaignId: string): CampaignCharacter[] {
+  return useRoster(campaignId, false);
+}
+
+/** Whether the character has a spell, by name, on their list. */
+export function useKnowsSpell(characterId: string, spell: string): boolean {
+  const [knows, setKnows] = useState(false);
   useEffect(() => {
     let live = true;
     void supabase
-      .from("characters")
-      .select("id, name, level")
-      .eq("campaign_id", campaignId)
-      .ilike("class", "druid")
-      .order("name")
+      .from("character_spells")
+      .select("id")
+      .eq("character_id", characterId)
+      .ilike("name", spell)
+      .limit(1)
       .then(({ data }) => {
-        if (live) setDruids(data ?? []);
+        if (live) setKnows((data ?? []).length > 0);
       });
     return () => {
       live = false;
     };
-  }, [campaignId]);
-  return druids;
+  }, [characterId, spell]);
+  return knows;
+}
+
+/**
+ * Puts on a disguise, or drops it with null (decision 0070). RLS limits it
+ * to the character's owner or the DM.
+ */
+export async function setDisguise(
+  characterId: string,
+  disguise: { name: string; art?: string } | null,
+): Promise<void> {
+  const { data } = await supabase.auth.getSession();
+  const by = data.session?.user.id ?? null;
+  const transformation = disguise
+    ? {
+        kind: "disguise",
+        form: disguise.name,
+        ...(disguise.art ? { art: disguise.art } : {}),
+        started_at: new Date().toISOString(),
+        by,
+      }
+    : null;
+  const { error } = await supabase
+    .from("characters")
+    .update({ transformation })
+    .eq("id", characterId);
+  if (error) throw new Error(error.message);
 }
 
 /** The ruleset's Beasts, lowest CR first, to start a form from. */

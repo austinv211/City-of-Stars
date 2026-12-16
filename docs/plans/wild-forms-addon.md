@@ -7,8 +7,7 @@
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
   `feature/wild-forms-rest` (3d) → `feature/wild-forms-polymorph` (3d2)
   (decision [0067](../decisions/0067-split-3d.md))
-- **Status:** 3a–3c2 merged; demo 4 picked; 3d (rest scenes) in
-  progress, then 3d2
+- **Status:** 3a–3d merged; 3d2 (Polymorph, disguises) in progress
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -32,7 +31,9 @@
   [0065](../decisions/0065-rest-scenes.md),
   [0066](../decisions/0066-polymorph-and-disguise.md),
   [0067](../decisions/0067-split-3d.md),
-  [0068](../decisions/0068-rest-signal.md)
+  [0068](../decisions/0068-rest-signal.md),
+  [0069](../decisions/0069-polymorph-engine.md),
+  [0070](../decisions/0070-disguise.md)
 
 ## User story
 
@@ -127,7 +128,11 @@ general name.
   scene. A disguise (Disguise Self, a disguise kit) changes only the
   portrait and the displayed name. The DM approves each Polymorph; a
   disguise shows as the real name, marked (decision
-  [0066](../decisions/0066-polymorph-and-disguise.md)).
+  [0066](../decisions/0066-polymorph-and-disguise.md)). Polymorph spends
+  the caster's slot, needs their concentration and ends at 0 Temporary
+  Hit Points (decision [0069](../decisions/0069-polymorph-engine.md)); a
+  disguise may have a picture (decision
+  [0070](../decisions/0070-disguise.md)).
 - **R8:** **Rest scenes.** On a short or long rest, every character in the
   campaign plays a short rest scene the player picked: animals settling to
   sleep (cat, dog) and others such as a campfire, a bedroll under the
@@ -222,7 +227,11 @@ Four-lens review of demo 4, 2026-12-15.
 | R6       | `shapeShift.test.ts`: a full form takes a stat block, a hybrid keeps the character's own, neither casts       | unit      |
 | R6       | `UltimatePanel.component.test.tsx`: DM unlocks; player asks when full; waiting; hybrid limbs                  | component |
 | R6       | `RequestsList.component.test.tsx`, `CharacterMechanics.component.test.tsx`: form named; core hides it         | component |
-| R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                                  | unit      |
+| R7       | `shapeShift.test.ts`: Polymorph replaces all six scores and blocks spells; a disguise changes no numbers      | unit      |
+| R7       | `polymorph.db.test.ts`: request, approve, slot spent, concentration, temp HP, ends at 0 / on concentration    | db        |
+| R7       | `PolymorphPanel.component.test.tsx`: button only with the spell; CR limit by target level; asks the DM        | component |
+| R7       | `DisguisePanel.component.test.tsx`: put on and drop; "Disguised as" shown                                    | component |
+| R7       | `wild-forms-polymorph.spec.ts`: cast on another player, DM approves, stats change; a disguise shows marked    | e2e       |
 | R8       | `restScenes.test.ts`: the eight scenes, default campfire, short and long timings                              | unit      |
 | R8       | `RestScene.component.test.tsx`: plays on a rest signal for this character only; skip; reduced motion; spoken  | component |
 | R8       | `campaignSignal.test.ts`: one channel per campaign, sends reach listeners, own sends too                      | unit      |
