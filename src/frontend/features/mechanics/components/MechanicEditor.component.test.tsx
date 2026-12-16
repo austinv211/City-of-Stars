@@ -22,6 +22,8 @@ const will: Meter = {
   created_at: "",
   addon_id: null,
   addon_key: null,
+  all_characters: true,
+  character_ids: [],
 };
 const align: Meter = {
   ...will,
@@ -52,6 +54,7 @@ const wrap: Ability = {
   targets_others: false,
   spell_slot: null,
   concentration: false,
+  heals: false,
 };
 
 describe("MeterDialog", () => {

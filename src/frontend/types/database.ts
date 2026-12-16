@@ -244,6 +244,7 @@ export type Database = {
           created_at: string
           description: string | null
           enabled: boolean
+          heals: boolean
           id: string
           name: string
           position: number
@@ -268,6 +269,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           enabled?: boolean
+          heals?: boolean
           id?: string
           name: string
           position?: number
@@ -291,6 +293,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           enabled?: boolean
+          heals?: boolean
           id?: string
           name?: string
           position?: number
@@ -529,7 +532,9 @@ export type Database = {
         Row: {
           addon_id: string | null
           addon_key: string | null
+          all_characters: boolean
           campaign_id: string
+          character_ids: string[]
           color: string
           created_at: string
           description: string | null
@@ -547,7 +552,9 @@ export type Database = {
         Insert: {
           addon_id?: string | null
           addon_key?: string | null
+          all_characters?: boolean
           campaign_id: string
+          character_ids?: string[]
           color?: string
           created_at?: string
           description?: string | null
@@ -564,7 +571,9 @@ export type Database = {
         Update: {
           addon_id?: string | null
           addon_key?: string | null
+          all_characters?: boolean
           campaign_id?: string
+          character_ids?: string[]
           color?: string
           created_at?: string
           description?: string | null
@@ -3007,6 +3016,15 @@ export type Database = {
       }
       set_addon_rows_enabled: {
         Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
+        Returns: undefined
+      }
+      set_addon_member: {
+        Args: {
+          p_addon_id: string
+          p_campaign_id: string
+          p_character_id: string
+          p_member: boolean
+        }
         Returns: undefined
       }
       set_campaign_session: {
