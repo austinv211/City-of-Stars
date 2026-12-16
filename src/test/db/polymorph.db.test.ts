@@ -259,6 +259,18 @@ describe("Polymorph (R7)", () => {
     expect((await row(targetId)).concentrating_on).toBe("Bless");
   });
 
+  it("R7: casting Polymorph again ends the first one", async () => {
+    await cast(toad(), dm);
+    expect((await row(targetId)).transformation).not.toBeNull();
+    expect((await cast(toad(fx.characterId), dm)).error).toBeNull();
+    const first = await row(targetId);
+    expect(first.transformation).toBeNull();
+    expect(first.hp_temp).toBe(0);
+    const me = await row(fx.characterId);
+    expect(me.transformation).toMatchObject({ kind: "polymorph", caster: fx.characterId });
+    expect(me.concentrating_on).toBe("Polymorph");
+  });
+
   it("R7: a caster can polymorph themselves", async () => {
     await cast(toad(fx.characterId), dm);
     const me = await row(fx.characterId);

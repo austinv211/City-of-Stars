@@ -215,7 +215,10 @@ begin
     perform public.mechanics_spend_slot(p_character_id, p_ability.spell_slot);
   end if;
   if p_ability.concentration then
-    -- A new concentration ends the old one, and whatever it kept going.
+    -- A new concentration ends the old one, and whatever it kept going: drop
+    -- it first, so a second cast of the same spell still ends the first.
+    update public.characters set concentrating_on = null
+      where id = p_character_id and concentrating_on is not null;
     update public.characters set concentrating_on = p_ability.name where id = p_character_id;
   end if;
   if p_ability.transforms then
