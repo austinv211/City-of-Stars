@@ -7,7 +7,7 @@
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
   `feature/wild-forms-rest` (3d) → `feature/wild-forms-polymorph` (3d2)
   (decision [0067](../decisions/0067-split-3d.md))
-- **Status:** 3a–3d merged; 3d2 (Polymorph, disguises) in progress
+- **Status:** Done: 3a–3d2 merged in #39–#44
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),

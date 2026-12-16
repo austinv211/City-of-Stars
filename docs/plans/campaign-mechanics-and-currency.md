@@ -2,7 +2,7 @@
 
 - **Branch:** `feature/generalization` (from `origin/master`), then stacked
   `-setup`, `-mechanics` and `-rolls` branches ([0043](../decisions/0043-stage-1-in-stacked-prs.md))
-- **Status:** Agreed
+- **Status:** Done: merged in #29, #31, #33 and #34
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 1
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),

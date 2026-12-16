@@ -2,7 +2,7 @@
 
 - **Branch:** `feature/addons-base` (from `origin/master`, after stage 1
   merges)
-- **Status:** Agreed
+- **Status:** Done: merged in #38
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 2
 - **Decisions:** [0025](../decisions/0025-ship-addons-in-stages.md),

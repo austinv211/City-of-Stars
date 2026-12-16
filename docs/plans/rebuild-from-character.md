@@ -2,7 +2,7 @@
 
 - **Branch:** `feature/rebuild-character` (stacked on `feature/character-creator`
   until PR #21 merges, then rebased onto `origin/master`)
-- **Status:** Agreed
+- **Status:** Done: merged in #22, released in v0.11.0
 - **Decisions:** [0011](../decisions/0011-rebuild-as-new-draft.md)
 
 ## User story

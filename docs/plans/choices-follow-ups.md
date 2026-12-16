@@ -1,7 +1,7 @@
 # Feature choices follow-ups
 
 - **Branch:** `feature/choices-follow-ups` (from `origin/master`)
-- **Status:** Done
+- **Status:** Done: merged in #25, released in v0.13.0
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
   [0021](../decisions/0021-pact-weapon-toggle.md),
   [0022](../decisions/0022-keep-hand-added-values.md),

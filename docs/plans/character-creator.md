@@ -1,7 +1,7 @@
 # Character Creator and Sheet Overhaul
 
 - **Branch:** `feature/character-creator` (from `origin/master`)
-- **Status:** Agreed
+- **Status:** Done: merged in #21, released in v0.11.0
 - **Decisions:** [0002](../decisions/0002-ruleset-content-as-data.md),
   [0003](../decisions/0003-grants-and-choices-model.md),
   [0004](../decisions/0004-rules-sources-and-verification.md),
