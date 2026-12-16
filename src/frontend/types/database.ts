@@ -2837,6 +2837,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      sync_addon_bundle: {
+        Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
+        Returns: undefined
+      }
       use_ability: {
         Args: { p_ability_id: string; p_character_id: string; p_details?: Json }
         Returns: Json

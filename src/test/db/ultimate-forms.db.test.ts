@@ -179,6 +179,42 @@ describe("the bundle (R5)", () => {
   });
 });
 
+describe("a campaign that switched Wild Forms on before it had a bundle (R5)", () => {
+  const sync = (who: Client) =>
+    who.rpc("sync_addon_bundle", {
+      p_campaign_id: fx.campaignId,
+      p_addon_id: ADDON,
+      p_bundle: BUNDLE,
+    });
+  const count = async () => {
+    const { count: n } = await service
+      .from("campaign_meters")
+      .select("id", { count: "exact", head: true })
+      .eq("addon_id", ADDON);
+    return n;
+  };
+
+  it("R5: the DM's app installs it once, and never twice", async () => {
+    await clear();
+    await service.from("campaign_addons").insert({
+      campaign_id: fx.campaignId,
+      addon_id: ADDON,
+      enabled: true,
+    });
+    expect((await sync(dm)).error).toBeNull();
+    expect(await count()).toBe(1);
+    expect((await sync(dm)).error).toBeNull();
+    expect(await count()).toBe(1);
+  });
+
+  it("R5: only the DM, and only while it's on", async () => {
+    await clear();
+    expect((await sync(player)).error?.code).toBe("42501");
+    expect((await sync(dm)).error).toBeNull();
+    expect(await count()).toBe(0);
+  });
+});
+
 describe("filling Evolution (R5)", () => {
   const endEncounter = () =>
     dm.from("encounters").update({ status: "completed" }).eq("id", fx.encounterId);

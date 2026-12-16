@@ -50,6 +50,24 @@ export function enableAddOn(campaignId: string, addonId: string, bundle: AddOnBu
   );
 }
 
+/**
+ * Installs an add-on's mechanics if it was switched on before its module had
+ * any (Wild Forms decision 0060). The server does nothing once installed.
+ */
+export function syncAddOnBundle(
+  campaignId: string,
+  addonId: string,
+  bundle: AddOnBundle,
+) {
+  return call(
+    supabase.rpc("sync_addon_bundle", {
+      p_campaign_id: campaignId,
+      p_addon_id: addonId,
+      p_bundle: bundle as unknown as Json,
+    }),
+  );
+}
+
 /** Switches an add-on off; its mechanics hide and its data stays (R4). */
 export function disableAddOn(campaignId: string, addonId: string) {
   return call(

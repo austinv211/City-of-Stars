@@ -91,6 +91,30 @@ begin
   end loop;
 end $$;
 
+-- An add-on switched on before its module had a bundle (Wild Forms before 3c)
+-- has nothing installed. The DM's app calls this on load: it installs the
+-- bundle only while the add-on is on and nothing of it exists yet.
+create or replace function public.sync_addon_bundle(
+  p_campaign_id uuid, p_addon_id text, p_bundle jsonb
+)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_campaign_dm(p_campaign_id) then
+    raise exception 'Only the DM installs add-on mechanics' using errcode = '42501';
+  end if;
+  perform 1 from public.campaign_addons
+    where campaign_id = p_campaign_id and addon_id = p_addon_id and enabled
+    for update;
+  if not found then return; end if;
+  if exists (select 1 from public.campaign_meters where campaign_id = p_campaign_id and addon_id = p_addon_id)
+     or exists (select 1 from public.campaign_abilities where campaign_id = p_campaign_id and addon_id = p_addon_id)
+     or exists (select 1 from public.mechanic_triggers where campaign_id = p_campaign_id and addon_id = p_addon_id)
+  then
+    return;
+  end if;
+  perform public.install_addon_bundle(p_campaign_id, p_addon_id, p_bundle);
+end $$;
+
 -- ── Triggers can wait for a condition ──────────────────────────────────────
 
 create or replace function public.mechanics_fire(
@@ -299,5 +323,7 @@ revoke all on function public.mechanics_require(public.campaign_abilities, uuid)
   public.mechanics_encounter_ended(),
   public.end_wild_shape()
   from public, anon, authenticated;
+revoke all on function public.sync_addon_bundle(uuid, text, jsonb) from public, anon;
+grant execute on function public.sync_addon_bundle(uuid, text, jsonb) to authenticated;
 revoke all on function public.use_ability(uuid, uuid, jsonb) from public, anon;
 grant execute on function public.use_ability(uuid, uuid, jsonb) to authenticated;
