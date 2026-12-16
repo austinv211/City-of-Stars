@@ -18,7 +18,10 @@
   [0073](../decisions/0073-hunger-rises.md),
   [0074](../decisions/0074-starting-hunger.md),
   [0075](../decisions/0075-hunger-meter.md),
-  [0076](../decisions/0076-frenzy-look.md)
+  [0076](../decisions/0076-frenzy-look.md),
+  [0077](../decisions/0077-addon-members.md),
+  [0078](../decisions/0078-healing-abilities.md),
+  [0079](../decisions/0079-contract-for-crimson-thirst.md)
 
 ## User story
 
