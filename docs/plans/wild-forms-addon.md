@@ -6,7 +6,7 @@
   `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
   `feature/wild-forms-polymorph` (3d)
-- **Status:** 3a, 3b and 3c merged; 3c2 in progress; 3d starts after
+- **Status:** 3a, 3b and 3c merged; 3c2 in review; 3d starts after
   demo 4
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3

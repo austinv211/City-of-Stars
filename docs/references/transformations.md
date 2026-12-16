@@ -83,6 +83,21 @@ and the hybrid's limbs. The sheet's banner reads "Ultimate form: …"; the
 portrait wears a gold crest, or for a hybrid keeps the portrait with the
 creature's sigil, and the scene turns gold for 1.4 s.
 
+## Wild Forms: campaign forms
+
+The DM makes forms on the Add-ons page (Wild Forms' `campaignPanel`,
+decisions 0062–0064): from an SRD Beast or from scratch, as an ordinary
+form or an ultimate full form. They live in Wild Forms' campaign data,
+`{ forms, hidden }`; a form is a whole stat block keyed `custom:<uuid>`
+with `from`, `kind` and `granted`. Core reads them through the contract's
+`forms`: `useFormBlocks` resolves the key, and `useWildShape().granted`
+adds granted ordinary forms to the Wild Shape row on top of the Druid's
+picks. A granted ultimate form is unlocked for that Druid in the Ultimate
+forms panel. An ordinary form outside a granted Druid's limits (CR cap,
+flying before level 8) warns in the editor and still saves. `hidden`
+holds preset ids the DM stopped offering. A custom form shows its Beast's
+creature group (`useGroupOf`).
+
 ## Gotchas
 
 - Triggers on `characters` fire in name order; the sync (`a_`) must run
