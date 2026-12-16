@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { errorMessage } from "@/lib/errorMessage";
 import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { formLabel } from "@/lib/ruleset/wildShape";
 import { inForm, shapeShiftUpdate, transformed } from "../lib/shapeShift";
 import {
   encounterTurn,
@@ -13,7 +12,7 @@ import {
 } from "../lib/wildShapeApi";
 import { durationHours, whyCantShift } from "../lib/wildShapeRules";
 import type { CharacterWithScores } from "../types/character.types";
-import { useRuleset } from "./useRuleset";
+import { useFormBlocks } from "./useFormBlocks";
 
 /**
  * Shape-shifting into a known form and back (decision 0020), by the 2024
@@ -26,7 +25,6 @@ export function useWildShape(
   onChanged: () => void,
   { asDM = false }: { asDM?: boolean } = {},
 ) {
-  const { ruleset } = useRuleset();
   const { user } = useAuth();
   const { campaign, activeEncounterId } = useCampaign();
   const [busy, setBusy] = useState(false);
@@ -34,10 +32,10 @@ export function useWildShape(
   // Wild Shape, or an ultimate form (decision 0061): a hybrid has no stat block.
   const change = transformed(character);
   const key = change?.statBlock ?? null;
-  const form = key ? (ruleset?.get("monster", key) ?? null) : null;
-  const label = character?.transformation
-    ? formLabel(ruleset, character.transformation.form)
-    : null;
+  const shownKey = character?.transformation?.form ?? null;
+  const blocks = useFormBlocks([shownKey]);
+  const form = key ? blocks.block(key) : null;
+  const label = shownKey ? blocks.label(shownKey) : null;
   const shown = useMemo(
     () => (character && form ? inForm(character, form) : character),
     [character, form],

@@ -32,7 +32,7 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const isDM = useIsDM();
   const mech = useAddOnMechanics(campaignId, meta.id);
   const basics = useCharacterBasics(characterId);
-  const nameOf = useFormNames();
+  const nameOf = usePresetNames(basics);
   const [error, setError] = useState<string | null>(null);
   const unlocked = data.unlocked ?? [];
   if (!basics || mech.loading || !mech.ability(ULTIMATE)) return null;
@@ -112,6 +112,15 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
       )}
     </section>
   );
+}
+
+/** Names for the presets' forms at the character's level, and the current form. */
+function usePresetNames(basics: ReturnType<typeof useCharacterBasics>) {
+  const level = basics?.level ?? 1;
+  return useFormNames([
+    ...PRESETS.map((p) => presetForm(p.id, level)),
+    basics?.transformation?.form,
+  ]);
 }
 
 /** Where the character stands: Evolution, what it needs, and any open request. */

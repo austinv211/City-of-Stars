@@ -49,8 +49,8 @@ const sceneMs = (scene: Scene, reduced: boolean) =>
  * state on a prop change" pattern), so the first frame already shows it.
  */
 function useFormScene(formKey: string | null, gold: boolean, reduced: boolean) {
-  const nameOf = useFormNames();
   const [seen, setSeen] = useState(formKey);
+  const nameOf = useFormNames([formKey, seen]);
   const [seenGold, setSeenGold] = useState(gold);
   const [scene, setScene] = useState<Scene | null>(null);
   const [said, setSaid] = useState("");

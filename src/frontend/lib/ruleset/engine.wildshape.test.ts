@@ -29,9 +29,10 @@ const crOf = (key: string) => {
 
 describe("form labels", () => {
   it("Wild Forms R6: a form reads as its creature; a hybrid says so", () => {
-    expect(formLabel(ruleset, "owlbear")).toBe("Owlbear");
-    expect(formLabel(ruleset, "hybrid:giant-spider")).toBe("Giant Spider hybrid");
-    expect(formLabel(ruleset, "no-such-beast")).toBe("no-such-beast");
+    const nameOf = (key: string) => ruleset.get("monster", key)?.name;
+    expect(formLabel(nameOf, "owlbear")).toBe("Owlbear");
+    expect(formLabel(nameOf, "hybrid:giant-spider")).toBe("Giant Spider hybrid");
+    expect(formLabel(nameOf, "no-such-beast")).toBe("no-such-beast");
   });
 });
 

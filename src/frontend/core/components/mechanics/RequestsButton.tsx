@@ -11,8 +11,8 @@ import {
 import { useCampaign } from "@/core/context/CampaignContext";
 import { useCharacterNames } from "@/core/hooks/useCharacterNames";
 import { useMechanics } from "@/core/hooks/useMechanics";
-import { useRuleset } from "@/features/characters/hooks/useRuleset";
-import { formLabel } from "@/lib/ruleset/wildShape";
+import { useFormBlocks } from "@/features/characters/hooks/useFormBlocks";
+import { requestedForm } from "@/core/lib/mechanics";
 import { answerAbilityRequest, dismissNotice } from "@/core/lib/mechanicsApi";
 import { cn } from "@/lib/utils";
 import { RequestsList, type RequestNames } from "./RequestsList";
@@ -25,19 +25,13 @@ import { useAddOnRegistry } from "@/core/addons/addOnsState";
 import { AddOnNotices } from "../addons/AddOnNotices";
 
 /**
- * The list with form names from the ruleset, which is loaded only once the
- * dialog opens (decision 0060).
+ * The list with form names, read only once the dialog opens (decision 0060).
  */
 function RequestsWithForms(
   p: Omit<Parameters<typeof RequestsList>[0], "names"> & { names: RequestNames },
 ) {
-  const { ruleset } = useRuleset();
-  return (
-    <RequestsList
-      {...p}
-      names={{ ...p.names, form: (key) => formLabel(ruleset, key) }}
-    />
-  );
+  const blocks = useFormBlocks(p.requests.map((r) => requestedForm(r.details)?.form));
+  return <RequestsList {...p} names={{ ...p.names, form: blocks.label }} />;
 }
 
 /**
