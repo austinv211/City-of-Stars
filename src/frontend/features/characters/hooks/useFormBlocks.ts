@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useAddOnForms } from "@/core/addons/addOnForms";
 import { supabase } from "@/lib/supabase";
 import { DEFAULT_RULESET } from "@/lib/ruleset/build";
 import { loadMonster } from "@/lib/ruleset/load";
@@ -10,9 +11,15 @@ import { useRuleset } from "./useRuleset";
  * Stat blocks and names for forms, by key (Wild Forms decision 0061). The
  * session's ruleset carries only Beasts; another form's block (an owlbear,
  * a dragon) is read once by key. A hybrid's key gives its creature's block.
+ * An add-on's own forms (decision 0064) come from its campaign data.
  */
 export function useFormBlocks(keys: readonly (string | null | undefined)[]) {
   const { ruleset } = useRuleset();
+  const addOnForms = useAddOnForms();
+  const custom = useMemo(
+    () => new Map(addOnForms.map((f) => [f.key, f.block])),
+    [addOnForms],
+  );
   const [fetched, setFetched] = useState<ReadonlyMap<string, MonsterContent>>(
     () => new Map(),
   );
@@ -24,7 +31,7 @@ export function useFormBlocks(keys: readonly (string | null | undefined)[]) {
     if (!ruleset || !wanted) return;
     let live = true;
     for (const key of wanted.split(",")) {
-      if (ruleset.get("monster", key)) continue;
+      if (custom.has(key) || ruleset.get("monster", key)) continue;
       loadMonster(supabase, DEFAULT_RULESET, key).then(
         (block) => {
           if (live && block) setFetched((had) => new Map(had).set(key, block));
@@ -37,16 +44,21 @@ export function useFormBlocks(keys: readonly (string | null | undefined)[]) {
     return () => {
       live = false;
     };
-  }, [ruleset, wanted]);
+  }, [ruleset, custom, wanted]);
 
   return useMemo(() => {
     const block = (key: string): MonsterContent | null => {
       const creature = creatureOf(key);
-      return ruleset?.get("monster", creature) ?? fetched.get(creature) ?? null;
+      return (
+        custom.get(creature) ??
+        ruleset?.get("monster", creature) ??
+        fetched.get(creature) ??
+        null
+      );
     };
     return {
       block,
       label: (key: string) => formLabel((c) => block(c)?.name, key),
     };
-  }, [ruleset, fetched]);
+  }, [ruleset, custom, fetched]);
 }

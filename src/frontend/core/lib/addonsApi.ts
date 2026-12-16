@@ -89,6 +89,26 @@ export function saveAddOnSettings(
   );
 }
 
+/** The add-on's campaign data: the DM's alone, by RLS (decision 0064). */
+export function saveAddOnCampaignData(
+  campaignId: string,
+  addonId: string,
+  data: unknown,
+  version: number,
+) {
+  return call(
+    supabase
+      .from("campaign_addons")
+      .update({
+        data: data as Json,
+        data_version: version,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("campaign_id", campaignId)
+      .eq("addon_id", addonId),
+  );
+}
+
 /** Switch lines newer than this user's last look, not their own (decision 0052). */
 export async function fetchUnseenAddOnNotices(
   campaignId: string,

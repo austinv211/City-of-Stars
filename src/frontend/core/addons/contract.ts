@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import type { MonsterContent } from "@/lib/ruleset/schema";
 
 /**
  * The add-on contract (stage 2, R1; decision 0030).
@@ -158,6 +159,21 @@ export type SettingField =
 
 export type SettingsSchema = Record<string, SettingField>;
 
+// ── Forms ───────────────────────────────────────────────────────────────────
+
+/**
+ * A form an add-on brings (decision 0064): a whole stat block, by key, and
+ * who has it. Core resolves its key and lists a `form` on the Wild Shape row
+ * of each character granted it; an `ultimate` form is the add-on's to use.
+ */
+export interface AddOnForm {
+  key: string;
+  block: MonsterContent;
+  kind: "form" | "ultimate";
+  /** Character ids. */
+  granted: readonly string[];
+}
+
 // ── The module ──────────────────────────────────────────────────────────────
 
 export interface AddOn {
@@ -171,6 +187,8 @@ export interface AddOn {
   settings?: SettingsSchema;
   /** Moves stored data from an older version to `version` (R8). */
   migrate?: (data: unknown, fromVersion: number) => unknown;
+  /** The forms in the add-on's campaign data (decision 0064). */
+  forms?: (data: unknown) => readonly AddOnForm[];
 }
 
 /** One registry entry: the eager listing, and the module loader if there is one. */
