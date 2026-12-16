@@ -94,7 +94,9 @@ export function useEncounterManager() {
   const { campaign, setCampaignEncounter } = useCampaign();
   const { user } = useAuth();
   const [encounters, setEncounters] = useState<Encounter[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingNow, setLoading] = useState(true);
+  // With no campaign there's nothing to load or wait for.
+  const loading = campaign ? loadingNow : false;
 
   const load = useCallback(async () => {
     if (!campaign) return;
@@ -103,24 +105,27 @@ export function useEncounterManager() {
       .select("*")
       .eq("campaign_id", campaign.id)
       .order("created_at", { ascending: false });
-    setEncounters((data as Encounter[]) ?? []);
+    setEncounters((data ?? []) as Encounter[]);
     setLoading(false);
   }, [campaign]);
 
   useEffect(() => {
-    if (!campaign) {
-      setLoading(false);
-      return;
-    }
-    load();
+    if (!campaign) return;
+    void load();
 
     const ch = supabase
       .channel(`encounters_dm:${campaign.id}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "encounters", filter: `campaign_id=eq.${campaign.id}` }, load)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "encounters", filter: `campaign_id=eq.${campaign.id}` },
+        () => void load(),
+      )
       .subscribe();
 
-    return () => { supabase.removeChannel(ch); };
-  }, [load]);
+    return () => {
+      void supabase.removeChannel(ch);
+    };
+  }, [campaign, load]);
 
   // Maps an NpcDraft to an encounter_participants insert row (is_player=false).
   function npcInsertRow(encounterId: string, npc: NpcDraft, idx: number) {
@@ -175,9 +180,9 @@ export function useEncounterManager() {
         is_template: opts?.asTemplate ?? false,
       })
       .select()
-      .single();
+      .single<Encounter>();
 
-    if (error || !encounter) return null;
+    if (error) return null;
 
     if (npcs.length > 0) {
       await supabase
@@ -186,7 +191,7 @@ export function useEncounterManager() {
     }
 
     await load();
-    return encounter as Encounter;
+    return encounter;
   }
 
   // Loads a template's NPC roster back into editable NpcDraft form.
@@ -238,7 +243,9 @@ export function useEncounterManager() {
         .select("*")
         .in("character_id", charIds);
       const scoreMap = new Map(
-        (scoreRows ?? []).map((s) => [s.character_id as string, s as unknown as CharacterAbilityScores]),
+        ((scoreRows ?? []) as unknown as (CharacterAbilityScores & { character_id: string })[]).map(
+          (s) => [s.character_id, s],
+        ),
       );
       // Seed the combat snapshot (conditions, defenses, concentration, death saves)
       // from the character sheet onto the participant. The trigger keeps it current.
@@ -307,9 +314,9 @@ export function useEncounterManager() {
         is_template: false,
       })
       .select()
-      .single();
+      .single<Encounter>();
 
-    if (error || !run) return null;
+    if (error) return null;
 
     const { data: npcRows } = await supabase
       .from("encounter_participants")

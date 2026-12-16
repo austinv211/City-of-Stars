@@ -71,7 +71,7 @@ export {
   type Fight,
   type VampireFeed,
 } from "./feeds";
-export { useSaveRoll, type SaveRoll } from "./rolls";
+export { useSaveRoll } from "./rolls";
 export { RollPrompt } from "@/features/characters/components/sheet/RollPrompt";
 export {
   uploadCharacterImage,
