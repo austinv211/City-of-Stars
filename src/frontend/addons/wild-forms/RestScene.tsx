@@ -10,7 +10,9 @@ const LEAF = "M2 12C6 3 18 3 22 12 18 21 6 21 2 12z";
 /**
  * The scene over the portrait (decision 0065): it dims, the scene's emblem
  * rises with its particles, then clears. A long rest is at night, with a
- * moon. Reduced motion keeps only the emblem's fade.
+ * moon. Reduced motion shows the emblem still, briefly: the global reduced-
+ * motion rule cuts animations to their last frame, which is invisible, so the
+ * fades are left off.
  */
 export function RestLayer({
   playing,
@@ -36,6 +38,8 @@ export function RestLayer({
   } as CSSProperties;
   const ink = `oklch(0.88 0.1 ${hue})`;
   const shape = round ? " rounded-full" : "";
+  const veil = reduced ? "" : "wf-rest-veil ";
+  const emblem = reduced ? "" : "wf-rest-emblem ";
   return (
     <div
       data-rest={scene.id}
@@ -44,7 +48,7 @@ export function RestLayer({
       style={style}
     >
       <div
-        className="wf-rest-veil absolute inset-0"
+        className={`${veil}absolute inset-0`}
         style={{
           background: night
             ? "oklch(0.16 0.05 270 / 0.97)"
@@ -52,14 +56,14 @@ export function RestLayer({
         }}
       />
       {lively && scene.motion === "breathe" && <Rings ms={ms} color={ink} />}
-      <div className="wf-rest-emblem absolute inset-0 flex items-center justify-center">
+      <div className={`${emblem}absolute inset-0 flex items-center justify-center`}>
         <scene.Icon aria-hidden className="h-[45%] w-[45%]" style={{ color: ink }} strokeWidth={1.75} />
       </div>
       {night && size !== "avatar" && (
         <MoonStar
           aria-hidden
           data-moon
-          className={`wf-rest-emblem absolute h-[17%] w-[17%] ${
+          className={`${emblem}absolute h-[17%] w-[17%] ${
             // Inside the circle's curve on a round portrait.
             round ? "right-[18%] top-[14%]" : "right-[7%] top-[7%]"
           }`}
