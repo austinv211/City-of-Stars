@@ -16,7 +16,9 @@
   [0071](../decisions/0071-crimson-thirst-split.md),
   [0072](../decisions/0072-feeding-victims.md),
   [0073](../decisions/0073-hunger-rises.md),
-  [0074](../decisions/0074-starting-hunger.md)
+  [0074](../decisions/0074-starting-hunger.md),
+  [0075](../decisions/0075-hunger-meter.md),
+  [0076](../decisions/0076-frenzy-look.md)
 
 ## User story
 
