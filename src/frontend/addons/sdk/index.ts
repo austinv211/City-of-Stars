@@ -57,6 +57,10 @@ export {
 export { requestedForm, type AbilityDetails } from "@/core/lib/mechanics";
 export { useAddOnMechanics, useCharacterBasics, useIsDM } from "./mechanics";
 export { isAddOnMember, setAddOnMember, useAddOnSettings } from "./members";
+export { readAddOnMeters, type CharacterMeter } from "./meters";
+export { Burst } from "./Burst";
+export { burstSet, jitter, type BurstParticle } from "./burstSet";
+export { requestRoll, type NewRollRequest } from "@/core/lib/rollRequestsApi";
 export {
   uploadCharacterImage,
   useFormNames,

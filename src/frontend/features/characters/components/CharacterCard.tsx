@@ -71,6 +71,7 @@ export function CharacterCard({
       className={cn(
         "cursor-pointer border-border/60 transition-all duration-150 hover:border-primary/50 hover:shadow-sm",
       )}
+      data-addon-accent-host
       onClick={() => {
         if (onView) onView(character);
         else void navigate(`/characters/${character.id}`);

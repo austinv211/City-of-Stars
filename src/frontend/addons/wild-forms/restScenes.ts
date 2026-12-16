@@ -9,7 +9,7 @@ import {
   Sprout,
   type LucideIcon,
 } from "lucide-react";
-import { jitter } from "./leaves";
+import { jitter } from "@/addons/sdk";
 
 /** How a scene's particles move (decision 0065). */
 export type RestMotion = "rise" | "twinkle" | "breathe" | "notes" | "leaves";

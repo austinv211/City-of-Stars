@@ -3,20 +3,21 @@ import { REALTIME_SUBSCRIBE_STATES } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
+import { useDmTurnStart } from "./useDmTurnStart";
 import type { Encounter } from "../types/encounter.types";
 
 export function useActiveEncounter() {
   const { activeEncounterId } = useCampaign();
-  const [encounter, setEncounter] = useState<Encounter | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setEncounter] = useState<Encounter | null>(null);
+  const [loadingNow, setLoading] = useState(true);
+  // With no active encounter there's nothing to show or wait for.
+  const encounter = activeEncounterId ? loaded : null;
+  const loading = activeEncounterId ? loadingNow : false;
   const runAddOnHook = useAddOnHooks();
+  useDmTurnStart(encounter);
 
   useEffect(() => {
-    if (!activeEncounterId) {
-      setEncounter(null);
-      setLoading(false);
-      return;
-    }
+    if (!activeEncounterId) return;
 
     async function load(background = false) {
       // A resync must not flash the screen back to its loading state.
@@ -25,8 +26,8 @@ export function useActiveEncounter() {
         .from("encounters")
         .select("*")
         .eq("id", activeEncounterId)
-        .maybeSingle();
-      setEncounter(data as Encounter | null);
+        .maybeSingle<Encounter>();
+      setEncounter(data);
       setLoading(false);
     }
 
@@ -44,9 +45,11 @@ export function useActiveEncounter() {
         },
         (payload) => {
           setEncounter((prev) =>
-            prev ? { ...prev, ...(payload.new as Encounter) } : (payload.new as Encounter)
+            prev
+              ? { ...prev, ...(payload.new as Encounter) }
+              : (payload.new as Encounter),
           );
-        }
+        },
       )
       // Load again once joined: a change made between the first load and the
       // join is never delivered, and a turn advanced in that gap would

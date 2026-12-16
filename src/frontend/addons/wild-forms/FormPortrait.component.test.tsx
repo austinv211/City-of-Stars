@@ -78,7 +78,7 @@ describe("FormPortrait (R2, R3)", () => {
     const { container, rerender } = render(<Sheet form={null} />);
     rerender(<Sheet form={wolf} />);
     expect(container.querySelector("[data-scene]")).not.toBeNull();
-    expect(container.querySelectorAll("[data-leaf]")).toHaveLength(18);
+    expect(container.querySelectorAll("[data-particle]")).toHaveLength(18);
     act(() => {
       vi.advanceTimersByTime(1100);
     });
@@ -97,7 +97,7 @@ describe("FormPortrait (R2, R3)", () => {
     sdk.reduced = true;
     const { container, rerender } = render(<Sheet form={null} />);
     rerender(<Sheet form={wolf} />);
-    expect(container.querySelectorAll("[data-leaf]")).toHaveLength(0);
+    expect(container.querySelectorAll("[data-particle]")).toHaveLength(0);
     act(() => {
       vi.advanceTimersByTime(150);
     });
@@ -178,7 +178,7 @@ describe("FormPortrait: Polymorph and disguises (R7)", () => {
   it("R7: becoming a Beast by Polymorph plays the burst in arcane violets", () => {
     const { container, rerender } = render(<Sheet form={null} />);
     rerender(<Sheet form={{ kind: "polymorph", form: "wolf" }} />);
-    const fills = [...container.querySelectorAll("[data-leaf] path:first-child")].map((p) =>
+    const fills = [...container.querySelectorAll("[data-particle] path:first-child")].map((p) =>
       p.getAttribute("fill"),
     );
     expect(fills.length).toBeGreaterThan(0);

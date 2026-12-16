@@ -691,3 +691,11 @@ $panel-highlight: rgb(255 255 255 / 0.06);
     50% { background-position: 100% 50%; }
   }
 }
+
+// ── Add-on accents ─────────────────────────────────────────────────────────
+// A badge marked data-addon-accent="danger" turns its card's border to the
+// danger colour (decision 0081): a frenzied vampire's, say. Unlayered so it
+// beats the card's own border utilities.
+[data-addon-accent-host]:has([data-addon-accent='danger']) {
+  border-color: var(--destructive);
+}

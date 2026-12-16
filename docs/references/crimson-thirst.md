@@ -4,7 +4,7 @@ The vampire add-on (plan [crimson-thirst-addon](../plans/crimson-thirst-addon.md
 in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
 0071); this file grows with them.
 
-## What 4a holds
+## What 4a and 4b hold
 
 - **Bundle** (`index.ts`): the `hunger` meter (character, 0 to 5, start 1)
   and the `heal` ability (player, costs 1 Hunger, `heals`), both
@@ -19,6 +19,20 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   `players_may_join` setting, off by default, offers the choice in the
   creator; `onCharacterCreated` applies it.
 - **`restLimit`**: a vampire's rests heal nothing (R8).
+- **Frenzy** (4b, decisions 0080, 0081): the `frenzy` meter (character,
+  0 to 1, start 0, members only); 1 is frenzied.
+  - `onTurnStartDM` sends a DC 15 Wisdom save (`frenzyCheck.ts`) when a
+    vampire at Hunger 5, not frenzied, starts a turn. Keyed by encounter,
+    round and participant, so several DM screens send it once.
+  - A failure sets `frenzy` to 1 in the database with the answer
+    (`on_fail`); no client applies it.
+  - The sheet shows the banner, the DM's End the frenzy or Call for a
+    frenzy check, and the frenzy portrait upload (add-on character data
+    `{ art }`).
+  - `HungerBadge` adds "Frenzied", marked `data-addon-accent="danger"`
+    for the crimson border.
+  - **`FrenzyPortrait`** (`portrait`): the frenzy art or a crimson tint,
+    with the pulsing ring, and the droplet burst when frenzy starts live.
 
 ## Rules that must hold
 
@@ -29,7 +43,11 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
 
 ## Gotchas
 
-- `drawsMeters: ["hunger"]` keeps Hunger out of the sheet's Campaign card,
-  which would otherwise draw it a second time as a bar.
+- `drawsMeters: ["hunger", "frenzy"]` keeps both out of the sheet's
+  Campaign card, which would otherwise draw them a second time as bars.
+- The scene plays when a screen sees frenzy go from 0 to 1, never on load:
+  a page opened on a frenzied vampire just shows the look.
+- No DM screen on the encounter means no turn-start save; the DM can call
+  for one from the sheet.
 - `isAddOnMember` reads the meter rows, so it answers only while the
   add-on is on.
