@@ -12,7 +12,7 @@ import {
   type SlotProps,
 } from "@/addons/sdk";
 import { meta, type FormArtData } from "./meta";
-import { hybridLimbs, PRESETS, presetForm, type Preset } from "./presets";
+import { GOLD, hybridLimbs, PRESETS, presetForm, type Preset } from "./presets";
 
 /** The bundle's keys (index.ts). */
 const EVOLUTION = "evolution";
@@ -113,9 +113,6 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
     </section>
   );
 }
-
-/** decision 0059's gold. */
-const GOLD = "oklch(0.8 0.13 85)";
 
 /** Where the character stands: Evolution, what it needs, and any open request. */
 function ultimateState(

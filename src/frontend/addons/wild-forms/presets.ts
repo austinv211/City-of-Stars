@@ -36,6 +36,9 @@ export const PRESETS: readonly Preset[] = [
   },
 ];
 
+/** Ultimate forms' gold (decision 0059). */
+export const GOLD = "oklch(0.82 0.14 85)";
+
 /** The Druid level the young dragon grows at (decision 0059). */
 const DRAGON_GROWS_AT = 11;
 
