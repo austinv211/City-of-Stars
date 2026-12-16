@@ -20,7 +20,8 @@ export {
 } from "@/core/addons/contract";
 export { transitions, enterFrom, enterTo, EASE } from "@/core/lib/motion";
 export { CardArtFrame } from "./CardArtFrame";
-export { useCharacterAddOnData } from "./useAddOnData";
+export { readCharacterAddOnData, useCharacterAddOnData } from "./useAddOnData";
+export { sendCampaignSignal, useCampaignSignal } from "@/core/addons/campaignSignal";
 export { Button } from "@/core/components/ui/button";
 export { Checkbox } from "@/core/components/ui/checkbox";
 export { Input } from "@/core/components/ui/input";

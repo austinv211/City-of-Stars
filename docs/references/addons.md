@@ -93,7 +93,11 @@ forms: `useCampaignAddOnData(meta, fallback)` (the current campaign's
 data and a save for the DM), `useCampaignDruids(campaignId)`,
 `useBeasts()`, the Wild Shape limits `beastShapes`, `crValue`,
 `formSpeeds` and `formHint`, and the form controls `Input`, `Label`,
-`NativeSelect`, `Textarea` and `ResponsiveDialog`.
+`NativeSelect`, `Textarea` and `ResponsiveDialog`. To reach every screen
+open on the campaign: `sendCampaignSignal(campaignId, name, data)` and
+`useCampaignSignal(campaignId, name, onSignal)` (decision 0068), and
+`readCharacterAddOnData(meta, characterId, fallback)` to read a
+character's data from a hook.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.
@@ -108,7 +112,18 @@ from another campaign (on the Characters page, say) gets no badge.
 | `characterPortrait` | When a character card draws its portrait                |
 
 `onTurnStart` runs once, on the device that pressed Next turn, not on
-every screen, so a hook that writes data writes it once.
+every screen, so a hook that writes data writes it once. `onRest` likewise
+runs only on the resting device; to show something on the others, send a
+campaign signal from it.
+
+## Signals
+
+A campaign signal is a realtime broadcast on one shared channel per
+campaign (`addons:<campaignId>`), named per use (Wild Forms sends `rest`).
+Nothing is stored: a screen opened later never hears an old one. The
+sending screen's own listeners hear it at once, without the round trip.
+Any member can send one, so check its shape before acting on it, and use
+it only for things a forged signal can't harm, such as an animation.
 
 ## Data
 

@@ -98,6 +98,19 @@ flying before level 8) warns in the editor and still saves. `hidden`
 holds preset ids the DM stopped offering. A custom form shows its Beast's
 creature group (`useGroupOf`).
 
+## Wild Forms: rest scenes
+
+Each character picks one of eight rest scenes on their sheet
+(`restScene` in their Wild Forms data; the campfire until they do). The
+`onRest` hook reads it and sends a `rest` campaign signal with
+`{ characterId, kind, scene }`; every portrait of that character on any
+open screen plays it (`RestScene.tsx`, decision 0065): the portrait dims,
+the scene's lucide emblem rises with its particles, then clears. 2 s for a
+short rest, 3.2 s at night with a moon for a long one, 0.9 s and no
+particles with reduced motion. A tap skips it; it never plays over a
+change of form in progress. Scenes are an icon, a hue and one of five
+motions in `restScenes.ts`, so adding one is one line.
+
 ## Gotchas
 
 - Triggers on `characters` fire in name order; the sync (`a_`) must run
