@@ -5,9 +5,10 @@
   [0062](../decisions/0062-split-3c.md)):
   `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
-  `feature/wild-forms-polymorph` (3d)
-- **Status:** 3a, 3b and 3c merged; 3c2 in review; 3d starts after
-  demo 4
+  `feature/wild-forms-rest` (3d) → `feature/wild-forms-polymorph` (3d2)
+  (decision [0067](../decisions/0067-split-3d.md))
+- **Status:** 3a–3c2 merged; demo 4 picked; 3d (rest scenes) in
+  progress, then 3d2
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -27,7 +28,11 @@
   [0061](../decisions/0061-ultimate-and-hybrid-rules.md),
   [0062](../decisions/0062-split-3c.md),
   [0063](../decisions/0063-custom-form-kinds.md),
-  [0064](../decisions/0064-custom-forms-storage.md)
+  [0064](../decisions/0064-custom-forms-storage.md),
+  [0065](../decisions/0065-rest-scenes.md),
+  [0066](../decisions/0066-polymorph-and-disguise.md),
+  [0067](../decisions/0067-split-3d.md),
+  [0068](../decisions/0068-rest-signal.md)
 
 ## User story
 
@@ -120,11 +125,15 @@ general name.
 - **R7:** **Polymorph and disguises.** A polymorphed character takes the
   target creature's stats, reusing the shape-shift maths, with the same
   scene. A disguise (Disguise Self, a disguise kit) changes only the
-  portrait and the displayed name.
+  portrait and the displayed name. The DM approves each Polymorph; a
+  disguise shows as the real name, marked (decision
+  [0066](../decisions/0066-polymorph-and-disguise.md)).
 - **R8:** **Rest scenes.** On a short or long rest, every character in the
   campaign plays a short rest scene the player picked: animals settling to
   sleep (cat, dog) and others such as a campfire, a bedroll under the
-  stars, or quiet meditation.
+  stars, or quiet meditation. Over the portrait, eight scenes (decision
+  [0065](../decisions/0065-rest-scenes.md)), sent to other screens as a
+  broadcast (decision [0068](../decisions/0068-rest-signal.md)).
 - **R9:** **Gallery card.** Art, tagline and the list of what the add-on
   adds, on the Add-ons page (stage 2 R3).
 
@@ -182,6 +191,16 @@ Four-lens review of demo 3, 2026-12-15.
 | Tech lead     | Custom forms need core to read add-on stat blocks.                                   | note     | Split to 3c2 (0062)                               |
 | UX engineer   | The meter and the DM's request must be announced, not only drawn.                    | blocking | `role="meter"` with a label; request announced    |
 
+Four-lens review of demo 4, 2026-12-15.
+
+| Lens          | Finding                                                                     | Kind     | Resolution                                     |
+| ------------- | --------------------------------------------------------------------------- | -------- | ---------------------------------------------- |
+| Product owner | Every character needs a scene that fits, and long rests should feel longer. | note     | Eight scenes; long rest at night (0065)        |
+| Head artist   | Scenes must match the app's icons, not look drawn.                          | blocking | Lucide emblems, five shared motions (0065)     |
+| Tech lead     | Only the resting device knows a rest happened.                              | blocking | Campaign broadcast, no migration (0068)        |
+| Tech lead     | Polymorph changes another player's character.                               | blocking | The DM approves each cast (0066)               |
+| UX engineer   | A rest must be announced, and reduced motion respected.                     | blocking | Live region; emblem fade only (0065)           |
+
 ## Test plan
 
 | Req      | Test                                                                                                          | Layer     |
@@ -204,6 +223,10 @@ Four-lens review of demo 3, 2026-12-15.
 | R6       | `UltimatePanel.component.test.tsx`: DM unlocks; player asks when full; waiting; hybrid limbs                  | component |
 | R6       | `RequestsList.component.test.tsx`, `CharacterMechanics.component.test.tsx`: form named; core hides it         | component |
 | R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                                  | unit      |
+| R8       | `restScenes.test.ts`: the eight scenes, default campfire, short and long timings                              | unit      |
+| R8       | `RestScene.component.test.tsx`: plays on a rest signal for this character only; skip; reduced motion; spoken  | component |
+| R8       | `campaignSignal.test.ts`: one channel per campaign, sends reach listeners, own sends too                      | unit      |
+| R8       | `wild-forms-rest.spec.ts`: player picks a scene; a rest plays it on their sheet and on the DM's screen        | e2e       |
 | R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art; R6 crest and sigil  | component |
 | R8       | `RestScene.component.test.tsx`: reduced motion skips; announcement read                                       | component |
 
