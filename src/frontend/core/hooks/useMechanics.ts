@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { supabase } from "@/lib/supabase";
 import type {
   Ability,
@@ -83,58 +83,101 @@ const TABLES = [
   "mechanic_notices",
 ] as const;
 
+/** One campaign's mechanics, loaded once and kept live for every screen part showing them. */
+interface Shared {
+  data: Mechanics | null;
+  listeners: Set<() => void>;
+  load: () => void;
+  stop: () => void;
+}
+
+const shared = new Map<string, Shared>();
+
+/** Starts loading a campaign's mechanics and listening for changes to them. */
+function start(campaignId: string): Shared {
+  let cancelled = false;
+  let latest = 0;
+  const entry: Shared = { data: null, listeners: new Set(), load, stop };
+  function load() {
+    const run = ++latest;
+    void fetchMechanics(campaignId).then((data) => {
+      // An older load that lands late must not undo a newer one.
+      if (cancelled || run !== latest) return;
+      entry.data = data;
+      for (const listener of entry.listeners) listener();
+    });
+  }
+  // Each campaign's entry has its own channel; the name must be unique.
+  let channel = supabase.channel(`mechanics:${campaignId}:${crypto.randomUUID()}`);
+  for (const table of TABLES) {
+    channel = channel.on(
+      "postgres_changes",
+      { event: "*", schema: "public", table, filter: `campaign_id=eq.${campaignId}` },
+      load,
+    );
+  }
+  // Realtime skips rows RLS now hides, so a meter or ability turned off
+  // would linger on players' screens; the campaign row's bump says to reload.
+  channel = channel.on(
+    "postgres_changes",
+    { event: "UPDATE", schema: "public", table: "campaigns", filter: `id=eq.${campaignId}` },
+    load,
+  );
+  // Values carry no campaign id; RLS limits them to meters this user can see.
+  channel = channel.on(
+    "postgres_changes",
+    { event: "*", schema: "public", table: "meter_values" },
+    load,
+  );
+  channel.subscribe();
+  function stop() {
+    cancelled = true;
+    void supabase.removeChannel(channel);
+  }
+  load();
+  return entry;
+}
+
+function subscribe(campaignId: string, listener: () => void) {
+  let entry = shared.get(campaignId);
+  if (!entry) {
+    entry = start(campaignId);
+    shared.set(campaignId, entry);
+  }
+  const own = entry;
+  own.listeners.add(listener);
+  return () => {
+    own.listeners.delete(listener);
+    if (own.listeners.size === 0) {
+      own.stop();
+      shared.delete(campaignId);
+    }
+  };
+}
+
+/** With no campaign there is nothing to listen to, or to stop. */
+const nothingToStop = () => undefined;
+
 /**
  * A campaign's meters, abilities, values and open requests, kept live
  * (R6): a change by the DM shows on every player's screen without a reload.
+ * Every part of the screen showing the same campaign shares one load and
+ * one channel, however many badges and portraits ask.
  */
 export function useMechanics(campaignId: string | undefined) {
-  const [state, setState] = useState<{ campaignId?: string; data: Mechanics }>({
-    data: EMPTY,
-  });
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    if (!campaignId) return;
-    let cancelled = false;
-    const load = () =>
-      void fetchMechanics(campaignId).then((data) => {
-        if (!cancelled) setState({ campaignId, data });
-      });
-    load();
-    // Several screens watch the same campaign at once; each needs its own channel.
-    let channel = supabase.channel(`mechanics:${campaignId}:${crypto.randomUUID()}`);
-    for (const table of TABLES) {
-      channel = channel.on(
-        "postgres_changes",
-        { event: "*", schema: "public", table, filter: `campaign_id=eq.${campaignId}` },
-        load,
-      );
-    }
-    // Realtime skips rows RLS now hides, so a meter or ability turned off
-    // would linger on players' screens; the campaign row's bump says to reload.
-    channel = channel.on(
-      "postgres_changes",
-      { event: "UPDATE", schema: "public", table: "campaigns", filter: `id=eq.${campaignId}` },
-      load,
-    );
-    // Values carry no campaign id; RLS limits them to meters this user can see.
-    channel = channel.on(
-      "postgres_changes",
-      { event: "*", schema: "public", table: "meter_values" },
-      load,
-    );
-    channel.subscribe();
-    return () => {
-      cancelled = true;
-      void supabase.removeChannel(channel);
-    };
-  }, [campaignId, tick]);
-
-  const data = state.campaignId === campaignId ? state.data : EMPTY;
+  const listen = useCallback(
+    (listener: () => void) => (campaignId ? subscribe(campaignId, listener) : nothingToStop),
+    [campaignId],
+  );
+  const data = useSyncExternalStore(listen, () =>
+    campaignId ? (shared.get(campaignId)?.data ?? null) : null,
+  );
   return {
-    ...data,
-    loading: !!campaignId && state.campaignId !== campaignId,
-    reload: () => setTick((t) => t + 1),
+    ...(data ?? EMPTY),
+    loading: !!campaignId && !data,
+    reload: () => {
+      if (campaignId) shared.get(campaignId)?.load();
+    },
   };
 }
 

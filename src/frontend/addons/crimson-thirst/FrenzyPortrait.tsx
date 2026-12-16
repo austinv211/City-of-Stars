@@ -69,19 +69,17 @@ export function FrenzyPortrait({
     mech.appliesTo(FRENZY, characterId) && mech.value(FRENZY, characterId) > 0;
   const reduced = useReducedMotion();
   const scene = useFrenzyScene(frenzied, reduced);
-  const { data } = useCharacterAddOnData<FrenzyArtData>(meta, characterId, NO_ART);
-  const art = frenzied ? data.art : null;
 
   return (
     <div
       className="relative inline-block shrink-0 align-top"
       data-frenzied={frenzied || undefined}
     >
-      <div className={art ? "invisible" : undefined}>{children}</div>
+      {children}
       {frenzied && (
         <FrenzyFace
           key={scene.run}
-          art={art}
+          characterId={characterId}
           round={round}
           entering={scene.playing}
           reduced={reduced}
@@ -111,18 +109,23 @@ function Drops({ size }: { size: PortraitSize }) {
   );
 }
 
-/** The frenzied face over the portrait, and the ring round it. */
+/**
+ * The frenzied face over the portrait, and the ring round it. Only a
+ * frenzied portrait reads the frenzy art, so calm ones cost nothing.
+ */
 function FrenzyFace({
-  art,
+  characterId,
   round,
   entering,
   reduced,
 }: {
-  art: string | null;
+  characterId: string;
   round: boolean;
   entering: boolean;
   reduced: boolean;
 }) {
+  const { data } = useCharacterAddOnData<FrenzyArtData>(meta, characterId, NO_ART);
+  const art = data.art;
   const shape = round ? "rounded-full" : "";
   const enter = entering && cx("ct-enter", reduced && "ct-quick");
   return (
