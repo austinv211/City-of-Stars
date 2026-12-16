@@ -38,6 +38,7 @@ export type Database = {
           campaign_id: string
           character_id: string
           created_at: string
+          details: Json | null
           id: string
           requested_by: string
           status: string
@@ -49,6 +50,7 @@ export type Database = {
           campaign_id: string
           character_id: string
           created_at?: string
+          details?: Json | null
           id?: string
           requested_by: string
           status?: string
@@ -60,6 +62,7 @@ export type Database = {
           campaign_id?: string
           character_id?: string
           created_at?: string
+          details?: Json | null
           id?: string
           requested_by?: string
           status?: string
@@ -210,6 +213,7 @@ export type Database = {
       campaign_abilities: {
         Row: {
           addon_id: string | null
+          addon_key: string | null
           all_characters: boolean
           campaign_id: string
           character_ids: string[]
@@ -221,11 +225,15 @@ export type Database = {
           id: string
           name: string
           position: number
+          requires_meter_id: string | null
+          requires_value: number | null
           slot: string | null
+          transforms: boolean
           who: string
         }
         Insert: {
           addon_id?: string | null
+          addon_key?: string | null
           all_characters?: boolean
           campaign_id: string
           character_ids?: string[]
@@ -237,11 +245,15 @@ export type Database = {
           id?: string
           name: string
           position?: number
+          requires_meter_id?: string | null
+          requires_value?: number | null
           slot?: string | null
+          transforms?: boolean
           who?: string
         }
         Update: {
           addon_id?: string | null
+          addon_key?: string | null
           all_characters?: boolean
           campaign_id?: string
           character_ids?: string[]
@@ -253,10 +265,20 @@ export type Database = {
           id?: string
           name?: string
           position?: number
+          requires_meter_id?: string | null
+          requires_value?: number | null
           slot?: string | null
+          transforms?: boolean
           who?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "campaign_abilities_requires_meter_id_fkey"
+            columns: ["requires_meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "campaign_abilities_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -462,6 +484,7 @@ export type Database = {
       campaign_meters: {
         Row: {
           addon_id: string | null
+          addon_key: string | null
           campaign_id: string
           color: string
           created_at: string
@@ -478,6 +501,7 @@ export type Database = {
         }
         Insert: {
           addon_id?: string | null
+          addon_key?: string | null
           campaign_id: string
           color?: string
           created_at?: string
@@ -494,6 +518,7 @@ export type Database = {
         }
         Update: {
           addon_id?: string | null
+          addon_key?: string | null
           campaign_id?: string
           color?: string
           created_at?: string
@@ -1815,6 +1840,7 @@ export type Database = {
           effect: string
           enabled: boolean
           event_ability_id: string | null
+          event_condition: string | null
           event_kind: string
           event_meter_id: string | null
           event_value: number | null
@@ -1832,6 +1858,7 @@ export type Database = {
           effect: string
           enabled?: boolean
           event_ability_id?: string | null
+          event_condition?: string | null
           event_kind: string
           event_meter_id?: string | null
           event_value?: number | null
@@ -1849,6 +1876,7 @@ export type Database = {
           effect?: string
           enabled?: boolean
           event_ability_id?: string | null
+          event_condition?: string | null
           event_kind?: string
           event_meter_id?: string | null
           event_value?: number | null
@@ -2810,7 +2838,7 @@ export type Database = {
         Returns: undefined
       }
       use_ability: {
-        Args: { p_ability_id: string; p_character_id: string }
+        Args: { p_ability_id: string; p_character_id: string; p_details?: Json }
         Returns: Json
       }
     }

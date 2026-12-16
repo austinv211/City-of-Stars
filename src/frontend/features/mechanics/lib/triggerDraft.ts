@@ -25,6 +25,7 @@ export function newTrigger(campaignId: string, meterId: string | null): Trigger 
     position: 0,
     created_at: "",
     addon_id: null,
+    event_condition: null,
   };
 }
 

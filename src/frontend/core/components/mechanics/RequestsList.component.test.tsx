@@ -14,6 +14,7 @@ const request: AbilityRequest = {
   created_at: "",
   answered_at: null,
   answered_by: null,
+  details: null,
 };
 const notice: Notice = {
   id: "n1",

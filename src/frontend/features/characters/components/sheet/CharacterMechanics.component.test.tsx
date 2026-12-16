@@ -19,6 +19,7 @@ const will: Meter = {
   position: 1,
   created_at: "",
   addon_id: null,
+  addon_key: null,
 };
 const party: Meter = {
   ...will,
@@ -43,6 +44,10 @@ const ability = (p: Partial<Ability>): Ability => ({
   position: 0,
   created_at: "",
   addon_id: null,
+  addon_key: null,
+  requires_meter_id: null,
+  requires_value: null,
+  transforms: false,
   ...p,
 });
 
@@ -127,6 +132,7 @@ describe("CharacterMechanics", () => {
       created_at: "",
       answered_at: null,
       answered_by: null,
+      details: null,
     };
     setup({ requests: [open] });
     expect(screen.getByText(/Waiting for the DM/)).toBeInTheDocument();

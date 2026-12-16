@@ -25,6 +25,7 @@ function t(p: Partial<Trigger>): Trigger {
     position: 0,
     created_at: "",
     addon_id: null,
+    event_condition: null,
     ...p,
   };
 }

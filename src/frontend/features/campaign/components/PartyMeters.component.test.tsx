@@ -19,6 +19,7 @@ const meter = (p: Partial<Meter>): Meter => ({
   position: 0,
   created_at: "",
   addon_id: null,
+  addon_key: null,
   ...p,
 });
 
