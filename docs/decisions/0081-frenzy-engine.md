@@ -30,7 +30,7 @@ C, decided by the agent:
   (decision 0077), drawn by the add-on (`drawsMeters`). 1 is frenzied.
   The DM ends it by setting 0; feeding ends it in 4c.
 - **A roll request can carry a fail effect**: `p_on_fail` `{meter_id,
-  value}`, a character meter of the request's campaign. When a target's
+value}`, a character meter of the request's campaign. When a target's
   total is under the DC, `answer_roll_request` sets that meter for the
   target's character in the same transaction. A request with no DC can't
   carry one.
