@@ -3,7 +3,7 @@
 - **Branches:** four PRs, `feature/crimson-thirst-hunger`, `-frenzy`, `-feed`
   and `-rest`, each from `origin/master` after the one before merges
   (decision [0071](../decisions/0071-crimson-thirst-split.md))
-- **Status:** Agreed (2026-12-16); 4a merged, 4b in review
+- **Status:** Agreed (2026-12-16); 4a and 4b merged, 4c in progress
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 4
 - **Decisions:** [0030](../decisions/0030-addons-are-first-party-modules.md),
@@ -23,7 +23,9 @@
   [0078](../decisions/0078-healing-abilities.md),
   [0079](../decisions/0079-contract-for-crimson-thirst.md),
   [0080](../decisions/0080-frenzy-scene-and-portrait.md),
-  [0081](../decisions/0081-frenzy-engine.md)
+  [0081](../decisions/0081-frenzy-engine.md),
+  [0082](../decisions/0082-feeding-flow.md),
+  [0083](../decisions/0083-feeding-engine.md)
 
 ## User story
 
