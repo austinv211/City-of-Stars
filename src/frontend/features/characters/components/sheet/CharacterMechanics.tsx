@@ -162,9 +162,11 @@ export function CharacterMechanics(p: Props) {
   const mine = p.meters.filter(
     (m) => m.enabled && m.scope === "character" && appliesTo(m, p.characterId),
   );
-  // One that takes a form or heals is drawn by its add-on (decisions 0060, 0078).
+  // One that takes a form, heals or has an effect is drawn by its add-on
+  // (decisions 0060, 0078, 0083).
   const abilities = p.abilities.filter(
-    (a) => a.enabled && !a.transforms && !a.heals && appliesTo(a, p.characterId),
+    (a) =>
+      a.enabled && !a.transforms && !a.heals && !a.effect && appliesTo(a, p.characterId),
   );
   if (mine.length === 0 && abilities.length === 0) return null;
 

@@ -12,6 +12,9 @@ export interface RequestNames {
 
 /** " on Corin as Giant Toad (39 Temporary HP)": what a form request asks for. */
 function requestedWording(details: unknown, names: RequestNames): string {
+  const summary = (details as { summary?: unknown } | null)?.summary;
+  // An add-on effect's request carries the database's own summary (0083).
+  if (typeof summary === "string") return ` ${summary}`;
   const form = requestedForm(details);
   if (!form) return "";
   const on = form.target ? ` on ${names.character(form.target)}` : "";

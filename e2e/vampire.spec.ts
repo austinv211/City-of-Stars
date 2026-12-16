@@ -11,6 +11,8 @@ import { admin, must } from "./support/admin";
  * 0078): the DM turns a character, Hunger starts at 1 and shows to the
  * table, healing raises it, rests restore nothing, and the DM cures them.
  * When the DM allows it, a player can start a new character as a vampire.
+ * 4b adds the frenzy save and scene (R3, R4, R9); 4c feeding and siring
+ * (R5-R7; decisions 0082, 0083).
  */
 
 async function switchOn(dm: Page) {
@@ -179,7 +181,6 @@ test("R3, R4, R9: at Hunger 5 a turn brings a frenzy save; failing it frenzies u
     .getByRole("button", { name: "Turn into a vampire" })
     .click();
   await expect(dm.getByText("Hunger 1 / 5")).toBeVisible();
-  await setMeter(campaign.id, hero.id, "hunger", 5);
 
   await test.step("R3: the vampire's turn sends the save, once", async () => {
     const list = new DmEncountersPage(dm);
@@ -187,9 +188,11 @@ test("R3, R4, R9: at Hunger 5 a turn brings a frenzy save; failing it frenzies u
     await list.runTemplate("Goblin Ambush");
     const encounter = new EncounterPage(dm);
     // Wait for the opening turn to show: the run starts it just after the
-    // screen first loads, and clicking before then overshoots. Then move
-    // off it, since only a new turn sends the save.
+    // screen first loads, and clicking before then overshoots. Hunger
+    // reaches 5 only then, so the opening turn (which may be the vampire's,
+    // initiative being rolled) sends nothing and exactly one later turn does.
     await expect(encounter.turnBar).toContainText("'s turn");
+    await setMeter(campaign.id, hero.id, "hunger", 5);
     const before = await encounter.turnBar.textContent();
     await encounter.nextTurnButton.click();
     await expect(encounter.turnBar).not.toHaveText(before ?? "");
@@ -234,5 +237,113 @@ test("R3, R4, R9: at Hunger 5 a turn brings a frenzy save; failing it frenzies u
       dm.getByRole("button", { name: "Call for a frenzy check" }),
     ).toBeVisible();
     await expect(panel.getByRole("status", { name: "Frenzied" })).toHaveCount(0);
+  });
+});
+
+async function approveInInbox(dm: Page, line: string, ability: string, who: string) {
+  await dm.goto("/dm/campaigns");
+  await dm
+    .getByRole("button", { name: /Requests: 1 waiting/ })
+    .first()
+    .click();
+  const requests = dm.getByRole("dialog", { name: "Requests" });
+  await expect(requests.getByText(line, { exact: true })).toBeVisible();
+  await requests.getByRole("button", { name: `Approve ${ability} for ${who}` }).click();
+  await expect(requests.getByText("Nothing is waiting.")).toBeVisible();
+  await dm.keyboard.press("Escape");
+}
+
+test("R5, R7: a vampire feeds deep on a combatant the DM approves, then sires them", async ({
+  openAs,
+  campaign,
+}) => {
+  test.setTimeout(150_000);
+  const hero = campaign.characters.player1;
+  const dm = await openAs("dm");
+  await switchOn(dm);
+  await dm.goto(`/dm/characters/${hero.id}`);
+  await dm
+    .getByRole("region", { name: "Vampire" })
+    .getByRole("button", { name: "Turn into a vampire" })
+    .click();
+  await expect(dm.getByText("Hunger 1 / 5")).toBeVisible();
+  await setMeter(campaign.id, hero.id, "hunger", 4);
+
+  const list = new DmEncountersPage(dm);
+  await list.goto();
+  await list.runTemplate("Goblin Ambush");
+  await expect(new EncounterPage(dm).turnBar).toContainText("'s turn");
+  const fight = must(
+    await admin()
+      .from("encounters")
+      .select("id")
+      .eq("campaign_id", campaign.id)
+      .eq("status", "active")
+      .single(),
+    "running fight",
+  );
+  // A combatant made before sizes were kept: give one a stat block's size.
+  const victim = must(
+    await admin()
+      .from("encounter_participants")
+      .select("id, name, nickname")
+      .eq("encounter_id", fight.id)
+      .eq("is_player", false)
+      .order("initiative_order")
+      .limit(1)
+      .single(),
+    "victim",
+  );
+  await admin().from("encounter_participants").update({ size: "Medium" }).eq("id", victim.id);
+  const shown = victim.nickname ?? victim.name;
+
+  const page = await openAs("player1");
+  await page.goto(`/characters/${hero.id}`);
+  await new AppShell(page).expectSignedIn();
+  const feed = page.getByRole("dialog", { name: "Feed" });
+
+  await test.step("R5: the player picks the combatant and asks the DM", async () => {
+    await page
+      .getByRole("region", { name: "Vampire" })
+      .getByRole("button", { name: "Feed" })
+      .click();
+    await feed.getByRole("radio", { name: new RegExp(shown) }).click();
+    await feed.getByRole("button", { name: "Ask the DM to feed" }).click();
+    await expect(feed.getByRole("status")).toContainText("waiting for the DM");
+  });
+
+  await test.step("R5: the DM approves in the inbox; 1 Hunger and 1 Exhaustion", async () => {
+    await approveInInbox(
+      dm,
+      `${hero.name} wants to use Feed on ${shown} (Medium, up to 2 Hunger)`,
+      "Feed",
+      hero.name,
+    );
+    await expect(feed.getByText(`You feed on ${shown}. Hunger −1.`)).toBeVisible();
+    await expect(page.getByText("Hunger 3 / 5")).toBeVisible();
+  });
+
+  await test.step("R5: drinking deep takes 1 more and drops the victim to 0 HP", async () => {
+    await feed.getByRole("button", { name: "Drink deep" }).click();
+    await expect(feed.getByRole("status")).toContainText(`${shown} drops to 0 HP, dying.`);
+    await expect(page.getByText("Hunger 2 / 5")).toBeVisible();
+    const row = must(
+      await admin()
+        .from("encounter_participants")
+        .select("hp_current, exhaustion")
+        .eq("id", victim.id)
+        .single(),
+      "victim after",
+    );
+    expect(row).toEqual({ hp_current: 0, exhaustion: 1 });
+  });
+
+  await test.step("R7: the player offers blood; once approved, the DM says they died", async () => {
+    await feed.getByRole("button", { name: `Give ${shown} your blood` }).click();
+    await approveInInbox(dm, `${hero.name} wants to use Give your blood on ${shown}`, "Give your blood", hero.name);
+    await expect(feed.getByText(`If ${shown} dies, they rise as a vampire.`)).toBeVisible();
+    await dm.goto(`/dm/characters/${hero.id}`);
+    await dm.getByRole("button", { name: "They died" }).click();
+    await expect(feed.getByText(`${shown} rises as a vampire.`)).toBeVisible();
   });
 });

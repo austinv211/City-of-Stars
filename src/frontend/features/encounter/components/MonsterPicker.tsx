@@ -19,6 +19,7 @@ import type { MonsterAction, MonsterSpecialAbility } from "@/features/encounter/
 export interface CustomMonster {
   id: string;
   name: string;
+  size?: string;
   hp: number;
   ac: number;
   default_initiative: number;
@@ -202,6 +203,7 @@ export function MonsterPicker({ customMonsters, onSelect, onLibraryChange }: Pro
                     onClick={() =>
                       onSelect({
                         name: m.name,
+                        size: m.size,
                         hp: m.hp,
                         ac: m.ac,
                         initiative: m.default_initiative,

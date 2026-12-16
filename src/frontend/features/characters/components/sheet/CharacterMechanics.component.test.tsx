@@ -54,6 +54,7 @@ const ability = (p: Partial<Ability>): Ability => ({
   spell_slot: null,
   concentration: false,
   heals: false,
+  effect: null,
   ...p,
 });
 
@@ -122,6 +123,12 @@ describe("CharacterMechanics", () => {
     setup({ abilities: [ability({}), ability({ id: "heal", name: "Heal with Hunger", heals: true })] });
     expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
     expect(screen.queryByText("Heal with Hunger")).toBeNull();
+  });
+
+  it("Crimson Thirst R5: Feed isn't offered here; its add-on draws it (0083)", () => {
+    setup({ abilities: [ability({}), ability({ id: "feed", name: "Feed", effect: "feed" })] });
+    expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
+    expect(screen.queryByText("Feed")).toBeNull();
   });
 
   it("R11: with no mechanics for this character, nothing shows", () => {

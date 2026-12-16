@@ -243,6 +243,7 @@ export type Database = {
           cost_meter_id: string | null
           created_at: string
           description: string | null
+          effect: string | null
           enabled: boolean
           heals: boolean
           id: string
@@ -268,6 +269,7 @@ export type Database = {
           cost_meter_id?: string | null
           created_at?: string
           description?: string | null
+          effect?: string | null
           enabled?: boolean
           heals?: boolean
           id?: string
@@ -292,6 +294,7 @@ export type Database = {
           cost_meter_id?: string | null
           created_at?: string
           description?: string | null
+          effect?: string | null
           enabled?: boolean
           heals?: boolean
           id?: string
@@ -1703,6 +1706,7 @@ export type Database = {
           owner_id: string | null
           portrait_url: string | null
           reaction_used: boolean
+          size: string | null
           special_abilities: Json | null
           str_score: number | null
           wis_score: number | null
@@ -1748,6 +1752,7 @@ export type Database = {
           owner_id?: string | null
           portrait_url?: string | null
           reaction_used?: boolean
+          size?: string | null
           special_abilities?: Json | null
           str_score?: number | null
           wis_score?: number | null
@@ -1792,6 +1797,7 @@ export type Database = {
           owner_id?: string | null
           portrait_url?: string | null
           reaction_used?: boolean
+          size?: string | null
           special_abilities?: Json | null
           str_score?: number | null
           wis_score?: number | null
@@ -2717,6 +2723,74 @@ export type Database = {
         }
         Relationships: []
       }
+      vampire_feeds: {
+        Row: {
+          addon_id: string
+          blood: string | null
+          campaign_id: string
+          cap: number
+          character_id: string
+          created_at: string
+          frenzied: boolean
+          id: string
+          participant_id: string | null
+          size: string
+          status: string
+          victim_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          addon_id: string
+          blood?: string | null
+          campaign_id: string
+          cap: number
+          character_id: string
+          created_at?: string
+          frenzied?: boolean
+          id?: string
+          participant_id?: string | null
+          size: string
+          status?: string
+          victim_name: string
+        }
+        Update: {
+          addon_id?: string
+          blood?: string | null
+          campaign_id?: string
+          cap?: number
+          character_id?: string
+          created_at?: string
+          frenzied?: boolean
+          id?: string
+          participant_id?: string | null
+          size?: string
+          status?: string
+          victim_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vampire_feeds_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vampire_feeds_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vampire_feeds_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "encounter_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wild_magic_surges: {
         Row: {
           campaign_id: string
@@ -2835,6 +2909,12 @@ export type Database = {
       }
       end_wild_magic_surge: { Args: { p_id: string }; Returns: undefined }
       find_user_id_by_email: { Args: { target_email: string }; Returns: string }
+      feed_blood_outcome: {
+        Args: { p_died: boolean; p_feed_id: string }
+        Returns: undefined
+      }
+      feed_deep: { Args: { p_feed_id: string }; Returns: undefined }
+      feed_stop: { Args: { p_feed_id: string }; Returns: undefined }
       get_campaign_current_session: {
         Args: { _campaign_id: string }
         Returns: number

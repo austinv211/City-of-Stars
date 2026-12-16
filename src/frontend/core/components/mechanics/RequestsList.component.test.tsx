@@ -142,6 +142,26 @@ describe("RequestsList", () => {
   });
 });
 
+describe("RequestsList for Crimson Thirst", () => {
+  it("Crimson Thirst R5: a feed request shows the database's summary of the victim", () => {
+    render(
+      <RequestsList
+        isDM
+        requests={[
+          { ...request, details: { participant: "p", summary: "on Bandit (Medium, up to 2 Hunger)" } },
+        ]}
+        notices={[]}
+        names={{ ...names, ability: () => "Feed" }}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Dana Cortez wants to use Feed on Bandit (Medium, up to 2 Hunger)"),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("RequestsList for Wild Forms", () => {
   it("Wild Forms R7: a Polymorph request names its target, form and Temporary HP", () => {
     render(
