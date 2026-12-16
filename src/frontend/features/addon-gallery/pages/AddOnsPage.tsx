@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
 import { useAddOnRegistry, useCurrentAddOns } from "@/core/addons/addOnsState";
 import { AddOnCard } from "@/core/components/addons/AddOnCard";
 import { AddOnDetail } from "@/core/components/addons/AddOnDetail";
@@ -45,6 +46,8 @@ export default function AddOnsPage() {
           />
         ))}
       </div>
+      {/* Add-ons switched on draw their DM panels here (Wild Forms' forms). */}
+      <AddOnSlot name="campaignPanel" props={{ campaignId: campaign.id, isDM: true }} />
       <AddOnDetail
         listing={open?.listing ?? null}
         on={openId ? isOn(openId) : false}
