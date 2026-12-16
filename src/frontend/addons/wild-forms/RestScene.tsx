@@ -48,8 +48,8 @@ export function RestLayer({
         className="wf-rest-veil absolute inset-0"
         style={{
           background: night
-            ? "oklch(0.16 0.05 270 / 0.88)"
-            : `oklch(0.2 0.05 ${hue} / 0.86)`,
+            ? "oklch(0.16 0.05 270 / 0.97)"
+            : `oklch(0.2 0.05 ${hue} / 0.97)`,
         }}
       />
       {lively && scene.motion === "breathe" && <Rings ms={ms} color={ink} />}
@@ -60,7 +60,10 @@ export function RestLayer({
         <MoonStar
           aria-hidden
           data-moon
-          className="wf-rest-emblem absolute right-[7%] top-[7%] h-[17%] w-[17%]"
+          className={`wf-rest-emblem absolute h-[17%] w-[17%] ${
+            // Inside the circle's curve on a round portrait.
+            round ? "right-[18%] top-[14%]" : "right-[7%] top-[7%]"
+          }`}
           style={{ color: "oklch(0.9 0.06 95)" }}
         />
       )}
