@@ -2838,6 +2838,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      addon_member_apply: {
+        Args: {
+          p_addon_id: string
+          p_campaign_id: string
+          p_character_id: string
+          p_member: boolean
+        }
+        Returns: undefined
+      }
       advance_encounter_turn: {
         Args: { p_encounter_id: string }
         Returns: undefined
@@ -2908,13 +2917,116 @@ export type Database = {
         Returns: undefined
       }
       end_wild_magic_surge: { Args: { p_id: string }; Returns: undefined }
-      find_user_id_by_email: { Args: { target_email: string }; Returns: string }
       feed_blood_outcome: {
         Args: { p_died: boolean; p_feed_id: string }
         Returns: undefined
       }
+      feed_blood_target: {
+        Args: { p_character_id: string; p_details: Json }
+        Returns: {
+          addon_id: string
+          blood: string | null
+          campaign_id: string
+          cap: number
+          character_id: string
+          created_at: string
+          frenzied: boolean
+          id: string
+          participant_id: string | null
+          size: string
+          status: string
+          victim_name: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "vampire_feeds"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       feed_deep: { Args: { p_feed_id: string }; Returns: undefined }
+      feed_end_frenzy: { Args: { p_feed_id: string }; Returns: undefined }
+      feed_for_update: {
+        Args: { p_feed_id: string }
+        Returns: {
+          addon_id: string
+          blood: string | null
+          campaign_id: string
+          cap: number
+          character_id: string
+          created_at: string
+          frenzied: boolean
+          id: string
+          participant_id: string | null
+          size: string
+          status: string
+          victim_name: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "vampire_feeds"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      feed_meter: {
+        Args: {
+          p_addon_id: string
+          p_campaign_id: string
+          p_character_id: string
+          p_key: string
+        }
+        Returns: {
+          addon_id: string | null
+          addon_key: string | null
+          all_characters: boolean
+          campaign_id: string
+          character_ids: string[]
+          color: string
+          created_at: string
+          description: string | null
+          enabled: boolean
+          icon: string | null
+          id: string
+          max_value: number
+          min_value: number
+          name: string
+          position: number
+          scope: string
+          start_value: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "campaign_meters"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      feed_rise: { Args: { p_feed_id: string }; Returns: undefined }
+      feed_start: {
+        Args: {
+          d: Json
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+        }
+        Returns: undefined
+      }
       feed_stop: { Args: { p_feed_id: string }; Returns: undefined }
+      feed_victim: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: Json
+      }
+      find_user_id_by_email: { Args: { target_email: string }; Returns: string }
       get_campaign_current_session: {
         Args: { _campaign_id: string }
         Returns: number
@@ -2961,6 +3073,26 @@ export type Database = {
         Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
         Returns: undefined
       }
+      install_bundle_ability: {
+        Args: {
+          ids: Json
+          item: Json
+          p_addon_id: string
+          p_campaign_id: string
+          p_position: number
+        }
+        Returns: string
+      }
+      install_bundle_meter: {
+        Args: {
+          item: Json
+          p_addon_id: string
+          p_campaign_id: string
+          p_members: string[]
+          p_position: number
+        }
+        Returns: string
+      }
       is_app_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_campaign_dm: { Args: { _campaign_id: string }; Returns: boolean }
       is_campaign_member: { Args: { _campaign_id: string }; Returns: boolean }
@@ -2989,6 +3121,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      mechanics_apply_effect: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: undefined
+      }
       mechanics_check_details: {
         Args: {
           p_ability: Omit<
@@ -2998,6 +3141,27 @@ export type Database = {
           p_details: Json
         }
         Returns: undefined
+      }
+      mechanics_check_heal: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+        }
+        Returns: undefined
+      }
+      mechanics_effect_details: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: Json
       }
       mechanics_fire: {
         Args: {
@@ -3032,6 +3196,21 @@ export type Database = {
           p_value: number
         }
         Returns: string[]
+      }
+      mechanics_spend_slot: {
+        Args: { p_character_id: string; p_level: number }
+        Returns: undefined
+      }
+      mechanics_target: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: string
       }
       mechanics_use: {
         Args: {
@@ -3102,10 +3281,6 @@ export type Database = {
           user_id: string
         }[]
       }
-      set_addon_rows_enabled: {
-        Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
-        Returns: undefined
-      }
       set_addon_member: {
         Args: {
           p_addon_id: string
@@ -3113,6 +3288,10 @@ export type Database = {
           p_character_id: string
           p_member: boolean
         }
+        Returns: undefined
+      }
+      set_addon_rows_enabled: {
+        Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
         Returns: undefined
       }
       set_campaign_session: {
