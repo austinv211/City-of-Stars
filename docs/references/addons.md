@@ -80,6 +80,10 @@ The module holds:
 | `creatorStep`      | Character creator, on the review step                | `campaignId, characterName, choice, setChoice`                   |
 | `portrait`         | Wraps a character's portrait: sheet, card, encounter | `campaignId, characterId, size, round, transformation, children` |
 
+A `characterBadge` element marked `data-addon-accent="danger"` turns its
+card's or row's border to the danger colour (decision 0081): the card
+carries `data-addon-accent-host` and a global `:has()` rule does the rest.
+
 `portrait` (decision 0058) is the one slot that wraps rather than adds:
 `children` is the app's own portrait, which the add-on draws when it has
 nothing to change. Core renders it through `core/addons/PortraitSlot.tsx`
@@ -110,7 +114,17 @@ Polymorph and disguises: `useCampaignCharacters(campaignId)`,
 characterId, member)`, `isAddOnMember(...)` (outside React, for hooks),
 `useAddOnMechanics`' `appliesTo(key, characterId)` and `setValue` (the DM
 only), and `useAddOnSettings(addonId)`. And `readCharacterAddOnData(meta, characterId, fallback)` to read a
-character's data from a hook.
+character's data from a hook, and `readAddOnMeters(campaignId, addonId,
+characterId)` for their meter values by key, each with whether it
+applies. `requestRoll(request)` sends a roll request as the DM; it may
+carry `onFail` (a character meter the database sets when the total misses
+the DC) and a `key` that makes a repeat send nothing (decision 0081).
+
+The transition kit (decisions 0056, 0080): `Burst`, `burstSet(count,
+scale, { colours, aspect })` and `jitter` draw the particle burst Wild
+Forms' leaves and Crimson Thirst's drops share. Particles swirl in, cover
+the portrait for the change, and scatter over 1.1 s (`--burst-ms` to
+stretch it); with reduced motion, draw none and fade in 150 ms.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.
@@ -121,13 +135,18 @@ from another campaign (on the Characters page, say) gets no badge.
 | -------------------- | ------------------------------------------------------- |
 | `onRest`             | After a short or long rest, after the campaign triggers |
 | `onTurnStart`        | After a turn advances, on the device that advanced it   |
+| `onTurnStartDM`      | On every DM screen showing the encounter, each new turn |
 | `onAbilityUsed`      | After a campaign ability is applied (not requested)     |
 | `characterPortrait`  | When a character card draws its portrait                |
 | `restLimit`          | As a rest begins: a reason it heals nothing, or null    |
 | `onCharacterCreated` | After the creator saves, with the `creatorStep` choice  |
 
 `onTurnStart` runs once, on the device that pressed Next turn, not on
-every screen, so a hook that writes data writes it once. `onRest` likewise
+every screen, so a hook that writes data writes it once. A player may end
+their own turn, so a write only the DM may make belongs in
+`onTurnStartDM` (decision 0081): it runs on each DM screen when the turn
+moves, but never for the turn a screen opened on. Several DM screens may
+each run it, so key what it writes. `onRest` likewise
 runs only on the resting device; to show something on the others, send a
 campaign signal from it.
 
