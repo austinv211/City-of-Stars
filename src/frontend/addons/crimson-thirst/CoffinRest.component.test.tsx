@@ -65,7 +65,7 @@ describe("CoffinRest", () => {
     expect(coffin(container)).toBeNull();
   });
 
-  it("R10: with reduced motion only the rose fades in and out, in 0.9 s", () => {
+  it("R10: with reduced motion only the rose shows, still, for 0.9 s", () => {
     sdk.reduced = true;
     const { container } = render(<CoffinRest campaignId="c" characterId="me" size="sheet" round />);
     hear("coffin", { characterId: "me" });

@@ -1,6 +1,6 @@
-/* The coffin rest (decision 0084). --ct-rest is the scene's length: 3.2 s,
-   or 0.9 s with reduced motion, when only the rose fades in and out. Night
-   falls, the lid slides down over the portrait, rests, and lifts. */
+/* The coffin rest (decision 0084). --ct-rest is the scene's length, 3.2 s:
+   night falls, the lid slides down over the portrait, rests, and lifts.
+   With reduced motion the rose shows still for 0.9 s, unanimated. */
 @keyframes ct-night {
   0% { opacity: 0; }
   15% { opacity: 1; }
@@ -13,13 +13,8 @@
   78% { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(-120%); opacity: 0; }
 }
-@keyframes ct-rose {
-  0%, 100% { opacity: 0; }
-  30%, 70% { opacity: 1; }
-}
 .ct-night { animation: ct-night var(--ct-rest) ease both; }
 .ct-lid {
   clip-path: polygon(32% 0, 68% 0, 92% 24%, 74% 100%, 26% 100%, 8% 24%);
   animation: ct-lid var(--ct-rest) cubic-bezier(0.6, 0, 0.3, 1) both;
 }
-.ct-rose { animation: ct-rose var(--ct-rest) ease both; }

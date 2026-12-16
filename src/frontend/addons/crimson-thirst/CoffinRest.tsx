@@ -78,11 +78,13 @@ export function CoffinRest({
           className={`pointer-events-none absolute inset-0 overflow-hidden${round ? " rounded-full" : ""}`}
           style={style}
         >
+          {/* With reduced motion the app stills every animation at its last
+              frame, which would hide the night and rose: draw them still. */}
           <div
-            className="ct-night absolute inset-0"
+            className={`absolute inset-0${reduced ? "" : " ct-night"}`}
             style={{ background: "oklch(0.12 0.04 270 / 0.75)" }}
           />
-          {reduced ? <Rose className="ct-rose" /> : <Lid />}
+          {reduced ? <Rose /> : <Lid />}
           {size !== "avatar" && <SkipButton onSkip={coffin.skip} />}
         </div>
       )}
@@ -110,9 +112,9 @@ function Lid() {
 }
 
 /** Lucide Lab's rose: no icon set has a coffin (decision 0084). */
-function Rose({ className = "" }: { className?: string }) {
+function Rose() {
   return (
-    <div data-rose className={`absolute inset-0 flex items-center justify-center ${className}`}>
+    <div data-rose className="absolute inset-0 flex items-center justify-center">
       <Icon
         iconNode={flowerRoseSingle}
         aria-hidden
