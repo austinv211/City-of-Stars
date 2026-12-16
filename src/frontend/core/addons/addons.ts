@@ -4,6 +4,7 @@ import {
   type AddOn,
   type HookContext,
   type HookName,
+  type RestContext,
   type SettingsSchema,
   type SlotName,
   type SlotProps,
@@ -87,6 +88,25 @@ export async function restLimit(
       if (reason) return reason;
     } catch (error) {
       console.warn(`Add-on ${addon.id}: restLimit failed`, error);
+    }
+  }
+  return null;
+}
+
+/**
+ * The first add-on that plays its own scene for this rest, or null
+ * (decision 0085). A claim that fails counts as no, so a broken add-on
+ * never takes another's scene away.
+ */
+export async function restSceneBy(
+  addons: readonly AddOn[],
+  ctx: RestContext,
+): Promise<string | null> {
+  for (const addon of addons) {
+    try {
+      if (await addon.hooks?.claimsRestScene?.(ctx)) return addon.id;
+    } catch (error) {
+      console.warn(`Add-on ${addon.id}: claimsRestScene failed`, error);
     }
   }
   return null;

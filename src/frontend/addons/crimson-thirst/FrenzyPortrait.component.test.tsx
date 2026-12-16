@@ -21,6 +21,7 @@ vi.mock("@/addons/sdk", async (original) => ({
     save: vi.fn(),
   }),
   useReducedMotion: () => sdk.reduced,
+  useCampaignSignal: vi.fn(),
 }));
 
 function view() {
@@ -70,7 +71,7 @@ describe("FrenzyPortrait", () => {
     const scene = container.querySelector("[data-scene=frenzy]");
     expect(scene).not.toBeNull();
     expect(scene?.querySelectorAll("[data-particle]").length).toBeGreaterThan(8);
-    expect(screen.getByRole("status")).toHaveTextContent("Frenzied");
+    expect(screen.getByText("Frenzied")).toHaveAttribute("role", "status");
     act(() => {
       vi.advanceTimersByTime(1100);
     });

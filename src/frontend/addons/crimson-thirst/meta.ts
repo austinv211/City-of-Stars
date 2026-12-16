@@ -7,6 +7,8 @@ export const HEAL = "heal";
 export const FRENZY = "frenzy";
 export const FEED = "feed";
 export const BLOOD = "blood";
+/** The campaign signal that plays a vampire's coffin rest (decision 0085). */
+export const COFFIN = "coffin";
 
 /** Hunger's range (decision 0038): frenzy threatens at the top. */
 export const HUNGER_MAX = 5;

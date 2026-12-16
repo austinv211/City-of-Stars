@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import { MoonStar, Music } from "lucide-react";
-import type { PortraitSize } from "@/addons/sdk";
+import { SkipButton, type PortraitSize } from "@/addons/sdk";
 import { restBits, restMs, type RestScene } from "./restScenes";
-import { SkipButton } from "./SkipButton";
 import type { Playing } from "./useRestScene";
 
 const STAR = "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z";

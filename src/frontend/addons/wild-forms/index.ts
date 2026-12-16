@@ -75,8 +75,12 @@ const mechanics: AddOnBundle = {
   ],
 };
 
-/** Tells the campaign's screens to play the character's rest scene (R8, decision 0068). */
-async function onRest({ campaignId, characterId, kind }: HookContext["onRest"]) {
+/**
+ * Tells the campaign's screens to play the character's rest scene (R8,
+ * decision 0068), unless another add-on plays its own (decision 0085).
+ */
+async function onRest({ campaignId, characterId, kind, sceneBy }: HookContext["onRest"]) {
+  if (sceneBy && sceneBy !== meta.id) return;
   const data = await readCharacterAddOnData<FormArtData>(meta, characterId, NO_ART);
   const signal: RestSignal = { characterId, kind, scene: data.restScene };
   sendCampaignSignal(campaignId, "rest", signal);

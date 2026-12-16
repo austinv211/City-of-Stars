@@ -137,6 +137,7 @@ scale, { colours, aspect })` and `jitter` draw the particle burst Wild
 Forms' leaves and Crimson Thirst's drops share. Particles swirl in, cover
 the portrait for the change, and scatter over 1.1 s (`--burst-ms` to
 stretch it); with reduced motion, draw none and fade in 150 ms.
+`SkipButton` covers a portrait during a scene, so a tap skips it.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.
@@ -151,6 +152,7 @@ from another campaign (on the Characters page, say) gets no badge.
 | `onAbilityUsed`      | After a campaign ability is applied (not requested)     |
 | `characterPortrait`  | When a character card draws its portrait                |
 | `restLimit`          | As a rest begins: a reason it heals nothing, or null    |
+| `claimsRestScene`    | Before `onRest`: whether it plays its own rest scene    |
 | `onCharacterCreated` | After the creator saves, with the `creatorStep` choice  |
 
 `onTurnStart` runs once, on the device that pressed Next turn, not on
@@ -161,6 +163,13 @@ moves, but never for the turn a screen opened on. Several DM screens may
 each run it, so key what it writes. `onRest` likewise
 runs only on the resting device; to show something on the others, send a
 campaign signal from it.
+
+`claimsRestScene` (decision 0085) lets one add-on's rest scene replace the
+others'. Core asks each add-on in order; the first to say yes is passed to
+every `onRest` as `sceneBy` (or null), and an add-on whose scene wasn't
+claimed by it stays quiet. A claim that fails counts as no. Crimson Thirst
+claims a vampire's long rest; Wild Forms plays only when `sceneBy` is null
+or its own.
 
 `restLimit` (decision 0079) is asked when the sheet loads, to show the
 reason, and **again as each rest begins**: the DM may have turned the

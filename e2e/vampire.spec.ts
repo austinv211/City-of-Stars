@@ -347,3 +347,36 @@ test("R5, R7: a vampire feeds deep on a combatant the DM approves, then sires th
     await expect(feed.getByText(`${shown} rises as a vampire.`)).toBeVisible();
   });
 });
+
+test("R10: a vampire's long rest closes the coffin on every screen, in place of their Wild Forms scene", async ({
+  openAs,
+  campaign,
+}) => {
+  test.setTimeout(120_000);
+  const hero = campaign.characters.player1;
+  const dm = await openAs("dm");
+  await switchOn(dm);
+  const wildForms = dm.getByRole("switch", { name: "Wild Forms" });
+  await wildForms.click();
+  await expect(wildForms).toHaveAttribute("aria-checked", "true");
+  await dm.goto(`/dm/characters/${hero.id}`);
+  await dm
+    .getByRole("region", { name: "Vampire" })
+    .getByRole("button", { name: "Turn into a vampire" })
+    .click();
+  await expect(dm.getByText("Hunger 1 / 5")).toBeVisible();
+
+  const page = await openAs("player1");
+  await page.goto(`/characters/${hero.id}`);
+  await new AppShell(page).expectSignedIn();
+  await expect(page.getByRole("group", { name: "Rest scene" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Long Rest", exact: true }).click();
+  const mine = page.locator("[data-rest='coffin']").first();
+  await expect(mine).toBeAttached();
+  await expect(page.getByText("Long rest, in the coffin.")).toBeAttached();
+  await expect(dm.locator("[data-rest='coffin']").first()).toBeAttached();
+  await expect(page.locator("[data-rest='campfire']")).toHaveCount(0);
+  await expect(dm.locator("[data-rest='campfire']")).toHaveCount(0);
+  await expect(mine).toBeHidden({ timeout: 6_000 });
+});

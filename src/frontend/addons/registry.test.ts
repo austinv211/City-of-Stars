@@ -63,6 +63,7 @@ describe("registry (R1, R3, R10)", () => {
       campaignId: "c",
       characterId: "x",
       kind: "long",
+      sceneBy: null,
     });
     await runHook([example], "onTurnStart", {
       campaignId: "c",
