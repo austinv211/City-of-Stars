@@ -3,7 +3,7 @@ import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { indexContent } from "@/lib/ruleset/engine";
 import type { CharacterWithScores } from "../types/character.types";
 import { finalAbilityScores } from "../types/character.types";
-import { formAttacks, inForm, shapeShiftUpdate } from "./shapeShift";
+import { formAttacks, inForm, shapeShiftUpdate, transformed } from "./shapeShift";
 
 /** Shape-shifted sheets (plan choices-follow-ups R2; decision 0020). */
 
@@ -48,6 +48,39 @@ const final = (c: CharacterWithScores) => {
   );
 };
 
+describe("transformed", () => {
+  const as = (kind: string, form: string) =>
+    ({
+      ...druid,
+      transformation: { kind, form, started_at: "", by: null },
+    }) as unknown as CharacterWithScores;
+
+  it("Wild Forms R6: Wild Shape and a full ultimate form both take a stat block", () => {
+    expect(transformed(as("wild_shape", "wolf"))).toEqual({
+      kind: "wild_shape",
+      statBlock: "wolf",
+      noSpells: true,
+    });
+    expect(transformed(as("ultimate", "owlbear"))).toEqual({
+      kind: "ultimate",
+      statBlock: "owlbear",
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R6: a hybrid keeps the character's numbers and can't cast", () => {
+    expect(transformed(as("ultimate", "hybrid:giant-spider"))).toEqual({
+      kind: "ultimate",
+      statBlock: null,
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R6: as themselves, nothing changes", () => {
+    expect(transformed({ ...druid, transformation: null })).toBeNull();
+  });
+});
+
 describe("inForm", () => {
   const shifted = inForm(druid, wolf);
 
@@ -90,7 +123,9 @@ describe("shapeShiftUpdate", () => {
 
   it("R1c: Temporary HP equal to the Druid level, never lowering what's there", () => {
     expect(shapeShiftUpdate(druid, "wolf", 3, "u1", at).hp_temp).toBe(3);
-    expect(shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3, "u1", at).hp_temp).toBe(7);
+    expect(
+      shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3, "u1", at).hp_temp,
+    ).toBe(7);
   });
 
   it("R1f: the form is stored as a wild_shape transformation", () => {

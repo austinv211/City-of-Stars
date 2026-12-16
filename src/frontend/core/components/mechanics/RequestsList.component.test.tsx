@@ -14,6 +14,7 @@ const request: AbilityRequest = {
   created_at: "",
   answered_at: null,
   answered_by: null,
+  details: null,
 };
 const notice: Notice = {
   id: "n1",
@@ -50,6 +51,27 @@ describe("RequestsList", () => {
       screen.getByRole("button", { name: "Decline Jump-Cut for Dana Cortez" }),
     );
     expect(onAnswer).toHaveBeenCalledWith("r1", false);
+  });
+
+  it("Wild Forms R6: a request to take a form says which form", () => {
+    render(
+      <RequestsList
+        isDM
+        requests={[
+          {
+            ...request,
+            details: { transformation: { kind: "ultimate", form: "owlbear" } },
+          },
+        ]}
+        notices={[]}
+        names={{ ...names, form: (key) => (key === "owlbear" ? "Owlbear" : key) }}
+        onAnswer={vi.fn()}
+        onDismiss={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Dana Cortez wants to use Jump-Cut as Owlbear"),
+    ).toBeInTheDocument();
   });
 
   it("R5: trigger notices are shown to the DM and can be dismissed", async () => {
@@ -113,7 +135,9 @@ describe("RequestsList", () => {
         onRequestRoll={onRequestRoll}
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Request a roll from Dana Cortez" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Request a roll from Dana Cortez" }),
+    );
     expect(onRequestRoll).toHaveBeenCalledWith(notice);
   });
 });

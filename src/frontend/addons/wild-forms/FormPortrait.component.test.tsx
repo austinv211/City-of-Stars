@@ -11,7 +11,12 @@ const sdk = vi.hoisted(() => ({
 vi.mock("@/addons/sdk", async (original) => ({
   ...(await original<typeof import("@/addons/sdk")>()),
   useReducedMotion: () => sdk.reduced,
-  useFormNames: () => (key: string) => (key === "wolf" ? "Wolf" : key),
+  useFormNames: () => (key: string) =>
+    ({
+      wolf: "Wolf",
+      owlbear: "Owlbear",
+      "hybrid:giant-spider": "Giant Spider hybrid",
+    })[key] ?? key,
   useCharacterAddOnData: () => ({
     data: { art: sdk.art },
     loaded: true,
@@ -110,6 +115,36 @@ describe("FormPortrait (R2, R3)", () => {
     const { rerender } = render(<Sheet form={null} />);
     rerender(<Sheet form={{ kind: "wild_shape", form: "elk" }} />);
     expect(screen.getByRole("status")).toHaveTextContent("Now an elk");
+  });
+
+  it("R6: an ultimate form wears the gold crest around its emblem", () => {
+    render(<Sheet form={{ kind: "ultimate", form: "owlbear" }} />);
+    const face = screen.getByRole("img", { name: "Owlbear" });
+    expect(face).toHaveAttribute("data-crest", "owlbear");
+  });
+
+  it("R6: a hybrid keeps the character's portrait, with the creature's sigil", () => {
+    render(<Sheet form={{ kind: "ultimate", form: "hybrid:giant-spider" }} />);
+    expect(screen.getByRole("img", { name: "Isolde" })).toBeVisible();
+    expect(screen.getByRole("img", { name: "Giant Spider hybrid" })).toHaveAttribute(
+      "data-sigil",
+      "Spider",
+    );
+  });
+
+  it("R6: becoming an ultimate form plays the longer gold scene", () => {
+    const { container, rerender } = render(<Sheet form={null} />);
+    rerender(<Sheet form={{ kind: "ultimate", form: "owlbear" }} />);
+    expect(container.querySelector("[data-scene='ultimate']")).toHaveClass("wf-gold");
+    expect(container.querySelector("[data-flare]")).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(1100);
+    });
+    expect(container.querySelector("[data-scene]")).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(container.querySelector("[data-scene]")).toBeNull();
   });
 
   it("R2: without a form, the app's portrait shows as it is", () => {

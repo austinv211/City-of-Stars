@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
-import type { AbilityRequest, Notice } from "@/core/lib/mechanics";
+import { requestedForm, type AbilityRequest, type Notice } from "@/core/lib/mechanics";
 
 export interface RequestNames {
   ability: (id: string) => string;
   character: (id: string | null) => string;
+  /** A form's display name, for a request that takes one. */
+  form?: (key: string) => string;
 }
 
 function RequestRow({
@@ -20,6 +22,8 @@ function RequestRow({
   const [busy, setBusy] = useState(false);
   const ability = names.ability(request.ability_id);
   const who = names.character(request.character_id);
+  const form = requestedForm(request.details);
+  const as = form ? ` as ${names.form?.(form.form) ?? form.form}` : "";
   async function answer(approve: boolean) {
     setBusy(true);
     try {
@@ -32,6 +36,7 @@ function RequestRow({
     <li className="flex items-center gap-2 border-t border-border py-3">
       <span className="flex-1 text-sm">
         {who} wants to use {ability}
+        {as}
       </span>
       <Button
         size="icon"

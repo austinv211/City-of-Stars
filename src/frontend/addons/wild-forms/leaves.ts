@@ -19,6 +19,8 @@ const COLOURS = [
   "oklch(0.8 0.13 135)",
   "oklch(0.78 0.14 80)",
 ];
+/** An ultimate form's burst mixes in bright gold leaves (decision 0059). */
+const BRIGHT_GOLD = "oklch(0.86 0.15 88)";
 
 /** A fixed jitter, not Math.random, so every play is the same scene. */
 const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
@@ -26,7 +28,7 @@ const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
 const tenth = (n: number) => Math.round(n * 10) / 10;
 
 /** The burst's leaves, `scale` 1 for the sheet's 128 px portrait. */
-export function leafSet(count: number, scale: number): Leaf[] {
+export function leafSet(count: number, scale: number, gold = false): Leaf[] {
   return Array.from({ length: count }, (_, i) => {
     const width = tenth((18 + jitter(i, 1) * 12) * scale);
     return {
@@ -38,8 +40,9 @@ export function leafSet(count: number, scale: number): Leaf[] {
       cover: Math.round((8 + jitter(i, 5) * 40) * scale),
       to: Math.round((95 + jitter(i, 6) * 45) * scale),
       delay: Math.round(jitter(i, 7) * 90),
-      // One leaf in seven is autumn gold; the rest cycle three greens.
-      colour: COLOURS[i % 7 === 3 ? 3 : i % 3],
+      // One leaf in seven is autumn gold; the rest cycle three greens. An
+      // ultimate form's burst turns every other leaf bright gold.
+      colour: gold && i % 2 === 1 ? BRIGHT_GOLD : COLOURS[i % 7 === 3 ? 3 : i % 3],
     };
   });
 }
@@ -47,3 +50,5 @@ export function leafSet(count: number, scale: number): Leaf[] {
 /** The sheet's big burst and the smaller one for cards and avatars. */
 export const SHEET_LEAVES = leafSet(18, 1);
 export const CARD_LEAVES = leafSet(7, 0.45);
+export const SHEET_GOLD_LEAVES = leafSet(18, 1, true);
+export const CARD_GOLD_LEAVES = leafSet(7, 0.45, true);

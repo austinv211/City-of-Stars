@@ -25,6 +25,7 @@ function t(p: Partial<Trigger>): Trigger {
     position: 0,
     created_at: "",
     addon_id: null,
+    event_condition: null,
     ...p,
   };
 }
@@ -38,6 +39,16 @@ describe("triggerSentence", () => {
   it("R5: rests read as a sentence", () => {
     expect(text(t({ effect: "subtract", amount: "1d6" }))).toBe(
       "When a long rest ends, subtract 1d6 from their Will of the Void.",
+    );
+  });
+
+  it("Wild Forms R5: an encounter's end, for anyone or only those in Wild Shape", () => {
+    const ended = t({ event_kind: "encounter_ended", effect: "add", amount: "1" });
+    expect(text(ended)).toBe(
+      "When an encounter ends, add 1 to their Will of the Void.",
+    );
+    expect(text({ ...ended, event_condition: "wild_shape" })).toBe(
+      "When an encounter ends with them in Wild Shape, add 1 to their Will of the Void.",
     );
   });
 
@@ -88,7 +99,13 @@ describe("triggerSentence", () => {
 
   it("R5: a message that ends its own sentence isn't given a second full stop", () => {
     expect(
-      text(t({ effect: "notify", message: "The ritual completes.", target_meter_id: null })),
+      text(
+        t({
+          effect: "notify",
+          message: "The ritual completes.",
+          target_meter_id: null,
+        }),
+      ),
     ).toBe('When a long rest ends, tell the DM "The ritual completes."');
   });
 

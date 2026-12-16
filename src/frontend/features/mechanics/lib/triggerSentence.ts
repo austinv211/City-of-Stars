@@ -20,6 +20,10 @@ function eventText(t: Trigger, n: SentenceNames): string {
       return `${n.meter(t.event_meter_id)} reaches ${String(t.event_value ?? 0)},`;
     case "short_rest":
       return "a short rest ends,";
+    case "encounter_ended":
+      return t.event_condition === "wild_shape"
+        ? "an encounter ends with them in Wild Shape,"
+        : "an encounter ends,";
     default:
       return "a long rest ends,";
   }

@@ -46,7 +46,7 @@ export function KnownForms({ keys }: { keys: readonly string[] }) {
             >
               Stat block
             </Button>
-            {shape?.canShift && !shape.form && (
+            {shape?.canShift && !shape.change && (
               <Button
                 variant="outline"
                 size="sm"

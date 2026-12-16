@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { useRuleset } from "@/features/characters/hooks/useRuleset";
 import { knownFormKeys } from "@/features/characters/lib/wildShapeRules";
+import { useFormBlocks } from "@/features/characters/hooks/useFormBlocks";
 
 /** A form a character knows, by key and display name. */
 export interface KnownForm {
@@ -9,13 +9,15 @@ export interface KnownForm {
   name: string;
 }
 
-/** The forms' display names from the ruleset, by key (decision 0058). */
-export function useFormNames(): (key: string) => string {
-  const { ruleset } = useRuleset();
-  return useMemo(
-    () => (key: string) => ruleset?.get("monster", key)?.name ?? key,
-    [ruleset],
-  );
+/**
+ * The forms' display names from the ruleset, by key; hybrids say so
+ * (decision 0061). Beasts are always known; pass any other keys you'll name
+ * (an ultimate form) so their blocks are read.
+ */
+export function useFormNames(
+  keys: readonly (string | null | undefined)[] = [],
+): (key: string) => string {
+  return useFormBlocks(keys).label;
 }
 
 /** The Wild Shape forms a character has picked (decision 0058). */

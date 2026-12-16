@@ -1,9 +1,22 @@
 import { createLucideIcon } from "lucide-react";
 
 /**
- * Three icons from Lucide Lab (ISC, licence in LUCIDE-LAB-LICENSE.txt),
+ * Four icons from Lucide Lab (ISC, licence in LUCIDE-LAB-LICENSE.txt),
  * copied as data so the add-on needs no new dependency (decision 0057).
  */
+export const Owl = createLucideIcon("Owl", [
+  ["ellipse", { cx: "12", cy: "9", rx: "8", ry: "7", key: "owl-0" }],
+  [
+    "path",
+    { d: "M12 9a4 4 0 1 1 8 0v12h-4C9.4 21 4 15.6 4 9a4 4 0 1 1 8 0v1", key: "owl-1" },
+  ],
+  ["path", { d: "M8 9h.01", key: "owl-2" }],
+  ["path", { d: "M16 9h.01", key: "owl-3" }],
+  ["path", { d: "M20 21a3.9 3.9 0 1 1 0-7.8", key: "owl-4" }],
+  ["path", { d: "M10 19.4V22", key: "owl-5" }],
+  ["path", { d: "M14 20.85V22", key: "owl-6" }],
+]);
+
 export const BearFace = createLucideIcon("BearFace", [
   ["path", { d: "m6 7 .5.5", key: "bear-face-0" }],
   ["path", { d: "m18 7-.5.5", key: "bear-face-1" }],

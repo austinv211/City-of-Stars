@@ -37,9 +37,37 @@ by a migration; nothing in the app knows about the Void any more.
 - **Who may use an ability is enforced in `use_ability`**, not just hidden
   in the UI: `dm` only the DM, `approval` makes a request for the owner,
   `player` applies for the owner.
+- **An ability can need a meter value** (`requires_meter_id`,
+  `requires_value`; Wild Forms decision 0060). `mechanics_require` checks
+  it when the ability is used and again when the DM approves, so a meter
+  that fell in between refuses the approval.
+- **A transforming ability carries its form** (`transforms`). `use_ability`
+  takes `p_details` `{ "transformation": { "kind", "form" } }` (kind
+  `ultimate` or `polymorph`); other abilities refuse details. The request
+  keeps them in `ability_requests.details`. Applying sets the character's
+  `transformation` first, then the cost and triggers, in one transaction.
+  Core's sheet and encounter lists hide these abilities; their add-on draws
+  the button.
 - **Every value change is logged.** Character meters go to
   `character_audit_log` with a `cause`; party meters to `campaign_log`
   (DM only).
+
+## Events
+
+`ability_used`, `meter_reaches`, `short_rest`, `long_rest` and
+`encounter_ended`. The last fires once per character in an encounter that
+goes from active to completed (trigger `encounters_mechanics_ended`). With
+`event_condition` `wild_shape` it fires only for a character still in Wild
+Shape then; the log's cause says "Ended an encounter in Wild Shape".
+
+## Add-on rows
+
+Rows an add-on bundle installed keep their bundle key in `addon_key`
+(unique per campaign and add-on), so the add-on finds its own meter or
+ability: the SDK's `useAddOnMechanics(campaignId, addonId)` looks them up
+by key. An add-on switched on before its module had a bundle gets it from
+`sync_addon_bundle`, which the DM's app calls once a session; it installs
+only while nothing of the add-on exists.
 
 ## Gotchas
 

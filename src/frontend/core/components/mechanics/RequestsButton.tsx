@@ -11,9 +11,11 @@ import {
 import { useCampaign } from "@/core/context/CampaignContext";
 import { useCharacterNames } from "@/core/hooks/useCharacterNames";
 import { useMechanics } from "@/core/hooks/useMechanics";
+import { useFormBlocks } from "@/features/characters/hooks/useFormBlocks";
+import { requestedForm } from "@/core/lib/mechanics";
 import { answerAbilityRequest, dismissNotice } from "@/core/lib/mechanicsApi";
 import { cn } from "@/lib/utils";
-import { RequestsList } from "./RequestsList";
+import { RequestsList, type RequestNames } from "./RequestsList";
 import { NoticeRollDialog } from "../rolls/NoticeRollDialog";
 import type { Notice } from "@/core/lib/mechanics";
 import { WaitingRolls } from "../rolls/WaitingRolls";
@@ -21,6 +23,16 @@ import { useWaitingRolls } from "@/core/hooks/useWaitingRolls";
 import { useAddOnNotices } from "@/core/hooks/useAddOnNotices";
 import { useAddOnRegistry } from "@/core/addons/addOnsState";
 import { AddOnNotices } from "../addons/AddOnNotices";
+
+/**
+ * The list with form names, read only once the dialog opens (decision 0060).
+ */
+function RequestsWithForms(
+  p: Omit<Parameters<typeof RequestsList>[0], "names"> & { names: RequestNames },
+) {
+  const blocks = useFormBlocks(p.requests.map((r) => requestedForm(r.details)?.form));
+  return <RequestsList {...p} names={{ ...p.names, form: blocks.label }} />;
+}
 
 /**
  * The request badge (R7): on every page, the count of what waits on the DM
@@ -73,7 +85,7 @@ export function RequestsButton({ className }: { className?: string }) {
               <WaitingRolls rolls={rolls} onPick={() => setOpen(false)} />
             )}
             {(others === 0 || m.requests.length + m.notices.length > 0) && (
-              <RequestsList
+              <RequestsWithForms
                 isDM={isDM}
                 requests={m.requests}
                 notices={m.notices}
@@ -86,7 +98,7 @@ export function RequestsButton({ className }: { className?: string }) {
                   await answerAbilityRequest(id, approve);
                 }}
                 onDismiss={(id) => void dismissNotice(id)}
-              onRequestRoll={isDM && campaign ? setRollFor : undefined}
+                onRequestRoll={isDM && campaign ? setRollFor : undefined}
               />
             )}
           </ResponsiveDialogBody>

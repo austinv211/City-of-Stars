@@ -1,6 +1,6 @@
 # 0055 — Stage 3 ships as four stacked PRs
 
-- **Status:** Accepted
+- **Status:** Accepted; the 3c row is superseded by [0062](0062-split-3c.md)
 - **Date:** 2026-12-15
 - **Plan:** [wild-forms-addon](../plans/wild-forms-addon.md)
 

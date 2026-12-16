@@ -78,6 +78,30 @@ export function loadRuleset(
   return once(cache, ruleset, () => fetchRuleset(client, ruleset));
 }
 
+const oneMonster = new Map<string, Promise<MonsterContent | null>>();
+
+/**
+ * One stat block by key, for a form that isn't a Beast (an ultimate form,
+ * Wild Forms decision 0061), without loading every monster.
+ */
+export function loadMonster(
+  client: SupabaseClient,
+  ruleset: string,
+  key: string,
+): Promise<MonsterContent | null> {
+  return once(oneMonster, `${ruleset}:${key}`, async () => {
+    const { data, error } = await client
+      .from("ruleset_content")
+      .select("data")
+      .eq("ruleset", ruleset)
+      .eq("kind", "monster")
+      .eq("key", key)
+      .maybeSingle<{ data: unknown }>();
+    if (error) throw new Error(`Couldn't load ${key}: ${error.message}`);
+    return data ? Monster.parse(data.data) : null;
+  });
+}
+
 const monsterCache = new Map<string, Promise<MonsterContent[]>>();
 
 /**

@@ -83,3 +83,32 @@ export async function setUses(id: string, current: number) {
     "uses",
   );
 }
+
+/** Sets a character's Evolution (Wild Forms' bundle meter) directly. */
+export async function setEvolution(
+  campaignId: string,
+  characterId: string,
+  value: number,
+) {
+  const db = admin();
+  const meter = must(
+    await db
+      .from("campaign_meters")
+      .select("id")
+      .eq("campaign_id", campaignId)
+      .eq("addon_key", "evolution")
+      .single(),
+    "evolution meter",
+  );
+  must(
+    await db
+      .from("meter_values")
+      .upsert(
+        { meter_id: meter.id, character_id: characterId, value },
+        { onConflict: "meter_id,character_id" },
+      )
+      .select("id")
+      .single(),
+    "evolution",
+  );
+}

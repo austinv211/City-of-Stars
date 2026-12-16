@@ -21,6 +21,7 @@ const will: Meter = {
   position: 0,
   created_at: "",
   addon_id: null,
+  addon_key: null,
 };
 const align: Meter = {
   ...will,
@@ -44,6 +45,10 @@ const wrap: Ability = {
   position: 0,
   created_at: "",
   addon_id: null,
+  addon_key: null,
+  requires_meter_id: null,
+  requires_value: null,
+  transforms: false,
 };
 
 describe("MeterDialog", () => {
@@ -137,6 +142,7 @@ describe("TriggerEditor", () => {
     position: 0,
     created_at: "",
     addon_id: null,
+    event_condition: null,
   };
 
   function setup(t: Trigger = base) {

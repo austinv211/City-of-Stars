@@ -1,10 +1,13 @@
 # Wild Forms add-on
 
-- **Branches:** four stacked PRs (decision
-  [0055](../decisions/0055-stage-3-stacked-prs.md)):
+- **Branches:** stacked PRs (decisions
+  [0055](../decisions/0055-stage-3-stacked-prs.md),
+  [0062](../decisions/0062-split-3c.md)):
   `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
-  `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-polymorph` (3d)
-- **Status:** Agreed for 3a; 3b–3d each start after their demo
+  `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
+  `feature/wild-forms-polymorph` (3d)
+- **Status:** 3a merged; 3b in review; 3c built (stacked on 3b); 3c2
+  next; 3d starts after demo 4
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -18,7 +21,11 @@
   [0055](../decisions/0055-stage-3-stacked-prs.md),
   [0056](../decisions/0056-transformation-scene.md),
   [0057](../decisions/0057-form-icons.md),
-  [0058](../decisions/0058-portrait-slot.md)
+  [0058](../decisions/0058-portrait-slot.md),
+  [0059](../decisions/0059-ultimate-presets.md),
+  [0060](../decisions/0060-evolution-and-approval.md),
+  [0061](../decisions/0061-ultimate-and-hybrid-rules.md),
+  [0062](../decisions/0062-split-3c.md)
 
 ## User story
 
@@ -82,21 +89,28 @@ general name.
   shows its creature group's icon (decision
   [0057](../decisions/0057-form-icons.md)), not one per beast. (Disguise
   art comes with disguises in 3d.)
-- **R4:** **Custom forms.** The DM adds forms to the campaign, starting
-  from any SRD Beast's stat block or from scratch, and chooses which
-  Druids may know them. Custom forms obey the same rules as SRD forms
-  unless marked as ultimate.
-- **R5:** **Evolution meter.** A character meter (stage 1), 0–10: +1 for
-  each shape-shift that lasts a whole encounter, plus points the DM awards
-  (decision [0037](../decisions/0037-wild-forms-scope.md)). When it's
-  full, the DM can unlock an **ultimate form** for that character; using
-  it empties the meter.
+- **R4:** **Custom forms** (3c2). The DM adds forms to the campaign,
+  starting from any SRD Beast's stat block or from scratch, and chooses
+  which Druids know them; a granted form is known at once, on top of the
+  Druid's picks. Custom forms obey the same rules as SRD forms unless
+  marked as ultimate; breaking a limit warns but saves (decision
+  [0062](../decisions/0062-split-3c.md)).
+- **R5:** **Evolution meter.** A character meter (stage 1), 0–10: +1 when
+  an encounter ends with the Druid in Wild Shape, plus points the DM
+  awards (decisions [0037](../decisions/0037-wild-forms-scope.md),
+  [0060](../decisions/0060-evolution-and-approval.md)). When it's full,
+  the DM can unlock an **ultimate form** for that character, for good;
+  each use needs a full meter and the DM's approval, and empties it.
 - **R6:** **Ultimate forms.** An ultimate extension of Wild Shape that
   stays within D&D: presets grounded in SRD creatures, plus DM-made ones.
   An ultimate form is a full form (its own stat block) or a **hybrid**:
   the character keeps their stats and gains listed abilities, speeds and
   attacks (e.g. spider limbs: a climb speed and a bite). Using one always
-  needs the DM's approval. No kaiju or giant-monster forms.
+  needs the DM's approval. No kaiju or giant-monster forms. Presets: young
+  dragon (grows at level 11), giant spider hybrid, owlbear (decision
+  [0059](../decisions/0059-ultimate-presets.md)); hybrids can't cast
+  spells, and both kinds end like Wild Shape (decision
+  [0061](../decisions/0061-ultimate-and-hybrid-rules.md)).
 - **R7:** **Polymorph and disguises.** A polymorphed character takes the
   target creature's stats, reusing the shape-shift maths, with the same
   scene. A disguise (Disguise Self, a disguise kit) changes only the
@@ -152,6 +166,16 @@ Four-lens review of this plan, 2026-12-15.
 | UX engineer   | A visual-only change leaves screen-reader users unaware of the new form.                          | blocking | R2: announcement                                    |
 | UX engineer   | The scene must not hold up a turn in an encounter.                                                | note     | R2: under 2 s, skippable                            |
 
+Four-lens review of demo 3, 2026-12-15.
+
+| Lens          | Finding                                                                              | Kind     | Resolution                                        |
+| ------------- | ------------------------------------------------------------------------------------ | -------- | ------------------------------------------------- |
+| Product owner | Three presets must each play differently and stay rare.                              | note     | Flier, hybrid, brute; DM approves each use (0059) |
+| Head artist   | No dragon icon exists in lucide or Lucide Lab.                                       | note     | Flame emblem in a gold crest; player art inside   |
+| Tech lead     | An approved request can't say which form, and the engine can't require a full meter. | blocking | Generic engine additions (0060)                   |
+| Tech lead     | Custom forms need core to read add-on stat blocks.                                   | note     | Split to 3c2 (0062)                               |
+| UX engineer   | The meter and the DM's request must be announced, not only drawn.                    | blocking | `role="meter"` with a label; request announced    |
+
 ## Test plan
 
 | Req      | Test                                                                                                          | Layer     |
@@ -163,10 +187,14 @@ Four-lens review of this plan, 2026-12-15.
 | R3       | `groups.test.ts`: every SRD Beast's creature group                                                            | unit      |
 | R2       | `PortraitSlot.component.test.tsx`: the slot wraps, falls back, passes the form                                | component |
 | R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                                       | unit      |
-| R5, R6   | `wild-forms.spec.ts`: meter fills, DM unlocks, ultimate used, meter empties                                   | e2e       |
-| R6       | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks                                             | unit      |
+| R5, R6   | `wild-forms-ultimate.spec.ts`: meter fills, DM unlocks, player asks, DM approves, form shows, meter empties   | e2e       |
+| R5, R6   | `ultimate-forms.db.test.ts`: required value, transforming requests, encounter-ended trigger, end rules, sync  | db        |
+| R6       | `presets.test.ts`: preset keys by level; hybrid numbers from the character                                    | unit      |
+| R6       | `shapeShift.test.ts`: a full form takes a stat block, a hybrid keeps the character's own, neither casts       | unit      |
+| R6       | `UltimatePanel.component.test.tsx`: DM unlocks; player asks when full; waiting; hybrid limbs                  | component |
+| R6       | `RequestsList.component.test.tsx`, `CharacterMechanics.component.test.tsx`: form named; core hides it         | component |
 | R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                                  | unit      |
-| R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art                      | component |
+| R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art; R6 crest and sigil  | component |
 | R8       | `RestScene.component.test.tsx`: reduced motion skips; announcement read                                       | component |
 
 ## Manual testing

@@ -1,5 +1,5 @@
 import type { Ability, MonsterContent } from "@/lib/ruleset/schema";
-import { formSpeeds } from "@/lib/ruleset/wildShape";
+import { formSpeeds, HYBRID_PREFIX } from "@/lib/ruleset/wildShape";
 import {
   finalAbilityScores,
   type CharacterAttack,
@@ -15,10 +15,20 @@ import {
  * in place of the character while `wild_shape` names a form.
  */
 
-/** The Wild Shape form the character is in, if any (decision 0053). */
-export function wildShapeKey(character: CharacterWithScores | null): string | null {
+/**
+ * What the character's change means for the sheet (decisions 0020, 0061):
+ * Wild Shape and a full ultimate form take a stat block; a hybrid keeps the
+ * character's own numbers. None of them can cast spells.
+ */
+export function transformed(character: CharacterWithScores | null): {
+  kind: "wild_shape" | "ultimate";
+  statBlock: string | null;
+  noSpells: true;
+} | null {
   const t = character?.transformation;
-  return t?.kind === "wild_shape" ? t.form : null;
+  if (t?.kind !== "wild_shape" && t?.kind !== "ultimate") return null;
+  const hybrid = t.form.startsWith(HYBRID_PREFIX);
+  return { kind: t.kind, statBlock: hybrid ? null : t.form, noSpells: true };
 }
 
 const PHYSICAL: readonly Ability[] = ["strength", "dexterity", "constitution"];
