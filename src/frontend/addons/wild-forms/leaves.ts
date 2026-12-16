@@ -23,7 +23,7 @@ const COLOURS = [
 const BRIGHT_GOLD = "oklch(0.86 0.15 88)";
 
 /** A fixed jitter, not Math.random, so every play is the same scene. */
-const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
+export const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
 
 const tenth = (n: number) => Math.round(n * 10) / 10;
 

@@ -9,6 +9,7 @@ import {
   Sprout,
   type LucideIcon,
 } from "lucide-react";
+import { jitter } from "./leaves";
 
 /** How a scene's particles move (decision 0065). */
 export type RestMotion = "rise" | "twinkle" | "breathe" | "notes" | "leaves";
@@ -59,9 +60,6 @@ export interface RestBit {
   size: number;
   delay: number;
 }
-
-/** A fixed jitter, not Math.random, so every play is the same scene. */
-const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
 
 const BIT_SIZE: Record<RestMotion, number> = { rise: 6, twinkle: 6, notes: 14, leaves: 11, breathe: 0 };
 
