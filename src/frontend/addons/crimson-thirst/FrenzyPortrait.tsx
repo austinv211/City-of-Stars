@@ -127,25 +127,27 @@ function FrenzyFace({
   const { data } = useCharacterAddOnData<FrenzyArtData>(meta, characterId, NO_ART);
   const art = data.art;
   const shape = round ? "rounded-full" : "";
+  // Each layer fades on its own: fading a wrapper would cut the tint's blend
+  // off from the portrait under it, and show a flat disc mid-scene.
   const enter = entering && cx("ct-enter", reduced && "ct-quick");
   return (
-    <div className={cx("pointer-events-none absolute inset-0", enter)}>
+    <div className="pointer-events-none absolute inset-0">
       {art ? (
         <img
           src={art}
           alt="Frenzied"
-          className={cx("absolute inset-0 h-full w-full object-cover", shape)}
+          className={cx("absolute inset-0 h-full w-full object-cover", shape, enter)}
         />
       ) : (
         <span
           aria-hidden="true"
-          className={cx("absolute inset-0 mix-blend-color", shape)}
+          className={cx("absolute inset-0 mix-blend-color", shape, enter)}
           style={{ background: CRIMSON }}
         />
       )}
       <span
         aria-hidden="true"
-        className={cx("ct-pulse absolute inset-0 border-2", shape)}
+        className={cx("ct-pulse absolute inset-0 border-2", shape, enter)}
         style={{ borderColor: CRIMSON }}
       />
     </div>
