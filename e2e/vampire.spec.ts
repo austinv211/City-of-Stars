@@ -2,6 +2,8 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 import { AppShell } from "./pages/AppShell";
 import { CharacterWizardPage } from "./pages/CharacterWizardPage";
+import { DmEncountersPage } from "./pages/DmEncountersPage";
+import { EncounterPage } from "./pages/EncounterPage";
 import { admin, must } from "./support/admin";
 
 /**
@@ -130,4 +132,107 @@ test("R1: when the DM allows it, a new character can start as a vampire", async 
 
   const panel = page.getByRole("region", { name: "Vampire" });
   await expect(panel.getByText("Hunger 1 / 5")).toBeVisible();
+});
+
+/** Sets a vampire's meter straight in the database, as set-up. */
+async function setMeter(
+  campaignId: string,
+  characterId: string,
+  key: string,
+  value: number,
+) {
+  const meter = must(
+    await admin()
+      .from("campaign_meters")
+      .select("id")
+      .eq("campaign_id", campaignId)
+      .eq("addon_id", "crimson-thirst")
+      .eq("addon_key", key)
+      .single(),
+    `${key} meter`,
+  );
+  must(
+    await admin()
+      .from("meter_values")
+      .upsert(
+        { meter_id: meter.id, character_id: characterId, value },
+        {
+          onConflict: "meter_id,character_id",
+        },
+      )
+      .select(),
+    `${key} value`,
+  );
+}
+
+test("R3, R4, R9: at Hunger 5 a turn brings a frenzy save; failing it frenzies until the DM ends it", async ({
+  openAs,
+  campaign,
+}) => {
+  test.setTimeout(150_000);
+  const hero = campaign.characters.player1;
+  const dm = await openAs("dm");
+  await switchOn(dm);
+  await dm.goto(`/dm/characters/${hero.id}`);
+  await dm
+    .getByRole("region", { name: "Vampire" })
+    .getByRole("button", { name: "Turn into a vampire" })
+    .click();
+  await expect(dm.getByText("Hunger 1 / 5")).toBeVisible();
+  await setMeter(campaign.id, hero.id, "hunger", 5);
+
+  await test.step("R3: the vampire's turn sends the save, once", async () => {
+    const list = new DmEncountersPage(dm);
+    await list.goto();
+    await list.runTemplate("Goblin Ambush");
+    const encounter = new EncounterPage(dm);
+    // Wait for the opening turn to show: the run starts it just after the
+    // screen first loads, and clicking before then overshoots. Then move
+    // off it, since only a new turn sends the save.
+    await expect(encounter.turnBar).toContainText("'s turn");
+    const before = await encounter.turnBar.textContent();
+    await encounter.nextTurnButton.click();
+    await expect(encounter.turnBar).not.toHaveText(before ?? "");
+    await encounter.advanceTo(hero.name);
+    await expect
+      .poll(async () => {
+        const { count } = await admin()
+          .from("roll_requests")
+          .select("id", { count: "exact", head: true })
+          .eq("campaign_id", campaign.id);
+        return count;
+      })
+      .toBe(1);
+  });
+
+  const page = await openAs("player1");
+  await page.goto(`/characters/${hero.id}`);
+  await new AppShell(page).expectSignedIn();
+  const panel = page.getByRole("region", { name: "Vampire" });
+
+  await test.step("R3, R4: the player fails the DC 15 Wisdom save and frenzies", async () => {
+    const prompt = page.getByRole("region", {
+      name: "The DM asks for a Wisdom saving throw",
+    });
+    await expect(prompt.getByText("DC 15")).toBeVisible();
+    await prompt.getByRole("button", { name: "Table dice" }).click();
+    await prompt.getByLabel("What the d20 shows").fill("1");
+    await prompt.getByRole("button", { name: "Send" }).click();
+    await expect(panel.getByRole("status", { name: "Frenzied" })).toContainText(
+      "It ends when you feed or the DM ends it.",
+    );
+  });
+
+  await test.step("R9: the portrait turns crimson", async () => {
+    await expect(page.locator("[data-frenzied]").first()).toBeVisible();
+  });
+
+  await test.step("R4: the DM ends the frenzy; the player's sheet calms", async () => {
+    await dm.goto(`/dm/characters/${hero.id}`);
+    await dm.getByRole("button", { name: "End the frenzy" }).click();
+    await expect(
+      dm.getByRole("button", { name: "Call for a frenzy check" }),
+    ).toBeVisible();
+    await expect(panel.getByRole("status", { name: "Frenzied" })).toHaveCount(0);
+  });
 });

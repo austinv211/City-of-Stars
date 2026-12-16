@@ -3,7 +3,7 @@ import { CrimsonThirstArt } from "./Art";
 
 /**
  * The vampire add-on, named Crimson Thirst (decision 0051). The card lists
- * what has shipped; frenzy, feeding and the rest scene join it in 4b–4d
+ * what has shipped; feeding and the rest scene join it in 4c and 4d
  * (decision 0071).
  */
 export const listing: AddOnListing = {
@@ -11,8 +11,8 @@ export const listing: AddOnListing = {
   name: "Crimson Thirst",
   tagline: "Hunger, frenzy and the price of blood.",
   description:
-    "For characters who become vampires. Healing costs Hunger instead of rest, and everyone at the table can see how hungry they are. The DM turns characters, or lets players start as one.",
-  adds: ["Hunger meter", "Healing paid in Hunger", "Turning"],
+    "For characters who become vampires. Healing costs Hunger instead of rest, and everyone at the table can see how hungry they are. At full Hunger, each turn brings a Wisdom save against frenzy. The DM turns characters, or lets players start as one.",
+  adds: ["Hunger meter", "Healing paid in Hunger", "Frenzy saves and scene", "Turning"],
   Art: CrimsonThirstArt,
   status: "available",
 };

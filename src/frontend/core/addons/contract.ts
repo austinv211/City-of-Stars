@@ -99,7 +99,11 @@ export interface AddOnBundle {
 export interface SlotProps {
   /** A panel on the character sheet. */
   sheetPanel: { campaignId: string; characterId: string; canEdit: boolean };
-  /** A small badge on a character card. */
+  /**
+   * A small badge on a character card and encounter row. A badge marked
+   * `data-addon-accent="danger"` turns the card's border to the danger
+   * colour (decision 0081).
+   */
   characterBadge: { campaignId: string; characterId: string };
   /** A section in the encounter quick reference. */
   encounterSection: { campaignId: string; characterId: string };
@@ -157,6 +161,17 @@ export type AddOnSlots = { [K in SlotName]?: ComponentType<SlotProps[K]> };
 export interface HookContext {
   onRest: { campaignId: string; characterId: string; kind: "short" | "long" };
   onTurnStart: { campaignId: string; encounterId: string; characterId: string | null };
+  /**
+   * A new turn, on every DM screen showing the encounter, however the turn
+   * moved (decision 0081). Several DM screens may each hear it: key writes.
+   */
+  onTurnStartDM: {
+    campaignId: string;
+    encounterId: string;
+    round: number;
+    participantId: string;
+    characterId: string | null;
+  };
   onAbilityUsed: { campaignId: string; abilityId: string; characterId: string };
   /** After the creator inserts a character, with this add-on's choice (0079). */
   onCharacterCreated: { campaignId: string; characterId: string; choice: unknown };

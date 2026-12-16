@@ -1,19 +1,7 @@
-import type { PortraitSize } from "@/addons/sdk";
+import { burstSet, type BurstParticle, type PortraitSize } from "@/addons/sdk";
 
-/** One leaf of the burst: its size and path through the scene (decision 0056). */
-export interface Leaf {
-  width: number;
-  height: number;
-  /** Angle around the portrait, in degrees. */
-  angle: number;
-  spin: number;
-  /** Distance from the centre at the start, when covering, and at the end. */
-  from: number;
-  cover: number;
-  to: number;
-  delay: number;
-  colour: string;
-}
+/** One leaf of the burst (decision 0056). */
+export type Leaf = BurstParticle;
 
 const COLOURS = [
   "oklch(0.72 0.14 150)",
@@ -24,28 +12,14 @@ const COLOURS = [
 /** An ultimate form's burst mixes in bright gold leaves (decision 0059). */
 const BRIGHT_GOLD = "oklch(0.86 0.15 88)";
 
-/** A fixed jitter, not Math.random, so every play is the same scene. */
-export const jitter = (i: number, n: number) => ((i * 7919 + n * 104729) % 97) / 97;
-
-const tenth = (n: number) => Math.round(n * 10) / 10;
-
 /** The burst's leaves, `scale` 1 for the sheet's 128 px portrait. */
 export function leafSet(count: number, scale: number, gold = false): Leaf[] {
-  return Array.from({ length: count }, (_, i) => {
-    const width = tenth((18 + jitter(i, 1) * 12) * scale);
-    return {
-      width,
-      height: tenth(width * 0.62),
-      angle: Math.round((360 / count) * i + jitter(i, 2) * 20),
-      spin: Math.round(jitter(i, 3) * 360),
-      from: Math.round((70 + jitter(i, 4) * 20) * scale),
-      cover: Math.round((8 + jitter(i, 5) * 40) * scale),
-      to: Math.round((95 + jitter(i, 6) * 45) * scale),
-      delay: Math.round(jitter(i, 7) * 90),
-      // One leaf in seven is autumn gold; the rest cycle three greens. An
-      // ultimate form's burst turns every other leaf bright gold.
-      colour: gold && i % 2 === 1 ? BRIGHT_GOLD : COLOURS[i % 7 === 3 ? 3 : i % 3],
-    };
+  // One leaf in seven is autumn gold; the rest cycle three greens. An
+  // ultimate form's burst turns every other leaf bright gold.
+  return burstSet(count, scale, {
+    colours: COLOURS,
+    aspect: 0.62,
+    colourOf: (i) => (gold && i % 2 === 1 ? BRIGHT_GOLD : COLOURS[i % 7 === 3 ? 3 : i % 3]),
   });
 }
 

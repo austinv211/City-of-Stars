@@ -29,6 +29,10 @@ export interface NewRollRequest {
   advantage: Advantage;
   message: string;
   encounterId?: string;
+  /** Sets a character meter for each target whose total misses the DC (decision 0081). */
+  onFail?: { meter_id: string; value: number };
+  /** Asking again with a key the campaign already used sends nothing. */
+  key?: string;
 }
 
 /** The DM asks characters for a roll (R20). Returns the request's id. */
@@ -46,6 +50,8 @@ export function requestRoll(r: NewRollRequest) {
       p_advantage: r.advantage,
       p_message: r.message,
       p_encounter_id: r.encounterId,
+      p_on_fail: r.onFail,
+      p_key: r.key,
     }),
   );
 }

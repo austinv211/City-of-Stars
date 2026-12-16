@@ -2,14 +2,17 @@ import { useState, type ReactNode } from "react";
 import { HeartPulse } from "lucide-react";
 import {
   Button,
+  requestRoll,
   setAddOnMember,
   useAddOnMechanics,
   useCharacterBasics,
   useIsDM,
   type SlotProps,
 } from "@/addons/sdk";
+import { DmFrenzy, FrenzyArt, FrenzyBanner } from "./FrenzyControls";
+import { frenzyCheck } from "./frenzyCheck";
 import { HungerDrops } from "./HungerDrops";
-import { HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
+import { FRENZY, HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
 
 type Props = SlotProps["sheetPanel"];
 type Said = { text: string; problem: boolean } | null;
@@ -37,12 +40,19 @@ function useRunner() {
       setBusy(false);
     }
   }
-  return { busy, said, run: (work: () => Promise<string | null>) => void run(work) };
+  return {
+    busy,
+    said,
+    run: (work: () => Promise<string | null>) => void run(work),
+    problem: (text: string) => {
+      setSaid({ text, problem: true });
+    },
+  };
 }
 
 /**
- * A vampire's Hunger and healing on their sheet (plan crimson-thirst-addon
- * R1, R2, R8). The DM turns and cures characters here; other players see
+ * A vampire's Hunger, healing and frenzy on their sheet (plan
+ * crimson-thirst-addon R1–R4, R8, R9). The DM turns and cures characters here; other players see
  * nothing on a character who isn't a vampire.
  */
 export function HungerPanel(props: Props) {
@@ -62,7 +72,12 @@ function TurnPanel({ campaignId, characterId }: Props) {
     });
   return (
     <Section>
-      <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={turn}>
+      <Button
+        variant="outline"
+        className="h-11 self-start"
+        disabled={busy}
+        onClick={turn}
+      >
         Turn into a vampire
       </Button>
       <SaidLine said={said} />
@@ -70,67 +85,109 @@ function TurnPanel({ campaignId, characterId }: Props) {
   );
 }
 
+/** What the vampire panel's buttons do, one at a time. */
+function useVampireActions(campaignId: string, characterId: string, name: string) {
+  const mech = useAddOnMechanics(campaignId, meta.id);
+  const runner = useRunner();
+  const { run } = runner;
+  const frenzyMeter = mech.meter(FRENZY);
+  const done = (work: () => Promise<unknown>, said: string | null = null) =>
+    run(async () => {
+      await work();
+      return said;
+    });
+  return {
+    ...runner,
+    setHunger: (value: number) => done(() => mech.setValue(HUNGER, characterId, value)),
+    heal: (amount: number) =>
+      done(
+        () => mech.use(HEAL, characterId, { heal: amount }),
+        `Healed ${String(amount)} HP.`,
+      ),
+    endFrenzy: () => done(() => mech.setValue(FRENZY, characterId, 0)),
+    callFrenzyCheck: () => {
+      if (!frenzyMeter) return;
+      const key = `frenzy:call:${characterId}:${String(Date.now())}`;
+      done(
+        () =>
+          requestRoll(frenzyCheck(campaignId, characterId, frenzyMeter.id, { key })),
+        `Frenzy check sent to ${name}.`,
+      );
+    },
+    cure: () => done(() => setAddOnMember(campaignId, meta.id, characterId, false)),
+  };
+}
+
 function VampirePanel({ campaignId, characterId, canEdit }: Props) {
   const isDM = useIsDM();
   const mech = useAddOnMechanics(campaignId, meta.id);
   const basics = useCharacterBasics(characterId);
-  const { busy, said, run } = useRunner();
+  const name = basics?.name ?? "this character";
+  const act = useVampireActions(campaignId, characterId, name);
   const hunger = mech.value(HUNGER, characterId);
-  const setHunger = (value: number) =>
-    run(async () => {
-      await mech.setValue(HUNGER, characterId, value);
-      return null;
-    });
-  const heal = (amount: number) =>
-    run(async () => {
-      await mech.use(HEAL, characterId, { heal: amount });
-      return `Healed ${String(amount)} HP.`;
-    });
-  const cure = () =>
-    run(async () => {
-      await setAddOnMember(campaignId, meta.id, characterId, false);
-      return null;
-    });
+  const hasFrenzy = !!mech.meter(FRENZY);
+  const frenzied = hasFrenzy && mech.value(FRENZY, characterId) > 0;
 
   return (
     <Section>
+      {frenzied && <FrenzyBanner />}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <HungerDrops value={hunger} max={HUNGER_MAX} />
-        <HungerReadout hunger={hunger} />
-        {isDM && <DmHunger hunger={hunger} busy={busy} onSet={setHunger} />}
+        <HungerReadout hunger={hunger} frenzied={frenzied} />
+        {isDM && <DmHunger hunger={hunger} busy={act.busy} onSet={act.setHunger} />}
       </div>
       {canEdit && (
         <HealRow
           full={hunger >= HUNGER_MAX}
-          busy={busy}
+          busy={act.busy}
           hitDie={basics?.hitDie ?? 8}
           conMod={basics?.conMod ?? 0}
-          onHeal={heal}
+          onHeal={act.heal}
         />
       )}
       <p className="text-sm text-muted-foreground">
-        Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and features
-        still reset.
+        Short and Long Rests restore no HP or Hit Dice for a vampire. Spell slots and
+        features still reset.
       </p>
-      {isDM && (
-        <Button variant="outline" className="h-11 self-start" disabled={busy} onClick={cure}>
-          Cure {basics?.name ?? "this character"}
-        </Button>
+      {canEdit && hasFrenzy && (
+        <FrenzyArt characterId={characterId} onProblem={act.problem} />
       )}
-      <SaidLine said={said} />
+      {isDM && (
+        <div className="flex flex-wrap gap-3">
+          {hasFrenzy && (
+            <DmFrenzy
+              frenzied={frenzied}
+              busy={act.busy}
+              onEnd={act.endFrenzy}
+              onCall={act.callFrenzyCheck}
+            />
+          )}
+          <Button
+            variant="outline"
+            className="h-11"
+            disabled={act.busy}
+            onClick={act.cure}
+          >
+            Cure {name}
+          </Button>
+        </div>
+      )}
+      <SaidLine said={act.said} />
     </Section>
   );
 }
 
-function HungerReadout({ hunger }: { hunger: number }) {
-  const full = hunger >= HUNGER_MAX;
+function HungerReadout({ hunger, frenzied }: { hunger: number; frenzied: boolean }) {
+  const full = hunger >= HUNGER_MAX || frenzied;
   return (
     <div className="flex flex-col">
       <span className="font-semibold">
         Hunger {hunger} / {HUNGER_MAX}
       </span>
-      <span className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
-        {hungerStatus(hunger)}
+      <span
+        className={full ? "text-sm text-destructive" : "text-sm text-muted-foreground"}
+      >
+        {hungerStatus(hunger, frenzied)}
       </span>
     </div>
   );
@@ -204,7 +261,10 @@ function HealRow({
 
 function Section({ children }: { children: ReactNode }) {
   return (
-    <section aria-label="Vampire" className="flex flex-col gap-3 border border-border p-3">
+    <section
+      aria-label="Vampire"
+      className="flex flex-col gap-3 border border-border p-3"
+    >
       <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Vampire
       </h3>

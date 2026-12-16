@@ -1,14 +1,18 @@
 import {
   CONTRACT_VERSION,
   isAddOnMember,
+  readAddOnMeters,
+  requestRoll,
   setAddOnMember,
   type AddOn,
   type AddOnBundle,
   type HookContext,
 } from "@/addons/sdk";
+import { FrenzyPortrait } from "./FrenzyPortrait";
+import { frenzyCheck } from "./frenzyCheck";
 import { HungerBadge } from "./HungerBadge";
 import { HungerPanel } from "./HungerPanel";
-import { HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
+import { FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
 import { Settings } from "./Settings";
 import { StartAsVampire } from "./StartAsVampire";
 
@@ -22,11 +26,23 @@ const mechanics: AddOnBundle = {
       key: HUNGER,
       scope: "character",
       name: "Hunger",
-      description: "A vampire's hunger. Healing raises it; feeding lowers it. At 5, frenzy threatens.",
+      description:
+        "A vampire's hunger. Healing raises it; feeding lowers it. At 5, frenzy threatens.",
       color: "rose",
       min_value: 0,
       max_value: HUNGER_MAX,
       start_value: 1,
+      members: true,
+    },
+    {
+      key: FRENZY,
+      scope: "character",
+      name: "Frenzy",
+      description: "1 while a vampire is frenzied. Feeding or the DM ends it.",
+      color: "rose",
+      min_value: 0,
+      max_value: 1,
+      start_value: 0,
       members: true,
     },
   ],
@@ -46,25 +62,53 @@ const mechanics: AddOnBundle = {
 };
 
 /** A vampire's rests restore no HP or Hit Dice (R8). */
-async function restLimit({ campaignId, characterId }: { campaignId: string; characterId: string }) {
+async function restLimit({
+  campaignId,
+  characterId,
+}: {
+  campaignId: string;
+  characterId: string;
+}) {
   const vampire = await isAddOnMember(campaignId, meta.id, characterId);
   return vampire ? "A vampire heals only with Hunger." : null;
 }
 
+/**
+ * At the start of a vampire's turn at Hunger 5, a frenzy save, sent once
+ * however many DM screens hear the turn (R3, decision 0081).
+ */
+async function onTurnStartDM(turn: HookContext["onTurnStartDM"]) {
+  const { campaignId, encounterId, round, participantId, characterId } = turn;
+  if (!characterId) return;
+  const meters = await readAddOnMeters(campaignId, meta.id, characterId);
+  const hunger = meters[HUNGER];
+  const frenzy = meters[FRENZY];
+  if (!hunger?.applies || !frenzy?.applies) return;
+  if (hunger.value < HUNGER_MAX || frenzy.value > 0) return;
+  const key = `frenzy:${encounterId}:${String(round)}:${participantId}`;
+  await requestRoll(
+    frenzyCheck(campaignId, characterId, frenzy.id, { encounterId, key }),
+  );
+}
+
 /** A character created as a vampire is turned at once (R1, decision 0079). */
-async function onCharacterCreated({ campaignId, characterId, choice }: HookContext["onCharacterCreated"]) {
+async function onCharacterCreated({
+  campaignId,
+  characterId,
+  choice,
+}: HookContext["onCharacterCreated"]) {
   if (choice === true) await setAddOnMember(campaignId, meta.id, characterId, true);
 }
 
 /**
- * Crimson Thirst (plan crimson-thirst-addon): 4a, becoming a vampire,
- * Hunger and healing. Frenzy, feeding and the coffin scene follow (0071).
+ * Crimson Thirst (plan crimson-thirst-addon): becoming a vampire, Hunger,
+ * healing and frenzy. Feeding and the coffin scene follow (0071).
  */
 const crimsonThirst: AddOn = {
   ...meta,
   contractVersion: CONTRACT_VERSION,
   mechanics,
-  drawsMeters: [HUNGER],
+  drawsMeters: [HUNGER, FRENZY],
   settings: {
     players_may_join: {
       kind: "boolean",
@@ -77,8 +121,9 @@ const crimsonThirst: AddOn = {
     characterBadge: HungerBadge,
     creatorStep: StartAsVampire,
     settings: Settings,
+    portrait: FrenzyPortrait,
   },
-  hooks: { restLimit, onCharacterCreated },
+  hooks: { restLimit, onCharacterCreated, onTurnStartDM },
 };
 
 export default crimsonThirst;
