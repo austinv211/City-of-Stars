@@ -186,7 +186,10 @@ test("R3, R4, R9: at Hunger 5 a turn brings a frenzy save; failing it frenzies u
     await list.goto();
     await list.runTemplate("Goblin Ambush");
     const encounter = new EncounterPage(dm);
-    // Move off the opening turn first: only a new turn sends the save.
+    // Wait for the opening turn to show: the run starts it just after the
+    // screen first loads, and clicking before then overshoots. Then move
+    // off it, since only a new turn sends the save.
+    await expect(encounter.turnBar).toContainText("'s turn");
     const before = await encounter.turnBar.textContent();
     await encounter.nextTurnButton.click();
     await expect(encounter.turnBar).not.toHaveText(before ?? "");
