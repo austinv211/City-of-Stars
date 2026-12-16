@@ -26,7 +26,8 @@
   [0060](../decisions/0060-evolution-and-approval.md),
   [0061](../decisions/0061-ultimate-and-hybrid-rules.md),
   [0062](../decisions/0062-split-3c.md),
-  [0063](../decisions/0063-custom-form-kinds.md)
+  [0063](../decisions/0063-custom-form-kinds.md),
+  [0064](../decisions/0064-custom-forms-storage.md)
 
 ## User story
 
@@ -97,7 +98,9 @@ general name.
   marked as ultimate; breaking a limit warns but saves (decision
   [0062](../decisions/0062-split-3c.md)). A custom form is ordinary or an
   ultimate full form; the DM can hide a preset (decision
-  [0063](../decisions/0063-custom-form-kinds.md)).
+  [0063](../decisions/0063-custom-form-kinds.md)). Forms live in the
+  add-on's campaign data and reach core through the contract's `forms`
+  (decision [0064](../decisions/0064-custom-forms-storage.md)).
 - **R5:** **Evolution meter.** A character meter (stage 1), 0–10: +1 when
   an encounter ends with the Druid in Wild Shape, plus points the DM
   awards (decisions [0037](../decisions/0037-wild-forms-scope.md),
@@ -190,6 +193,10 @@ Four-lens review of demo 3, 2026-12-15.
 | R3       | `groups.test.ts`: every SRD Beast's creature group                                                            | unit      |
 | R2       | `PortraitSlot.component.test.tsx`: the slot wraps, falls back, passes the form                                | component |
 | R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                                       | unit      |
+| R4       | `addOnForms.test.ts`: core collects forms from add-ons switched on, by character and kind                     | unit      |
+| R4       | `FormsEditor.component.test.tsx`: start from a Beast, edit, grant, warn but save, hide a preset               | component |
+| R4       | `UltimatePanel.component.test.tsx`: a granted custom ultimate form; a hidden preset isn't offered             | component |
+| R4       | `wild-forms-custom.spec.ts`: DM makes a form and grants it; the Druid shape-shifts into it                    | e2e       |
 | R5, R6   | `wild-forms-ultimate.spec.ts`: meter fills, DM unlocks, player asks, DM approves, form shows, meter empties   | e2e       |
 | R5, R6   | `ultimate-forms.db.test.ts`: required value, transforming requests, encounter-ended trigger, end rules, sync  | db        |
 | R6       | `presets.test.ts`: preset keys by level; hybrid numbers from the character                                    | unit      |
