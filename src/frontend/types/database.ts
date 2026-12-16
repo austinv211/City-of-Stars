@@ -26,7 +26,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -43,6 +43,7 @@ export type Database = {
           requested_by: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           ability_id: string
           answered_at?: string | null
@@ -105,6 +106,7 @@ export type Database = {
           strength: number
           wisdom: number
         }
+        ComputedFields: never
         Insert: {
           background_bonus_primary?: string | null
           background_bonus_secondary?: string | null
@@ -147,6 +149,7 @@ export type Database = {
           seen_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           seen_at?: string
@@ -157,7 +160,15 @@ export type Database = {
           seen_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "addon_notice_reads_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       addon_notices: {
         Row: {
@@ -168,6 +179,7 @@ export type Database = {
           enabled: boolean
           id: string
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           campaign_id: string
@@ -184,7 +196,15 @@ export type Database = {
           enabled?: boolean
           id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "addon_notices_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       allowed_emails: {
         Row: {
@@ -194,6 +214,7 @@ export type Database = {
           id: string
           invited_by: string | null
         }
+        ComputedFields: never
         Insert: {
           app_role?: Database["public"]["Enums"]["app_role"]
           created_at?: string
@@ -231,6 +252,7 @@ export type Database = {
           transforms: boolean
           who: string
         }
+        ComputedFields: never
         Insert: {
           addon_id?: string | null
           addon_key?: string | null
@@ -273,13 +295,6 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "campaign_abilities_requires_meter_id_fkey"
-            columns: ["requires_meter_id"]
-            isOneToOne: false
-            referencedRelation: "campaign_meters"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "campaign_abilities_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
@@ -293,37 +308,53 @@ export type Database = {
             referencedRelation: "campaign_meters"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "campaign_abilities_requires_meter_id_fkey"
+            columns: ["requires_meter_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_meters"
+            referencedColumns: ["id"]
+          },
         ]
       }
       campaign_addons: {
         Row: {
           addon_id: string
           campaign_id: string
-          data: Json
+          data: NonNullable<Json>
           data_version: number
           enabled: boolean
-          settings: Json
+          settings: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           campaign_id: string
-          data?: Json
+          data?: NonNullable<Json>
           data_version?: number
           enabled?: boolean
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           addon_id?: string
           campaign_id?: string
-          data?: Json
+          data?: NonNullable<Json>
           data_version?: number
           enabled?: boolean
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "campaign_addons_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       campaign_invites: {
         Row: {
@@ -334,6 +365,7 @@ export type Database = {
           invited_by: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -370,6 +402,7 @@ export type Database = {
           item_name: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -410,6 +443,7 @@ export type Database = {
           new_value: number
           old_value: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           cause: string
@@ -457,6 +491,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           id?: string
@@ -499,6 +534,7 @@ export type Database = {
           scope: string
           start_value: number
         }
+        ComputedFields: never
         Insert: {
           addon_id?: string | null
           addon_key?: string | null
@@ -547,7 +583,7 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string
-          currency: Json
+          currency: NonNullable<Json>
           current_session: number
           description: string | null
           icon: string | null
@@ -556,10 +592,11 @@ export type Database = {
           name: string
           session_label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
-          currency?: Json
+          currency?: NonNullable<Json>
           current_session?: number
           description?: string | null
           icon?: string | null
@@ -571,7 +608,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string
-          currency?: Json
+          currency?: NonNullable<Json>
           current_session?: number
           description?: string | null
           icon?: string | null
@@ -586,25 +623,34 @@ export type Database = {
         Row: {
           addon_id: string
           character_id: string
-          data: Json
+          data: NonNullable<Json>
           data_version: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           character_id: string
-          data?: Json
+          data?: NonNullable<Json>
           data_version?: number
           updated_at?: string
         }
         Update: {
           addon_id?: string
           character_id?: string
-          data?: Json
+          data?: NonNullable<Json>
           data_version?: number
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "character_addon_data_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       character_attacks: {
         Row: {
@@ -626,6 +672,7 @@ export type Database = {
           notes: string | null
           versatile_sides: number | null
         }
+        ComputedFields: never
         Insert: {
           attack_modifier?: number
           character_id: string
@@ -685,6 +732,7 @@ export type Database = {
           new_value: string | null
           old_value: string | null
         }
+        ComputedFields: never
         Insert: {
           cause?: string | null
           changed_at?: string
@@ -720,21 +768,22 @@ export type Database = {
           campaign_id: string
           character_id: string
           id: string
-          stats: Json
+          stats: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           character_id: string
           id?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           campaign_id?: string
           character_id?: string
           id?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -766,6 +815,7 @@ export type Database = {
           sort_order: number
           source: string
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           choice?: string | null
@@ -812,6 +862,7 @@ export type Database = {
           requires_attunement: boolean
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           created_at?: string
@@ -856,6 +907,7 @@ export type Database = {
           skill: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           id?: string
@@ -891,6 +943,7 @@ export type Database = {
           recharge: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           created_at?: string
@@ -929,6 +982,7 @@ export type Database = {
           slots_total: number
           spell_level: number
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           id?: string
@@ -972,6 +1026,7 @@ export type Database = {
           range_text: string | null
           school: string | null
         }
+        ComputedFields: never
         Insert: {
           attack_type?: string | null
           casting_time?: string | null
@@ -1032,6 +1087,7 @@ export type Database = {
           roll: number | null
           surge_id: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_by?: string | null
           campaign_id: string
@@ -1132,7 +1188,7 @@ export type Database = {
           languages_known: string[]
           level: number
           level_up_pending: boolean
-          money: Json
+          money: NonNullable<Json>
           name: string
           owner_id: string
           personality_traits: string | null
@@ -1146,15 +1202,16 @@ export type Database = {
           subclass: string | null
           swim_speed: number | null
           tool_proficiencies: string[]
+          transformation: Json | null
           tremorsense: number | null
           truesight: number | null
           updated_at: string
           weapon_proficiencies: string[]
           wild_shape: string | null
-          transformation: Json | null
           will_of_void: number
           will_of_void_notes: string | null
         }
+        ComputedFields: never
         Insert: {
           ac?: number | null
           alignment?: string | null
@@ -1197,7 +1254,7 @@ export type Database = {
           languages_known?: string[]
           level?: number
           level_up_pending?: boolean
-          money?: Json
+          money?: NonNullable<Json>
           name: string
           owner_id: string
           personality_traits?: string | null
@@ -1211,12 +1268,12 @@ export type Database = {
           subclass?: string | null
           swim_speed?: number | null
           tool_proficiencies?: string[]
+          transformation?: Json | null
           tremorsense?: number | null
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
           wild_shape?: string | null
-          transformation?: Json | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
@@ -1262,7 +1319,7 @@ export type Database = {
           languages_known?: string[]
           level?: number
           level_up_pending?: boolean
-          money?: Json
+          money?: NonNullable<Json>
           name?: string
           owner_id?: string
           personality_traits?: string | null
@@ -1276,12 +1333,12 @@ export type Database = {
           subclass?: string | null
           swim_speed?: number | null
           tool_proficiencies?: string[]
+          transformation?: Json | null
           tremorsense?: number | null
           truesight?: number | null
           updated_at?: string
           weapon_proficiencies?: string[]
           wild_shape?: string | null
-          transformation?: Json | null
           will_of_void?: number
           will_of_void_notes?: string | null
         }
@@ -1298,7 +1355,7 @@ export type Database = {
       custom_monsters: {
         Row: {
           ac: number
-          actions: Json
+          actions: NonNullable<Json>
           alignment: string | null
           campaign_id: string
           cha_score: number
@@ -1316,21 +1373,22 @@ export type Database = {
           id: string
           int_score: number
           languages: string | null
-          legendary_actions: Json
+          legendary_actions: NonNullable<Json>
           name: string
           portrait_url: string | null
           senses: string | null
           size: string
-          special_abilities: Json
+          special_abilities: NonNullable<Json>
           speed: number
           str_score: number
           type: string
           wis_score: number
           xp: number
         }
+        ComputedFields: never
         Insert: {
           ac?: number
-          actions?: Json
+          actions?: NonNullable<Json>
           alignment?: string | null
           campaign_id: string
           cha_score?: number
@@ -1348,12 +1406,12 @@ export type Database = {
           id?: string
           int_score?: number
           languages?: string | null
-          legendary_actions?: Json
+          legendary_actions?: NonNullable<Json>
           name: string
           portrait_url?: string | null
           senses?: string | null
           size?: string
-          special_abilities?: Json
+          special_abilities?: NonNullable<Json>
           speed?: number
           str_score?: number
           type?: string
@@ -1362,7 +1420,7 @@ export type Database = {
         }
         Update: {
           ac?: number
-          actions?: Json
+          actions?: NonNullable<Json>
           alignment?: string | null
           campaign_id?: string
           cha_score?: number
@@ -1380,12 +1438,12 @@ export type Database = {
           id?: string
           int_score?: number
           languages?: string | null
-          legendary_actions?: Json
+          legendary_actions?: NonNullable<Json>
           name?: string
           portrait_url?: string | null
           senses?: string | null
           size?: string
-          special_abilities?: Json
+          special_abilities?: NonNullable<Json>
           speed?: number
           str_score?: number
           type?: string
@@ -1419,6 +1477,7 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           character_id?: string | null
@@ -1490,6 +1549,7 @@ export type Database = {
           source_participant_id: string | null
           target_participant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1550,9 +1610,10 @@ export type Database = {
           id: number
           kind: string
           participant_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           round: number | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -1560,7 +1621,7 @@ export type Database = {
           id?: number
           kind: string
           participant_id?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           round?: number | null
         }
         Update: {
@@ -1570,7 +1631,7 @@ export type Database = {
           id?: number
           kind?: string
           participant_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           round?: number | null
         }
         Relationships: [
@@ -1628,6 +1689,7 @@ export type Database = {
           str_score: number | null
           wis_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ac?: number
           action_used?: boolean
@@ -1749,6 +1811,7 @@ export type Database = {
           status: string
           turn_seq: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -1798,6 +1861,7 @@ export type Database = {
           message: string
           seen: boolean
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           character_id?: string | null
@@ -1850,6 +1914,7 @@ export type Database = {
           target: string
           target_meter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           addon_id?: string | null
           amount?: string | null
@@ -1926,6 +1991,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           character_id?: string | null
           id?: string
@@ -1963,21 +2029,22 @@ export type Database = {
         Row: {
           campaign_id: string
           id: string
-          stats: Json
+          stats: NonNullable<Json>
           updated_at: string
           void_alignment: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           id?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           updated_at?: string
           void_alignment?: number
         }
         Update: {
           campaign_id?: string
           id?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           updated_at?: string
           void_alignment?: number
         }
@@ -1997,6 +2064,7 @@ export type Database = {
           display_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -2172,25 +2240,26 @@ export type Database = {
       }
       ruleset_content: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           kind: string
           ruleset: string
-          source: Json
+          source: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           key: string
           kind: string
           ruleset: string
-          source: Json
+          source: NonNullable<Json>
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           key?: string
           kind?: string
           ruleset?: string
-          source?: Json
+          source?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -2204,6 +2273,7 @@ export type Database = {
           note: string | null
           starts_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -2240,6 +2310,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           day: string
@@ -2274,6 +2345,7 @@ export type Database = {
           updated_at: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           content?: string | null
@@ -2314,6 +2386,7 @@ export type Database = {
           strength_req: number
           weight: number
         }
+        ComputedFields: never
         Insert: {
           add_dex?: boolean
           base_ac: number
@@ -2348,6 +2421,7 @@ export type Database = {
           skill_proficiencies: string[]
           tool_proficiency: string | null
         }
+        ComputedFields: never
         Insert: {
           ability_scores?: string[]
           equipment_description?: string | null
@@ -2375,6 +2449,7 @@ export type Database = {
           id: string
           level: number
         }
+        ComputedFields: never
         Insert: {
           class_name: string
           feature_name: string
@@ -2406,6 +2481,7 @@ export type Database = {
           subclasses: string[]
           weapon_proficiencies: string | null
         }
+        ComputedFields: never
         Insert: {
           armor_proficiencies?: string | null
           hit_die?: number
@@ -2448,6 +2524,7 @@ export type Database = {
           name: string
           prerequisite: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           description: string
@@ -2472,6 +2549,7 @@ export type Database = {
           id: string
           level: number | null
         }
+        ComputedFields: never
         Insert: {
           class_name: string
           description?: string
@@ -2496,6 +2574,7 @@ export type Database = {
           slug: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content: string
@@ -2521,6 +2600,7 @@ export type Database = {
           source: string
           speed: number
         }
+        ComputedFields: never
         Insert: {
           darkvision?: number
           id?: string
@@ -2557,6 +2637,7 @@ export type Database = {
           ritual: boolean
           school: string | null
         }
+        ComputedFields: never
         Insert: {
           attack_type?: string | null
           casting_time?: string | null
@@ -2599,6 +2680,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           app_role?: Database["public"]["Enums"]["app_role"]
           updated_at?: string
@@ -2622,6 +2704,7 @@ export type Database = {
           roll_max: number | null
           roll_min: number | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -2701,8 +2784,14 @@ export type Database = {
         Returns: undefined
       }
       campaign_from_media_path: { Args: { p_name: string }; Returns: string }
-      can_read_character_addon: { Args: { p_character_id: string }; Returns: boolean }
-      can_write_character_addon: { Args: { p_character_id: string }; Returns: boolean }
+      can_read_character_addon: {
+        Args: { p_character_id: string }
+        Returns: boolean
+      }
+      can_write_character_addon: {
+        Args: { p_character_id: string }
+        Returns: boolean
+      }
       change_campaign_currency: {
         Args: { p_campaign_id: string; p_currency: Json }
         Returns: undefined
@@ -2748,12 +2837,12 @@ export type Database = {
         }[]
       }
       get_my_app_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
       }
-      get_my_app_roles: { Args: never; Returns: string[] }
+      get_my_app_roles: { Args: Record<PropertyKey, never>; Returns: string[] }
       get_whitelist_signups: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           email: string
@@ -2764,14 +2853,106 @@ export type Database = {
         Args: { p_amount: number; p_campaign_id: string; p_key: string }
         Returns: undefined
       }
-      is_app_admin: { Args: never; Returns: boolean }
+      install_addon_bundle: {
+        Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
+        Returns: undefined
+      }
+      is_app_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_campaign_dm: { Args: { _campaign_id: string }; Returns: boolean }
       is_campaign_member: { Args: { _campaign_id: string }; Returns: boolean }
       is_email_allowed: { Args: { user_email: string }; Returns: boolean }
       level_up_campaign: { Args: { campaign_id: string }; Returns: undefined }
+      mechanics_apply: {
+        Args: {
+          p_cause: string
+          p_character_id: string
+          p_fired: string[]
+          t: Omit<
+            Database["public"]["Tables"]["mechanic_triggers"]["Row"],
+            Database["public"]["Tables"]["mechanic_triggers"]["ComputedFields"]
+          >
+        }
+        Returns: string[]
+      }
+      mechanics_apply_ability: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+          p_details: Json
+        }
+        Returns: undefined
+      }
+      mechanics_check_details: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_details: Json
+        }
+        Returns: undefined
+      }
+      mechanics_fire: {
+        Args: {
+          p_ability_id: string
+          p_campaign_id: string
+          p_character_id: string
+          p_event: string
+          p_fired: string[]
+          p_meter_id: string
+          p_new: number
+          p_old: number
+        }
+        Returns: string[]
+      }
+      mechanics_require: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+        }
+        Returns: undefined
+      }
+      mechanics_roll: { Args: { p_amount: string }; Returns: number }
+      mechanics_set: {
+        Args: {
+          p_cause: string
+          p_character_id: string
+          p_fired: string[]
+          p_meter_id: string
+          p_value: number
+        }
+        Returns: string[]
+      }
+      mechanics_use: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+        }
+        Returns: undefined
+      }
+      mechanics_value: {
+        Args: {
+          p_character_id: string
+          p_meter: Omit<
+            Database["public"]["Tables"]["campaign_meters"]["Row"],
+            Database["public"]["Tables"]["campaign_meters"]["ComputedFields"]
+          >
+        }
+        Returns: number
+      }
       money_of: { Args: { c: Json; v: number }; Returns: Json }
       money_tidy: { Args: { w: Json }; Returns: Json }
       money_value: { Args: { c: Json; w: Json }; Returns: number }
+      owns_roll_target: { Args: { p_request_id: string }; Returns: boolean }
       reorder_initiative: {
         Args: { p_encounter_id: string }
         Returns: undefined
@@ -2796,6 +2977,15 @@ export type Database = {
         Args: { p_character_id: string; p_kind: string }
         Returns: Json
       }
+      roll_request_range: {
+        Args: {
+          p_req: Omit<
+            Database["public"]["Tables"]["roll_requests"]["Row"],
+            Database["public"]["Tables"]["roll_requests"]["ComputedFields"]
+          >
+        }
+        Returns: Record<string, unknown>
+      }
       search_campaign_candidates: {
         Args: { cid: string; q?: string }
         Returns: {
@@ -2805,6 +2995,10 @@ export type Database = {
           member_roles: string[]
           user_id: string
         }[]
+      }
+      set_addon_rows_enabled: {
+        Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
+        Returns: undefined
       }
       set_campaign_session: {
         Args: { p_campaign_id: string; p_session: number }
@@ -2827,6 +3021,10 @@ export type Database = {
         Args: { p_campaign_id: string }
         Returns: undefined
       }
+      sync_addon_bundle: {
+        Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
+        Returns: undefined
+      }
       tick_encounter_effects: {
         Args: {
           p_encounter_id: string
@@ -2835,10 +3033,6 @@ export type Database = {
           p_prev_seq: number
           p_wrapped: boolean
         }
-        Returns: undefined
-      }
-      sync_addon_bundle: {
-        Args: { p_addon_id: string; p_bundle: Json; p_campaign_id: string }
         Returns: undefined
       }
       use_ability: {

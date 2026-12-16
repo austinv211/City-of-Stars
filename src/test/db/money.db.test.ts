@@ -4,6 +4,9 @@ import type { Json } from "@/types/database";
 import { service, signedIn, USERS, type Client } from "./clients";
 import { setupRlsFixture, teardownRlsFixture, type RlsFixture } from "./fixture";
 
+/** A stored JSON value: the column is non-null. */
+type JsonValue = NonNullable<Json>;
+
 /**
  * Campaign currency and character money (decisions 0028, 0040, 0041).
  *
@@ -17,7 +20,7 @@ let dm: Client;
 let player: Client;
 let outsider: Client;
 
-const DOLLARS = CURRENCY_PRESETS.dollars as unknown as Json;
+const DOLLARS = CURRENCY_PRESETS.dollars as unknown as JsonValue;
 
 beforeAll(async () => {
   fx = await setupRlsFixture();
@@ -33,7 +36,7 @@ afterAll(teardownRlsFixture);
 beforeEach(async () => {
   await service
     .from("campaigns")
-    .update({ currency: DND_COINS as unknown as Json })
+    .update({ currency: DND_COINS as unknown as JsonValue })
     .eq("id", fx.campaignId);
   await service.from("characters").update({ money: {} }).eq("id", fx.characterId);
   await service.from("character_inventory").delete().eq("character_id", fx.characterId);
@@ -100,7 +103,7 @@ describe("defaults", () => {
   it("R12: a currency the app can't use is refused", async () => {
     const { error } = await service
       .from("campaigns")
-      .update({ currency: { ...DND_COINS, gpValue: 0 } as unknown as Json })
+      .update({ currency: { ...DND_COINS, gpValue: 0 } as unknown as JsonValue })
       .eq("id", fx.campaignId);
     expect(error?.code).toBe("23514"); // check_violation
   });
@@ -179,7 +182,7 @@ describe("change_campaign_currency", () => {
       .eq("id", fx.characterId);
     await dm.rpc("change_campaign_currency", {
       p_campaign_id: fx.campaignId,
-      p_currency: DND_COINS as unknown as Json,
+      p_currency: DND_COINS as unknown as JsonValue,
     });
     expect(await money()).toEqual({ pp: 14, gp: 2 });
   });
