@@ -22,5 +22,6 @@ modifier in HP. Abilities could only change meters.
 
 ## Consequences
 
-A cost that would pass the meter's maximum is refused as before, so a
-vampire at Hunger 5 can't heal.
+Costs are clamped at the meter's maximum, but a healing ability whose cost
+would pass it is refused, so a vampire at Hunger 5 can't heal (they must
+feed first).
