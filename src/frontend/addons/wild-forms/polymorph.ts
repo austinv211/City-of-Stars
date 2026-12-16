@@ -3,7 +3,7 @@ import { crValue, type MonsterContent } from "@/addons/sdk";
 /** The bundle key and spell name of Polymorph (decision 0069). */
 export const POLYMORPH = "polymorph";
 
-/** Beasts a target of this level can become: CR at most their level, by name. */
+/** Beasts a target of this level can become: CR at most their level, lowest first. */
 export function polymorphBeasts(
   beasts: readonly MonsterContent[],
   targetLevel: number,
