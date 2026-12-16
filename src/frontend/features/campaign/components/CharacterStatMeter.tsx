@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/core/components/ui/avatar
 import { Card, CardContent } from "@/core/components/ui/card";
 import { MeterSegments } from "@/core/components/MeterSegments";
 import { meterValue } from "@/core/hooks/useMechanics";
-import type { Meter, MeterColor, MeterValue } from "@/core/lib/mechanics";
+import { appliesTo, type Meter, type MeterColor, type MeterValue } from "@/core/lib/mechanics";
 import type { Character } from "@/features/characters/types/character.types";
 
 /** A character's card on the campaign page, with their meters (R3). */
@@ -16,7 +16,10 @@ export function CharacterStatMeter({
   values: MeterValue[];
 }) {
   const initials = character.name.slice(0, 2).toUpperCase();
-  const own = meters.filter((m) => m.enabled && m.scope === "character");
+  // A meter for chosen characters shows only on theirs (decision 0077).
+  const own = meters.filter(
+    (m) => m.enabled && m.scope === "character" && appliesTo(m, character.id),
+  );
   return (
     <Card>
       <CardContent className="space-y-3 p-4">

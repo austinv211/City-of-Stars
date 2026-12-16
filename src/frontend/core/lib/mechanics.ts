@@ -48,3 +48,14 @@ export const SLOT_LABELS: Record<Slot, string> = {
   reaction: "Reaction",
   free: "Free",
 };
+
+/**
+ * Whether a meter or ability applies to the character: to everyone, or to
+ * the characters chosen for it (decision 0077).
+ */
+export function appliesTo(
+  row: { all_characters: boolean; character_ids: readonly string[] },
+  characterId: string,
+): boolean {
+  return row.all_characters || row.character_ids.includes(characterId);
+}

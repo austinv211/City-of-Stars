@@ -15,6 +15,11 @@ const ability = (over: Partial<Ability>): Ability =>
   }) as Ability;
 
 describe("abilitiesBySlot", () => {
+  it("Crimson Thirst R8: an ability that heals is left to its add-on (0078)", () => {
+    const slots = abilitiesBySlot([ability({ heals: true })], "char", false);
+    expect(slots.bonus).toBeUndefined();
+  });
+
   it("Wild Forms R6: an ability that takes a form is left to its add-on", () => {
     const slots = abilitiesBySlot([ability({ transforms: true })], "char", false);
     expect(slots.bonus).toBeUndefined();

@@ -6,9 +6,10 @@
 
 ## Context
 
-4a needs three things the add-on contract lacks: stopping a rest from
+4a needs four things the add-on contract lacks: stopping a rest from
 healing (R8), a creator choice that reaches the new character (R1;
-developer: in 4a), and the Hunger meter on encounter rows (decision 0075).
+developer: in 4a), the Hunger meter on encounter rows (decision 0075), and
+not drawing Hunger twice on the sheet.
 
 ## Decision
 
@@ -22,6 +23,10 @@ developer: in 4a), and the Hunger meter on encounter rows (decision 0075).
   runs on each add-on with its own choice.
 - **`characterBadge` in encounter rows**: rendered for character
   participants beside their name, as on cards.
+- **`drawsMeters`**: an add-on lists the meter keys it draws itself (Hunger
+  as drops, decision 0075); the sheet's Campaign card skips them so the
+  meter isn't shown twice. Other lists (the campaign page's cards) keep
+  them.
 
 ## Consequences
 
