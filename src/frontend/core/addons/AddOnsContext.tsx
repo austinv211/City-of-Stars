@@ -8,12 +8,8 @@ import { useCampaignAddOns } from "./useCampaignAddOns";
 /** Campaign and add-on pairs already synced this session. */
 const synced = new Set<string>();
 
-const hasBundle = (m: AddOn) =>
-  Boolean(
-    m.mechanics.meters?.length ||
-    m.mechanics.abilities?.length ||
-    m.mechanics.triggers?.length,
-  );
+const hasBundle = ({ mechanics: b }: AddOn) =>
+  [b.meters, b.abilities, b.triggers].some((list) => (list?.length ?? 0) > 0);
 
 /**
  * The DM's app installs the mechanics of an add-on switched on before its

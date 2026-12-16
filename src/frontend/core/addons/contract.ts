@@ -50,10 +50,21 @@ export interface BundleAbility {
   /** Who may use it (decision 0036): enforced by the database. */
   who: "dm" | "approval" | "player";
   slot?: "action" | "bonus" | "reaction" | "free";
+  /** A meter, by key, that must reach `requires_value` first (decision 0060). */
+  requires_meter?: string;
+  requires_value?: number;
+  /**
+   * Carries a form to apply, so core's lists leave it to the add-on, which
+   * passes the form with `useAbility` (decision 0060).
+   */
+  transforms?: boolean;
 }
 
 export interface BundleTrigger {
-  event_kind: "ability_used" | "meter_reaches" | "short_rest" | "long_rest";
+  event_kind:
+    "ability_used" | "meter_reaches" | "short_rest" | "long_rest" | "encounter_ended";
+  /** For `encounter_ended`: only for a character still in Wild Shape. */
+  event_condition?: "wild_shape";
   event_ability?: string;
   event_meter?: string;
   event_value?: number;

@@ -21,7 +21,16 @@ export { transitions, enterFrom, enterTo, EASE } from "@/core/lib/motion";
 export { CardArtFrame } from "./CardArtFrame";
 export { useCharacterAddOnData } from "./useAddOnData";
 export { Button } from "@/core/components/ui/button";
+export { Checkbox } from "@/core/components/ui/checkbox";
 export { useReducedMotion } from "@/core/hooks/useFeelPrefs";
+export { HYBRID_PREFIX } from "@/lib/ruleset/wildShape";
+export { requestedForm } from "@/core/lib/mechanics";
+export {
+  useAddOnMechanics,
+  useCharacterBasics,
+  useIsDM,
+  type AbilityDetails,
+} from "./mechanics";
 export {
   uploadCharacterImage,
   useFormNames,

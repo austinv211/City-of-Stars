@@ -2,21 +2,24 @@ import { useId, useState } from "react";
 import {
   Button,
   uploadCharacterImage,
-  useCharacterAddOnData,
   useKnownForms,
   type KnownForm,
   type SlotProps,
 } from "@/addons/sdk";
 import { groupOf } from "./groups";
-import { meta, NO_ART, type FormArtData } from "./meta";
+import type { FormArtData } from "./meta";
+
+type Props = SlotProps["sheetPanel"] & {
+  data: FormArtData;
+  save: (next: FormArtData) => Promise<void>;
+};
 
 /**
  * A picture for each known form (R3, decision 0058). A form without one
  * shows its creature group's icon (decision 0057).
  */
-export function FormArtPanel({ characterId, canEdit }: SlotProps["sheetPanel"]) {
+export function FormArtPanel({ characterId, canEdit, data, save }: Props) {
   const forms = useKnownForms(characterId);
-  const { data, save } = useCharacterAddOnData<FormArtData>(meta, characterId, NO_ART);
   const [error, setError] = useState<string | null>(null);
   if (forms.length === 0) return null;
 
