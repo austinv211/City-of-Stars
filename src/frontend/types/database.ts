@@ -2923,6 +2923,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      mechanics_check_heal: {
+        Args: {
+          p_ability: Omit<
+            Database["public"]["Tables"]["campaign_abilities"]["Row"],
+            Database["public"]["Tables"]["campaign_abilities"]["ComputedFields"]
+          >
+          p_character_id: string
+        }
+        Returns: undefined
+      }
       mechanics_fire: {
         Args: {
           p_ability_id: string
@@ -3039,10 +3049,6 @@ export type Database = {
           user_id: string
         }[]
       }
-      set_addon_rows_enabled: {
-        Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
-        Returns: undefined
-      }
       set_addon_member: {
         Args: {
           p_addon_id: string
@@ -3050,6 +3056,10 @@ export type Database = {
           p_character_id: string
           p_member: boolean
         }
+        Returns: undefined
+      }
+      set_addon_rows_enabled: {
+        Args: { p_addon_id: string; p_campaign_id: string; p_enabled: boolean }
         Returns: undefined
       }
       set_campaign_session: {
