@@ -21,7 +21,9 @@
   [0076](../decisions/0076-frenzy-look.md),
   [0077](../decisions/0077-addon-members.md),
   [0078](../decisions/0078-healing-abilities.md),
-  [0079](../decisions/0079-contract-for-crimson-thirst.md)
+  [0079](../decisions/0079-contract-for-crimson-thirst.md),
+  [0080](../decisions/0080-frenzy-scene-and-portrait.md),
+  [0081](../decisions/0081-frenzy-engine.md)
 
 ## User story
 
