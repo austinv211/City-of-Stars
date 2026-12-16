@@ -6,7 +6,7 @@ import type { CharacterWithScores } from "../types/character.types";
 import { longRestChanges } from "../lib/rests";
 import { shortRestUses, WILD_SHAPE } from "../lib/wildShapeRules";
 import { restMechanics } from "@/core/lib/mechanicsApi";
-import { useAddOnHooks, useRestLimit } from "@/core/addons/useAddOnHooks";
+import { useRestHooks, useRestLimit } from "@/core/addons/useAddOnHooks";
 
 // Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
 async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
@@ -41,13 +41,13 @@ export function useRest(
   onSlotsShortRest?: () => Promise<void>,
 ) {
   const [resting, setResting] = useState(false);
-  const runAddOnHook = useAddOnHooks();
+  const tellAddOns = useRestHooks();
   // An add-on can say this character's rests heal nothing (decision 0079).
   const { reason: limit, checking, check } = useRestLimit(character.campaign_id, character.id);
   // Add-ons hear about each rest after the campaign triggers (R1).
   const afterRest = (kind: "short" | "long") =>
     character.campaign_id
-      ? runAddOnHook("onRest", { campaignId: character.campaign_id, characterId: character.id, kind })
+      ? tellAddOns({ campaignId: character.campaign_id, characterId: character.id, kind })
       : Promise.resolve();
 
   const scores = character.ability_scores;

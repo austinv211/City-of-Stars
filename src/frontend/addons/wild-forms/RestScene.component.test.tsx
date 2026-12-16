@@ -152,7 +152,18 @@ describe("rest scene picker (R8)", () => {
 describe("telling the campaign (R8)", () => {
   it("R8: a rest sends the character's picked scene to the campaign's screens", async () => {
     sdk.sent = [];
-    await wildForms.hooks?.onRest?.({ campaignId: "c", characterId: "x", kind: "long" });
+    await wildForms.hooks?.onRest?.({ campaignId: "c", characterId: "x", kind: "long", sceneBy: null });
     expect(sdk.sent).toEqual([["c", "rest", { characterId: "x", kind: "long", scene: "tea" }]]);
+  });
+
+  it("Crimson Thirst R10: a rest another add-on plays its own scene for sends nothing", async () => {
+    sdk.sent = [];
+    await wildForms.hooks?.onRest?.({
+      campaignId: "c",
+      characterId: "x",
+      kind: "long",
+      sceneBy: "crimson-thirst",
+    });
+    expect(sdk.sent).toEqual([]);
   });
 });

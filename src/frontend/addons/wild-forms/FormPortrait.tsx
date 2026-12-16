@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   HYBRID_PREFIX,
+  SkipButton,
   useCharacterAddOnData,
   useFormNames,
   useReducedMotion,
@@ -15,7 +16,6 @@ import { crestFrame, crestOf } from "./crest";
 import { useGroupOf } from "./useCampaignForms";
 import { CrestSparks, HybridMark } from "./UltimateMarks";
 import { RestLayer } from "./RestScene";
-import { SkipButton } from "./SkipButton";
 import { useRestScene } from "./useRestScene";
 import "./scene.css";
 

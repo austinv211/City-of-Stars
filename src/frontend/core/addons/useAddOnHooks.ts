@@ -1,14 +1,29 @@
 import { useCallback, useEffect, useState } from "react";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { restLimit, runCreatedHooks, runHook } from "./addons";
+import { restLimit, restSceneBy, runCreatedHooks, runHook } from "./addons";
 import { useCurrentAddOns } from "./addOnsState";
-import type { HookContext, HookName } from "./contract";
+import type { HookContext, HookName, RestContext } from "./contract";
 
 /** Calls a hook on each of the current campaign's add-ons (R1). */
 export function useAddOnHooks() {
   const { modules } = useCurrentAddOns();
   return useCallback(
     <K extends HookName>(name: K, ctx: HookContext[K]) => runHook(modules, name, ctx),
+    [modules],
+  );
+}
+
+/**
+ * Tells each add-on about a rest, with the add-on that plays its own scene
+ * for it, if one does (decision 0085).
+ */
+export function useRestHooks() {
+  const { modules } = useCurrentAddOns();
+  return useCallback(
+    async (ctx: RestContext) => {
+      const sceneBy = await restSceneBy(modules, ctx);
+      await runHook(modules, "onRest", { ...ctx, sceneBy });
+    },
     [modules],
   );
 }

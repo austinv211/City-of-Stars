@@ -6,6 +6,7 @@ import {
   isSupported,
   readData,
   restLimit,
+  restSceneBy,
   runCreatedHooks,
   runHook,
   withDefaults,
@@ -79,7 +80,7 @@ describe("slots and hooks (R1, R9)", () => {
       },
     });
     const b = base({ id: "b", hooks: { onRest: good } });
-    const ctx = { campaignId: "c", characterId: "x", kind: "long" as const };
+    const ctx = { campaignId: "c", characterId: "x", kind: "long" as const, sceneBy: null };
     await runHook([a, b], "onRest", ctx);
     expect(good).toHaveBeenCalledWith(ctx);
     expect(warn).toHaveBeenCalled();
@@ -114,6 +115,29 @@ describe("rest limits (Crimson Thirst R8; decision 0079)", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const addons = [base({ hooks: { restLimit: () => Promise.reject(new Error("x")) } }), base()];
     expect(await restLimit(addons, ctx)).toBeNull();
+    warn.mockRestore();
+  });
+});
+
+describe("rest scenes (Crimson Thirst R10; decision 0085)", () => {
+  const rest = { campaignId: "c", characterId: "x", kind: "long" as const };
+
+  it("R10: the first add-on that claims a rest's scene plays it", async () => {
+    const addons = [
+      base({ id: "a", hooks: { claimsRestScene: () => Promise.resolve(false) } }),
+      base({ id: "b", hooks: { claimsRestScene: () => Promise.resolve(true) } }),
+      base({ id: "c", hooks: { claimsRestScene: () => Promise.resolve(true) } }),
+    ];
+    expect(await restSceneBy(addons, rest)).toBe("b");
+  });
+
+  it("R10: no claim, or a claim that fails, leaves the scene to no one", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const addons = [
+      base({ id: "a", hooks: { claimsRestScene: () => Promise.reject(new Error("x")) } }),
+      base({ id: "b" }),
+    ];
+    expect(await restSceneBy(addons, rest)).toBeNull();
     warn.mockRestore();
   });
 });

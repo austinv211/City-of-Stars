@@ -1,4 +1,7 @@
-/** The whole portrait is the Skip target, so it's big enough to tap. */
+/**
+ * Skips a scene over a portrait (Wild Forms, Crimson Thirst). The whole
+ * portrait is the target, so it's big enough to tap.
+ */
 export function SkipButton({ onSkip }: { onSkip: () => void }) {
   return (
     <button

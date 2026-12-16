@@ -159,7 +159,11 @@ export type AddOnSlots = { [K in SlotName]?: ComponentType<SlotProps[K]> };
 // ── Hooks: callbacks the app makes ──────────────────────────────────────────
 
 export interface HookContext {
-  onRest: { campaignId: string; characterId: string; kind: "short" | "long" };
+  /**
+   * After a rest. `sceneBy` is the add-on that plays its own scene for it
+   * (decision 0085), or null: any other add-on keeps its scene to itself.
+   */
+  onRest: RestContext & { sceneBy: string | null };
   onTurnStart: { campaignId: string; encounterId: string; characterId: string | null };
   /**
    * A new turn, on every DM screen showing the encounter, however the turn
@@ -179,6 +183,13 @@ export interface HookContext {
 
 export type HookName = keyof HookContext;
 
+/** Who rested, and how. */
+export interface RestContext {
+  campaignId: string;
+  characterId: string;
+  kind: "short" | "long";
+}
+
 export type AddOnHooks = {
   [K in HookName]?: (ctx: HookContext[K]) => void | Promise<void>;
 } & {
@@ -187,6 +198,11 @@ export type AddOnHooks = {
    * heal as usual (decision 0079).
    */
   restLimit?: (ctx: { campaignId: string; characterId: string }) => Promise<string | null>;
+  /**
+   * Whether this add-on plays its own scene for this rest, in place of any
+   * other's (decision 0085). The first add-on to say yes plays it.
+   */
+  claimsRestScene?: (ctx: RestContext) => Promise<boolean>;
   /** Swap a character's portrait, or return undefined to keep it. */
   characterPortrait?: (ctx: {
     campaignId: string;
