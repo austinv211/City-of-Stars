@@ -100,6 +100,9 @@ A `heals` ability (decision 0078) is drawn by its add-on, like a
 
 ## Gotchas
 
+- Never give a function a table row as its **only** argument: PostgREST
+  reads it as a computed column of that table, and the generated types
+  add it to every row. Pass the id instead (migration 20261225000001).
 - **Realtime doesn't tell a client about a row RLS now hides.** Turning a
   meter or ability off would never leave a player's screen, so any change
   to either bumps `campaigns.mechanics_changed_at`, and `useMechanics`
