@@ -1,9 +1,10 @@
 import type { Ability, MonsterContent } from "@/lib/ruleset/schema";
-import { formSpeeds } from "@/lib/ruleset/wildShape";
+import { formSpeeds, HYBRID_PREFIX } from "@/lib/ruleset/wildShape";
 import {
   finalAbilityScores,
   type CharacterAttack,
   type CharacterWithScores,
+  type Transformation,
 } from "../types/character.types";
 
 /**
@@ -14,7 +15,27 @@ import {
  * in place of the character while `wild_shape` names a form.
  */
 
+/**
+ * What the character's change means for the sheet (decisions 0020, 0061,
+ * 0069): Wild Shape, a full ultimate form and Polymorph take a stat block;
+ * a hybrid keeps the character's own numbers. None of them can cast spells.
+ * A disguise changes no numbers (decision 0070).
+ */
+export function transformed(character: CharacterWithScores | null): {
+  kind: "wild_shape" | "ultimate" | "polymorph";
+  statBlock: string | null;
+  noSpells: true;
+} | null {
+  const t = character?.transformation;
+  if (t?.kind !== "wild_shape" && t?.kind !== "ultimate" && t?.kind !== "polymorph") {
+    return null;
+  }
+  const hybrid = t.form.startsWith(HYBRID_PREFIX);
+  return { kind: t.kind, statBlock: hybrid ? null : t.form, noSpells: true };
+}
+
 const PHYSICAL: readonly Ability[] = ["strength", "dexterity", "constitution"];
+const ALL: readonly Ability[] = [...PHYSICAL, "intelligence", "wisdom", "charisma"];
 
 /** The character as the sheet shows it in `form`. */
 export function inForm(
@@ -31,15 +52,24 @@ export function inForm(
     fly_speed: speeds.fly ?? 0,
     burrow_speed: speeds.burrow ?? 0,
     size: form.size,
-    ability_scores: physicalScores(character, form),
+    // Polymorph replaces every score; Wild Shape keeps the mind (decision 0069).
+    ability_scores: formScores(
+      character,
+      form,
+      character.transformation?.kind === "polymorph" ? ALL : PHYSICAL,
+    ),
   };
 }
 
 /**
  * Stored scores are base scores with the background's split added on top;
- * the base is set so the final physical scores equal the form's.
+ * the base is set so the final scores named equal the form's.
  */
-function physicalScores(character: CharacterWithScores, form: MonsterContent) {
+function formScores(
+  character: CharacterWithScores,
+  form: MonsterContent,
+  abilities: readonly Ability[],
+) {
   const scores = character.ability_scores;
   if (!scores) return scores;
   const final = finalAbilityScores(
@@ -48,7 +78,7 @@ function physicalScores(character: CharacterWithScores, form: MonsterContent) {
     scores.background_bonus_secondary,
   );
   const next = { ...scores };
-  for (const a of PHYSICAL) next[a] = form.scores[a] - (final[a] - scores[a]);
+  for (const a of abilities) next[a] = form.scores[a] - (final[a] - scores[a]);
   return next;
 }
 
@@ -92,14 +122,19 @@ export function formAttacks(
   });
 }
 
-/** What shape-shifting writes: the form, and Temporary HP equal to the Druid level. */
+/**
+ * What shape-shifting writes: the form as a Wild Shape transformation
+ * (decision 0053), and Temporary HP equal to the Druid level (R1c).
+ */
 export function shapeShiftUpdate(
   character: Pick<CharacterWithScores, "hp_temp">,
   formKey: string,
   druidLevel: number,
-) {
+  by: string | null,
+  at: string = new Date().toISOString(),
+): { transformation: Transformation; hp_temp: number } {
   return {
-    wild_shape: formKey,
+    transformation: { kind: "wild_shape", form: formKey, started_at: at, by },
     hp_temp: Math.max(character.hp_temp, druidLevel),
   };
 }

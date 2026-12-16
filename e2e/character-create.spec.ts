@@ -308,3 +308,53 @@ test("R2: a new Fighter's carried weapons are live attacks that follow STR", asy
   await page.reload();
   await expect(attack("Greatsword")).toContainText("Hit: +7 · 2d6+5 slashing");
 });
+
+const DOLLARS = {
+  kind: "decimal",
+  name: "Dollars",
+  gpValue: 10000,
+  denominations: [
+    { id: "usd", name: "Dollar", symbol: "$", value: 100 },
+    { id: "cent", name: "Cent", symbol: "¢", value: 1 },
+  ],
+};
+
+test("R13, R15: in a Dollars campaign prices read in dollars and starting gold arrives as money", async ({
+  campaign,
+  openAs,
+}) => {
+  must(
+    await admin()
+      .from("campaigns")
+      .update({ currency: DOLLARS })
+      .eq("id", campaign.id)
+      .select("id")
+      .single(),
+    "dollars campaign",
+  );
+  const page = await openAs("player1");
+  const wizard = new CharacterWizardPage(page);
+
+  await wizard.goto();
+  await wizard.identity("Dana Cortez", "Human", "Fighter");
+  await wizard.background("Soldier", "Strength", "Constitution");
+  await wizard.standardArray({ STR: 15, DEX: 13, CON: 14, INT: 8, WIS: 12, CHA: 10 });
+  // Fighter option A: "...Dungeoneer's Pack, and 4 GP" at $100 a GP.
+  await expect(page.getByText(/Dungeoneer's Pack, and \$400$/)).toBeVisible();
+  await expect(page.getByText(/\d GP\b/)).toHaveCount(0);
+  await wizard.completeRemainingChoices();
+  await wizard.finishChoices();
+  await wizard.skipPortrait();
+  await wizard.create();
+
+  const id = idFromUrl(page.url());
+  const { items } = await stored(id);
+  expect(items.map((i) => i.item_name)).not.toContain("Gold Pieces");
+  const { money } = must(
+    await admin().from("characters").select("money").eq("id", id).single(),
+    "money",
+  );
+  // Fighter A's 4 GP and Soldier A's 14 GP: 18 GP is $1,800.
+  expect(money).toEqual({ cent: 180_000 });
+  await expect(page.getByLabel("Balance")).toHaveText("$1,800");
+});

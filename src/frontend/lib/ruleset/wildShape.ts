@@ -13,6 +13,26 @@ export function beastShapes(druidLevel: number): { maxCr: number; fly: boolean }
   return { maxCr: 0.25, fly: false };
 }
 
+/** A hybrid form's key: the creature whose limbs the character gains (decision 0061). */
+export const HYBRID_PREFIX = "hybrid:";
+
+/** The creature a form's key names: a hybrid's is after its prefix. */
+export const creatureOf = (key: string) =>
+  key.startsWith(HYBRID_PREFIX) ? key.slice(HYBRID_PREFIX.length) : key;
+
+/**
+ * A form's display name: "Owlbear", or "Giant Spider hybrid" (decision
+ * 0061). `nameOf` gives a creature's name from wherever its block was read.
+ */
+export function formLabel(
+  nameOf: (creature: string) => string | undefined,
+  key: string,
+): string {
+  const name = nameOf(creatureOf(key));
+  if (!name) return key;
+  return key.startsWith(HYBRID_PREFIX) ? `${name} hybrid` : name;
+}
+
 /** "1/4" → 0.25. */
 export function crValue(cr: string): number {
   const [n, d] = cr.split("/").map(Number);

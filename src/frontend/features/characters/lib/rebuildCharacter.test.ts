@@ -3,6 +3,7 @@ import { type CharacterWithScores } from "../types/character.types";
 import { INITIAL_WIZARD_STATE } from "../types/wizard.types";
 import {
   carriedColumns,
+  openingWallet,
   rebuildCampaign,
   rebuildPortrait,
   rebuildStart,
@@ -29,6 +30,7 @@ const lyra = {
   flaws: null,
   features_notes: "Owes the guild a favour",
   build: { ruleset: "dnd-2024" },
+  money: { gp: 212, sp: 4 },
 } as unknown as CharacterWithScores;
 
 describe("rebuildCharacter", () => {
@@ -79,5 +81,11 @@ describe("rebuildCharacter", () => {
     const replaced = { ...state, portraitFile: new File([], "new.png") };
     expect(rebuildPortrait(replaced)).toBeNull();
     expect(rebuildPortrait(INITIAL_WIZARD_STATE)).toBeNull();
+  });
+
+  it("decision 0046: a rebuild keeps the wallet; a new character gets its starting gold", () => {
+    const kit = { gp: 15 };
+    expect(openingWallet(rebuildStart(lyra), kit)).toEqual({ gp: 212, sp: 4 });
+    expect(openingWallet(INITIAL_WIZARD_STATE, kit)).toEqual({ gp: 15 });
   });
 });

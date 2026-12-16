@@ -245,6 +245,44 @@ export default tseslint.config(
     },
   },
 
+  // ── Add-on boundary (stage 2, R2; decision 0052) ───────────────────────────
+  // Core, features, lib and types never import add-ons: the app hands the
+  // registry to AddOnsProvider. Add-ons reach the app only through
+  // `@/addons/sdk`, so the SDK is the whole contract. Errors, not warnings:
+  // a breach fails the build.
+  {
+    files: ["src/frontend/**/*.{ts,tsx}"],
+    rules: {
+      "import-x/no-restricted-paths": [
+        "error",
+        {
+          zones: [
+            {
+              target: [
+                "./src/frontend/core",
+                "./src/frontend/features",
+                "./src/frontend/lib",
+                "./src/frontend/types",
+              ],
+              from: "./src/frontend/addons",
+              message: "Reach add-ons through AddOnsProvider, not by import.",
+            },
+            {
+              target: "./src/frontend/addons/!(sdk)/**/*",
+              from: [
+                "./src/frontend/core",
+                "./src/frontend/features",
+                "./src/frontend/lib",
+                "./src/frontend/types",
+              ],
+              message: "Add-ons import only from @/addons/sdk.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // ── Node-side scripts and the E2E suite ────────────────────────────────────
   // Not type-aware: these sit outside tsconfig's `include`, so asking for type
   // information would just fail to resolve a project for them. The E2E suite

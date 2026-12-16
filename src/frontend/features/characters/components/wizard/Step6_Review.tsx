@@ -1,3 +1,4 @@
+import { initialsOf } from "@/lib/initials";
 import { Button } from "@/core/components/ui/button";
 import { Separator } from "@/core/components/ui/separator";
 import { Avatar, AvatarImage, AvatarFallback } from "@/core/components/ui/avatar";
@@ -9,6 +10,8 @@ import { deriveStats, passiveScore } from "../../types/character.types";
 import { withBonuses } from "../../types/wizard.types";
 import type { WizardState } from "../../types/wizard.types";
 import { abilityModifier, formatModifier } from "@/lib/abilityScore";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useCampaign } from "@/core/context/CampaignContext";
 
 const ABILITY_LABELS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 const ABILITIES = [
@@ -45,6 +48,38 @@ interface Props {
   error: string | null;
   ruleset: RulesetIndex;
   built: BuiltCharacter;
+  addOnChoices: AddOnChoices;
+  onAddOnChoice: (addonId: string, choice: unknown) => void;
+}
+
+/** Each add-on's choice in the creator, kept until the character exists (0079). */
+export type AddOnChoices = Record<string, unknown>;
+
+/** The campaign's add-ons can ask for a choice here (add-on base R1). */
+function AddOnCreatorStep({
+  characterName,
+  choices,
+  onChoice,
+}: {
+  characterName: string;
+  choices: AddOnChoices;
+  onChoice: (addonId: string, choice: unknown) => void;
+}) {
+  // A new character joins the current campaign.
+  const { campaign } = useCampaign();
+  if (!campaign) return null;
+  const base = { campaignId: campaign.id, characterName, choice: undefined, setChoice: () => undefined };
+  return (
+    <AddOnSlot
+      name="creatorStep"
+      props={base}
+      propsFor={(id) => ({
+        ...base,
+        choice: choices[id],
+        setChoice: (choice) => onChoice(id, choice),
+      })}
+    />
+  );
 }
 
 export function Step6_Review({
@@ -54,6 +89,7 @@ export function Step6_Review({
   error,
   ruleset,
   built,
+  addOnChoices, onAddOnChoice,
 }: Props) {
   const final = withBonuses(state.baseAbilityScores, built.abilityBonuses);
   const derived = deriveStats(final, 1);
@@ -67,12 +103,7 @@ export function Step6_Review({
   );
   const hp = startingHitPoints(built, final.constitution);
 
-  const initials = state.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+  const initials = initialsOf(state.name);
 
   return (
     <div className="space-y-6">
@@ -162,6 +193,8 @@ export function Step6_Review({
           </div>
         </>
       )}
+
+      <AddOnCreatorStep characterName={state.name} choices={addOnChoices} onChoice={onAddOnChoice} />
 
       {error && (
         <div

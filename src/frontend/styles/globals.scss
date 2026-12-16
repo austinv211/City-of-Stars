@@ -50,6 +50,22 @@ $panel-highlight: rgb(255 255 255 / 0.06);
   --success: oklch(0.65 0.15 145);
   --surge: oklch(0.72 0.16 305);
 
+  // D&D coin colours on the money card (decision 0039); gold is --secondary.
+  --coin-pp: oklch(0.85 0.02 250);
+  --coin-ep: oklch(0.78 0.08 110);
+  --coin-sp: oklch(0.75 0.01 220);
+  --coin-cp: oklch(0.62 0.12 50);
+
+  // Campaign meter palette (decision 0039). Violet stays --surge's alone.
+  --meter-indigo: oklch(0.66 0.15 275);
+  --meter-rose: oklch(0.70 0.15 10);
+  --meter-copper: oklch(0.68 0.12 55);
+  --meter-gold: oklch(0.80 0.14 85);
+  --meter-moss: oklch(0.70 0.12 135);
+  --meter-teal: oklch(0.72 0.11 195);
+  --meter-steel: oklch(0.72 0.05 240);
+  --meter-slate: oklch(0.65 0.02 250);
+
   --border: oklch(0.2487 0.0127 222.2833);
   --input: oklch(0.1861 0.0127 222.2833);
   --ring: oklch(0.6554 0.1151 214.5277);
@@ -674,4 +690,12 @@ $panel-highlight: rgb(255 255 255 / 0.06);
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
   }
+}
+
+// ── Add-on accents ─────────────────────────────────────────────────────────
+// A badge marked data-addon-accent="danger" turns its card's border to the
+// danger colour (decision 0081): a frenzied vampire's, say. Unlayered so it
+// beats the card's own border utilities.
+[data-addon-accent-host]:has([data-addon-accent='danger']) {
+  border-color: var(--destructive);
 }

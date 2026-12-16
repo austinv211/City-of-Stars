@@ -117,12 +117,14 @@ function CharacterPage({
 }: PageProps) {
   const navigate = useNavigate();
   const flow = useEditFlow(lock.isEditing, lock.release);
-  const shape = useWildShape(character, () => void reload());
+  const shape = useWildShape(character, () => void reload(), {
+    asDM: viewer === "dm",
+  });
   const { isDM, isOwn, mayEdit, shifted, startFromBar } = access(
     viewer,
     userId === character.owner_id,
     lock,
-    shape.form !== null,
+    shape.change !== null,
   );
   const showBar = flow.showBar || startFromBar;
   const onEdit = startFromBar ? () => void lock.enter() : undefined;

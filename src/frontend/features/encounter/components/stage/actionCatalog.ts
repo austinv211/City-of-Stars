@@ -40,8 +40,8 @@ export const CLASS_BONUS_ACTIONS: Partial<Record<string, ActionEntry[]>> = {
     { id: "healing_word", label: "Healing Word" },
     { id: "spiritual_weapon", label: "Spiritual Weapon" },
   ],
+  // Wild Shape has its own section with the Druid's forms (WildShapeAction).
   Druid: [
-    { id: "wild_shape", label: "Wild Shape" },
     { id: "healing_word", label: "Healing Word" },
   ],
   Fighter: [

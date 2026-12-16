@@ -10,21 +10,18 @@ import {
 import type { MonsterContent } from "@/lib/ruleset/schema";
 import { formHint } from "@/lib/ruleset/wildShape";
 import { useWildShapeContext } from "../../context/wildShape";
-import { useRuleset } from "../../hooks/useRuleset";
+import { useFormList } from "../../hooks/useFormBlocks";
 import { BeastStatBlock } from "./BeastStatBlock";
 
 /**
  * The Wild Shape row's known forms (decision 0020): each with its stat block,
- * and Shape-shift for whoever may play the character.
+ * and Shape-shift for whoever may play the character. Forms an add-on's DM
+ * granted are known on top of the Druid's picks (decision 0064).
  */
 export function KnownForms({ keys }: { keys: readonly string[] }) {
-  const { ruleset } = useRuleset();
   const shape = useWildShapeContext();
   const [open, setOpen] = useState<MonsterContent | null>(null);
-  const forms = keys.flatMap((k) => {
-    const m = ruleset?.get("monster", k);
-    return m ? [m] : [];
-  });
+  const forms = useFormList([...keys, ...(shape?.granted ?? [])]);
   if (forms.length === 0) return null;
   return (
     <div className="mt-2 space-y-1">
@@ -46,7 +43,7 @@ export function KnownForms({ keys }: { keys: readonly string[] }) {
             >
               Stat block
             </Button>
-            {shape?.canShift && !shape.form && (
+            {shape?.canShift && !shape.change && (
               <Button
                 variant="outline"
                 size="sm"

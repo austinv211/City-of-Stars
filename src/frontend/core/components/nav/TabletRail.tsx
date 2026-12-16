@@ -3,6 +3,7 @@ import { useAuth } from "@/core/context/AuthContext";
 import { useRulesLookup } from "@/features/rules/context/RulesLookupContext";
 import { Separator } from "@/core/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { RequestsButton } from "@/core/components/mechanics/RequestsButton";
 import { CampaignSelector, RailCampaignSelector } from "./CampaignSelector";
 import { NavSections } from "./NavSections";
 import { navIndicator } from "./navStyles";
@@ -39,6 +40,9 @@ export function TabletRail({ onOpenAccount }: { onOpenAccount: () => void }) {
         <div className="hidden h-12 items-center px-2 short:flex">
           <CampaignSelector />
         </div>
+      </div>
+      <div className="flex shrink-0 justify-center pt-1">
+        <RequestsButton />
       </div>
       <div data-scroll-container className="flex-1 overflow-y-auto px-1 py-2">
         <NavSections variant="rail" />

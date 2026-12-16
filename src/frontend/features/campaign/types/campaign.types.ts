@@ -1,3 +1,5 @@
+import type { Json } from "@/types/database";
+
 export interface Campaign {
   id: string;
   name: string;
@@ -11,6 +13,8 @@ export interface Campaign {
    * because a database without the 20261106000001 migration has no column.
    */
   icon?: string | null;
+  /** The campaign's money (decision 0041); read it through useCampaignCurrency. */
+  currency?: Json;
 }
 
 export interface CampaignMember {
@@ -40,20 +44,4 @@ export interface EncounterStats {
   total_crits: number;
   total_fumbles: number;
   monsters_defeated: number;
-}
-
-export interface PartyStats {
-  id: string;
-  campaign_id: string;
-  stats: Partial<EncounterStats> & Record<string, unknown>;
-  updated_at: string;
-  void_alignment: number;
-}
-
-export interface CharacterCampaignStats {
-  id: string;
-  character_id: string;
-  campaign_id: string;
-  stats: Record<string, unknown>;
-  updated_at: string;
 }

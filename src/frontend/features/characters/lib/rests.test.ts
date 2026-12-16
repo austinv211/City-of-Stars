@@ -16,4 +16,22 @@ describe("longRestChanges", () => {
     });
     expect(longRestChanges({ ...c, exhaustion: 0 }).exhaustion).toBe(0);
   });
+
+  it("R11: leaves the old Will column alone; the campaign's rest triggers change meters", () => {
+    const c = { level: 3, hp_max: 20, hit_dice_current: 3, exhaustion: 0 };
+    expect(longRestChanges(c)).not.toHaveProperty("will_of_void");
+  });
+
+  it("Wild Forms R1b: a Long Rest ends any form", () => {
+    const c = { level: 3, hp_max: 20, hit_dice_current: 3, exhaustion: 0 };
+    expect(longRestChanges(c).transformation).toBeNull();
+  });
+
+  it("Crimson Thirst R8: a rest an add-on limits restores no HP or Hit Dice, but the rest still happens", () => {
+    const c = { level: 3, hp_max: 20, hit_dice_current: 1, exhaustion: 2 };
+    const changes = longRestChanges(c, { heals: false });
+    expect(changes).not.toHaveProperty("hp_current");
+    expect(changes).not.toHaveProperty("hit_dice_current");
+    expect(changes).toMatchObject({ exhaustion: 1, transformation: null });
+  });
 });

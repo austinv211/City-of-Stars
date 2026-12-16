@@ -68,12 +68,14 @@ const scores = (m: MonsterContent) => ({
   cha_score: m.scores.charisma,
 });
 
+/** "Medium or Small": the library and an encounter hold one size. */
+const oneSize = (m: MonsterContent) => m.size.split(" ")[0];
+
 /** The custom_monsters row for a stat block, less campaign_id. */
 export function monsterLibraryRow(m: MonsterContent) {
   return {
     name: m.name,
-    // "Medium or Small": the library holds one size.
-    size: m.size.split(" ")[0],
+    size: oneSize(m),
     type: libraryType(m.type),
     alignment: m.alignment,
     hp: m.hp,
@@ -99,6 +101,7 @@ export function monsterLibraryRow(m: MonsterContent) {
 export function monsterNpc(m: MonsterContent): NpcDraft {
   return {
     name: m.name,
+    size: oneSize(m),
     hp: m.hp,
     ac: m.ac,
     initiative: m.initiative,

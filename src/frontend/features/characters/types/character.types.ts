@@ -7,6 +7,24 @@ export type AbilityName =
 export type ProficiencyType =
   "skill" | "saving_throw" | "tool" | "weapon" | "armor" | "language";
 
+/** Kinds of change a character can be under (decision 0053). */
+export type TransformationKind = "wild_shape" | "polymorph" | "disguise" | "ultimate";
+
+/** A change of form: Wild Shape, Polymorph, a disguise or an ultimate form. */
+export interface Transformation {
+  kind: TransformationKind;
+  /** A monster or form key; for a disguise, the name others see (decision 0070). */
+  form: string;
+  started_at: string;
+  /** The user who applied it. */
+  by: string | null;
+  /** A disguise's picture. */
+  art?: string;
+  /** Who holds it by concentrating, and on what (decision 0069). */
+  caster?: string;
+  spell?: string;
+}
+
 export interface AbilityScores {
   strength: number;
   dexterity: number;
@@ -33,7 +51,10 @@ export interface Character {
   is_locked: boolean;
   backstory: string | null;
   alignment: string | null;
+  /** Unread since money moved to `money` (decision 0027, R11); dropped next release. */
   currency_dollars: number;
+  /** Counts per denomination of the campaign's currency (decision 0041). */
+  money: Record<string, number>;
   spellcasting_ability: string | null;
   // Vital stats
   ac: number | null;
@@ -63,8 +84,13 @@ export interface Character {
   hp_max: number | null;
   hp_current: number | null;
   hp_temp: number;
-  /** The Beast form a Druid is shape-shifted into (decision 0020). */
+  /**
+   * Kept in step with `transformation` for older apps (decision 0053); read
+   * `transformation` instead. Dropped a release after Wild Forms 3a.
+   */
   wild_shape: string | null;
+  /** What the character has changed into, if anything (decision 0053). */
+  transformation: Transformation | null;
   hit_dice_current: number | null;
   // Death saves
   death_save_successes: number;

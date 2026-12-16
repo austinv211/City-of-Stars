@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/core/components/ui/input";
+import { usePrices } from "@/core/context/currency";
 import { searchEquipment, type EquipmentEntry } from "../lib/equipmentCatalog";
 
 interface Props {
@@ -17,6 +18,7 @@ const weightText = (w: number | null) => (w === null ? "" : ` · ${String(w)} lb
 export function EquipmentSearch({ catalog, onPick, placeholder, label }: Props) {
   const [query, setQuery] = useState("");
   const results = searchEquipment(catalog, query);
+  const prices = usePrices();
 
   return (
     <div className="space-y-2">
@@ -47,8 +49,7 @@ export function EquipmentSearch({ catalog, onPick, placeholder, label }: Props) 
               >
                 <span className="text-sm font-medium">{e.name}</span>
                 <span className="line-clamp-2 text-xs text-muted-foreground">
-                  {e.summary}
-                  {` · ${e.cost}`}
+                  {prices(`${e.summary} · ${e.cost}`)}
                   {weightText(e.weight)}
                 </span>
               </button>

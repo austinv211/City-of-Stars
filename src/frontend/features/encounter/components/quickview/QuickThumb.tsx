@@ -5,7 +5,9 @@ import { CombatantThumb } from "../CombatantArt";
 /** The picture; on the encounter screen it opens this combatant's quick view. */
 export function QuickThumb({ participant: p }: { participant: EncounterParticipant }) {
   const quickView = useQuickView();
-  const thumb = <CombatantThumb participant={p} className="h-10 w-10 rounded-full text-xs" />;
+  const thumb = (
+    <CombatantThumb participant={p} round className="h-10 w-10 rounded-full text-xs" />
+  );
   if (!quickView) return thumb;
   return (
     <button

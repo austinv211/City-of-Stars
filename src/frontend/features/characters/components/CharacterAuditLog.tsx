@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/card";
 import {
   Table,
@@ -9,39 +8,16 @@ import {
   TableRow,
 } from "@/core/components/ui/table";
 import { Badge } from "@/core/components/ui/badge";
-import { supabase } from "@/lib/supabase";
-
-interface AuditEntry {
-  id: string;
-  field_name: string;
-  old_value: string | null;
-  new_value: string | null;
-  changed_by: string;
-  changed_at: string;
-}
+import { useAuditLog } from "../hooks/useAuditLog";
 
 interface Props {
   characterId: string;
 }
 
 export function CharacterAuditLog({ characterId }: Props) {
-  const [entries, setEntries] = useState<AuditEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const entries = useAuditLog(characterId);
 
-  useEffect(() => {
-    supabase
-      .from("character_audit_log")
-      .select("*")
-      .eq("character_id", characterId)
-      .order("changed_at", { ascending: false })
-      .limit(50)
-      .then(({ data }) => {
-        setEntries((data as AuditEntry[]) ?? []);
-        setLoading(false);
-      });
-  }, [characterId]);
-
-  if (loading || entries.length === 0) return null;
+  if (!entries || entries.length === 0) return null;
 
   return (
     <Card>
@@ -75,6 +51,8 @@ export function CharacterAuditLog({ characterId }: Props) {
                 </TableCell>
                 <TableCell className="text-xs">
                   {e.new_value ?? <span className="italic text-muted-foreground opacity-50">cleared</span>}
+                  {/* Meter changes say why: the DM, an ability, a trigger or a rest (R9). */}
+                  {e.cause && <span className="ml-2 text-muted-foreground">({e.cause})</span>}
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground text-right whitespace-nowrap">
                   {new Date(e.changed_at).toLocaleString()}

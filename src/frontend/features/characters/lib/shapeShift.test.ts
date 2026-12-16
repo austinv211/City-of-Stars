@@ -3,7 +3,7 @@ import { loadRulesetFromDisk } from "@/lib/ruleset/disk";
 import { indexContent } from "@/lib/ruleset/engine";
 import type { CharacterWithScores } from "../types/character.types";
 import { finalAbilityScores } from "../types/character.types";
-import { formAttacks, inForm, shapeShiftUpdate } from "./shapeShift";
+import { formAttacks, inForm, shapeShiftUpdate, transformed } from "./shapeShift";
 
 /** Shape-shifted sheets (plan choices-follow-ups R2; decision 0020). */
 
@@ -48,6 +48,51 @@ const final = (c: CharacterWithScores) => {
   );
 };
 
+describe("transformed", () => {
+  const as = (kind: string, form: string) =>
+    ({
+      ...druid,
+      transformation: { kind, form, started_at: "", by: null },
+    }) as unknown as CharacterWithScores;
+
+  it("Wild Forms R6: Wild Shape and a full ultimate form both take a stat block", () => {
+    expect(transformed(as("wild_shape", "wolf"))).toEqual({
+      kind: "wild_shape",
+      statBlock: "wolf",
+      noSpells: true,
+    });
+    expect(transformed(as("ultimate", "owlbear"))).toEqual({
+      kind: "ultimate",
+      statBlock: "owlbear",
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R6: a hybrid keeps the character's numbers and can't cast", () => {
+    expect(transformed(as("ultimate", "hybrid:giant-spider"))).toEqual({
+      kind: "ultimate",
+      statBlock: null,
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R7: Polymorph takes the Beast's stat block and blocks spells", () => {
+    expect(transformed(as("polymorph", "giant-toad"))).toEqual({
+      kind: "polymorph",
+      statBlock: "giant-toad",
+      noSpells: true,
+    });
+  });
+
+  it("Wild Forms R7: a disguise changes no numbers", () => {
+    expect(transformed(as("disguise", "Old Wen"))).toBeNull();
+  });
+
+  it("Wild Forms R6: as themselves, nothing changes", () => {
+    expect(transformed({ ...druid, transformation: null })).toBeNull();
+  });
+});
+
 describe("inForm", () => {
   const shifted = inForm(druid, wolf);
 
@@ -86,14 +131,46 @@ describe("formAttacks", () => {
 });
 
 describe("shapeShiftUpdate", () => {
-  it("R2: Temporary HP equal to the Druid level, never lowering what's there", () => {
-    expect(shapeShiftUpdate(druid, "wolf", 3)).toEqual({
-      wild_shape: "wolf",
-      hp_temp: 3,
+  const at = "2026-12-15T20:00:00.000Z";
+
+  it("R1c: Temporary HP equal to the Druid level, never lowering what's there", () => {
+    expect(shapeShiftUpdate(druid, "wolf", 3, "u1", at).hp_temp).toBe(3);
+    expect(
+      shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3, "u1", at).hp_temp,
+    ).toBe(7);
+  });
+
+  it("R1f: the form is stored as a wild_shape transformation", () => {
+    expect(shapeShiftUpdate(druid, "wolf", 3, "u1", at).transformation).toEqual({
+      kind: "wild_shape",
+      form: "wolf",
+      started_at: at,
+      by: "u1",
     });
-    expect(shapeShiftUpdate({ ...druid, hp_temp: 7 }, "wolf", 3)).toEqual({
-      wild_shape: "wolf",
-      hp_temp: 7,
+  });
+});
+
+describe("inForm under Polymorph", () => {
+  const polymorphed = inForm(
+    {
+      ...druid,
+      transformation: { kind: "polymorph", form: "wolf", started_at: "", by: null },
+    },
+    wolf,
+  );
+
+  it("Wild Forms R7: all six ability scores are the Beast's", () => {
+    expect(final(polymorphed)).toMatchObject({
+      strength: wolf.scores.strength,
+      dexterity: wolf.scores.dexterity,
+      constitution: wolf.scores.constitution,
+      intelligence: wolf.scores.intelligence,
+      wisdom: wolf.scores.wisdom,
+      charisma: wolf.scores.charisma,
     });
+  });
+
+  it("Wild Forms R7: the target keeps their own HP", () => {
+    expect(polymorphed).toMatchObject({ hp_max: 24, hp_current: 20 });
   });
 });

@@ -11,6 +11,8 @@ import {
   Globe,
   Sparkles,
   CalendarDays,
+  Gauge,
+  Puzzle,
 } from "lucide-react";
 
 /**
@@ -123,6 +125,18 @@ export const dmNav: NavEntry[] = [
     railLabel: "Surges",
     description: "Your surge table, and surges in play",
     icon: Sparkles,
+  },
+  {
+    to: "/dm/mechanics",
+    label: "Mechanics",
+    description: "Your campaign's meters, abilities and triggers",
+    icon: Gauge,
+  },
+  {
+    to: "/dm/addons",
+    label: "Add-ons",
+    description: "Homebrew rule sets to switch on for this campaign",
+    icon: Puzzle,
   },
 ];
 

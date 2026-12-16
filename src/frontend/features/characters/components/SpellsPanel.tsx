@@ -5,6 +5,7 @@ import { maxPreparedSpells } from "../data/dnd2024.constants";
 import type { SpellContent } from "@/lib/ruleset/schema";
 import type { CharacterSpell, CharacterSpellSlot } from "../types/character.types";
 import { useSpellActions } from "../hooks/useSpellActions";
+import { useWildShapeContext } from "../context/wildShape";
 import { AddSpellDialog } from "./spells/AddSpellDialog";
 import { SpellcastingStats } from "./spells/SpellcastingStats";
 import { SpellLevelGroup } from "./spells/SpellLevelGroup";
@@ -68,6 +69,8 @@ export function SpellsPanel({
     {},
   );
   const activeLevels = LEVELS.filter((l) => preparedByLevel[l].length > 0);
+  // Wild Shape: no spellcasting while in a form (plan wild-forms-addon R1d).
+  const shape = useWildShapeContext();
 
   return (
     <div className="space-y-4">
@@ -76,6 +79,14 @@ export function SpellsPanel({
         preparedLimit={preparedLimit}
         onAdd={isOwn ? () => setOpen(true) : undefined}
       />
+
+      {shape?.change && (
+        <p className="border border-primary/40 bg-primary/5 p-2 text-sm">
+          Can&apos;t cast spells in{" "}
+          {shape.change.kind === "ultimate" ? "an ultimate form" : "Wild Shape"}. Spells
+          you were concentrating on keep going.
+        </p>
+      )}
 
       {(Boolean(spellcastingAbility) || isOwn) && (
         <SpellcastingStats
