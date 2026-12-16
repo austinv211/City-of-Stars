@@ -55,6 +55,7 @@ const wrap: Ability = {
   spell_slot: null,
   concentration: false,
   heals: false,
+  effect: null,
 };
 
 describe("MeterDialog", () => {

@@ -54,6 +54,7 @@ const ability = (p: Partial<Ability>): Ability => ({
   spell_slot: null,
   concentration: false,
   heals: false,
+  effect: null,
   ...p,
 });
 
