@@ -42,9 +42,13 @@ The module holds:
 - **`contractVersion`**: must equal `CONTRACT_VERSION`, or the add-on
   can't be switched on, and a switched-on one shows as paused (R9).
 - **`mechanics`**: a bundle of meters, abilities and triggers in stage 1's
-  format, with `key`s in place of ids (`cost_meter: "focus"`).
+  format, with `key`s in place of ids (`cost_meter: "focus"`). An ability
+  may also give `requires_meter`/`requires_value` and `transforms`; a
+  trigger `encounter_ended` with `event_condition: "wild_shape"`.
   `enable_addon` installs it **once**, the first time the add-on is
-  switched on. To change mechanics in a later version, write a migration.
+  switched on; `sync_addon_bundle` covers an add-on that was on before it
+  had a bundle. To change mechanics in a later version, write a migration.
+  New optional fields don't bump `CONTRACT_VERSION`.
 - **`slots`**: components for named places. Each renders inside its own
   error boundary, so one broken add-on can't take a page down.
 - **`hooks`**: callbacks the app makes. A failing hook is logged and
@@ -74,9 +78,13 @@ encounter screen each character's form comes from
 `encounter/context/CharacterForms.tsx`.
 
 Beyond `useCharacterAddOnData`, the SDK offers `useKnownForms(characterId)`,
-`useFormNames()`, `uploadCharacterImage(characterId, label, file)` (the
-`character-portraits` bucket, under the uploader's id) and
-`useReducedMotion()`.
+`useFormNames(keys?)` (pass any non-Beast keys you'll name, so their blocks
+are read), `uploadCharacterImage(characterId, label, file)` (the
+`character-portraits` bucket, under the uploader's id),
+`useReducedMotion()`, `useAddOnMechanics(campaignId, addonId)` (the
+add-on's own meters and abilities by bundle key: values, open requests,
+`use` with a form), `useCharacterBasics(characterId)`, `useIsDM()`,
+`requestedForm(details)` and `HYBRID_PREFIX`.
 
 A slot renders only for the **current** campaign's add-ons. A character
 from another campaign (on the Characters page, say) gets no badge.

@@ -6,8 +6,8 @@
   `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
   `feature/wild-forms-polymorph` (3d)
-- **Status:** 3a merged; 3b in review; 3c and 3c2 agreed after demo 3; 3d
-  starts after demo 4
+- **Status:** 3a merged; 3b in review; 3c built (stacked on 3b); 3c2
+  next; 3d starts after demo 4
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -188,11 +188,13 @@ Four-lens review of demo 3, 2026-12-15.
 | R2       | `PortraitSlot.component.test.tsx`: the slot wraps, falls back, passes the form                                | component |
 | R4       | `customForms.test.ts`: custom form stats, Druid allow-list, rule limits                                       | unit      |
 | R5, R6   | `wild-forms-ultimate.spec.ts`: meter fills, DM unlocks, player asks, DM approves, form shows, meter empties   | e2e       |
-| R5, R6   | `ultimate-forms.db.test.ts`: required value, transforming requests, encounter-ended trigger, end rules        | db        |
+| R5, R6   | `ultimate-forms.db.test.ts`: required value, transforming requests, encounter-ended trigger, end rules, sync  | db        |
 | R6       | `presets.test.ts`: preset keys by level; hybrid numbers from the character                                    | unit      |
-| R6       | `hybridForm.test.ts`: hybrid keeps stats, adds speeds and attacks                                             | unit      |
+| R6       | `shapeShift.test.ts`: a full form takes a stat block, a hybrid keeps the character's own, neither casts       | unit      |
+| R6       | `UltimatePanel.component.test.tsx`: DM unlocks; player asks when full; waiting; hybrid limbs                  | component |
+| R6       | `RequestsList.component.test.tsx`, `CharacterMechanics.component.test.tsx`: form named; core hides it         | component |
 | R7       | `polymorph.test.ts`: polymorph takes target stats; disguise changes art only                                  | unit      |
-| R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art                      | component |
+| R2, R3   | `FormPortrait.component.test.tsx`: scene plays, skips, reduced motion; announcement; art; R6 crest and sigil  | component |
 | R8       | `RestScene.component.test.tsx`: reduced motion skips; announcement read                                       | component |
 
 ## Manual testing

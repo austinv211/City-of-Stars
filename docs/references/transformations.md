@@ -1,7 +1,7 @@
 # Transformations
 
-How a character changes form: Wild Shape now; Polymorph, disguises and
-ultimate forms in later Wild Forms stages. Decisions 0020, 0053, 0054;
+How a character changes form: Wild Shape, and Wild Forms' ultimate forms;
+Polymorph and disguises in later stages. Decisions 0020, 0053, 0054, 0061;
 plan [wild-forms-addon](../plans/wild-forms-addon.md).
 
 ## State
@@ -15,9 +15,15 @@ plan [wild-forms-addon](../plans/wild-forms-addon.md).
 - `kind` is checked in the database: `wild_shape`, `polymorph`,
   `disguise` or `ultimate`.
 - One at a time. Starting a new form replaces the old one.
-- Read it through `wildShapeKey(character)` (`features/characters/lib/shapeShift.ts`);
-  write it through `saveForm` (`lib/wildShapeApi.ts`), which does the one
-  JSON cast.
+- Read it through `transformed(character)` (`features/characters/lib/shapeShift.ts`):
+  Wild Shape and a full ultimate form give a `statBlock` key; a hybrid
+  (`hybrid:<creature>`) gives none and keeps the character's own numbers.
+  None can cast spells. Write it through `saveForm` (`lib/wildShapeApi.ts`),
+  which does the one JSON cast; an ultimate form is written by the database
+  when its ability applies.
+- A form's stat block and name come from `useFormBlocks(keys)`
+  (`features/characters/hooks/`). The session's ruleset holds only Beasts;
+  any other form's block (an owlbear, a dragon) is read once by key.
 
 ## Older apps
 
@@ -29,12 +35,12 @@ after Wild Forms 3a.
 
 ## What ends a form
 
-| Event                                           | Where it happens                             |
-| ----------------------------------------------- | -------------------------------------------- |
-| Return to normal (player, or DM at any time)    | `useWildShape().revert`                      |
-| Shape-shifting again                            | replaces `transformation`                    |
-| Long Rest                                       | `longRestChanges` (any kind)                 |
-| Incapacitated or a condition including it, 0 HP | `b_end_wild_shape` trigger (Wild Shape only) |
+| Event                                           | Where it happens                                  |
+| ----------------------------------------------- | ------------------------------------------------- |
+| Return to normal (player, or DM at any time)    | `useWildShape().revert`                           |
+| Shape-shifting again                            | replaces `transformation`                         |
+| Long Rest                                       | `longRestChanges` (any kind)                      |
+| Incapacitated or a condition including it, 0 HP | `b_end_wild_shape` trigger (Wild Shape, ultimate) |
 
 There's no game clock, so "lasts up to half the Druid level in hours" is
 shown, not counted (decision 0054).
@@ -63,6 +69,19 @@ A form's picture is the player's (Form art panel, stored as the add-on's
 character data `{ art: { [formKey]: url } }`), else its creature group's
 icon (`groups.ts`, decision 0057). Turned off, nothing of this shows and
 Wild Shape works as above.
+
+## Wild Forms: Evolution and ultimate forms
+
+The add-on's bundle (decision 0060) installs a character meter, Evolution
+(0–10), filled by one when an encounter ends with the character in Wild
+Shape, and an `approval` ability, Ultimate form, that needs Evolution at 10,
+transforms, and empties Evolution when it applies. The DM unlocks presets
+per character in the add-on's character data (`unlocked: string[]`); they
+stay unlocked. `presets.ts` holds the presets (young dragon, giant spider
+hybrid, owlbear; decision 0059), which form each applies at a Druid level
+and the hybrid's limbs. The sheet's banner reads "Ultimate form: …"; the
+portrait wears a gold crest, or for a hybrid keeps the portrait with the
+creature's sigil, and the scene turns gold for 1.4 s.
 
 ## Gotchas
 
