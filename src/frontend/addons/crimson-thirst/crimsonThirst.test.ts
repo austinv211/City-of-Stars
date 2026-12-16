@@ -11,6 +11,7 @@ const sdk = vi.hoisted(() => ({
     }),
   ),
   requestRoll: vi.fn(() => Promise.resolve("req")),
+  send: vi.fn(),
 }));
 
 vi.mock("@/addons/sdk", async (original) => ({
@@ -19,6 +20,7 @@ vi.mock("@/addons/sdk", async (original) => ({
   setAddOnMember: sdk.setMember,
   readAddOnMeters: sdk.meters,
   requestRoll: sdk.requestRoll,
+  sendCampaignSignal: sdk.send,
 }));
 
 const { default: crimsonThirst } = await import("./index");
@@ -150,5 +152,31 @@ describe("Crimson Thirst module", () => {
     }
     await crimsonThirst.hooks?.onTurnStartDM?.({ ...turn, characterId: null });
     expect(sdk.requestRoll).not.toHaveBeenCalled();
+  });
+});
+
+/** Plan crimson-thirst-addon R10; decisions 0084, 0085. */
+describe("the coffin rest", () => {
+  const rest = { campaignId: "c", characterId: "me" };
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("R10: claims a vampire's long rest, not a short rest or anyone else's", async () => {
+    const claims = crimsonThirst.hooks?.claimsRestScene;
+    sdk.isMember.mockResolvedValue(true);
+    expect(await claims?.({ ...rest, kind: "long" })).toBe(true);
+    expect(await claims?.({ ...rest, kind: "short" })).toBe(false);
+    sdk.isMember.mockResolvedValue(false);
+    expect(await claims?.({ ...rest, kind: "long" })).toBe(false);
+  });
+
+  it("R10: tells the campaign's screens to play the coffin only for a rest it claimed", async () => {
+    await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: "crimson-thirst" });
+    expect(sdk.send).toHaveBeenCalledWith("c", "coffin", { characterId: "me" });
+    sdk.send.mockClear();
+    await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: null });
+    await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: "wild-forms" });
+    expect(sdk.send).not.toHaveBeenCalled();
   });
 });

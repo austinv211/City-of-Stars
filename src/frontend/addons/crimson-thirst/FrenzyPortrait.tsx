@@ -8,6 +8,7 @@ import {
   type PortraitSize,
   type SlotProps,
 } from "@/addons/sdk";
+import { CoffinRest } from "./CoffinRest";
 import { CRIMSON, FRENZY, meta, NO_ART, type FrenzyArtData } from "./meta";
 import "./frenzy.css";
 
@@ -90,6 +91,7 @@ export function FrenzyPortrait({
           {!reduced && <Drops size={size} />}
         </div>
       )}
+      <CoffinRest campaignId={campaignId} characterId={characterId} size={size} round={round} />
       {size === "sheet" && (
         <span role="status" className="sr-only">
           {scene.said}

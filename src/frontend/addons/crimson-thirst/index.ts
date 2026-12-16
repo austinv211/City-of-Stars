@@ -3,16 +3,18 @@ import {
   isAddOnMember,
   readAddOnMeters,
   requestRoll,
+  sendCampaignSignal,
   setAddOnMember,
   type AddOn,
   type AddOnBundle,
   type HookContext,
+  type RestContext,
 } from "@/addons/sdk";
 import { FrenzyPortrait } from "./FrenzyPortrait";
 import { frenzyCheck } from "./frenzyCheck";
 import { HungerBadge } from "./HungerBadge";
 import { HungerPanel } from "./HungerPanel";
-import { FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
+import { COFFIN, FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
 import { Settings } from "./Settings";
 import { StartAsVampire } from "./StartAsVampire";
 
@@ -74,6 +76,19 @@ async function restLimit({
 }
 
 /**
+ * A vampire's long rest is the coffin, in place of any other rest scene
+ * (R10, decisions 0084, 0085). Short rests are left to the others.
+ */
+async function claimsRestScene({ campaignId, characterId, kind }: RestContext) {
+  return kind === "long" && (await isAddOnMember(campaignId, meta.id, characterId));
+}
+
+/** Tells the campaign's screens to close the coffin on a rest it claimed. */
+function onRest({ campaignId, characterId, sceneBy }: HookContext["onRest"]) {
+  if (sceneBy === meta.id) sendCampaignSignal(campaignId, COFFIN, { characterId });
+}
+
+/**
  * At the start of a vampire's turn at Hunger 5, a frenzy save, sent once
  * however many DM screens hear the turn (R3, decision 0081).
  */
@@ -123,7 +138,7 @@ const crimsonThirst: AddOn = {
     settings: Settings,
     portrait: FrenzyPortrait,
   },
-  hooks: { restLimit, onCharacterCreated, onTurnStartDM },
+  hooks: { restLimit, claimsRestScene, onRest, onCharacterCreated, onTurnStartDM },
 };
 
 export default crimsonThirst;

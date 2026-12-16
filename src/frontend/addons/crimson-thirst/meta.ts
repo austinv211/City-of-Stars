@@ -5,6 +5,8 @@ export const meta = { id: "crimson-thirst", version: 1 };
 export const HUNGER = "hunger";
 export const HEAL = "heal";
 export const FRENZY = "frenzy";
+/** The campaign signal that plays a vampire's coffin rest (decision 0085). */
+export const COFFIN = "coffin";
 
 /** Hunger's range (decision 0038): frenzy threatens at the top. */
 export const HUNGER_MAX = 5;
