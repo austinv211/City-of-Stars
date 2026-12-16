@@ -5,7 +5,6 @@ import {
   Input,
   Label,
   NativeSelect,
-  Textarea,
   type CampaignDruid,
   type MonsterContent,
 } from "@/addons/sdk";
@@ -206,9 +205,8 @@ export function TraitFields({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="wf-trait-desc">What it does</Label>
-          <Textarea
+          <Input
             id="wf-trait-desc"
-            rows={1}
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
           />
