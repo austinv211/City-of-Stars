@@ -2203,6 +2203,8 @@ export type Database = {
           id: string
           kind: string
           message: string
+          on_fail: Json | null
+          request_key: string | null
           show_dc: boolean
           skill: string | null
           status: string
@@ -2220,6 +2222,8 @@ export type Database = {
           id?: string
           kind: string
           message?: string
+          on_fail?: Json | null
+          request_key?: string | null
           show_dc?: boolean
           skill?: string | null
           status?: string
@@ -2235,6 +2239,8 @@ export type Database = {
           id?: string
           kind?: string
           message?: string
+          on_fail?: Json | null
+          request_key?: string | null
           show_dc?: boolean
           skill?: string | null
           status?: string
@@ -2984,8 +2990,10 @@ export type Database = {
           p_dc?: number
           p_dice?: string
           p_encounter_id?: string
+          p_key?: string
           p_kind: string
           p_message?: string
+          p_on_fail?: Json
           p_show_dc?: boolean
           p_skill?: string
         }
