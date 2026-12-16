@@ -39,3 +39,13 @@ export function useCharacterAddOnData<T>(
 
   return { data, loaded, save };
 }
+
+/** The same data read once, outside React: for a hook such as onRest. */
+export async function readCharacterAddOnData<T>(
+  addon: Pick<AddOn, "id" | "version" | "migrate">,
+  characterId: string,
+  fallback: T,
+): Promise<T> {
+  const row = await fetchCharacterAddOnData(characterId, addon.id);
+  return row ? (readData(addon, row) as T) : fallback;
+}
