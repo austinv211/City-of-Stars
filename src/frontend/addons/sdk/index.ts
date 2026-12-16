@@ -56,6 +56,7 @@ export {
 } from "./campaignForms";
 export { requestedForm, type AbilityDetails } from "@/core/lib/mechanics";
 export { useAddOnMechanics, useCharacterBasics, useIsDM } from "./mechanics";
+export { isAddOnMember, setAddOnMember, useAddOnSettings } from "./members";
 export {
   uploadCharacterImage,
   useFormNames,

@@ -22,10 +22,13 @@ export type Slot = "action" | "bonus" | "reaction" | "free";
  * What a transforming ability asks the database to apply (decision 0060).
  * A Polymorph also gives its Beast's HP and may name a target (0069).
  */
-export interface AbilityDetails {
-  transformation: { kind: "ultimate" | "polymorph"; form: string; hp?: number };
-  target?: string;
-}
+/** What a transforming ability takes (0060, 0069), or a healing one's amount (0078). */
+export type AbilityDetails =
+  | {
+      transformation: { kind: "ultimate" | "polymorph"; form: string; hp?: number };
+      target?: string;
+    }
+  | { heal: number };
 
 /** The form a transforming ability's request asks for, and for whom. */
 export function requestedForm(
