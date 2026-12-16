@@ -22,6 +22,7 @@ vi.mock("@/addons/sdk", async (original) => ({
     loaded: true,
     save: vi.fn(),
   }),
+  useCampaignAddOnData: () => ({ data: {}, save: vi.fn() }),
 }));
 
 const wolf: PortraitTransformation = { kind: "wild_shape", form: "wolf" };

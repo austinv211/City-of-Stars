@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { readData } from "@/core/addons/addons";
 import { useCurrentAddOns } from "@/core/addons/addOnsState";
+import { useCampaign } from "@/core/context/CampaignContext";
 import type { AddOn } from "@/core/addons/contract";
 import { saveAddOnCampaignData } from "@/core/lib/addonsApi";
 import { useRuleset } from "@/features/characters/hooks/useRuleset";
@@ -9,15 +10,16 @@ import type { MonsterContent } from "@/lib/ruleset/schema";
 import { crValue } from "@/lib/ruleset/wildShape";
 
 /**
- * The add-on's campaign data (decision 0064), migrated to its version, and
- * a save for the DM. Changes arrive with the campaign's add-on rows.
+ * The current campaign's data for the add-on (decision 0064), migrated to
+ * its version, and a save for the DM. Changes arrive with the campaign's
+ * add-on rows.
  */
 export function useCampaignAddOnData<T>(
   addon: Pick<AddOn, "id" | "version" | "migrate">,
-  campaignId: string,
   fallback: T,
 ) {
   const { rows, reload } = useCurrentAddOns();
+  const campaignId = useCampaign().campaign?.id;
   const row = rows.find((r) => r.addon_id === addon.id);
   const data = useMemo(
     () => (row ? ((readData(addon, row) ?? fallback) as T) : fallback),
@@ -27,6 +29,7 @@ export function useCampaignAddOnData<T>(
   );
   const save = useCallback(
     async (next: T) => {
+      if (!campaignId) throw new Error("No campaign is open.");
       await saveAddOnCampaignData(campaignId, addon.id, next, addon.version);
       reload();
     },

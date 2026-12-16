@@ -6,7 +6,7 @@ import {
   type KnownForm,
   type SlotProps,
 } from "@/addons/sdk";
-import { groupOf } from "./groups";
+import { useGroupOf } from "./useCampaignForms";
 import type { FormArtData } from "./meta";
 
 type Props = SlotProps["sheetPanel"] & {
@@ -80,7 +80,7 @@ function FormArtRow({
   onPick: (file: File | null) => void;
 }) {
   const inputId = useId();
-  const group = groupOf(form.key);
+  const group = useGroupOf()(form.key);
   const hue = String(group.hue);
   return (
     <li className="flex flex-wrap items-center gap-3">
