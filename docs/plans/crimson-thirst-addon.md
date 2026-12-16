@@ -23,7 +23,9 @@
   [0078](../decisions/0078-healing-abilities.md),
   [0079](../decisions/0079-contract-for-crimson-thirst.md),
   [0080](../decisions/0080-frenzy-scene-and-portrait.md),
-  [0081](../decisions/0081-frenzy-engine.md)
+  [0081](../decisions/0081-frenzy-engine.md),
+  [0084](../decisions/0084-coffin-rest-scene.md),
+  [0085](../decisions/0085-rest-scene-claims.md)
 
 ## User story
 
@@ -77,8 +79,8 @@ decision [0038](../decisions/0038-vampire-rules.md).
 - **R9:** **Frenzy scene.** Entering frenzy plays a short transformation
   scene; the player can set a frenzy portrait.
 - **R10:** **Rest scene.** A vampire's long rest plays a coffin-closing
-  animation, added to the stage 3 rest scene options when both add-ons are
-  on.
+  animation, in place of any Wild Forms rest scene, with or without Wild
+  Forms on (decision 0084).
 - **R11:** **Gallery card.** Art, tagline and what it adds, on the
   Add-ons page.
 - **R12:** In-app text about feeding, frenzy and death is short and
