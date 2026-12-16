@@ -1,8 +1,9 @@
 # Crimson Thirst add-on
 
-- **Branch:** `feature/crimson-thirst-addon` (from `origin/master`, after stage 2
-  merges)
-- **Status:** Draft
+- **Branches:** four PRs, `feature/crimson-thirst-hunger`, `-frenzy`, `-feed`
+  and `-rest`, each from `origin/master` after the one before merges
+  (decision [0071](../decisions/0071-crimson-thirst-split.md))
+- **Status:** Agreed (2026-12-16); 4a in progress
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 4
 - **Decisions:** [0030](../decisions/0030-addons-are-first-party-modules.md),
@@ -11,7 +12,16 @@
   [0034](../decisions/0034-demos-and-four-lens-reviews.md),
   [0036](../decisions/0036-addon-action-permissions.md),
   [0038](../decisions/0038-vampire-rules.md),
-  [0051](../decisions/0051-crimson-thirst-name.md)
+  [0051](../decisions/0051-crimson-thirst-name.md),
+  [0071](../decisions/0071-crimson-thirst-split.md),
+  [0072](../decisions/0072-feeding-victims.md),
+  [0073](../decisions/0073-hunger-rises.md),
+  [0074](../decisions/0074-starting-hunger.md),
+  [0075](../decisions/0075-hunger-meter.md),
+  [0076](../decisions/0076-frenzy-look.md),
+  [0077](../decisions/0077-addon-members.md),
+  [0078](../decisions/0078-healing-abilities.md),
+  [0079](../decisions/0079-contract-for-crimson-thirst.md)
 
 ## User story
 
@@ -33,7 +43,9 @@ decision [0038](../decisions/0038-vampire-rules.md).
   by default), players can also start as a vampire when creating a
   character (decision [0033](../decisions/0033-becoming-a-vampire.md)).
 - **R2:** **Hunger.** A vampire has a Hunger meter from 0 to 5, shown
-  prominently on the sheet and their card.
+  prominently on the sheet and their card. A new vampire starts at 1
+  (decision [0074](../decisions/0074-starting-hunger.md)); only healing or
+  the DM raises it (decision [0073](../decisions/0073-hunger-rises.md)).
 - **R3:** **Frenzy check.** At Hunger 5 the vampire makes a DC 15 Wisdom
   saving throw to resist frenzy: at the start of each of their turns in an
   encounter, and whenever the DM calls for one. The check is a roll
@@ -46,8 +58,10 @@ decision [0038](../decisions/0038-vampire-rules.md).
   victim's size: Tiny or Small, light feed only (1 Hunger); Medium, up to
   2; Large or bigger, up to 3. A light feed removes 1 Hunger and gives the
   victim 1 Exhaustion level. A deep feed removes the rest and drops the
-  victim to 0 HP, dying but not dead. In an encounter, the victim's HP and
-  conditions update.
+  victim to 0 HP, dying but not dead. In an encounter, the victim is any
+  combatant and its HP and conditions update; outside one, the player
+  names the victim and picks a size, and only Hunger changes (decision
+  [0072](../decisions/0072-feeding-victims.md)).
 - **R6:** **Stopping.** Before a light feed becomes deep, a Wisdom saving
   throw against DC 10 + Hunger, with disadvantage below half HP. In frenzy
   they can't stop.

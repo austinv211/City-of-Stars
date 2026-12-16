@@ -1,4 +1,4 @@
-import { useMemo, useReducer } from "react";
+import { useMemo, useReducer, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { buildCharacter } from "@/lib/ruleset/engine";
 import { WizardShell } from "../components/wizard/WizardShell";
@@ -7,7 +7,9 @@ import { Step2_Background } from "../components/wizard/Step2_Background";
 import { Step3_AbilityScores } from "../components/wizard/Step3_AbilityScores";
 import { Step4_Choices } from "../components/wizard/Step4_Choices";
 import { Step5_Portrait } from "../components/wizard/Step5_Portrait";
-import { Step6_Review } from "../components/wizard/Step6_Review";
+import { Step6_Review, type AddOnChoices } from "../components/wizard/Step6_Review";
+import { useCampaign } from "@/core/context/CampaignContext";
+import { useCharacterCreatedHooks } from "@/core/addons/useAddOnHooks";
 import { useCharacterMutation } from "../hooks/useCharacterMutation";
 import { useRuleset } from "../hooks/useRuleset";
 import { useRebuildStart } from "../hooks/useRebuildStart";
@@ -31,6 +33,9 @@ function CharacterCreator() {
   const { commitCharacter, loading, error } = useCharacterMutation();
   const { ruleset, error: rulesError } = useRuleset();
   const rebuild = useRebuildStart(dispatch);
+  const { campaign } = useCampaign();
+  const runCreatedHooks = useCharacterCreatedHooks();
+  const [addOnChoices, setAddOnChoices] = useState<AddOnChoices>({});
 
   // Rebuilt on every pick: cheap, and keeps options and grants in step.
   const built = useMemo(
@@ -49,6 +54,9 @@ function CharacterCreator() {
     if (!ruleset || !built) return;
     try {
       const id = await commitCharacter({ state, ruleset, built });
+      if (campaign) {
+        await runCreatedHooks({ campaignId: campaign.id, characterId: id }, addOnChoices);
+      }
       void navigate(`/characters/${id}`);
     } catch {
       // error is already set in the hook
@@ -84,6 +92,8 @@ function CharacterCreator() {
           ruleset={ruleset}
           built={built}
           onCommit={() => void handleCommit()}
+          addOnChoices={addOnChoices}
+          onAddOnChoice={(id, choice) => setAddOnChoices((c) => ({ ...c, [id]: choice }))}
           loading={loading}
           error={error}
         />

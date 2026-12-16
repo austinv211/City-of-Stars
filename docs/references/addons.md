@@ -44,7 +44,11 @@ The module holds:
 - **`mechanics`**: a bundle of meters, abilities and triggers in stage 1's
   format, with `key`s in place of ids (`cost_meter: "focus"`). An ability
   may also give `requires_meter`/`requires_value`, `transforms`,
-  `targets_others`, `spell_slot` and `concentration`; a trigger
+  `targets_others`, `spell_slot`, `concentration` and `heals` (decision
+  0078: details `{heal: n}`, HP applied with the cost; refused, not
+  clamped, past the meter's maximum). A meter or ability with
+  `members: true` applies only to the characters chosen for it (decision
+  0077, below); a trigger
   `encounter_ended` with `event_condition: "wild_shape"`. `enable_addon`
   installs it **once**, the first time the add-on is switched on;
   `sync_addon_bundle` covers an add-on that was on before it had a bundle,
@@ -57,6 +61,8 @@ The module holds:
   skipped.
 - **`settings`** (a schema with defaults) and an optional **`migrate`**
   for stored data.
+- **`drawsMeters`** (optional, decision 0079): meter keys the add-on
+  draws itself, so the sheet's Campaign card leaves them out.
 - **`forms(data)`** (optional, decision 0064): the forms in the add-on's
   campaign data, each `{ key, block, kind, granted }`. Core resolves their
   keys in `useFormBlocks` and lists a `form` on the Wild Shape row of each
@@ -67,11 +73,11 @@ The module holds:
 | Slot               | Where it renders                                     | Props                                                            |
 | ------------------ | ---------------------------------------------------- | ---------------------------------------------------------------- |
 | `sheetPanel`       | Character sheet, after the campaign mechanics        | `campaignId, characterId, canEdit`                               |
-| `characterBadge`   | Character cards, beside the status badge             | `campaignId, characterId`                                        |
+| `characterBadge`   | Character cards and encounter rows, beside the name  | `campaignId, characterId`                                        |
 | `encounterSection` | Encounter quick reference, after campaign abilities  | `campaignId, characterId`                                        |
 | `campaignPanel`    | Players' campaign page; DM's Add-ons page            | `campaignId, isDM`                                               |
 | `settings`         | The add-on's card in the DM's gallery                | `campaignId, settings, onChange`                                 |
-| `creatorStep`      | Character creator, on the review step                | `campaignId, characterName`                                      |
+| `creatorStep`      | Character creator, on the review step                | `campaignId, characterName, choice, setChoice`                   |
 | `portrait`         | Wraps a character's portrait: sheet, card, encounter | `campaignId, characterId, size, round, transformation, children` |
 
 `portrait` (decision 0058) is the one slot that wraps rather than adds:
@@ -100,7 +106,10 @@ open on the campaign: `sendCampaignSignal(campaignId, name, data)` and
 `useCampaignSignal(campaignId, name, onSignal)` (decision 0068). For
 Polymorph and disguises: `useCampaignCharacters(campaignId)`,
 `useKnowsSpell(characterId, name)` and `setDisguise(characterId, disguise
-| null)`. And `readCharacterAddOnData(meta, characterId, fallback)` to read a
+| null)`. For members (decision 0077): `setAddOnMember(campaignId, addonId,
+characterId, member)`, `isAddOnMember(...)` (outside React, for hooks),
+`useAddOnMechanics`' `appliesTo(key, characterId)` and `setValue` (the DM
+only), and `useAddOnSettings(addonId)`. And `readCharacterAddOnData(meta, characterId, fallback)` to read a
 character's data from a hook.
 
 A slot renders only for the **current** campaign's add-ons. A character
@@ -108,17 +117,28 @@ from another campaign (on the Characters page, say) gets no badge.
 
 ## Hooks
 
-| Hook                | Called                                                  |
-| ------------------- | ------------------------------------------------------- |
-| `onRest`            | After a short or long rest, after the campaign triggers |
-| `onTurnStart`       | After a turn advances, on the device that advanced it   |
-| `onAbilityUsed`     | After a campaign ability is applied (not requested)     |
-| `characterPortrait` | When a character card draws its portrait                |
+| Hook                 | Called                                                  |
+| -------------------- | ------------------------------------------------------- |
+| `onRest`             | After a short or long rest, after the campaign triggers |
+| `onTurnStart`        | After a turn advances, on the device that advanced it   |
+| `onAbilityUsed`      | After a campaign ability is applied (not requested)     |
+| `characterPortrait`  | When a character card draws its portrait                |
+| `restLimit`          | As a rest begins: a reason it heals nothing, or null    |
+| `onCharacterCreated` | After the creator saves, with the `creatorStep` choice  |
 
 `onTurnStart` runs once, on the device that pressed Next turn, not on
 every screen, so a hook that writes data writes it once. `onRest` likewise
 runs only on the resting device; to show something on the others, send a
 campaign signal from it.
+
+`restLimit` (decision 0079) is asked when the sheet loads, to show the
+reason, and **again as each rest begins**: the DM may have turned the
+character since, and the rest buttons wait while add-ons load. A limited
+rest still resets slots and features; only HP and Hit Dice stay.
+
+`creatorStep` keeps one value per add-on in the creator (`choice`,
+`setChoice`); the character doesn't exist yet, so the add-on acts on it
+in `onCharacterCreated`.
 
 ## Signals
 

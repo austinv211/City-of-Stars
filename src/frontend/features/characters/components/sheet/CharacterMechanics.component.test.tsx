@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Ability, AbilityRequest, Meter, MeterValue } from "@/core/lib/mechanics";
@@ -20,6 +20,8 @@ const will: Meter = {
   created_at: "",
   addon_id: null,
   addon_key: null,
+  all_characters: true,
+  character_ids: [],
 };
 const party: Meter = {
   ...will,
@@ -51,6 +53,7 @@ const ability = (p: Partial<Ability>): Ability => ({
   targets_others: false,
   spell_slot: null,
   concentration: false,
+  heals: false,
   ...p,
 });
 
@@ -105,6 +108,20 @@ describe("CharacterMechanics", () => {
     });
     expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Use Ultimate form" })).toBeNull();
+  });
+
+  it("Crimson Thirst R1: a meter for chosen characters shows only on theirs (0077)", () => {
+    setup({ meters: [{ ...will, all_characters: false, character_ids: ["other"] }] });
+    expect(screen.queryByRole("meter", { name: "Will of the Void" })).toBeNull();
+    cleanup();
+    setup({ meters: [{ ...will, all_characters: false, character_ids: ["me"] }] });
+    expect(screen.getByRole("meter", { name: "Will of the Void" })).toBeInTheDocument();
+  });
+
+  it("Crimson Thirst R8: a healing ability isn't offered here; its add-on draws it (0078)", () => {
+    setup({ abilities: [ability({}), ability({ id: "heal", name: "Heal with Hunger", heals: true })] });
+    expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
+    expect(screen.queryByText("Heal with Hunger")).toBeNull();
   });
 
   it("R11: with no mechanics for this character, nothing shows", () => {

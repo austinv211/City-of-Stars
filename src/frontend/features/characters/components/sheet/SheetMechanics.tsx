@@ -1,6 +1,8 @@
 import { useMechanics } from "@/core/hooks/useMechanics";
 import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
 import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { drawnByAddOn } from "@/core/addons/addons";
+import { useCurrentAddOns } from "@/core/addons/addOnsState";
 import { useAddOnHooks } from "@/core/addons/useAddOnHooks";
 import { CharacterMechanics } from "./CharacterMechanics";
 
@@ -18,11 +20,13 @@ export function SheetMechanics({
 }) {
   const m = useMechanics(campaignId);
   const runAddOnHook = useAddOnHooks();
+  const { modules } = useCurrentAddOns();
   return (
     <>
       <CharacterMechanics
         characterId={characterId}
-        meters={m.meters}
+        // An add-on that draws its own meter shows it in its panel (0079).
+        meters={m.meters.filter((meter) => !drawnByAddOn(modules, meter))}
         abilities={m.abilities}
         values={m.values}
         requests={m.requests}

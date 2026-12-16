@@ -1,8 +1,9 @@
 import { useMemo } from "react";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { meterValue, useMechanics } from "@/core/hooks/useMechanics";
-import type { AbilityDetails } from "@/core/lib/mechanics";
-import { activateAbility } from "@/core/lib/mechanicsApi";
+import { appliesTo, type AbilityDetails } from "@/core/lib/mechanics";
+import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
+import { CLASSES } from "@/features/characters/data/dnd2024.constants";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
 import { finalAbilityScores } from "@/features/characters/types/character.types";
 import { abilityModifier } from "@/lib/abilityScore";
@@ -25,6 +26,18 @@ export function useAddOnMechanics(campaignId: string, addonId: string) {
       loading: m.loading,
       meter,
       ability,
+      /** Whether the add-on's meter applies to the character (decision 0077). */
+      appliesTo: (key: string, characterId: string) => {
+        const row = meter(key);
+        return !!row && appliesTo(row, characterId);
+      },
+      /** Sets a character's value of the meter: the DM only, as the database checks. */
+      setValue: async (key: string, characterId: string, value: number) => {
+        const row = meter(key);
+        if (!row) throw new Error("This meter isn't installed in the campaign.");
+        await setMeterValue(row.id, value, characterId);
+        m.reload();
+      },
       /** A character's value of the add-on's meter, or its start value. */
       value: (key: string, characterId: string) => {
         const row = meter(key);
@@ -57,22 +70,25 @@ export function useIsDM(): boolean {
 }
 
 /**
- * A character's numbers an add-on works from, live: level, walking speed,
- * Wisdom modifier, proficiency bonus and current form.
+ * A character's numbers an add-on works from, live: name, level, walking
+ * speed, Wisdom and Constitution modifiers, proficiency bonus, Hit Die size
+ * and current form.
  */
 export function useCharacterBasics(characterId: string) {
   const { character } = useCharacter(characterId);
   return useMemo(() => {
     if (!character) return null;
     const s = character.ability_scores;
-    const wisdom = s
+    const final = s
       ? finalAbilityScores(s, s.background_bonus_primary, s.background_bonus_secondary)
-          .wisdom
-      : 10;
+      : null;
     return {
+      name: character.name,
       level: character.level,
       walkSpeed: character.speed,
-      wisdomMod: abilityModifier(wisdom),
+      wisdomMod: abilityModifier(final?.wisdom ?? 10),
+      conMod: abilityModifier(final?.constitution ?? 10),
+      hitDie: CLASSES.find((c) => c.name === character.class)?.hitDie ?? 8,
       proficiency: proficiencyBonus(character.level),
       transformation: character.transformation,
     };

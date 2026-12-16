@@ -15,6 +15,7 @@ import { MeterRow } from "@/core/components/MeterRow";
 import { meterValue } from "@/core/hooks/useMechanics";
 import {
   SLOT_LABELS,
+  appliesTo,
   type Ability,
   type AbilityRequest,
   type Meter,
@@ -157,13 +158,13 @@ export function CharacterMechanics(p: Props) {
   const [asked, setAsked] = useState<{ abilityId: string; during: AbilityRequest[] }[]>(
     [],
   );
-  const mine = p.meters.filter((m) => m.enabled && m.scope === "character");
-  // One that takes a form is drawn by its add-on (decision 0060).
+  // A meter or ability for chosen characters shows only on theirs (0077).
+  const mine = p.meters.filter(
+    (m) => m.enabled && m.scope === "character" && appliesTo(m, p.characterId),
+  );
+  // One that takes a form or heals is drawn by its add-on (decisions 0060, 0078).
   const abilities = p.abilities.filter(
-    (a) =>
-      a.enabled &&
-      !a.transforms &&
-      (a.all_characters || a.character_ids.includes(p.characterId)),
+    (a) => a.enabled && !a.transforms && !a.heals && appliesTo(a, p.characterId),
   );
   if (mine.length === 0 && abilities.length === 0) return null;
 

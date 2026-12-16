@@ -40,6 +40,8 @@ export interface BundleMeter {
   min_value?: number;
   max_value: number;
   start_value?: number;
+  /** Applies to no one until `set_addon_member` adds a character (decision 0077). */
+  members?: boolean;
 }
 
 export interface BundleAbility {
@@ -65,6 +67,10 @@ export interface BundleAbility {
   spell_slot?: number;
   /** The user concentrates on it; ending either ends the other. */
   concentration?: boolean;
+  /** Heals its user by `{ heal: n }` in its details; core leaves it to the add-on (0078). */
+  heals?: boolean;
+  /** Only for characters `set_addon_member` added (decision 0077). */
+  members?: boolean;
 }
 
 export interface BundleTrigger {
@@ -105,8 +111,16 @@ export interface SlotProps {
     settings: Record<string, unknown>;
     onChange: (next: Record<string, unknown>) => void;
   };
-  /** A step in the character creator. */
-  creatorStep: { campaignId: string; characterName: string };
+  /**
+   * A step in the character creator. `setChoice` keeps a value for this
+   * add-on; `onCharacterCreated` gets it once the character exists (0079).
+   */
+  creatorStep: {
+    campaignId: string;
+    characterName: string;
+    choice: unknown;
+    setChoice: (choice: unknown) => void;
+  };
   /**
    * Wraps a character's portrait (decision 0058). `children` is the app's own
    * portrait: draw it when there is nothing to change.
@@ -144,6 +158,8 @@ export interface HookContext {
   onRest: { campaignId: string; characterId: string; kind: "short" | "long" };
   onTurnStart: { campaignId: string; encounterId: string; characterId: string | null };
   onAbilityUsed: { campaignId: string; abilityId: string; characterId: string };
+  /** After the creator inserts a character, with this add-on's choice (0079). */
+  onCharacterCreated: { campaignId: string; characterId: string; choice: unknown };
 }
 
 export type HookName = keyof HookContext;
@@ -151,6 +167,11 @@ export type HookName = keyof HookContext;
 export type AddOnHooks = {
   [K in HookName]?: (ctx: HookContext[K]) => void | Promise<void>;
 } & {
+  /**
+   * Why this character's rests restore no HP or Hit Dice, or null when they
+   * heal as usual (decision 0079).
+   */
+  restLimit?: (ctx: { campaignId: string; characterId: string }) => Promise<string | null>;
   /** Swap a character's portrait, or return undefined to keep it. */
   characterPortrait?: (ctx: {
     campaignId: string;
@@ -197,6 +218,8 @@ export interface AddOn {
   migrate?: (data: unknown, fromVersion: number) => unknown;
   /** The forms in the add-on's campaign data (decision 0064). */
   forms?: (data: unknown) => readonly AddOnForm[];
+  /** Its meters, by bundle key, that it draws itself, so core's lists skip them (0079). */
+  drawsMeters?: readonly string[];
 }
 
 /** One registry entry: the eager listing, and the module loader if there is one. */

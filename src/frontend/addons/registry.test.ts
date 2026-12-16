@@ -15,10 +15,17 @@ const SLOTS: SlotName[] = [
 ];
 
 describe("registry (R1, R3, R10)", () => {
-  it("R3: Crimson Thirst is listed as coming soon, without a module", () => {
-    const soon = registry.filter((e) => e.listing.status === "coming-soon");
-    expect(soon.map((e) => e.listing.id)).toEqual(["crimson-thirst"]);
-    expect(soon.every((e) => !e.load)).toBe(true);
+  it("Crimson Thirst R11: Crimson Thirst is available, with a module on this contract", async () => {
+    const entry = registry.find((e) => e.listing.id === "crimson-thirst");
+    expect(entry?.listing.status).toBe("available");
+    const addon = (await entry?.load?.())?.default;
+    expect(addon?.contractVersion).toBe(CONTRACT_VERSION);
+    expect(Object.keys(addon?.slots ?? {}).sort()).toEqual([
+      "characterBadge",
+      "creatorStep",
+      "settings",
+      "sheetPanel",
+    ]);
   });
 
   it("Wild Forms R9: Wild Forms is available, with a module on this contract", async () => {

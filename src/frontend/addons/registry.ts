@@ -10,7 +10,7 @@ import { listing as wildForms } from "./wild-forms/listing";
  */
 const released: AddOnEntry[] = [
   { listing: wildForms, load: () => import("./wild-forms") },
-  { listing: crimsonThirst },
+  { listing: crimsonThirst, load: () => import("./crimson-thirst") },
 ];
 
 /** The test add-on is registered in dev and e2e builds only (decision 0050). */

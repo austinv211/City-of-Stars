@@ -61,3 +61,51 @@ export async function runHook<K extends HookName>(
     }
   }
 }
+
+/** Whether one of the add-ons draws this meter itself (decision 0079). */
+export function drawnByAddOn(
+  addons: readonly AddOn[],
+  meter: { addon_id: string | null; addon_key: string | null },
+): boolean {
+  return addons.some(
+    (a) => a.id === meter.addon_id && !!meter.addon_key && !!a.drawsMeters?.includes(meter.addon_key),
+  );
+}
+
+/**
+ * The first add-on's reason a character's rests restore no HP or Hit Dice,
+ * or null (decision 0079). A hook that fails is skipped, so a broken add-on
+ * never stops a rest.
+ */
+export async function restLimit(
+  addons: readonly AddOn[],
+  ctx: { campaignId: string; characterId: string },
+): Promise<string | null> {
+  for (const addon of addons) {
+    try {
+      const reason = await addon.hooks?.restLimit?.(ctx);
+      if (reason) return reason;
+    } catch (error) {
+      console.warn(`Add-on ${addon.id}: restLimit failed`, error);
+    }
+  }
+  return null;
+}
+
+/**
+ * Tells each add-on about a character the creator just inserted, with the
+ * choice it kept in the creator step, if any (decision 0079).
+ */
+export async function runCreatedHooks(
+  addons: readonly AddOn[],
+  ctx: { campaignId: string; characterId: string },
+  choices: Readonly<Record<string, unknown>>,
+): Promise<void> {
+  for (const addon of addons) {
+    try {
+      await addon.hooks?.onCharacterCreated?.({ ...ctx, choice: choices[addon.id] });
+    } catch (error) {
+      console.warn(`Add-on ${addon.id}: onCharacterCreated failed`, error);
+    }
+  }
+}
