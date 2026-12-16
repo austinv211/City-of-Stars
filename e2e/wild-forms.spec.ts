@@ -55,12 +55,19 @@ test("R2, R3, R9: Wild Forms shows the form everywhere, with the player's art", 
   });
 
   await test.step("R3: the player's picture replaces the icon", async () => {
+    // The panel shows the picture before its save lands; wait for the save
+    // so the reload below reads it.
+    const saved = page.waitForResponse(
+      (r) =>
+        r.url().includes("/character_addon_data") && r.request().method() !== "GET",
+    );
     await panel.getByLabel("Set picture for Wolf").setInputFiles({
       name: "wolf.png",
       mimeType: "image/png",
       buffer: PNG,
     });
     await expect(panel).toContainText("Your picture");
+    await saved;
     await page.reload();
     const face = page.locator("[data-form='wolf']").getByRole("img", { name: "Wolf" });
     await expect(face).toHaveAttribute("src", /character-portraits/);
@@ -85,11 +92,11 @@ test("R2, R3, R9: Wild Forms shows the form everywhere, with the player's art", 
 
   await test.step("Constraint: off again, Wild Shape works by the rules alone", async () => {
     await dm.goto("/dm/addons");
-    await dm.getByRole("switch", { name: "Wild Forms" }).click();
-    await expect(dm.getByRole("switch", { name: "Wild Forms" })).toHaveAttribute(
-      "aria-checked",
-      "false",
-    );
+    // The switch draws before the campaign's add-ons load; click it once it
+    // shows Wild Forms on.
+    await expect(toggle).toHaveAttribute("aria-checked", "true");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-checked", "false");
     await page.reload();
     await expect(panel).toBeHidden();
     await page.getByRole("button", { name: "Shape-shift into Wolf" }).click();
