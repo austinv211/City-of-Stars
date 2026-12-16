@@ -13,6 +13,8 @@ import type { EncounterParticipant } from "../types/encounter.types";
 import type { DamageResult } from "../hooks/useEncounterParticipants";
 import { woundState } from "../lib/attack";
 import { QuickThumb } from "./quickview/QuickThumb";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
+import { useCampaign } from "@/core/context/CampaignContext";
 
 interface Props {
   participant: EncounterParticipant;
@@ -92,6 +94,13 @@ export function ParticipantCard(props: Props) {
   );
 }
 
+/** A character's add-on badges, as on their card (decision 0079). */
+function AddOnBadge({ characterId }: { characterId: string }) {
+  const { campaign } = useCampaign();
+  if (!campaign) return null;
+  return <AddOnSlot name="characterBadge" props={{ campaignId: campaign.id, characterId }} />;
+}
+
 /** Clicks inside don't select the card. */
 function StopClick({ className, children, ...rest }: { className: string; children: ReactNode; "data-testid"?: string }) {
   const stop = (e: { stopPropagation: () => void }) => {
@@ -124,6 +133,7 @@ function CardHeader({ participant: p, isActive, showAC, isTarget, onTarget, onEd
         <div className="flex items-center gap-2">
           <span className="font-semibold text-sm truncate">{p.name}</span>
           {!p.is_player && <Badge variant="outline" className="text-xs">NPC</Badge>}
+          {p.character_id && <AddOnBadge characterId={p.character_id} />}
           {onEditAppearance && (
             <Button
               type="button"
