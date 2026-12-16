@@ -26,7 +26,11 @@ describe("registry (R1, R3, R10)", () => {
     expect(entry?.listing.status).toBe("available");
     const addon = (await entry?.load?.())?.default;
     expect(addon?.contractVersion).toBe(CONTRACT_VERSION);
-    expect(Object.keys(addon?.slots ?? {}).sort()).toEqual(["portrait", "sheetPanel"]);
+    expect(Object.keys(addon?.slots ?? {}).sort()).toEqual([
+      "campaignPanel",
+      "portrait",
+      "sheetPanel",
+    ]);
   });
 
   it("R1: ids are unique and the shape the database accepts", () => {

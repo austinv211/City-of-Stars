@@ -79,7 +79,10 @@ describe("starting a form", () => {
 describe("editing stats", () => {
   it("R4: name, AC, HP, scores and speeds change; the speed line follows", () => {
     const stats = { ...statsOf(elk), name: "Moonlit Stag", ac: 12, fly: 30, climb: 0 };
-    const block = withStats(stag().block, { ...stats, scores: { ...stats.scores, dexterity: 12 } });
+    const block = withStats(stag().block, {
+      ...stats,
+      scores: { ...stats.scores, dexterity: 12 },
+    });
     expect(block).toMatchObject({ name: "Moonlit Stag", ac: 12, walkSpeed: 50 });
     expect(block.speed).toBe("50 ft., Fly 30 ft.");
     expect(block.scores.dexterity).toBe(12);

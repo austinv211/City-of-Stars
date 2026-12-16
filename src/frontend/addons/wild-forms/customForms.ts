@@ -167,7 +167,9 @@ export function limitWarnings(
   const level = String(druid.level);
   const out: string[] = [];
   if (crValue(form.block.cr) > maxCr)
-    out.push(`${druid.name} can take forms up to CR ${crText(maxCr)} at level ${level}.`);
+    out.push(
+      `${druid.name} can take forms up to CR ${crText(maxCr)} at level ${level}.`,
+    );
   if (!fly && (formSpeeds(form.block).fly ?? 0) > 0)
     out.push(
       `Druids can only fly in Wild Shape from level 8. ${druid.name} is level ${level}.`,
