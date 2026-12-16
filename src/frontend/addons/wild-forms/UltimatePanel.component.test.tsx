@@ -91,6 +91,18 @@ describe("UltimatePanel (R6)", () => {
     expect(screen.getByRole("button", { name: "Become Owlbear" })).toBeDisabled();
   });
 
+  it("R6: from Wild Shape the player can still ask", () => {
+    sdk.transformation = { kind: "wild_shape", form: "wolf" };
+    setup();
+    expect(screen.getByRole("button", { name: "Become Owlbear" })).toBeEnabled();
+  });
+
+  it("R6: already in an ultimate form, the forms wait", () => {
+    sdk.transformation = { kind: "ultimate", form: "owlbear" };
+    setup();
+    expect(screen.getByRole("button", { name: "Become Owlbear" })).toBeDisabled();
+  });
+
   it("R6: a player with nothing unlocked sees no panel", () => {
     const { container } = render(
       <UltimatePanel

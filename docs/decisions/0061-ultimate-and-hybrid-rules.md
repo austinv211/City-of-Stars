@@ -29,6 +29,9 @@ attacks. The developer chose that hybrids can't cast spells.
   is the player's or the DM's, as for Wild Shape.
 - **Turns:** using one is the ability's Bonus Action. Approval may arrive
   off-turn, so it isn't held to the Druid's turn.
+- **From Wild Shape:** an ultimate form replaces a Wild Shape form, as any
+  new form replaces the old (decision 0053). While in an ultimate form,
+  another can't be asked for.
 
 ## Consequences
 

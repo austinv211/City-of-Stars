@@ -41,7 +41,8 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const { evolution, needed, max, asked, ready } = ultimateState(
     mech,
     characterId,
-    basics.transformation !== null,
+    // From Wild Shape the ultimate form replaces it; not one ultimate on another.
+    basics.transformation?.kind === "ultimate",
   );
   const shown = isDM ? PRESETS : PRESETS.filter((p) => unlocked.includes(p.id));
 
@@ -127,7 +128,7 @@ function usePresetNames(basics: ReturnType<typeof useCharacterBasics>) {
 function ultimateState(
   mech: ReturnType<typeof useAddOnMechanics>,
   characterId: string,
-  inForm: boolean,
+  inUltimate: boolean,
 ) {
   const evolution = mech.value(EVOLUTION, characterId);
   const needed = mech.ability(ULTIMATE)?.requires_value ?? 10;
@@ -137,7 +138,7 @@ function ultimateState(
     needed,
     max: mech.meter(EVOLUTION)?.max_value ?? needed,
     asked: requestedForm(request?.details)?.form ?? null,
-    ready: evolution >= needed && !request && !inForm,
+    ready: evolution >= needed && !request && !inUltimate,
   };
 }
 
