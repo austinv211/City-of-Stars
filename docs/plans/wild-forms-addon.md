@@ -6,8 +6,8 @@
   `feature/wild-forms-core` (3a) → `feature/wild-forms-scene` (3b) →
   `feature/wild-forms-ultimate` (3c) → `feature/wild-forms-custom` (3c2) →
   `feature/wild-forms-polymorph` (3d)
-- **Status:** 3a merged; 3b in review; 3c built (stacked on 3b); 3c2
-  next; 3d starts after demo 4
+- **Status:** 3a, 3b and 3c merged; 3c2 in progress; 3d starts after
+  demo 4
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 3
 - **Decisions:** [0020](../decisions/0020-wild-shape-forms-and-transform.md),
@@ -25,7 +25,8 @@
   [0059](../decisions/0059-ultimate-presets.md),
   [0060](../decisions/0060-evolution-and-approval.md),
   [0061](../decisions/0061-ultimate-and-hybrid-rules.md),
-  [0062](../decisions/0062-split-3c.md)
+  [0062](../decisions/0062-split-3c.md),
+  [0063](../decisions/0063-custom-form-kinds.md)
 
 ## User story
 
@@ -94,7 +95,9 @@ general name.
   which Druids know them; a granted form is known at once, on top of the
   Druid's picks. Custom forms obey the same rules as SRD forms unless
   marked as ultimate; breaking a limit warns but saves (decision
-  [0062](../decisions/0062-split-3c.md)).
+  [0062](../decisions/0062-split-3c.md)). A custom form is ordinary or an
+  ultimate full form; the DM can hide a preset (decision
+  [0063](../decisions/0063-custom-form-kinds.md)).
 - **R5:** **Evolution meter.** A character meter (stage 1), 0–10: +1 when
   an encounter ends with the Druid in Wild Shape, plus points the DM
   awards (decisions [0037](../decisions/0037-wild-forms-scope.md),
