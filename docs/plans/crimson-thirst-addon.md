@@ -3,7 +3,7 @@
 - **Branches:** four PRs, `feature/crimson-thirst-hunger`, `-frenzy`, `-feed`
   and `-rest`, each from `origin/master` after the one before merges
   (decision [0071](../decisions/0071-crimson-thirst-split.md))
-- **Status:** Agreed (2026-12-16); 4a merged, 4b in review
+- **Status:** Agreed (2026-12-16); 4a and 4b merged, 4c and 4d in review
 - **Part of:** [Generalization and add-ons](generalization-and-addons.md),
   stage 4
 - **Decisions:** [0030](../decisions/0030-addons-are-first-party-modules.md),

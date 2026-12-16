@@ -19,6 +19,12 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   `players_may_join` setting, off by default, offers the choice in the
   creator; `onCharacterCreated` applies it.
 - **`restLimit`**: a vampire's rests heal nothing (R8).
+- **The coffin rest** (4d, R10, decisions 0084, 0085): `claimsRestScene`
+  claims a vampire's long rest, and `onRest` sends the `coffin` campaign
+  signal for it. `CoffinRest`, inside `FrenzyPortrait`, plays it on every
+  screen: night falls, a lid with Lucide Lab's rose slides down, rests and
+  lifts (3.2 s; a tap skips it; reduced motion: the rose fades, 0.9 s).
+  Short rests are left to Wild Forms, or play nothing.
 - **Frenzy** (4b, decisions 0080, 0081): the `frenzy` meter (character,
   0 to 1, start 0, members only); 1 is frenzied.
   - `onTurnStartDM` sends a DC 15 Wisdom save (`frenzyCheck.ts`) when a
@@ -51,3 +57,7 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   for one from the sheet.
 - `isAddOnMember` reads the meter rows, so it answers only while the
   add-on is on.
+- No icon set has a coffin; the lid is a CSS `clip-path` shape, so keep
+  it a plain shape rather than drawing an icon.
+- The portrait has two live regions on the sheet, one for frenzy and one
+  for the coffin, so each announcement stands alone.
