@@ -43,11 +43,13 @@ The module holds:
   can't be switched on, and a switched-on one shows as paused (R9).
 - **`mechanics`**: a bundle of meters, abilities and triggers in stage 1's
   format, with `key`s in place of ids (`cost_meter: "focus"`). An ability
-  may also give `requires_meter`/`requires_value` and `transforms`; a
-  trigger `encounter_ended` with `event_condition: "wild_shape"`.
-  `enable_addon` installs it **once**, the first time the add-on is
-  switched on; `sync_addon_bundle` covers an add-on that was on before it
-  had a bundle. To change mechanics in a later version, write a migration.
+  may also give `requires_meter`/`requires_value`, `transforms`,
+  `targets_others`, `spell_slot` and `concentration`; a trigger
+  `encounter_ended` with `event_condition: "wild_shape"`. `enable_addon`
+  installs it **once**, the first time the add-on is switched on;
+  `sync_addon_bundle` covers an add-on that was on before it had a bundle,
+  and adds abilities missing by key. Changing an existing row in a later
+  version needs a migration.
   New optional fields don't bump `CONTRACT_VERSION`.
 - **`slots`**: components for named places. Each renders inside its own
   error boundary, so one broken add-on can't take a page down.
@@ -95,8 +97,10 @@ data and a save for the DM), `useCampaignDruids(campaignId)`,
 `formSpeeds` and `formHint`, and the form controls `Input`, `Label`,
 `NativeSelect`, `Textarea` and `ResponsiveDialog`. To reach every screen
 open on the campaign: `sendCampaignSignal(campaignId, name, data)` and
-`useCampaignSignal(campaignId, name, onSignal)` (decision 0068), and
-`readCharacterAddOnData(meta, characterId, fallback)` to read a
+`useCampaignSignal(campaignId, name, onSignal)` (decision 0068). For
+Polymorph and disguises: `useCampaignCharacters(campaignId)`,
+`useKnowsSpell(characterId, name)` and `setDisguise(characterId, disguise
+| null)`. And `readCharacterAddOnData(meta, characterId, fallback)` to read a
 character's data from a hook.
 
 A slot renders only for the **current** campaign's add-ons. A character

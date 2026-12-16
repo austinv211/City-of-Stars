@@ -48,6 +48,20 @@ by a migration; nothing in the app knows about the Void any more.
   `transformation` first, then the cost and triggers, in one transaction.
   Core's sheet and encounter lists hide these abilities; their add-on draws
   the button.
+- **An ability can target someone else, spend a slot and need
+  concentration** (`targets_others`, `spell_slot`, `concentration`;
+  decision 0069). Details may name a `target` character in the campaign,
+  checked before a request is made. Applying spends the user's lowest free
+  slot of at least `spell_slot` (refused if none), sets the user's
+  `concentrating_on` to the ability's name, then the target's
+  `transformation` with `caster` and `spell`. A `polymorph` also takes `hp`
+  and sets the target's `hp_temp` to it.
+- **Cast forms end together with their concentration.** On `characters`,
+  `c_end_cast_form` (before) and `end_cast_form_links` (after) end a
+  Polymorph at 0 `hp_temp`; end a caster's forms when their
+  `concentrating_on` changes; and when a cast form ends or is replaced,
+  drop a Polymorph's `hp_temp` (unless Wild Shape set its own) and clear the
+  caster's concentration on it.
 - **Every value change is logged.** Character meters go to
   `character_audit_log` with a `cause`; party meters to `campaign_log`
   (DM only).
