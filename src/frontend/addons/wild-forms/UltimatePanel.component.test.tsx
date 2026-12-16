@@ -35,7 +35,6 @@ vi.mock("@/addons/sdk", async (original) => ({
     ability: () => ({ id: "ult", requires_value: 10 }),
     value: () => sdk.evolution,
     openRequest: () => sdk.request,
-    setValue: vi.fn(),
     use: sdk.use,
   }),
 }));

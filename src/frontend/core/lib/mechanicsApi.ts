@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import type { AbilityDetails } from "./mechanics";
 
 /** Plain-word message for a failed mechanics call. */
 export function mechanicsError(code: string | undefined): string {
@@ -46,7 +47,7 @@ export function setMeterValue(
 export function activateAbility(
   abilityId: string,
   characterId: string,
-  details?: { transformation: { kind: "ultimate" | "polymorph"; form: string } },
+  details?: AbilityDetails,
 ) {
   return call<{ status: "applied" | "requested"; request_id?: string }>(
     supabase.rpc("use_ability", {

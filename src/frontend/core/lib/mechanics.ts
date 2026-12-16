@@ -18,11 +18,15 @@ export type TriggerTarget = "same" | "party" | "all";
 export type Who = "dm" | "approval" | "player";
 export type Slot = "action" | "bonus" | "reaction" | "free";
 
+/** What a transforming ability asks the database to apply (decision 0060). */
+export interface AbilityDetails {
+  transformation: { kind: "ultimate" | "polymorph"; form: string };
+}
+
 /** The form a transforming ability's request asks for (decision 0060). */
 export function requestedForm(details: unknown): { kind: string; form: string } | null {
   const t = (details as { transformation?: unknown } | null)?.transformation as
-    | { kind?: unknown; form?: unknown }
-    | undefined;
+    { kind?: unknown; form?: unknown } | undefined;
   return typeof t?.kind === "string" && typeof t.form === "string"
     ? { kind: t.kind, form: t.form }
     : null;

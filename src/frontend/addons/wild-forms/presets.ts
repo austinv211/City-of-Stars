@@ -11,7 +11,7 @@ export interface Preset {
   name: string;
   /** A full form takes a stat block; a hybrid keeps the character's own. */
   kind: "full" | "hybrid";
-  /** Who the preset suits, for the DM's picker. */
+  /** A line on what the preset is, under its name in the panel. */
   blurb: string;
 }
 

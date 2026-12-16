@@ -1,16 +1,12 @@
 import { useMemo } from "react";
 import { useCampaign } from "@/core/context/CampaignContext";
 import { meterValue, useMechanics } from "@/core/hooks/useMechanics";
-import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
+import type { AbilityDetails } from "@/core/lib/mechanics";
+import { activateAbility } from "@/core/lib/mechanicsApi";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
 import { finalAbilityScores } from "@/features/characters/types/character.types";
 import { abilityModifier } from "@/lib/abilityScore";
 import { proficiencyBonus } from "@/lib/ruleset/engine.grants";
-
-/** What an ability asks the database to apply (decision 0060). */
-export interface AbilityDetails {
-  transformation: { kind: "ultimate" | "polymorph"; form: string };
-}
 
 /**
  * An add-on's own meters and abilities in a campaign, found by their bundle
@@ -42,12 +38,6 @@ export function useAddOnMechanics(campaignId: string, addonId: string) {
             (r) => r.ability_id === row?.id && r.character_id === characterId,
           ) ?? null
         );
-      },
-      /** Sets a character's value (the DM's award, decision 0060). */
-      setValue: async (key: string, characterId: string, value: number) => {
-        const row = meter(key);
-        if (row) await setMeterValue(row.id, value, characterId);
-        m.reload();
       },
       /** Uses the ability: applied, or a request when the DM decides. */
       use: async (key: string, characterId: string, details?: AbilityDetails) => {

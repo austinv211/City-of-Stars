@@ -55,7 +55,7 @@ export interface BundleAbility {
   requires_value?: number;
   /**
    * Carries a form to apply, so core's lists leave it to the add-on, which
-   * passes the form with `useAbility` (decision 0060).
+   * passes the form with the SDK's `useAddOnMechanics().use` (decision 0060).
    */
   transforms?: boolean;
 }
