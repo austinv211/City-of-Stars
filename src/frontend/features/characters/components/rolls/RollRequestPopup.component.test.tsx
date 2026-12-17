@@ -74,7 +74,9 @@ describe("RollRequestPopup", () => {
     fx.requests = [request("r1")];
     render(<RollRequestPopup />);
     const d = screen.getByRole("dialog", { name: "Roll for Isolde" });
-    expect(within(d).getByText("The DM asks for a Wisdom saving throw")).toBeInTheDocument();
+    expect(
+      within(d).getByText("The DM asks for a Wisdom saving throw"),
+    ).toBeInTheDocument();
     expect(within(d).getByText("“The whispers grow louder.”")).toBeInTheDocument();
     expect(within(d).getByText("DC 12")).toBeInTheDocument();
   });
@@ -95,12 +97,26 @@ describe("RollRequestPopup", () => {
     expect(fx.answer).toHaveBeenCalledWith("t-r1", 12, 3, "app");
   });
 
+  it("R2: table dice send the face the player typed, with the same modifier", async () => {
+    fx.requests = [request("r1")];
+    render(<RollRequestPopup />);
+    await userEvent.click(screen.getByRole("button", { name: "Table dice" }));
+    await userEvent.type(screen.getByLabelText("What the d20 shows"), "7");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(fx.answer).toHaveBeenCalledWith("t-r1", 7, 3, "table");
+    expect(fx.rollPool).not.toHaveBeenCalled();
+  });
+
   it("R2: an answer shows its result, then the pop-up closes", () => {
     vi.useFakeTimers();
     fx.requests = [request("r1")];
     const { rerender } = render(<RollRequestPopup />);
     const answered = request("r1");
-    Object.assign(answered.targets[0], { status: "answered", total: 15, method: "app" });
+    Object.assign(answered.targets[0], {
+      status: "answered",
+      total: 15,
+      method: "app",
+    });
     fx.requests = [answered];
     rerender(<RollRequestPopup />);
     expect(screen.getByText("You rolled 15 · Pass")).toBeInTheDocument();
@@ -124,20 +140,25 @@ describe("RollRequestPopup", () => {
 
   it("R3: two requests come one after the other", () => {
     vi.useFakeTimers();
-    fx.requests = [
-      request("r1"),
-      request("r2", { ability: "dexterity", message: "" }),
-    ];
+    fx.requests = [request("r1"), request("r2", { ability: "dexterity", message: "" })];
     const { rerender } = render(<RollRequestPopup />);
-    expect(screen.getByText("The DM asks for a Wisdom saving throw")).toBeInTheDocument();
+    expect(
+      screen.getByText("The DM asks for a Wisdom saving throw"),
+    ).toBeInTheDocument();
     const answered = request("r1");
-    Object.assign(answered.targets[0], { status: "answered", total: 15, method: "app" });
+    Object.assign(answered.targets[0], {
+      status: "answered",
+      total: 15,
+      method: "app",
+    });
     fx.requests = [answered, request("r2", { ability: "dexterity", message: "" })];
     rerender(<RollRequestPopup />);
     act(() => {
       vi.advanceTimersByTime(2500);
     });
-    expect(screen.getByText("The DM asks for a Dexterity saving throw")).toBeInTheDocument();
+    expect(
+      screen.getByText("The DM asks for a Dexterity saving throw"),
+    ).toBeInTheDocument();
   });
 
   it("R3: a new request opens it again after Later", async () => {
