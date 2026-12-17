@@ -10,7 +10,8 @@ interface Entry {
   data: unknown;
   loaded: boolean;
   listeners: Set<() => void>;
-  loading: Promise<void> | null;
+  /** Counts saves, so a read that started before one doesn't undo it. */
+  saves: number;
 }
 
 const entries = new Map<string, Entry>();
@@ -19,7 +20,7 @@ function entryFor(addonId: string, characterId: string): Entry {
   const key = `${addonId}:${characterId}`;
   let e = entries.get(key);
   if (!e) {
-    e = { data: undefined, loaded: false, listeners: new Set(), loading: null };
+    e = { data: undefined, loaded: false, listeners: new Set(), saves: 0 };
     entries.set(key, e);
   }
   return e;
@@ -31,13 +32,20 @@ function publish(e: Entry, data: unknown) {
   for (const l of e.listeners) l();
 }
 
-/** Reads the data once, however many parts ask at the same time. */
-function load(e: Entry, addon: Addon, characterId: string) {
-  if (e.loaded || e.loading) return;
-  e.loading = fetchCharacterAddOnData(characterId, addon.id).then((row) => {
-    e.loading = null;
-    publish(e, row ? readData(addon, row) : undefined);
-  });
+/** Shows a save to every part at once; a read already in flight then yields. */
+function record(e: Entry, data: unknown) {
+  e.saves += 1;
+  publish(e, data);
+}
+
+/**
+ * Reads the data afresh, as each part did on mount before the copy was
+ * shared; a save made while it was in flight wins.
+ */
+async function load(e: Entry, addon: Addon, characterId: string) {
+  const saves = e.saves;
+  const row = await fetchCharacterAddOnData(characterId, addon.id);
+  if (e.saves === saves) publish(e, row ? readData(addon, row) : undefined);
 }
 
 /**
@@ -52,27 +60,23 @@ export function useCharacterAddOnData<T>(addon: Addon, characterId: string, fall
   const e = entryFor(addon.id, characterId);
   const subscribe = useCallback(
     (on: () => void) => {
-      // Strict mode unsubscribes then subscribes again: put the entry back.
-      entries.set(`${addon.id}:${characterId}`, e);
       e.listeners.add(on);
       return () => {
         e.listeners.delete(on);
-        // The last reader gone: forget it, so the next visit reads it fresh.
-        if (e.listeners.size === 0) entries.delete(`${addon.id}:${characterId}`);
       };
     },
-    [e, addon.id, characterId],
+    [e],
   );
   const snapshot = useSyncExternalStore(subscribe, () => e.data);
   const loaded = useSyncExternalStore(subscribe, () => e.loaded);
 
   useEffect(() => {
-    load(e, addon, characterId);
+    void load(e, addon, characterId);
   }, [e, addon, characterId]);
 
   const save = useCallback(
     async (next: T) => {
-      publish(e, next);
+      record(e, next);
       await saveCharacterAddOnData(characterId, addon.id, next, addon.version);
     },
     [e, addon, characterId],
