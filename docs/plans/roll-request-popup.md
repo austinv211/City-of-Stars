@@ -53,13 +53,13 @@ top stays on my HP and stats.
 
 ## Test plan
 
-| Req | Test | Layer |
-| --- | ---- | ----- |
-| R1 | the pop-up opens for a waiting roll, with label, message, DC | component |
-| R2 | rolling answers with the character's modifier; table dice too | component |
-| R3 | Later closes it; the banner reopens it; two requests in turn | component |
-| R4, R1-R3 | the DM asks; the player answers from the campaign page | e2e (`roll-requests.spec.ts`) |
-| R5 | feeding's stop save still answers | existing e2e (`vampire.spec.ts`) |
+| Req       | Test                                                          | Layer                            |
+| --------- | ------------------------------------------------------------- | -------------------------------- |
+| R1        | the pop-up opens for a waiting roll, with label, message, DC  | component                        |
+| R2        | rolling answers with the character's modifier; table dice too | component                        |
+| R3        | Later closes it; the banner reopens it; two requests in turn  | component                        |
+| R4, R1-R3 | the DM asks; the player answers from the campaign page        | e2e (`roll-requests.spec.ts`)    |
+| R5        | feeding's stop save still answers                             | existing e2e (`vampire.spec.ts`) |
 
 ## Manual testing
 

@@ -122,7 +122,9 @@ function RollRequestAnswer({ item }: { item: Item }) {
   const checks = useCharacterChecks(t.character_id);
   const { rollPool } = useDice();
   if (!checks) {
-    return <p className="text-sm text-muted-foreground">{`Getting ${nameOf(item)}'s numbers…`}</p>;
+    return (
+      <p className="text-sm text-muted-foreground">{`Getting ${nameOf(item)}'s numbers…`}</p>
+    );
   }
   const plan = answerPlan(r, checks);
   const label = rollLabel(r);
@@ -181,10 +183,14 @@ function WaitingBanner({ rolls, onAnswer }: { rolls: Item[]; onAnswer: () => voi
       <span className="flex-1">
         {`The DM is waiting on ${nameOf(first)}'s ${rollLabel(first.r)}${more}.`}
       </span>
-      <Button variant="ghost" size="sm" className="min-h-11 font-medium text-primary" onClick={onAnswer}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="min-h-11 font-medium text-primary"
+        onClick={onAnswer}
+      >
         Answer
       </Button>
     </div>
   );
 }
-
