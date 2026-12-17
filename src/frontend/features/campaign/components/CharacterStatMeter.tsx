@@ -18,9 +18,9 @@ export function CharacterStatMeter({
   values: MeterValue[];
 }) {
   const initials = character.name.slice(0, 2).toUpperCase();
-  // A meter for chosen characters shows only on theirs (decision 0077).
   const { modules } = useCurrentAddOns();
-  // An add-on can hide a meter that doesn't fit the character, such as
+  // A meter for chosen characters shows only on theirs (decision 0077), and
+  // an add-on can hide one that doesn't fit the character, such as
   // Evolution on a non-Druid (decision 0087).
   const own = meters.filter(
     (m) =>
