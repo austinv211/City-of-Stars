@@ -104,7 +104,7 @@ export function RollRequestPopup() {
             </ResponsiveDialogBody>
             {!answered && (
               <ResponsiveDialogFooter>
-                <Button variant="outline" className="min-h-11" onClick={later}>
+                <Button variant="ghost" className="min-h-11" onClick={later}>
                   Later
                 </Button>
               </ResponsiveDialogFooter>
