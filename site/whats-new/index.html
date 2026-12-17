@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City of Stars: what's new</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:oklch(0.12 0.013 222);--card:oklch(0.155 0.013 222);--line:oklch(0.26 0.013 222);--ink:oklch(0.9 0.008 207);--soft:oklch(0.72 0.012 215);--blue:oklch(0.7 0.115 214);--gold:oklch(0.8 0.15 79);--leaf:oklch(0.78 0.12 150);--blood:oklch(0.66 0.2 22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+strong{color:#fff;font-weight:600}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 10%,oklch(0.24 0.06 230),var(--bg) 62%)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);padding:8px 14px;font-size:15px}
+.chip b{color:var(--gold);font-weight:600}
+.fan{position:relative;height:clamp(340px,40vw,470px)}
+.fan img{position:absolute;width:62%;border:1px solid var(--line);box-shadow:0 24px 48px -12px #000c}
+.fan img:nth-child(1){left:0;top:4%;transform:rotate(-5deg)}
+.fan img:nth-child(2){right:0;top:0;transform:rotate(4deg)}
+.fan img:nth-child(3){left:20%;bottom:0;transform:rotate(-1deg)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in oklch,var(--bg) 92%,transparent);border-block:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .bar{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav .scroll{display:flex;gap:4px;flex:1}
+.seg{display:flex;flex:none;border:1px solid var(--line)}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:oklch(0.15 0.02 222);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.desk .f,body.desk .f.flip{grid-template-columns:minmax(0,1fr)}
+body.desk .f.flip .shot{order:0}
+body.desk .f>div:first-child{max-width:48em}
+body.desk .shot img{max-width:100%}
+body.desk .shot.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+nav a{flex:none;padding:13px 12px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{color:#fff}
+.scroll{overflow-x:auto}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.how div{background:var(--card);padding:16px 18px;font-size:15.5px}
+.how b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+.vhead span{color:var(--soft)}
+.intro{color:var(--soft);max-width:46em;margin-bottom:30px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,56px);align-items:center;padding-block:28px;border-top:1px solid var(--line)}
+.f.flip{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.f.flip .shot{order:-1}
+.f ul{margin:0;padding-left:20px}
+.f li{margin-bottom:6px}
+.shot img{display:block;width:100%;max-width:360px;margin-inline:auto;border:1px solid var(--line)}
+.shot.pair{display:grid;gap:12px}
+.note{color:var(--soft);font-size:14.5px}
+.v13{border-top:3px solid var(--blue)}
+.v14{border-top:3px solid var(--gold)}
+.wild{background:linear-gradient(oklch(0.17 0.035 160),var(--bg) 40%);border-top:3px solid var(--leaf)}
+.wild h2,.wild h3{color:oklch(0.9 0.08 150)}
+.blood{background:linear-gradient(oklch(0.17 0.06 20),var(--bg) 45%);border-top:3px solid var(--blood)}
+.blood h2,.blood h3{color:oklch(0.82 0.12 22)}
+.tag{display:inline-block;font-size:14px;padding:2px 10px;border:1px solid currentColor;margin-bottom:12px}
+.wild .tag{color:var(--leaf)}.blood .tag{color:var(--blood)}
+.v14 .tag{color:var(--gold)}.v13 .tag{color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.steps div{background:var(--card);border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.steps b{color:#fff;display:block}
+.blood .steps b{color:oklch(0.85 0.1 22)}
+.small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.small div{background:var(--card);padding:14px 16px;font-size:15.5px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
+@media(max-width:820px){
+ .hero .wrap,.f,.f.flip{grid-template-columns:minmax(0,1fr)}
+ .f.flip .shot{order:0}
+ .how,.small{grid-template-columns:minmax(0,1fr)}
+ .fan{height:auto;display:grid;gap:12px}
+ .fan img{position:static;width:100%;transform:none}
+ .fan img:nth-child(3){display:none}
+}
+@media(max-width:600px){nav .bar{flex-wrap:wrap;padding-bottom:8px}nav .scroll{flex-basis:100%}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="desk">
+
+<header class="band hero">
+<svg class="sky" aria-hidden="true" id="sky"></svg>
+<div class="wrap">
+ <div>
+  <svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="oklch(0.8 0.15 79)"/><path d="M12 1l2.4 8.6L12 12 9.6 9.6z M23 12l-8.6 2.4L12 12z" fill="oklch(0.7 0.115 214)"/></svg>
+  <h1>What's new in City&nbsp;of&nbsp;Stars</h1>
+  <p class="lead">Two updates for players. <strong>0.13</strong> brings Wild Shape forms to the sheet. <strong>0.14</strong> is the biggest yet: the DM can ask you for rolls, give the campaign its own rules, and switch on two add-ons, <strong>Wild Forms</strong> and <strong>Crimson Thirst</strong>.</p>
+  <div class="chips">
+   <span class="chip"><b>v0.13.0</b> · 13 December 2026</span>
+   <span class="chip"><b>v0.14.0</b> · <span id="d14">16 December 2026</span></span>
+  </div>
+ </div>
+ <div class="fan">
+  <img src="img/ultimate.webp" alt="A character sheet in an owlbear ultimate form, with a gold crest around the portrait">
+  <img src="img/coffin.webp" alt="A vampire's portrait with the coffin lid closed and a crimson rose">
+  <img src="img/roll-request.webp" alt="The DM asks for a Wisdom saving throw, with Roll and Table dice buttons">
+ </div>
+</div>
+</header>
+
+<nav><div class="bar"><div class="scroll">
+ <a href="#update">Updating</a><a href="#v13">0.13: Wild Shape</a><a href="#table">0.14: At the table</a><a href="#wild">Wild Forms</a><a href="#crimson">Crimson Thirst</a><a href="#more">Also new</a>
+</div>
+ <div class="seg" role="group" aria-label="Screenshots from"><button type="button" id="vp-desk" aria-pressed="true">Desktop</button><button type="button" id="vp-phone" aria-pressed="false">Phone</button></div>
+</div></nav>
+
+<section class="band" id="update">
+<div class="wrap">
+ <h2>Getting the update</h2>
+ <div class="how">
+  <div><b>Windows and Linux (AppImage)</b>The app offers the update itself once it's released.</div>
+  <div><b>Android</b>A notice in the app links to the new APK. Download it and install it over the old one.</div>
+  <div><b>Linux (.deb)</b>A notice links to the new .deb on the releases page.</div>
+ </div>
+ <p style="margin-top:16px">New to the app, or want a fresh copy? <a href="../">Download City of Stars</a>.</p>
+</div>
+</section>
+
+<section class="band v13" id="v13">
+<div class="wrap">
+ <div class="vhead"><h2>0.13 · Wild Shape on the sheet</h2><span>13 December</span></div>
+ <p class="intro">For Druids, plus a few things that make editing a sheet smoother for everyone.</p>
+
+ <div class="f">
+  <div>
+   <span class="tag">Druids</span>
+   <h3>Pick your forms, then shape-shift</h3>
+   <p>The Wild Shape row lists the Beasts you know. How many, how strong (CR) and whether they fly all follow the Beast Shapes table for your level. Each form has its stat block.</p>
+   <p><strong>Shape-shift</strong> spends a use and gives you Temporary HP equal to your Druid level. The sheet then shows the form's AC, speeds, size, Strength, Dexterity, Constitution and attacks. You keep your own HP, Hit Dice, mental scores and features. A banner reminds you that you can't cast spells, and <strong>Return to normal</strong> ends it.</p>
+  </div>
+  <div class="shot pair"><img src="img/d/wildshape-forms.webp" data-p="img/wildshape-forms.webp" data-d="img/d/wildshape-forms.webp" alt="The Wild Shape row listing Baboon, Badger, Cat and Crab, each with Stat block and Shape-shift"><img src="img/d/wildshape-shifted.webp" data-p="img/wildshape-shifted.webp" data-d="img/d/wildshape-shifted.webp" alt="The sheet's banner: Shape-shifted, Baboon, with Return to normal"></div>
+ </div>
+
+ <div class="small">
+  <div><strong>Pact of the Blade.</strong> Mark one melee weapon as your pact weapon: it attacks with Charisma when that's higher, and Lifedrinker and Thirsting Blade apply.</div>
+  <div><strong>Your own additions stay.</strong> If changing a pick would remove a language or resistance you added by hand, the preview asks whether to keep it.</div>
+  <div><strong>Edit is always in reach.</strong> Edit Character sits in the pinned bar, and leaving with unsaved picks asks first.</div>
+ </div>
+</div>
+</section>
+
+<section class="band v14" id="table">
+<div class="wrap">
+ <div class="vhead"><h2>0.14 · At the table</h2><span id="d14b">16 December</span></div>
+ <p class="intro">This works in every campaign, add-ons or not.</p>
+
+ <div class="f">
+  <div>
+   <span class="tag">Rolls</span>
+   <h3>The DM can ask you for a roll</h3>
+   <p>When the DM asks for a check or a save, a banner appears at the top of any page: <em>"The DM asks Isolde Brightwater for a Wisdom saving throw."</em> Press <strong>Answer</strong>, or <strong>Later</strong> to set it aside. The request badge keeps it until you answer.</p>
+   <p>On your sheet, <strong>Roll</strong> uses the app's dice with your own modifier and any advantage the DM asked for. If you rolled real dice, choose <strong>Table dice</strong> and type in what the d20 shows. When the DM shows the DC, you also see whether you passed.</p>
+  </div>
+  <div class="shot pair"><img src="img/d/roll-banner.webp" data-p="img/roll-banner.webp" data-d="img/d/roll-banner.webp" alt="A banner under the top bar: The DM asks Isolde Brightwater for a Wisdom saving throw, with Answer and Later"><img src="img/d/roll-request.webp" data-p="img/roll-request.webp" data-d="img/d/roll-request.webp" alt="The request on the sheet, with Roll +1, Table dice and a box for what the d20 shows"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <span class="tag">Campaign rules</span>
+   <h3>Your campaign's own meters and powers</h3>
+   <p>The DM can now build rules unique to the campaign: <strong>meters</strong> (yours, or the whole party's) and <strong>abilities</strong> that cost from them. Yours show on your sheet as segmented bars, with a <strong>Use</strong> button beside each ability.</p>
+   <p>Some abilities need the DM's approval: <strong>Ask the DM</strong> sends the request, and the DM approves it in a tap. Requests and their answers land in the inbox badge at the top of every page.</p>
+   <p class="note">In City of Stars, the Void's meters and powers now work this way.</p>
+  </div>
+  <div class="shot pair"><img src="img/d/meters.webp" data-p="img/meters.webp" data-d="img/d/meters.webp" alt="The sheet's Campaign section: a Shadow Taint meter at 1 of 5, with Shadow Step and Umbral Ward abilities and Use buttons"><img src="img/d/ask-dm.webp" data-p="img/ask-dm.webp" data-d="img/d/ask-dm.webp" alt="Using Shadow Step: The DM approves it first, Shadow Taint 1 to 3, with Ask the DM"></div>
+ </div>
+
+ <div class="f">
+  <div>
+   <span class="tag">Money</span>
+   <h3>A real wallet</h3>
+   <p>Money is one card on your sheet. Pick <strong>Spend</strong> or <strong>Add</strong>, enter the amount, and see what you'll have <em>after</em> before you confirm. In coin campaigns you choose which coins. If someone else changed your money first, the card says so rather than overwriting it.</p>
+   <p>Each campaign has its own currency, and prices across the app (items, starting equipment) read in it. Starting gold goes straight into your wallet.</p>
+   <p class="note">City of Stars uses dollars. Gold you already had was converted at 1 GP to $100, and old "Gold Pieces" items were folded into your balance.</p>
+  </div>
+  <div class="shot"><img src="img/d/money.webp" data-p="img/money.webp" data-d="img/d/money.webp" alt="The Money card showing $14,274.50"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <span class="tag">Wild Shape</span>
+   <h3>Wild Shape in combat, by the 2024 rules</h3>
+   <ul>
+    <li>In an encounter, shape-shifting and returning take your Bonus Action on your own turn. If you can't, the app tells you why.</li>
+    <li>A form ends at 0 HP, when you're Incapacitated, Stunned, Paralyzed, Petrified or Unconscious, and on a Long Rest.</li>
+    <li>A Short Rest gives back one use, not all of them.</li>
+   </ul>
+  </div>
+  <div class="shot"><img src="img/d/encounter-forms.webp" data-p="img/encounter-forms.webp" data-d="img/d/encounter-forms.webp" alt="The encounter's Wild Shape, Bonus Action row, offering Wolf and Rat"></div>
+ </div>
+</div>
+</section>
+
+<section class="band wild" id="wild">
+<div class="wrap">
+ <span class="tag">Add-on · when the DM switches it on</span>
+ <h2>Wild Forms</h2>
+ <p class="intro" style="margin-top:12px">Transformations you can see. The DM turns it on from Add-ons, and you're told in your inbox when they do.</p>
+
+ <div class="f">
+  <div>
+   <h3>Leaves, then a new shape</h3>
+   <p>When you change form, leaves swirl over your portrait, the picture changes underneath, and they scatter. It takes about a second, plays on every screen that shows you (sheet, cards, the encounter), and a tap skips it.</p>
+   <p><strong>Form art:</strong> give each of your forms its own picture. A form without one shows its creature group's icon.</p>
+  </div>
+  <div class="shot"><img src="img/d/form-art.webp" data-p="img/form-art.webp" data-d="img/d/form-art.webp" alt="The Form art panel: Wolf and Rat, each with a creature icon and Set picture"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <h3>Ultimate forms</h3>
+   <p>An <strong>Evolution</strong> meter fills by one each time an encounter ends with you in Wild Shape. The DM unlocks ultimate forms for you: a young dragon, a giant spider hybrid, an owlbear, or one they made themselves. With Evolution full, ask the DM, and an approved form takes over. Your portrait wears a gold crest while it lasts.</p>
+   <p class="note">The DM can also make campaign Wild Shape forms and grant them to you; they appear with the ones you picked.</p>
+  </div>
+  <div class="shot"><img src="img/d/ultimate.webp" data-p="img/ultimate.webp" data-d="img/d/ultimate.webp" alt="Ultimate form: Owlbear, with an owl emblem in a gold crest on the portrait"></div>
+ </div>
+
+ <div class="f">
+  <div>
+   <h3>A scene for every rest</h3>
+   <p>Choose how your character rests: by the campfire, a bedroll under the stars, quiet meditation, curled up like a cat, a dog at your feet, tea and a book, a song by the fire, or tending a sprout. When you rest, it plays over your portrait on everyone's screen. A long rest is at night, with a moon.</p>
+  </div>
+  <div class="shot pair"><img src="img/d/rest-picker.webp" data-p="img/rest-picker.webp" data-d="img/d/rest-picker.webp" alt="The Rest scene picker with eight scenes, By the campfire selected"><img src="img/d/rest-play.webp" data-p="img/rest-play.webp" data-d="img/d/rest-play.webp" alt="A song by the fire playing over a portrait at night, with a moon"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <h3>Polymorph and disguises</h3>
+   <p><strong>Polymorph:</strong> cast it from your sheet on anyone in the campaign, choosing a Beast up to their level. The DM approves it. Your spell slot and Concentration are handled for you, and the target becomes the Beast, with its HP as Temporary HP. It ends when those run out, when you drop Concentration, or on a Long Rest.</p>
+   <p><strong>Disguises:</strong> choose a name others see and, optionally, a picture. No approval is needed, because no numbers change. Everyone sees your real name, marked "Disguised as…".</p>
+  </div>
+  <div class="shot"><img src="img/d/disguise.webp" data-p="img/disguise.webp" data-d="img/d/disguise.webp" alt="Campaign characters: Corin Ashgrove, Disguised as Old Wen, with a mask badge on the portrait"></div>
+ </div>
+</div>
+</section>
+
+<section class="band blood" id="crimson">
+<div class="wrap">
+ <span class="tag">Add-on · when the DM switches it on</span>
+ <h2>Crimson Thirst</h2>
+ <p class="intro" style="margin-top:12px">Vampires, played by their hunger. The DM can turn any character into a vampire, and can let new characters start as one.</p>
+
+ <div class="f">
+  <div>
+   <h3>Hunger, not rest, heals you</h3>
+   <p>A vampire's rests restore no HP or Hit Dice. Instead, <strong>Heal: +1 Hunger</strong> rolls a Hit Die plus Constitution and raises your Hunger, shown as five crimson drops on your sheet, your card and in encounters. Spell slots and features still come back on a rest.</p>
+  </div>
+  <div class="shot"><img src="img/d/hunger.webp" data-p="img/hunger.webp" data-d="img/d/hunger.webp" alt="The Vampire panel: three of five drops filled, Hunger 3 of 5, Hungry, with Heal: +1 Hunger"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <h3>At five, the frenzy</h3>
+   <p>At full Hunger, each of your turns starts with a <strong>DC 15 Wisdom save</strong>. Fail and you're <strong>Frenzied</strong>: you attack the nearest creature with blood and feed if you can. Your portrait, card and sheet turn crimson until you feed or the DM ends it.</p>
+  </div>
+  <div class="shot"><img src="img/d/frenzy.webp" data-p="img/frenzy.webp" data-d="img/d/frenzy.webp" alt="Frenzied banner: attack the nearest creature with blood, and feed fully if you can, at Hunger 5 of 5"></div>
+ </div>
+
+ <div class="f">
+  <div>
+   <h3>Feeding</h3>
+   <p>Press <strong>Feed</strong> and pick who, in a fight or out of one. Their size sets how much Hunger it can take away. The DM approves, then:</p>
+   <div class="steps">
+    <div><b>Light</b>1 Hunger off; the victim gains a level of Exhaustion.</div>
+    <div><b>Drink deep</b>The rest of the limit; the victim drops to 0 HP.</div>
+    <div><b>Stop</b>A Wisdom save, DC 10 + Hunger. Fail and you drink deep. Frenzied vampires can't stop.</div>
+   </div>
+   <p>After drinking deep you can offer your blood. If the victim dies, they rise as a vampire.</p>
+  </div>
+  <div class="shot"><img src="img/d/feed.webp" data-p="img/feed.webp" data-d="img/d/feed.webp" alt="Pick who to feed on: Goblin, Medium, up to 2 Hunger; Ask the DM to feed"></div>
+ </div>
+
+ <div class="f flip">
+  <div>
+   <h3>The coffin</h3>
+   <p>A vampire's long rest closes a coffin lid, marked with a rose, over their portrait on every screen. With Wild Forms on, it replaces their long-rest scene; short rests keep theirs. A tap skips it.</p>
+  </div>
+  <div class="shot"><img src="img/d/coffin.webp" data-p="img/coffin.webp" data-d="img/d/coffin.webp" alt="A portrait with the coffin lid drawn over it and a crimson rose"></div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="more">
+<div class="wrap">
+ <h2>Also new</h2>
+ <div class="small" style="margin-top:22px">
+  <div><strong>Reduced motion.</strong> With reduced motion on (your device or the app's settings), the scenes become a short fade or a still picture instead of an animation.</div>
+  <div><strong>Abilities in encounters.</strong> Campaign abilities that take an action, bonus action or reaction appear in that row of the encounter's action panel.</div>
+  <div><strong>Long campaign names</strong> no longer run under the inbox badge in the sidebar.</div>
+ </div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">Screenshots are from the app's test campaigns, on a phone or a 1440-pixel-wide desktop window; names and numbers are examples. What you see depends on what your DM has switched on.</div>
+</footer>
+
+<script>
+{
+ const sky=document.getElementById('sky');
+ let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ let s='';
+ for(let i=0;i<90;i++){const x=(r()*100).toFixed(2),y=(r()*100).toFixed(2),rad=(r()*1.3+0.3).toFixed(2),o=(r()*0.6+0.25).toFixed(2);s+=`<circle cx="${x}%" cy="${y}%" r="${rad}" fill="#fff" opacity="${o}"/>`}
+ sky.innerHTML=s;
+ const imgs=[...document.querySelectorAll('img[data-d]')];
+ const bp=document.getElementById('vp-phone'),bd=document.getElementById('vp-desk');
+ const show=desk=>{
+  document.body.classList.toggle('desk',desk);
+  bp.setAttribute('aria-pressed',String(!desk));bd.setAttribute('aria-pressed',String(desk));
+  for(const i of imgs)i.src=desk?i.dataset.d:i.dataset.p;
+  try{localStorage.setItem('cos-preview-view',desk?'desk':'phone')}catch(e){}
+ };
+ bp.addEventListener('click',()=>show(false));
+ bd.addEventListener('click',()=>show(true));
+ let saved=null;try{saved=localStorage.getItem('cos-preview-view')}catch(e){}
+ if(saved==='phone')show(false);
+}
+</script>
+</body>
+</html>

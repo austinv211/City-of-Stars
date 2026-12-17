@@ -8,6 +8,13 @@ the visitor's OS and lists every older version. The file-name patterns in its
 `PLATFORMS` list must match the asset names `release.yml` uploads. Prereleases
 are left out.
 
+## What's new page
+
+`site/whats-new/` is a players' preview of what changed in a release, with
+phone and desktop screenshots in `img/` and `img/d/` (from the PRs'
+`pr-assets/*` branches). The download page links to it. Update its text and
+dates when a release adds something players will notice.
+
 ## Email confirmation landing page
 
 Sign-up passes `emailRedirectTo` (default
