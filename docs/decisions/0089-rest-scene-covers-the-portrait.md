@@ -30,10 +30,16 @@ A, for the Wild Forms rest scenes and the coffin.
   arrives in the first 9% of the scene (scaling 1.08 to 1) and leaves in the
   last 9%. The emblem is larger, rises from the ground with a soft halo
   behind it and a glow around it, and the particles stay.
-- **Coffin:** an opaque crimson velvet backdrop arrives the same way. A
-  wider lid (6% inset) has a brass bevel edge, a wood-grain gradient and a
-  round brass-rimmed rose medallion; it slides down, lands with a 1.5%
-  bump, rests and lifts.
+- **Coffin** (second pass, after the developer saw the first cut off by
+  the round frame): an opaque crimson velvet backdrop with faint diagonal
+  folds arrives the same way. The whole coffin sits inside the frame, round
+  or square: a six-sided silhouette (top 41-59%, shoulders 27-73% at 30%,
+  foot 38-62% at 90%), drawn as one SVG with a brass rim, a mahogany panel
+  with a faint grain and a light sheen, an inner brass moulding, brass studs
+  at the corners and a brass-rimmed rose medallion in the upper third. It
+  casts a shadow on the velvet. At sheet size two candles stand beside it,
+  their flames flickering (transform only); cards leave out the candles and
+  studs. The lid slides down, lands with a 1.5% bump, rests and lifts.
 - **Reduced motion:** both draw still, fully covering, for 0.9 s (#50).
 - No filter or blend is animated; glows are static gradients and a static
   drop shadow.
