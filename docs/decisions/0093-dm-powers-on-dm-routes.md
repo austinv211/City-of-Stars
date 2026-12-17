@@ -25,6 +25,9 @@ the app. On any route outside `/dm` the DM acts as a player.
   nav links to.
 - The roll pop-up and waiting rolls show targets whose character the user
   owns, for the DM too, on any page (the developer's pick: "everywhere").
+- The DM's Request a roll lists the DM's own characters too. Decision 0042's
+  build left them out, as rolled at the table; the developer asked for their
+  own character's check to reach them.
 
 ## Consequences
 
