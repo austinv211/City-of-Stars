@@ -9,6 +9,13 @@ type Scene = "turned" | "cured";
 /** Each scene's length (decision 0094), or a short fade with reduced motion. */
 const sceneMs = (reduced: boolean) => (reduced ? 150 : 1600);
 
+/** The cure's light motes on the sheet: where each rises, and when. */
+const MOTES = [
+  ["30%", "300ms"],
+  ["50%", "500ms"],
+  ["70%", "700ms"],
+] as const;
+
 const SAID: Record<Scene, string> = { turned: "Turned into a vampire", cured: "Cured" };
 
 /**
@@ -127,11 +134,11 @@ function Cured({ reduced, sheet }: { reduced: boolean; sheet: boolean }) {
       {!reduced && <span className="ct-dawn absolute inset-0" />}
       {!reduced &&
         sheet &&
-        [30, 50, 70].map((left, i) => (
+        MOTES.map(([left, delay]) => (
           <span
             key={left}
             className="ct-mote"
-            style={{ left: `${left}%`, animationDelay: `${300 + i * 200}ms` }}
+            style={{ left, animationDelay: delay }}
           />
         ))}
     </>
