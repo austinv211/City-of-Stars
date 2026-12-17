@@ -9,9 +9,10 @@ import {
 import { CampaignFormsPanel } from "./CampaignFormsPanel";
 import { readCampaignForms, toAddOnForms } from "./customForms";
 import { FormPortrait } from "./FormPortrait";
-import { meta, NO_ART, type FormArtData } from "./meta";
+import { EVOLUTION, meta, NO_ART, type FormArtData } from "./meta";
 import type { RestSignal } from "./restScenes";
-import { WildFormsPanel } from "./WildFormsPanel";
+import { isDruid } from "./druids";
+import { WildFormsPanel, WildFormsTop } from "./WildFormsPanel";
 
 /**
  * Evolution and the ultimate form (decision 0060), built from the engine's
@@ -21,7 +22,7 @@ import { WildFormsPanel } from "./WildFormsPanel";
 const mechanics: AddOnBundle = {
   meters: [
     {
-      key: "evolution",
+      key: EVOLUTION,
       scope: "character",
       name: "Evolution",
       description:
@@ -39,7 +40,7 @@ const mechanics: AddOnBundle = {
       description: "Become an ultimate form the DM unlocked, with the DM's approval.",
       who: "approval",
       slot: "bonus",
-      requires_meter: "evolution",
+      requires_meter: EVOLUTION,
       requires_value: 10,
       transforms: true,
     },
@@ -63,14 +64,14 @@ const mechanics: AddOnBundle = {
       effect: "add",
       amount: "1",
       target: "same",
-      target_meter: "evolution",
+      target_meter: EVOLUTION,
     },
     {
       event_kind: "ability_used",
       event_ability: "ultimate",
       effect: "reset_min",
       target: "same",
-      target_meter: "evolution",
+      target_meter: EVOLUTION,
     },
   ],
 };
@@ -96,9 +97,13 @@ const wildForms: AddOn = {
   ...meta,
   contractVersion: CONTRACT_VERSION,
   mechanics,
+  // Its panel draws Evolution, and only for Druids (decision 0087).
+  drawsMeters: [EVOLUTION],
+  showsMeter: (key, character) => key !== EVOLUTION || isDruid(character.class),
   slots: {
     campaignPanel: CampaignFormsPanel,
     portrait: FormPortrait,
+    sheetTop: WildFormsTop,
     sheetPanel: WildFormsPanel,
   },
   forms: (data) => toAddOnForms(readCampaignForms(data)),

@@ -7,6 +7,7 @@ import type { FormArtData } from "./meta";
 
 const sdk = vi.hoisted(() => ({
   isDM: false,
+  className: "Druid",
   evolution: 10,
   request: null as null | { details: unknown },
   transformation: null as null | { kind: string; form: string },
@@ -25,6 +26,7 @@ vi.mock("@/addons/sdk", async (original) => ({
       "hybrid:giant-spider": "Giant Spider hybrid",
     })[key] ?? key,
   useCharacterBasics: () => ({
+    className: sdk.className,
     level: 11,
     walkSpeed: 30,
     wisdomMod: 4,
@@ -56,6 +58,7 @@ function setup(data: FormArtData = { art: {}, unlocked: ["owlbear", "young-drago
 describe("UltimatePanel (R6)", () => {
   beforeEach(() => {
     sdk.isDM = false;
+    sdk.className = "Druid";
     sdk.evolution = 10;
     sdk.request = null;
     sdk.transformation = null;
@@ -106,6 +109,21 @@ describe("UltimatePanel (R6)", () => {
     sdk.transformation = { kind: "ultimate", form: "owlbear" };
     setup();
     expect(screen.getByRole("button", { name: "Become Owlbear" })).toBeDisabled();
+  });
+
+  it("R3 (0087): a character who isn't a Druid sees no ultimate forms, nor does their DM", () => {
+    sdk.className = "Fighter";
+    sdk.isDM = true;
+    const { container } = render(
+      <UltimatePanel campaignId="c" characterId="me" canEdit data={{ art: {} }} save={vi.fn()} />,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("R3 (0087): the panel draws Evolution as a bar, since the sheet no longer does", () => {
+    sdk.evolution = 4;
+    setup();
+    expect(screen.getByRole("meter", { name: "Evolution" })).toHaveAttribute("aria-valuenow", "4");
   });
 
   it("R6: a player with nothing unlocked sees no panel", () => {
