@@ -12,6 +12,7 @@ import { CampaignCurrencyProvider } from "@/core/context/CurrencyContext";
 import ProtectedRoute from "@/core/components/ProtectedRoute";
 import { ErrorBoundary } from "@/core/components/ErrorBoundary";
 import AppShell from "@/core/components/AppShell";
+import { RollRequestPopup } from "@/features/characters/components/rolls/RollRequestPopup";
 import EncounterGuard from "@/core/components/EncounterGuard";
 import DmGuard from "@/core/components/DmGuard";
 import AdminGuard from "@/core/components/AdminGuard";
@@ -72,7 +73,7 @@ const router = createBrowserRouter(
             <CampaignProvider>
               <CampaignCurrencyProvider>
                 <AddOnsProvider registry={registry}>
-                  <AppShell />
+                  <AppShell pageTop={<RollRequestPopup />} />
                 </AddOnsProvider>
               </CampaignCurrencyProvider>
             </CampaignProvider>

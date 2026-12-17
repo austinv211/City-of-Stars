@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Outlet } from "react-router";
 import { BookOpen, LogOut, Settings } from "lucide-react";
 import { useCampaign } from "@/core/context/CampaignContext";
@@ -14,7 +14,6 @@ import { TitleBar } from "@/core/components/TitleBar";
 import { NavSections } from "@/core/components/nav/NavSections";
 import { MobileNav } from "@/core/components/nav/MobileNav";
 import { RequestsButton } from "@/core/components/mechanics/RequestsButton";
-import { RollRequestBanner } from "@/core/components/rolls/RollRequestBanner";
 import { PhoneAppBar } from "@/core/components/nav/PhoneAppBar";
 import { CampaignSelector } from "@/core/components/nav/CampaignSelector";
 import { TabletRail } from "@/core/components/nav/TabletRail";
@@ -112,7 +111,12 @@ function SidebarFooter({ onOpenAccount }: { onOpenAccount: () => void }) {
  * `h-dvh` rather than `h-screen`: `vh` on mobile browsers includes the area
  * behind the retracting URL bar, which would push the bottom tab bar off-screen.
  */
-export default function AppShell() {
+/**
+ * The signed-in app's frame. `pageTop` draws above every page, inside the
+ * shell's providers: the app gives it the roll request pop-up (decision
+ * 0091), which lives in a feature that core may not import.
+ */
+export default function AppShell({ pageTop }: { pageTop?: ReactNode }) {
   const [accountOpen, setAccountOpen] = useState(false);
   useMotionAttribute();
 
@@ -166,7 +170,7 @@ export default function AppShell() {
                 tabIndex={0}
                 className="flex min-w-0 flex-1 flex-col overflow-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40 md:pb-[var(--safe-bottom)] md:pr-[var(--safe-right)] md:pt-[var(--safe-top)]"
               >
-                <RollRequestBanner />
+                {pageTop}
                 <Outlet />
               </main>
             </div>
