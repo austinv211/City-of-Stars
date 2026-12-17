@@ -39,15 +39,18 @@ export function CharacterSheet(props: Props) {
       {/* ── Choices the rules say are still open (decision 0006) ── */}
       {isOwn && !character.level_up_pending && <ChoicesPrompt />}
 
-      {/* ── Add-ons' play state, above the stats (decision 0086) ── */}
-      <AddOnSlot
-        name="sheetTop"
-        props={{ campaignId: character.campaign_id, characterId: character.id, canEdit: isOwn || isDM }}
-      />
-
       <SheetVitals v={v} />
 
-      <SheetAbilities v={v} />
+      <SheetAbilities
+        v={v}
+        beforeSkills={
+          // Add-ons' play state, right above Skills (decisions 0086, 0090).
+          <AddOnSlot
+            name="sheetTop"
+            props={{ campaignId: character.campaign_id, characterId: character.id, canEdit: isOwn || isDM }}
+          />
+        }
+      />
 
       {/* ── Class Features & Traits ── */}
       <FeaturesPanel characterId={character.id} canEdit={canEdit} />
