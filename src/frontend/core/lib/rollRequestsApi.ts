@@ -29,8 +29,13 @@ export interface NewRollRequest {
   advantage: Advantage;
   message: string;
   encounterId?: string;
-  /** Sets a character meter for each target whose total misses the DC (decision 0081). */
-  onFail?: { meter_id: string; value: number };
+  /**
+   * What a total under the DC does to that target, applied by the database:
+   * set a character meter (decision 0081) or become a Polymorph's Beast (0092).
+   */
+  onFail?:
+    | { meter_id: string; value: number }
+    | { transformation: { kind: "polymorph"; form: string; hp: number } };
   /** Asking again with a key the campaign already used sends nothing. */
   key?: string;
 }

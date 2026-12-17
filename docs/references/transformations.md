@@ -35,13 +35,13 @@ after Wild Forms 3a.
 
 ## What ends a form
 
-| Event                                           | Where it happens                                  |
-| ----------------------------------------------- | ------------------------------------------------- |
-| Return to normal (player, or DM at any time)    | `useWildShape().revert`                           |
-| Shape-shifting again                            | replaces `transformation`                         |
-| Long Rest                                       | `longRestChanges` (any kind)                      |
-| Incapacitated or a condition including it, 0 HP | `b_end_wild_shape` trigger (Wild Shape, ultimate) |
-| Polymorph: 0 Temporary HP, caster's concentration ends | `c_end_cast_form`, `end_cast_form_links` triggers |
+| Event                                                                                                  | Where it happens                                  |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Return to normal (player, or DM at any time)                                                           | `useWildShape().revert`                           |
+| Shape-shifting again                                                                                   | replaces `transformation`                         |
+| Long Rest                                                                                              | `longRestChanges` (any kind)                      |
+| Incapacitated or a condition including it, 0 HP                                                        | `b_end_wild_shape` trigger (Wild Shape, ultimate) |
+| Polymorph: 0 Temporary HP, caster's concentration ends; any Polymorph that ends takes its Temporary HP | `c_end_cast_form`, `end_cast_form_links` triggers |
 
 There's no game clock, so "lasts up to half the Druid level in hours" is
 shown, not counted (decision 0054).
@@ -101,12 +101,22 @@ creature group (`useGroupOf`).
 
 ## Wild Forms: Polymorph and disguises
 
-**Polymorph** (decision 0069) is the bundle ability `polymorph`. Its panel
-on the sheet shows for a character with Polymorph among their spells, or
-for the DM. The dialog picks a target in the campaign and a Beast of CR at
-most the target's level (`polymorphBeasts`), and sends
+**Polymorph** (decision 0069) is the bundle ability `polymorph`. A player
+whose character has Polymorph among their spells casts it from their own
+sheet: the dialog picks a target in the campaign, an ally taken as willing,
+and a Beast of CR at most the target's level (`BeastPicker`,
+`polymorphBeasts`), and sends
 `{ transformation: { kind: "polymorph", form, hp }, target }`. The DM's
-request reads "… on Corin as Giant Toad (39 Temporary HP)". The sheet maths
+request reads "… on Corin as Giant Toad (39 Temporary HP)".
+
+**The DM's Polymorph** (decision 0092) is an enemy's cast, not the
+character's: on any sheet and in the encounter's quick view
+(`encounterSection`), "An enemy casts Polymorph" picks the Beast and a DC
+and sends a Wisdom save roll request (`enemyPolymorph`) whose `on_fail` is
+the form. The player answers in the roll pop-up; `answer_roll_request`
+sets the form and its Temporary HP on a failure, with no `caster`, so no
+slot or concentration is spent. It ends at 0 Temporary HP, by Return to
+normal, or on a Long Rest. The sheet maths
 (`transformed`, `inForm`) treat it like Wild Shape but replace all six
 ability scores; the banner says "Polymorphed" and only the DM gets Return
 to normal (the caster ends it by dropping concentration). The scene is the

@@ -60,8 +60,9 @@ by a migration; nothing in the app knows about the Void any more.
   `c_end_cast_form` (before) and `end_cast_form_links` (after) end a
   Polymorph at 0 `hp_temp`; end a caster's forms when their
   `concentrating_on` changes; and when a cast form ends or is replaced,
-  drop a Polymorph's `hp_temp` (unless Wild Shape set its own) and clear the
-  caster's concentration on it.
+  clear the caster's concentration on it. Any Polymorph that ends, with or
+  without a caster, drops its `hp_temp`, unless Wild Shape or a new
+  Polymorph set its own (decision 0092).
 - **Every value change is logged.** Character meters go to
   `character_audit_log` with a `cause`; party meters to `campaign_log`
   (DM only).
