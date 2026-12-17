@@ -132,6 +132,7 @@ function Cured({ reduced, sheet }: { reduced: boolean; sheet: boolean }) {
     <>
       <span className="ct-lift absolute inset-0" />
       {!reduced && <span className="ct-dawn absolute inset-0" />}
+      {!reduced && <span className="ct-glow ct-warm absolute inset-0" />}
       {!reduced &&
         sheet &&
         MOTES.map(([left, delay]) => (
