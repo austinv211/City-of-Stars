@@ -35,7 +35,7 @@ test("R20–R23: the DM asks everyone for a save; players answer, the DM sees pa
   await expect(
     player.getByText(`The DM is waiting on ${name}'s Wisdom saving throw.`),
   ).toBeVisible();
-  await player.getByRole("button", { name: "Answer" }).click();
+  await player.getByRole("button", { name: "Answer", exact: true }).click();
   const prompt = popup.getByRole("region", { name: "The DM asks for a Wisdom saving throw" });
   await expect(prompt.getByText("“The whispers grow louder.”")).toBeVisible();
   await prompt.getByRole("button", { name: "Table dice" }).click();
