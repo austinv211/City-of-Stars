@@ -43,7 +43,11 @@ The DM asks characters for a roll and players answer in the app (decision
 - **A failure's effect is the database's** (decision 0081). A request
   may carry `on_fail` `{meter_id, value}`: when a target's total is under
   the DC, `answer_roll_request` sets that character meter for them, while
-  it's on and applies to them. It needs a DC. `request_key` is unique per
+  it's on and applies to them. Or `{transformation: {kind: "polymorph",
+form, hp}}` (decision 0092): the target becomes that Beast, with its HP
+  as Temporary HP and no caster. `roll_request_check_effect` checks either
+  when asked, `roll_request_apply_effect` applies it. It needs a DC.
+  `request_key` is unique per
   campaign: asking again with a used key returns that request and sends
   nothing, so several DM screens send a turn's check once.
 

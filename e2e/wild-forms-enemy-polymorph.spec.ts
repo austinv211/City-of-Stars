@@ -39,7 +39,7 @@ test("R1, R2: an enemy's Polymorph, failed in the pop-up, makes the Beast", asyn
   await expect(toggle).toHaveAttribute("aria-checked", "true");
 
   await test.step("R1: on the sheet, the DM picks a Beast and a DC", async () => {
-    await dm.goto(`/characters/${hero.id}`);
+    await dm.goto(`/dm/characters/${hero.id}`);
     const panel = dm.getByRole("region", { name: "Polymorph" });
     await expect(panel.getByRole("button", { name: "Cast Polymorph" })).toHaveCount(0);
     await panel.getByRole("button", { name: "An enemy casts Polymorph" }).click();
