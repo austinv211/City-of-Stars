@@ -39,6 +39,10 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
     for the crimson border.
   - **`FrenzyPortrait`** (`portrait`): the frenzy art or a crimson tint,
     with the pulsing ring, and the droplet burst when frenzy starts live.
+    `TurnScene` inside it (decision 0094) keeps a soft crimson cast on a
+    vampire's portrait and plays the turned scene (colour drains to
+    crimson) or the cured one (dawn washes it back) when membership
+    changes live.
 - **Feeding** (4c, decisions 0072, 0082, 0083): the `feed` and `blood`
   abilities (approval, members only) carry the database effects `feed`
   and `give_blood`; `vampire_feeds` holds each feed.
@@ -86,5 +90,8 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   DM sees it in the request.
 - No icon set has a coffin; the lid is a CSS `clip-path` shape, so keep
   it a plain shape rather than drawing an icon.
-- The portrait has two live regions on the sheet, one for frenzy and one
-  for the coffin, so each announcement stands alone.
+- The portrait has three live regions on the sheet, for frenzy, the
+  coffin and turning, so each announcement stands alone.
+- `TurnScene` counts a change only between two known states: while the
+  mechanics load, or with the add-on off, the state is unknown, so a page
+  opening on a vampire or the DM switching the add-on off plays nothing.
