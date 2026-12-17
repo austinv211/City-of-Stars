@@ -65,12 +65,33 @@ describe("CoffinRest", () => {
     expect(coffin(container)).toBeNull();
   });
 
-  it("R10: with reduced motion only the rose shows, still, for 0.9 s", () => {
+  it("R5 (sheet-addon-polish, 0089): opaque velvet and a coffin drawn wholly inside the frame", () => {
+    const { container } = render(<CoffinRest campaignId="c" characterId="me" size="sheet" round />);
+    hear("coffin", { characterId: "me" });
+    expect(container.querySelector("[data-velvet]")).not.toBeNull();
+    // The lid is drawn in the portrait's own box, not over its edges (0089).
+    const lid = container.querySelector("[data-lid]");
+    expect(lid?.getAttribute("viewBox")).toBe("0 0 100 100");
+    expect(lid?.getAttribute("class")).not.toMatch(/-inset/);
+    expect(container.querySelectorAll("[data-candle]")).toHaveLength(2);
+  });
+
+  it("R5 (0089): a card's coffin leaves out the candles", () => {
+    const { container } = render(<CoffinRest campaignId="c" characterId="me" size="card" round />);
+    hear("coffin", { characterId: "me" });
+    expect(container.querySelector("[data-lid]")).not.toBeNull();
+    expect(container.querySelectorAll("[data-candle]")).toHaveLength(0);
+  });
+
+  it("R10, R5 (0089): with reduced motion the coffin shows still, still covering, for 0.9 s", () => {
     sdk.reduced = true;
     const { container } = render(<CoffinRest campaignId="c" characterId="me" size="sheet" round />);
     hear("coffin", { characterId: "me" });
-    expect(container.querySelector("[data-lid]")).toBeNull();
+    expect(container.querySelector("[data-velvet]")).not.toBeNull();
+    expect(container.querySelector("[data-lid]")).not.toBeNull();
     expect(container.querySelector("[data-rose]")).not.toBeNull();
+    // #50: the app stills animations on their last, invisible frame.
+    expect(container.querySelector(".ct-night, .ct-lid, .ct-flame")).toBeNull();
     act(() => {
       vi.advanceTimersByTime(900);
     });
