@@ -9,6 +9,7 @@ import {
   type SlotProps,
 } from "@/addons/sdk";
 import { CoffinRest } from "./CoffinRest";
+import { TurnScene } from "./TurnScene";
 import { CRIMSON, FRENZY, meta, NO_ART, type FrenzyArtData } from "./meta";
 import "./frenzy.css";
 
@@ -77,6 +78,12 @@ export function FrenzyPortrait({
       data-frenzied={frenzied || undefined}
     >
       {children}
+      <TurnScene
+        campaignId={campaignId}
+        characterId={characterId}
+        size={size}
+        round={round}
+      />
       {frenzied && (
         <FrenzyFace
           key={scene.run}
@@ -91,7 +98,12 @@ export function FrenzyPortrait({
           {!reduced && <Drops size={size} />}
         </div>
       )}
-      <CoffinRest campaignId={campaignId} characterId={characterId} size={size} round={round} />
+      <CoffinRest
+        campaignId={campaignId}
+        characterId={characterId}
+        size={size}
+        round={round}
+      />
       {size === "sheet" && (
         <span role="status" className="sr-only">
           {scene.said}

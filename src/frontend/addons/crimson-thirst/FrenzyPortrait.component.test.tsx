@@ -12,6 +12,9 @@ const sdk = vi.hoisted(() => ({
 vi.mock("@/addons/sdk", async (original) => ({
   ...(await original<typeof import("@/addons/sdk")>()),
   useAddOnMechanics: () => ({
+    loading: false,
+    // No Hunger meter, so the turn scene (its own tests) stays out of these.
+    meter: () => null,
     appliesTo: () => sdk.member,
     value: () => sdk.frenzy,
   }),
