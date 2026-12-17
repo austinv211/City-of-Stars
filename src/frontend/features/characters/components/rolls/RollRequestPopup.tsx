@@ -10,8 +10,13 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@/core/components/ui/responsive-dialog";
+import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { useRollRequests, type OpenRollRequest } from "@/core/hooks/useRollRequests";
+import {
+  ownTargets,
+  useRollRequests,
+  type OpenRollRequest,
+} from "@/core/hooks/useRollRequests";
 import { useAskedRollRequest } from "@/core/lib/rollPopup";
 import { rollLabel, type Advantage } from "@/core/lib/rollRequests";
 import { answerRollRequest } from "@/core/lib/rollRequestsApi";
@@ -40,10 +45,10 @@ const nameOf = (i: Item) => i.t.characterName ?? "Your character";
  * rolls aside behind a banner until answered; a new request opens it again.
  */
 export function RollRequestPopup() {
-  const { campaign, isDM } = useCampaign();
-  // RLS gives a player only their own characters' targets; the DM none here.
-  const requests = useRollRequests(isDM ? undefined : campaign?.id);
-  const items: Item[] = requests.flatMap((r) => r.targets.map((t) => ({ r, t })));
+  const { campaign } = useCampaign();
+  const { user } = useAuth();
+  // The user's own characters' rolls, a DM who plays included (0093).
+  const items: Item[] = ownTargets(useRollRequests(campaign?.id), user?.id);
   const waiting = items.filter((i) => i.t.status === "waiting");
 
   const [aside, setAside] = useState<readonly string[]>([]);

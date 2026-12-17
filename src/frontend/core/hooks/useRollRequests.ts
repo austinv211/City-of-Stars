@@ -2,9 +2,10 @@ import { useCallback, useSyncExternalStore } from "react";
 import { supabase } from "@/lib/supabase";
 import type { RollRequest, RollTarget } from "@/core/lib/rollRequests";
 
-/** A target with its character's name, fetched in the same query. */
+/** A target with its character's name and owner, fetched in the same query. */
 export interface NamedRollTarget extends RollTarget {
   characterName: string | null;
+  characterOwner: string | null;
 }
 
 /** An open request with its DC (when this user may see it) and its targets. */
@@ -13,12 +14,31 @@ export interface OpenRollRequest extends RollRequest {
   targets: NamedRollTarget[];
 }
 
-type TargetRow = RollTarget & { characters: { name: string } | null };
+/**
+ * The targets this user answers: their own characters' (decision 0093). For a
+ * player RLS already returns only those; the DM reads everyone's.
+ */
+export function ownTargets(
+  requests: readonly OpenRollRequest[],
+  userId: string | undefined,
+) {
+  return requests.flatMap((r) =>
+    r.targets
+      .filter((t) => userId && t.characterOwner === userId)
+      .map((t) => ({ r, t })),
+  );
+}
+
+type TargetRow = RollTarget & {
+  characters: { name: string; owner_id: string | null } | null;
+};
 
 async function fetchOpen(campaignId: string): Promise<OpenRollRequest[]> {
   const { data } = await supabase
     .from("roll_requests")
-    .select("*, roll_request_dcs(dc), roll_request_targets(*, characters(name))")
+    .select(
+      "*, roll_request_dcs(dc), roll_request_targets(*, characters(name, owner_id))",
+    )
     .eq("campaign_id", campaignId)
     .eq("status", "open")
     .order("created_at")
@@ -35,6 +55,7 @@ async function fetchOpen(campaignId: string): Promise<OpenRollRequest[]> {
     targets: roll_request_targets.map(({ characters, ...t }) => ({
       ...t,
       characterName: characters?.name ?? null,
+      characterOwner: characters?.owner_id ?? null,
     })),
   }));
 }

@@ -1,6 +1,6 @@
 import { PawPrint, Sparkles, WandSparkles } from "lucide-react";
 import { Button } from "@/core/components/ui/button";
-import { useCampaign } from "@/core/context/CampaignContext";
+import { useDmView } from "@/core/hooks/useDmView";
 import { useWildShapeContext } from "../../context/wildShape";
 
 const KEEPS_FORM =
@@ -25,7 +25,8 @@ const TITLES = {
  */
 export function ShapeShiftBanner() {
   const shape = useWildShapeContext();
-  const { isDM } = useCampaign();
+  // Ending a Polymorph is the DM's, from the DM view (decision 0093).
+  const isDM = useDmView();
   if (!shape?.change) return null;
   const polymorph = shape.change.kind === "polymorph";
   const { title, Icon } = TITLES[shape.change.kind];
