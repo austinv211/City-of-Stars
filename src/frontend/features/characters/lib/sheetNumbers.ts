@@ -17,6 +17,7 @@ import {
 import { resolveSpellcastingAbility } from "../data/dnd2024.constants";
 import type { useSheetRules } from "../hooks/useSheetRules";
 import { armorKey, computeArmorAC } from "./armorClass";
+import { checkModifiers, type CheckModifiers } from "./checkModifiers";
 
 type Rules = ReturnType<typeof useSheetRules>;
 
@@ -28,6 +29,23 @@ const TEN: AbilityScores = {
   wisdom: 10,
   charisma: 10,
 };
+
+/**
+ * The character's check, save and skill modifiers, as the sheet rolls them:
+ * for a roll answered anywhere in the app (decision 0091).
+ */
+export function characterChecks(c: CharacterWithScores, rules: Rules): CheckModifiers {
+  const { final, derived, joat } = abilityNumbers(c, rules);
+  return checkModifiers({
+    final,
+    proficiencyBonus: derived.proficiencyBonus,
+    savingThrowProficiencies: c.saving_throw_proficiencies,
+    proficiencies: c.proficiencies,
+    jackOfAllTrades: joat,
+    exhaustion: c.exhaustion,
+    effects: rules.effects,
+  });
+}
 
 /** Final scores, derived stats, Jack of All Trades and the passive scores. */
 function abilityNumbers(c: CharacterWithScores, rules: Rules) {

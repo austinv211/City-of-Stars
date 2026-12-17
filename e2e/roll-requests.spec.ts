@@ -1,9 +1,9 @@
 import { test, expect } from "./fixtures";
 
 /**
- * DM roll requests (R20–R23; decision 0042). The DM asks, players see it
- * on any page and answer from their sheet, and the DM watches the answers
- * arrive with pass or fail.
+ * DM roll requests (R20–R23; decision 0042). The DM asks, players answer
+ * in a pop-up on whatever page they're on (decision 0091), and the DM
+ * watches the answers arrive with pass or fail.
  */
 
 test("R20–R23: the DM asks everyone for a save; players answer, the DM sees pass or fail", async ({
@@ -23,13 +23,20 @@ test("R20–R23: the DM asks everyone for a save; players answer, the DM sees pa
   const results = dm.getByRole("list", { name: "Wisdom saving throw, DC 10" });
   await expect(results.getByText("Waiting")).toHaveCount(2);
 
-  // R21: the player sees it on another page, then answers from the sheet.
+  // R21, 0091: on the campaigns page the pop-up opens on its own; Later
+  // leaves a banner that brings it back.
   const player = await openAs("player1");
   const name = campaign.characters.player1.name;
   await player.goto("/campaigns");
-  await expect(player.getByText(`The DM asks ${name} for a Wisdom saving throw.`)).toBeVisible();
-  await player.getByRole("link", { name: "Answer" }).click();
-  const prompt = player.getByRole("region", { name: "The DM asks for a Wisdom saving throw" });
+  const popup = player.getByRole("dialog", { name: `Roll for ${name}` });
+  await expect(popup).toBeVisible();
+  await popup.getByRole("button", { name: "Later" }).click();
+  await expect(popup).toBeHidden();
+  await expect(
+    player.getByText(`The DM is waiting on ${name}'s Wisdom saving throw.`),
+  ).toBeVisible();
+  await player.getByRole("button", { name: "Answer" }).click();
+  const prompt = popup.getByRole("region", { name: "The DM asks for a Wisdom saving throw" });
   await expect(prompt.getByText("“The whispers grow louder.”")).toBeVisible();
   await prompt.getByRole("button", { name: "Table dice" }).click();
   await prompt.getByLabel("What the d20 shows").fill("20");
@@ -64,8 +71,10 @@ test("R23: with the DC shown, a player sees pass or fail; an app roll is marked 
   await ask.getByRole("button", { name: "Ask for the roll" }).click();
 
   const player = await openAs("player1");
-  await player.goto(`/characters/${campaign.characters.player1.id}`);
-  const prompt = player.getByRole("region", { name: "The DM asks for a Perception check" });
+  await player.goto("/characters");
+  const prompt = player
+    .getByRole("dialog", { name: `Roll for ${campaign.characters.player1.name}` })
+    .getByRole("region", { name: "The DM asks for a Perception check" });
   await expect(prompt.getByText("DC 40")).toBeVisible();
   await prompt.getByRole("button", { name: /^Roll [+-]\d+$/ }).click();
   await expect(prompt.getByText(/^You rolled \d+ · Fail$/)).toBeVisible();

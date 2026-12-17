@@ -4,11 +4,10 @@ import { DerivedStatsBar } from "../DerivedStatsBar";
 import { HPPanel } from "../HPPanel";
 import { SkillsPanel } from "../SkillsPanel";
 import { QuickRolls } from "../QuickRolls";
-import { SheetRollRequests } from "./SheetRollRequests";
 import { AttacksPanel } from "../AttacksPanel";
 import { SpellsPanel } from "../SpellsPanel";
 import { StatusPanel } from "../StatusPanel";
-import { checkModifiers } from "../../lib/checkModifiers";
+import { characterChecks } from "../../lib/sheetNumbers";
 import { addToInventory } from "../../lib/inventoryItems";
 import { AcSpeedHints } from "./AcSpeedHints";
 import { InventoryCard } from "./InventoryCard";
@@ -22,7 +21,6 @@ export function SheetVitals({ v }: { v: SheetView }) {
     character,
     n,
     final,
-    derived,
     rules,
     writes,
     slotsLongRest,
@@ -32,20 +30,9 @@ export function SheetVitals({ v }: { v: SheetView }) {
     isDM,
     onRefreshCharacter,
   } = v;
-  const checks = checkModifiers({
-    final,
-    proficiencyBonus: derived.proficiencyBonus,
-    savingThrowProficiencies: character.saving_throw_proficiencies,
-    proficiencies: character.proficiencies,
-    jackOfAllTrades: n.joat,
-    exhaustion: character.exhaustion,
-    effects: rules.effects,
-  });
+  const checks = characterChecks(character, rules);
   return (
     <>
-      {/* ── The DM's roll requests, answered first (R21) ── */}
-      {isOwn && <SheetRollRequests character={character} checks={checks} />}
-
       {/* ── Derived Stats ── */}
       <DerivedStatsBar
         derived={n.derivedDisplay}
