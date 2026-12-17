@@ -55,6 +55,23 @@ test("R1, R2, R8: turned by the DM, a vampire heals with Hunger and not by resti
   await new AppShell(page).expectSignedIn();
   const panel = page.getByRole("region", { name: "Vampire" });
 
+  await test.step("Decision 0090: the Vampire panel sits between Ability Scores and Skills", async () => {
+    await expect(panel).toBeVisible();
+    const order = await panel.evaluate((el) => {
+      // Card titles are h3s. Quick Rolls has its own "Skills" heading higher
+      // up, so take the Skills card that follows Ability Scores.
+      const titles = [...document.querySelectorAll("h3")];
+      const at = titles.findIndex((h) => h.textContent?.trim() === "Ability Scores");
+      const scores = titles[at];
+      const skills = titles.slice(at + 1).find((h) => /^Skills\b/.test(h.textContent?.trim() ?? ""));
+      if (!scores || !skills) return "missing";
+      const after = scores.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING;
+      const before = skills.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING;
+      return after && before ? "between" : "elsewhere";
+    });
+    expect(order).toBe("between");
+  });
+
   await test.step("R2: the player sees Hunger 1 / 5 and can't set it by hand", async () => {
     await expect(panel.getByText("Hunger 1 / 5")).toBeVisible();
     await expect(panel.getByRole("button", { name: "Raise Hunger" })).toHaveCount(0);

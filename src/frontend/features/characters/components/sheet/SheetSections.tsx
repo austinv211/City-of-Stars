@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/core/components/ui/card";
 import { AbilityScoreBlock } from "../AbilityScoreBlock";
 import { DerivedStatsBar } from "../DerivedStatsBar";
@@ -106,7 +107,8 @@ export function SheetVitals({ v }: { v: SheetView }) {
   );
 }
 
-export function SheetAbilities({ v }: { v: SheetView }) {
+/** Ability Scores, then `beforeSkills` (add-on panels), Skills and saving throws. */
+export function SheetAbilities({ v, beforeSkills }: { v: SheetView; beforeSkills?: ReactNode }) {
   const { character, n, final, derived, rules, writes, canEdit, onRefreshCharacter } =
     v;
   return (
@@ -130,6 +132,8 @@ export function SheetAbilities({ v }: { v: SheetView }) {
           </p>
         </CardContent>
       </Card>
+
+      {beforeSkills}
 
       {/* ── Skills ── */}
       <SkillsPanel
