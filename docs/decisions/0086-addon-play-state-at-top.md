@@ -1,6 +1,6 @@
 # 0086 — Add-on play state goes at the top of the sheet
 
-- **Status:** Accepted
+- **Status:** Accepted; placement superseded by [0090](0090-addon-panels-above-skills.md)
 - **Date:** 2026-12-16
 - **Plan:** [Sheet and add-on polish](../plans/sheet-addon-polish.md)
 

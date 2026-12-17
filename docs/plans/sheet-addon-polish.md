@@ -5,7 +5,9 @@
 - **Decisions:** [0086](../decisions/0086-addon-play-state-at-top.md),
   [0087](../decisions/0087-ultimate-forms-druids-only.md),
   [0088](../decisions/0088-sheet-rolls-show-the-dice.md),
-  [0089](../decisions/0089-rest-scene-covers-the-portrait.md)
+  [0089](../decisions/0089-rest-scene-covers-the-portrait.md),
+  [0090](../decisions/0090-addon-panels-above-skills.md) (follow-up: the
+  panels move to right above Skills, branch `fix/addon-panels-above-skills`)
 - **Release:** `release:patch` (v0.14.1)
 
 ## User story
