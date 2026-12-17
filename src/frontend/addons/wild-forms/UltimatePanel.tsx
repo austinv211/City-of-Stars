@@ -85,12 +85,18 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const campaign = useCampaignForms().data;
   const [error, setError] = useState<string | null>(null);
   const unlocked = data.unlocked ?? [];
-  if (!basics || !isDruid(basics.className) || mech.loading || !mech.ability(ULTIMATE)) {
+  if (
+    !basics ||
+    !isDruid(basics.className) ||
+    mech.loading ||
+    !mech.ability(ULTIMATE)
+  ) {
     return null;
   }
   const choices = choicesFor(campaign, characterId, basics.level, unlocked, nameOf);
+  // With nothing unlocked a player still sees Evolution: the sheet leaves
+  // it to this panel (decision 0087).
   const shown = isDM ? choices : choices.filter((c) => c.unlocked);
-  if (!isDM && shown.length === 0) return null;
 
   const { evolution, needed, max, asked, ready } = ultimateState(
     mech,
@@ -127,7 +133,13 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
         Ultimate forms
       </h3>
       {/* The sheet leaves Evolution to this panel (decision 0087). */}
-      <MeterSegments label="Evolution" value={evolution} min={0} max={max} color="gold" />
+      <MeterSegments
+        label="Evolution"
+        value={evolution}
+        min={0}
+        max={max}
+        color="gold"
+      />
       <p className="text-sm text-muted-foreground">
         Evolution {evolution} / {max}.{" "}
         {evolution >= needed
@@ -142,19 +154,21 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
       {basics.transformation?.form === `${HYBRID_PREFIX}giant-spider` && (
         <SpiderLimbs basics={basics} />
       )}
-      <ul className="space-y-2">
-        {shown.map((c) => (
-          <ChoiceRow
-            key={c.id}
-            choice={c}
-            isDM={isDM}
-            canBecome={canEdit && c.unlocked}
-            ready={ready}
-            onToggle={(p, on) => void toggle(p, on)}
-            onBecome={() => void become(c.form)}
-          />
-        ))}
-      </ul>
+      {shown.length > 0 && (
+        <ul className="space-y-2">
+          {shown.map((c) => (
+            <ChoiceRow
+              key={c.id}
+              choice={c}
+              isDM={isDM}
+              canBecome={canEdit && c.unlocked}
+              ready={ready}
+              onToggle={(p, on) => void toggle(p, on)}
+              onBecome={() => void become(c.form)}
+            />
+          ))}
+        </ul>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}

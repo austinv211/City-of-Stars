@@ -54,17 +54,19 @@ function setup(data: FormArtData = { art: {}, unlocked: ["owlbear", "young-drago
   return { save };
 }
 
+function reset() {
+  sdk.isDM = false;
+  sdk.className = "Druid";
+  sdk.evolution = 10;
+  sdk.request = null;
+  sdk.transformation = null;
+  sdk.campaign = {};
+  sdk.use.mockClear();
+}
+
 /** Plan wild-forms-addon R6; decisions 0059, 0060, 0061. */
 describe("UltimatePanel (R6)", () => {
-  beforeEach(() => {
-    sdk.isDM = false;
-    sdk.className = "Druid";
-    sdk.evolution = 10;
-    sdk.request = null;
-    sdk.transformation = null;
-    sdk.campaign = {};
-    sdk.use.mockClear();
-  });
+  beforeEach(reset);
 
   it("R6: with Evolution full, the player asks the DM for an unlocked form", async () => {
     setup();
@@ -109,34 +111,6 @@ describe("UltimatePanel (R6)", () => {
     sdk.transformation = { kind: "ultimate", form: "owlbear" };
     setup();
     expect(screen.getByRole("button", { name: "Become Owlbear" })).toBeDisabled();
-  });
-
-  it("R3 (0087): a character who isn't a Druid sees no ultimate forms, nor does their DM", () => {
-    sdk.className = "Fighter";
-    sdk.isDM = true;
-    const { container } = render(
-      <UltimatePanel campaignId="c" characterId="me" canEdit data={{ art: {} }} save={vi.fn()} />,
-    );
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("R3 (0087): the panel draws Evolution as a bar, since the sheet no longer does", () => {
-    sdk.evolution = 4;
-    setup();
-    expect(screen.getByRole("meter", { name: "Evolution" })).toHaveAttribute("aria-valuenow", "4");
-  });
-
-  it("R6: a player with nothing unlocked sees no panel", () => {
-    const { container } = render(
-      <UltimatePanel
-        campaignId="c"
-        characterId="me"
-        canEdit
-        data={{ art: {} }}
-        save={vi.fn()}
-      />,
-    );
-    expect(container).toBeEmptyDOMElement();
   });
 
   it("R6: the DM unlocks a preset, and it stays in the character's data", async () => {
@@ -187,5 +161,41 @@ describe("UltimatePanel (R6)", () => {
       within(limbs).getByText(/\+8 to hit, 1d8\+4 piercing plus 2d6 poison/),
     ).toBeInTheDocument();
     expect(within(limbs).getByText(/DC 16 Dexterity save/)).toBeInTheDocument();
+  });
+});
+
+/** Plan sheet-addon-polish R3; decision 0087. */
+describe("UltimatePanel for Druids only (R3)", () => {
+  beforeEach(reset);
+
+  it("R3 (0087): a character who isn't a Druid sees no ultimate forms, nor does their DM", () => {
+    sdk.className = "Fighter";
+    sdk.isDM = true;
+    const { container } = render(
+      <UltimatePanel campaignId="c" characterId="me" canEdit data={{ art: {} }} save={vi.fn()} />,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("R3 (0087): the panel draws Evolution as a bar, since the sheet no longer does", () => {
+    sdk.evolution = 4;
+    setup();
+    expect(screen.getByRole("meter", { name: "Evolution" })).toHaveAttribute("aria-valuenow", "4");
+  });
+
+  it("R6, R3 (0087): a Druid with nothing unlocked sees Evolution but no forms", () => {
+    sdk.evolution = 3;
+    render(
+      <UltimatePanel
+        campaignId="c"
+        characterId="me"
+        canEdit
+        data={{ art: {} }}
+        save={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole("meter", { name: "Evolution" })).toHaveAttribute("aria-valuenow", "3");
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: /^Become/ })).toBeNull();
   });
 });
