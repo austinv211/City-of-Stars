@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useCampaign } from "@/core/context/CampaignContext";
+import { useDmView } from "@/core/hooks/useDmView";
 import { meterValue, useMechanics } from "@/core/hooks/useMechanics";
 import { appliesTo, type AbilityDetails } from "@/core/lib/mechanics";
 import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
@@ -65,9 +65,13 @@ export function useAddOnMechanics(campaignId: string, addonId: string) {
   }, [m, addonId]);
 }
 
-/** Whether the signed-in user is the current campaign's DM. */
+/**
+ * Whether to show DM powers: the campaign's DM, on a DM route. A DM on a
+ * player page, such as their own character's sheet, is a player there
+ * (decision 0093).
+ */
 export function useIsDM(): boolean {
-  return useCampaign().isDM;
+  return useDmView();
 }
 
 /**

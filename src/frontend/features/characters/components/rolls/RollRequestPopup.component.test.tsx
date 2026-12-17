@@ -7,14 +7,19 @@ import { RollRequestPopup } from "./RollRequestPopup";
 const fx = vi.hoisted(() => ({
   requests: [] as unknown[],
   rollPool: vi.fn(() => Promise.resolve(15)),
+  isDM: false,
   answer: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock("@/core/hooks/useRollRequests", () => ({
+vi.mock("@/core/hooks/useRollRequests", async (original) => ({
+  ...(await original<typeof import("@/core/hooks/useRollRequests")>()),
   useRollRequests: () => fx.requests,
 }));
 vi.mock("@/core/context/CampaignContext", () => ({
-  useCampaign: () => ({ campaign: { id: "camp" }, isDM: false }),
+  useCampaign: () => ({ campaign: { id: "camp" }, isDM: fx.isDM }),
+}));
+vi.mock("@/core/context/AuthContext", () => ({
+  useAuth: () => ({ user: { id: "me" } }),
 }));
 vi.mock("@/core/lib/rollRequestsApi", () => ({ answerRollRequest: fx.answer }));
 vi.mock("@/features/encounter/context/DiceContext", () => ({
@@ -52,6 +57,7 @@ function request(id: string, over: Partial<OpenRollRequest> = {}): OpenRollReque
         total: null,
         method: null,
         characterName: "Isolde",
+        characterOwner: "me",
       },
     ],
     ...over,
@@ -65,6 +71,7 @@ describe("RollRequestPopup", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     fx.requests = [];
+    fx.isDM = false;
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -175,5 +182,27 @@ describe("RollRequestPopup", () => {
     const { container } = render(<RollRequestPopup />);
     expect(container).toBeEmptyDOMElement();
     expect(dialog()).toBeNull();
+  });
+});
+
+/** Plan dm-powers-on-dm-routes R2; decision 0093. */
+describe("RollRequestPopup: a DM who plays (R2)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    fx.isDM = true;
+  });
+
+  it("R2: a roll asked of the DM's own character opens for them", () => {
+    fx.requests = [request("r1")];
+    render(<RollRequestPopup />);
+    expect(screen.getByRole("dialog", { name: "Roll for Isolde" })).toBeInTheDocument();
+  });
+
+  it("R2: a roll asked of another player's character doesn't", () => {
+    const theirs = request("r1");
+    Object.assign(theirs.targets[0], { characterOwner: "someone-else" });
+    fx.requests = [theirs];
+    render(<RollRequestPopup />);
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

@@ -1,18 +1,20 @@
+import { useAuth } from "@/core/context/AuthContext";
 import { useCampaign } from "@/core/context/CampaignContext";
-import { useRollRequests } from "@/core/hooks/useRollRequests";
+import { ownTargets, useRollRequests } from "@/core/hooks/useRollRequests";
 import { rollLabel } from "@/core/lib/rollRequests";
 import type { WaitingRoll } from "@/core/components/rolls/WaitingRolls";
 
 /**
- * The open campaign's rolls still waiting on this player (R21). RLS gives a
- * player only their own characters' targets; the DM gets none here, as the
- * DM reads answers on the campaign page instead.
+ * The open campaign's rolls still waiting on this user's own characters
+ * (R21), the DM's included (decision 0093). The DM reads other players'
+ * answers on the campaign page instead.
  */
 export function useWaitingRolls(): WaitingRoll[] {
-  const { campaign, isDM } = useCampaign();
-  const requests = useRollRequests(isDM ? undefined : campaign?.id);
-  const waiting = requests.flatMap((r) =>
-    r.targets.filter((t) => t.status === "waiting").map((t) => ({ r, t })),
+  const { campaign } = useCampaign();
+  const { user } = useAuth();
+  const requests = useRollRequests(campaign?.id);
+  const waiting = ownTargets(requests, user?.id).filter(
+    ({ t }) => t.status === "waiting",
   );
   return waiting.map(({ r, t }) => ({
     targetId: t.id,
