@@ -7,6 +7,7 @@ import { longRestChanges } from "../lib/rests";
 import { shortRestUses, WILD_SHAPE } from "../lib/wildShapeRules";
 import { restMechanics } from "@/core/lib/mechanicsApi";
 import { useRestHooks, useRestLimit } from "@/core/addons/useAddOnHooks";
+import { useHitDiceRoll } from "./useHitDiceRoll";
 
 // Campaign rest triggers (R5). A failure mustn't leave the rest half-done.
 async function runRestTriggers(characterId: string, kind: "short" | "long"): Promise<void> {
@@ -42,6 +43,7 @@ export function useRest(
 ) {
   const [resting, setResting] = useState(false);
   const tellAddOns = useRestHooks();
+  const rollHitDice = useHitDiceRoll();
   // An add-on can say this character's rests heal nothing (decision 0079).
   const { reason: limit, checking, check } = useRestLimit(character.campaign_id, character.id);
   // Add-ons hear about each rest after the campaign triggers (R1).
@@ -83,13 +85,19 @@ export function useRest(
     setResting(true);
     const limited = await check();
 
-    let healed = 0;
     const currentHitDice = character.hit_dice_current ?? 0;
     const toSpend = limited ? 0 : Math.min(diceToSpend, currentHitDice);
-    for (let i = 0; i < toSpend; i++) {
-      const roll = Math.floor(Math.random() * hitDie) + 1;
-      healed += Math.max(1, roll + conMod);
-    }
+    // On the dice roller, in one throw (decision 0088).
+    const healed =
+      toSpend > 0
+        ? await rollHitDice({
+            campaignId: character.campaign_id,
+            characterName: character.name,
+            count: toSpend,
+            hitDie,
+            conMod,
+          })
+        : 0;
 
     const newHp = Math.min(character.hp_max ?? 0, (character.hp_current ?? 0) + healed);
     const newHitDiceCurrent = Math.max(0, currentHitDice - toSpend);

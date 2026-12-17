@@ -20,8 +20,9 @@ the table never saw it. Every other sheet roll goes through `useDice`.
 - One helper, `useHitDiceRoll`, throws N Hit Dice in one roll through the
   dice roller (shown, broadcast and logged as "Hit Dice" or the caller's
   label) and resolves to the HP healed: each die's face + CON, at least 1.
-- `DiceContext` gains `rollFaces`, `rollPool`'s twin that also resolves to
-  each die's face, so the per-die minimum stays exact.
+- `rollPool` takes an optional `totalOf(faces)`, so the per-die minimum stays
+  exact and the logged total is the HP healed. (Planned as a twin,
+  `rollFaces`; one option on the existing call was smaller.)
 - Vampire Heal (through the SDK), `HPPanel`'s Hit Die and `useRest`'s
   Short Rest use it.
 

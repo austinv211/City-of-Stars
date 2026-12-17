@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/core/context/AuthContext";
 import { logAudit } from "../lib/auditLog";
 import { useRest } from "../hooks/useRest";
+import { useHitDiceRoll } from "../hooks/useHitDiceRoll";
 import { ShortRestDialog } from "./ShortRestDialog";
 import type { CharacterWithScores } from "../types/character.types";
 import { abilityModifier } from "../types/character.types";
@@ -50,7 +51,7 @@ export function HPPanel({
 
   const [hpCurrent, setHpCurrent] = useState(character.hp_current ?? character.hp_max ?? 0);
   const [hpMax, setHpMax] = useState(character.hp_max ?? 0);
-  const [hpTemp, setHpTemp] = useState(character.hp_temp ?? 0);
+  const [hpTemp, setHpTemp] = useState(character.hp_temp);
   const [hitDiceCurrent, setHitDiceCurrent] = useState(
     character.hit_dice_current ?? character.level
   );
@@ -60,6 +61,7 @@ export function HPPanel({
   const [editingMax, setEditingMax] = useState(false);
   const [editingTemp, setEditingTemp] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [rollingDie, setRollingDie] = useState(false);
 
   useEffect(() => {
     if (!editingHp) setHpCurrent(character.hp_current ?? character.hp_max ?? 0);
@@ -70,7 +72,7 @@ export function HPPanel({
   }, [character.hp_max, editingMax]);
 
   useEffect(() => {
-    if (!editingTemp) setHpTemp(character.hp_temp ?? 0);
+    if (!editingTemp) setHpTemp(character.hp_temp);
   }, [character.hp_temp, editingTemp]);
 
   useEffect(() => {
@@ -91,6 +93,7 @@ export function HPPanel({
   const suggestedMaxHp =
     hitDieSize + conMod + (character.level - 1) * (Math.ceil(hitDieSize / 2) + conMod);
 
+  const rollHitDice = useHitDiceRoll();
   const { longRest, shortRest, resting, limit, checking, checkLimit } = useRest(
     character,
     onSlotsLongRest,
@@ -105,7 +108,7 @@ export function HPPanel({
     await supabase.from("characters").update(updates).eq("id", character.id);
     if (user) {
       for (const [key, val] of Object.entries(updates)) {
-        const oldVal = String((character as unknown as Record<string, unknown>)[key] ?? "");
+        const oldVal = String((character as unknown as Record<string, number | null>)[key] ?? "");
         await logAudit(character.id, user.id, key, oldVal, String(val));
       }
     }
@@ -157,11 +160,19 @@ export function HPPanel({
     void save({ death_save_successes: 0, death_save_failures: 0 });
   }
 
-  function useHitDie() {
-    if (!canEdit || hitDiceCurrent <= 0) return;
-    const roll = Math.floor(Math.random() * hitDieSize) + 1;
-    const healed = roll + conMod;
-    const newHp = Math.min(hpMax, hpCurrent + Math.max(1, healed));
+  async function spendHitDie() {
+    if (!canEdit || hitDiceCurrent <= 0 || rollingDie) return;
+    // On the dice roller, so the table sees it (decision 0088).
+    setRollingDie(true);
+    const healed = await rollHitDice({
+      campaignId: character.campaign_id,
+      characterName: character.name,
+      count: 1,
+      hitDie: hitDieSize,
+      conMod,
+      label: "Hit Die",
+    }).finally(() => setRollingDie(false));
+    const newHp = Math.min(hpMax, hpCurrent + healed);
     const newDice = hitDiceCurrent - 1;
     setHpCurrent(newHp);
     setHitDiceCurrent(newDice);
@@ -289,7 +300,7 @@ export function HPPanel({
                     onBlur={() => { void save({ hp_temp: hpTemp }); setEditingTemp(false); }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") { void save({ hp_temp: hpTemp }); setEditingTemp(false); }
-                      if (e.key === "Escape") { setHpTemp(character.hp_temp ?? 0); setEditingTemp(false); }
+                      if (e.key === "Escape") { setHpTemp(character.hp_temp); setEditingTemp(false); }
                     }}
                   />
                 ) : (
@@ -320,8 +331,8 @@ export function HPPanel({
                   size="sm"
                   variant="outline"
                   className="h-7 text-xs"
-                  disabled={hitDiceCurrent <= 0 || saving}
-                  onClick={useHitDie}
+                  disabled={hitDiceCurrent <= 0 || saving || rollingDie}
+                  onClick={() => void spendHitDie()}
                 >
                   Use (1d{hitDieSize}{conMod >= 0 ? `+${String(conMod)}` : conMod})
                 </Button>

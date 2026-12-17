@@ -6,6 +6,7 @@ import {
   setAddOnMember,
   useAddOnMechanics,
   useCharacterBasics,
+  useHitDiceRoll,
   useIsDM,
   type SlotProps,
 } from "@/addons/sdk";
@@ -15,13 +16,8 @@ import { frenzyCheck } from "./frenzyCheck";
 import { HungerDrops } from "./HungerDrops";
 import { FRENZY, HEAL, HUNGER, HUNGER_MAX, hungerStatus, meta } from "./meta";
 
-type Props = SlotProps["sheetPanel"];
+type Props = SlotProps["sheetTop"];
 type Said = { text: string; problem: boolean } | null;
-
-/** Rolls one Hit Die + CON modifier, at least 1 (decision 0078). */
-function healRoll(hitDie: number, conMod: number): number {
-  return Math.max(1, Math.floor(Math.random() * hitDie) + 1 + conMod);
-}
 
 const signed = (n: number) => (n >= 0 ? `+ ${String(n)}` : `- ${String(-n)}`);
 
@@ -89,6 +85,7 @@ function TurnPanel({ campaignId, characterId }: Props) {
 /** What the vampire panel's buttons do, one at a time. */
 function useVampireActions(campaignId: string, characterId: string, name: string) {
   const mech = useAddOnMechanics(campaignId, meta.id);
+  const rollHitDice = useHitDiceRoll();
   const runner = useRunner();
   const { run } = runner;
   const frenzyMeter = mech.meter(FRENZY);
@@ -100,11 +97,20 @@ function useVampireActions(campaignId: string, characterId: string, name: string
   return {
     ...runner,
     setHunger: (value: number) => done(() => mech.setValue(HUNGER, characterId, value)),
-    heal: (amount: number) =>
-      done(
-        () => mech.use(HEAL, characterId, { heal: amount }),
-        `Healed ${String(amount)} HP.`,
-      ),
+    /** One Hit Die + CON, at least 1, thrown on the dice roller (0078, 0088). */
+    heal: (hitDie: number, conMod: number) =>
+      run(async () => {
+        const amount = await rollHitDice({
+          campaignId,
+          characterName: name,
+          count: 1,
+          hitDie,
+          conMod,
+          label: "Heal (Hunger)",
+        });
+        await mech.use(HEAL, characterId, { heal: amount });
+        return `Healed ${String(amount)} HP.`;
+      }),
     endFrenzy: () => done(() => mech.setValue(FRENZY, characterId, 0)),
     callFrenzyCheck: () => {
       if (!frenzyMeter) return;
@@ -243,14 +249,14 @@ function HealRow({
   busy: boolean;
   hitDie: number;
   conMod: number;
-  onHeal: (amount: number) => void;
+  onHeal: (hitDie: number, conMod: number) => void;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button
         className="h-11"
         disabled={busy || full}
-        onClick={() => onHeal(healRoll(hitDie, conMod))}
+        onClick={() => onHeal(hitDie, conMod)}
       >
         <HeartPulse aria-hidden="true" className="size-4" />
         Heal: +1 Hunger
