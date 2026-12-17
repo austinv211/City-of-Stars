@@ -6,6 +6,7 @@ import {
   ResponsiveDialog,
   ResponsiveDialogBody,
   ResponsiveDialogContent,
+  ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@/core/components/ui/responsive-dialog";
@@ -98,14 +99,16 @@ export function RollRequestPopup() {
             <ResponsiveDialogHeader>
               <ResponsiveDialogTitle>{`Roll for ${nameOf(shown)}`}</ResponsiveDialogTitle>
             </ResponsiveDialogHeader>
-            <ResponsiveDialogBody className="space-y-3">
+            <ResponsiveDialogBody>
               <RollRequestAnswer key={shown.t.id} item={shown} />
-              {!answered && (
-                <Button variant="ghost" className="min-h-11" onClick={later}>
+            </ResponsiveDialogBody>
+            {!answered && (
+              <ResponsiveDialogFooter>
+                <Button variant="outline" className="min-h-11" onClick={later}>
                   Later
                 </Button>
-              )}
-            </ResponsiveDialogBody>
+              </ResponsiveDialogFooter>
+            )}
           </ResponsiveDialogContent>
         </ResponsiveDialog>
       )}
