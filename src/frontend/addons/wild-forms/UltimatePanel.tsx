@@ -4,6 +4,7 @@ import {
   Button,
   Checkbox,
   HYBRID_PREFIX,
+  MeterSegments,
   requestedForm,
   useAddOnMechanics,
   useCharacterBasics,
@@ -12,12 +13,12 @@ import {
   type SlotProps,
 } from "@/addons/sdk";
 import type { CampaignForms } from "./customForms";
-import { meta, type FormArtData } from "./meta";
+import { isDruid } from "./druids";
+import { EVOLUTION, meta, type FormArtData } from "./meta";
 import { GOLD, hybridLimbs, PRESETS, presetForm, type Preset } from "./presets";
 import { useCampaignForms } from "./useCampaignForms";
 
-/** The bundle's keys (index.ts). */
-const EVOLUTION = "evolution";
+/** The ultimate form ability's bundle key (index.ts). */
 const ULTIMATE = "ultimate";
 
 type Props = SlotProps["sheetPanel"] & {
@@ -74,7 +75,7 @@ function choicesFor(
 /**
  * Ultimate forms (R6; decisions 0059–0061): the DM unlocks presets per
  * character; with Evolution full, the player asks for one and the DM
- * approves. A hybrid lists what its limbs add.
+ * approves. A hybrid lists what its limbs add. Druids only (decision 0087).
  */
 export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: Props) {
   const isDM = useIsDM();
@@ -84,10 +85,18 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const campaign = useCampaignForms().data;
   const [error, setError] = useState<string | null>(null);
   const unlocked = data.unlocked ?? [];
-  if (!basics || mech.loading || !mech.ability(ULTIMATE)) return null;
+  if (
+    !basics ||
+    !isDruid(basics.className) ||
+    mech.loading ||
+    !mech.ability(ULTIMATE)
+  ) {
+    return null;
+  }
   const choices = choicesFor(campaign, characterId, basics.level, unlocked, nameOf);
+  // With nothing unlocked a player still sees Evolution: the sheet leaves
+  // it to this panel (decision 0087).
   const shown = isDM ? choices : choices.filter((c) => c.unlocked);
-  if (!isDM && shown.length === 0) return null;
 
   const { evolution, needed, max, asked, ready } = ultimateState(
     mech,
@@ -123,6 +132,14 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
         <Sparkles aria-hidden className="h-3.5 w-3.5" style={{ color: GOLD }} />
         Ultimate forms
       </h3>
+      {/* The sheet leaves Evolution to this panel (decision 0087). */}
+      <MeterSegments
+        label="Evolution"
+        value={evolution}
+        min={0}
+        max={max}
+        color="gold"
+      />
       <p className="text-sm text-muted-foreground">
         Evolution {evolution} / {max}.{" "}
         {evolution >= needed
@@ -137,19 +154,21 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
       {basics.transformation?.form === `${HYBRID_PREFIX}giant-spider` && (
         <SpiderLimbs basics={basics} />
       )}
-      <ul className="space-y-2">
-        {shown.map((c) => (
-          <ChoiceRow
-            key={c.id}
-            choice={c}
-            isDM={isDM}
-            canBecome={canEdit && c.unlocked}
-            ready={ready}
-            onToggle={(p, on) => void toggle(p, on)}
-            onBecome={() => void become(c.form)}
-          />
-        ))}
-      </ul>
+      {shown.length > 0 && (
+        <ul className="space-y-2">
+          {shown.map((c) => (
+            <ChoiceRow
+              key={c.id}
+              choice={c}
+              isDM={isDM}
+              canBecome={canEdit && c.unlocked}
+              ready={ready}
+              onToggle={(p, on) => void toggle(p, on)}
+              onBecome={() => void become(c.form)}
+            />
+          ))}
+        </ul>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}

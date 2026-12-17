@@ -91,7 +91,26 @@ describe("rest scenes on the portrait (R8)", () => {
     expect(container.querySelector("[data-rest]")).toBeNull();
   });
 
-  it("R8: with reduced motion only the emblem shows, briefly", () => {
+  it("R5 (sheet-addon-polish, 0089): a painted, opaque backdrop covers the portrait, day or night", () => {
+    const { container } = render(<Sheet />);
+    for (const kind of ["short", "long"]) {
+      hear({ characterId: "x", kind, scene: "cat" });
+      const sky = container.querySelector<HTMLElement>("[data-rest-sky]");
+      expect(sky?.style.background).toMatch(/gradient/);
+      // No colour stop in the sky lets the portrait through.
+      expect(sky?.style.background).not.toMatch(/\/\s*0?\.\d/);
+      fireEvent.click(screen.getByRole("button", { name: /skip/i }));
+    }
+  });
+
+  it("R5 (0089): reduced motion draws the backdrop still, still covering", () => {
+    sdk.reduced = true;
+    const { container } = render(<Sheet />);
+    hear({ characterId: "x", kind: "short", scene: "cat" });
+    expect(container.querySelector("[data-rest-sky]")).not.toBeNull();
+  });
+
+  it("R8: with reduced motion the scene shows still, briefly", () => {
     sdk.reduced = true;
     const { container } = render(<Sheet />);
     hear({ characterId: "x", kind: "long", scene: "campfire" });

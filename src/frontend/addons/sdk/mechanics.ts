@@ -85,6 +85,7 @@ export function useCharacterBasics(characterId: string) {
       : null;
     return {
       name: character.name,
+      className: character.class,
       level: character.level,
       hpCurrent: character.hp_current ?? 0,
       hpMax: character.hp_max ?? 0,

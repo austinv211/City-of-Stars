@@ -13,3 +13,6 @@ export interface FormArtData {
 }
 
 export const NO_ART: FormArtData = { art: {} };
+
+/** The Evolution meter's bundle key (decision 0060). */
+export const EVOLUTION = "evolution";

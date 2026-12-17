@@ -55,6 +55,11 @@ export interface PoolRollOptions {
    * A roll request's answer is logged by answer_roll_request, linked to it.
    */
   record?: boolean;
+  /**
+   * The total from each die's face, when it isn't their sum plus the
+   * modifier: Hit Dice heal at least 1 a die (decision 0088).
+   */
+  totalOf?: (faces: number[]) => number;
 }
 
 interface DiceContextValue {
@@ -124,9 +129,9 @@ export function DiceProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const campaignId = campaign?.id;
   useEffect(() => {
-    if (!campaign) return;
-    const campaignId = campaign.id;
+    if (!campaignId) return;
 
     async function seedFromDb() {
       const { data: rows } = await supabase
@@ -157,7 +162,7 @@ export function DiceProvider({ children }: { children: React.ReactNode }) {
       void supabase.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [campaign?.id]);
+  }, [campaignId]);
 
   function addToHistory(b: DiceRollBroadcast) {
     setHistory((prev) =>
@@ -256,7 +261,7 @@ export function DiceProvider({ children }: { children: React.ReactNode }) {
     async (opts: PoolRollOptions) => {
       const diceLabel = opts.pool.map(({ count, sides }) => dice(count, sides)).join("+");
       const r = await throwDice(opts.pool, opts);
-      const total = r.sum + opts.modifier;
+      const total = opts.totalOf ? opts.totalOf(r.rolls) : r.sum + opts.modifier;
       publish(
         {
           characterName: opts.characterName,

@@ -6,6 +6,7 @@ import { registry } from "./registry";
 
 const SLOTS: SlotName[] = [
   "sheetPanel",
+  "sheetTop",
   "characterBadge",
   "encounterSection",
   "campaignPanel",
@@ -26,7 +27,7 @@ describe("registry (R1, R3, R10)", () => {
       "encounterSection",
       "portrait",
       "settings",
-      "sheetPanel",
+      "sheetTop",
     ]);
   });
 
@@ -39,6 +40,7 @@ describe("registry (R1, R3, R10)", () => {
       "campaignPanel",
       "portrait",
       "sheetPanel",
+      "sheetTop",
     ]);
   });
 

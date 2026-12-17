@@ -8,6 +8,7 @@ import {
   Portrait,
   Settings,
   SheetPanel,
+  SheetTop,
 } from "./slots";
 
 /**
@@ -50,6 +51,7 @@ const example: AddOn = {
   },
   slots: {
     sheetPanel: SheetPanel,
+    sheetTop: SheetTop,
     characterBadge: Badge,
     encounterSection: EncounterSection,
     campaignPanel: CampaignPanel,

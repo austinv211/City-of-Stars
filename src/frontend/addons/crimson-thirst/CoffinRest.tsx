@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import { Icon } from "lucide-react";
 import { flowerRoseSingle } from "@lucide/lab";
 import {
@@ -51,9 +51,10 @@ function useCoffin(campaignId: string, characterId: string, reduced: boolean) {
 }
 
 /**
- * The coffin rest over a vampire's portrait (R10, decision 0084): night
- * falls, a lid with a crimson rose slides down, rests and lifts. With
- * reduced motion only the rose fades in and out.
+ * The coffin rest over a vampire's portrait (R10, decisions 0084, 0089):
+ * crimson velvet covers the portrait, a brass-rimmed coffin lid with a rose
+ * slides down inside the frame, lands, rests and lifts; at sheet size two
+ * candles flicker beside it. With reduced motion it all shows still.
  */
 export function CoffinRest({
   campaignId,
@@ -69,6 +70,10 @@ export function CoffinRest({
   const reduced = useReducedMotion();
   const coffin = useCoffin(campaignId, characterId, reduced);
   const style = { "--ct-rest": `${String(restMs(reduced))}ms` } as CSSProperties;
+  // The app stills every animation on its last frame, which is invisible:
+  // with reduced motion the scene is drawn without them (#50).
+  const moving = !reduced;
+  const detailed = size === "sheet";
   return (
     <>
       {coffin.playing && (
@@ -78,13 +83,13 @@ export function CoffinRest({
           className={`pointer-events-none absolute inset-0 overflow-hidden${round ? " rounded-full" : ""}`}
           style={style}
         >
-          {/* With reduced motion the app stills every animation at its last
-              frame, which would hide the night and rose: draw them still. */}
-          <div
-            className={`absolute inset-0${reduced ? "" : " ct-night"}`}
-            style={{ background: "oklch(0.12 0.04 270 / 0.75)" }}
-          />
-          {reduced ? <Rose /> : <Lid />}
+          <div className={`absolute inset-0${moving ? " ct-night" : ""}`}>
+            <Velvet candles={detailed} moving={moving} />
+            <div className={`absolute inset-0${moving ? " ct-lid" : ""}`}>
+              <Lid detailed={detailed} />
+              <Rose large={!detailed} />
+            </div>
+          </div>
           {size !== "avatar" && <SkipButton onSkip={coffin.skip} />}
         </div>
       )}
@@ -97,31 +102,128 @@ export function CoffinRest({
   );
 }
 
-function Lid() {
+const BRASS = ["oklch(0.86 0.1 85)", "oklch(0.68 0.11 75)", "oklch(0.5 0.09 65)"];
+
+/** The lid's six corners, in the portrait's 100 x 100 box: all inside it. */
+const LID: readonly (readonly [number, number])[] = [
+  [41, 9],
+  [59, 9],
+  [73, 30],
+  [62, 90],
+  [38, 90],
+  [27, 30],
+];
+
+/** The lid's outline scaled about its centre: the rim, panel and moulding. */
+function outline(k: number): string {
+  return LID.map(([x, y]) => `${(50 + (x - 50) * k).toFixed(2)},${(47 + (y - 47) * k).toFixed(2)}`).join(" ");
+}
+
+/** Opaque crimson velvet with faint folds, and candlelight at sheet size. */
+function Velvet({ candles, moving }: { candles: boolean; moving: boolean }) {
+  const id = useId();
   return (
-    <div
-      data-lid
-      className="ct-lid absolute inset-x-[14%] -inset-y-[4%] flex items-center justify-center"
-      style={{
-        background: "linear-gradient(180deg, oklch(0.3 0.06 30), oklch(0.18 0.04 25))",
-      }}
+    <svg
+      data-velvet
+      aria-hidden="true"
+      className="absolute inset-0 h-full w-full"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="xMidYMid slice"
     >
-      <Rose />
-    </div>
+      <defs>
+        <radialGradient id={`${id}v`} cx="50%" cy="42%" r="70%">
+          <stop offset="0" stopColor="oklch(0.32 0.12 18)" />
+          <stop offset="0.75" stopColor="oklch(0.14 0.06 15)" />
+          <stop offset="1" stopColor="oklch(0.09 0.04 15)" />
+        </radialGradient>
+        <pattern id={`${id}f`} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+          <rect width="5" height="14" fill="white" opacity="0.035" />
+        </pattern>
+        <radialGradient id={`${id}c`}>
+          <stop offset="0" stopColor="oklch(0.85 0.15 75)" stopOpacity="0.45" />
+          <stop offset="1" stopColor="oklch(0.85 0.15 75)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="100" height="100" fill={`url(#${id}v)`} />
+      <rect width="100" height="100" fill={`url(#${id}f)`} />
+      {candles && [15, 85].map((x) => <Candle key={x} x={x} glow={`url(#${id}c)`} moving={moving} />)}
+    </svg>
   );
 }
 
-/** Lucide Lab's rose: no icon set has a coffin (decision 0084). */
-function Rose() {
+function Candle({ x, glow, moving }: { x: number; glow: string; moving: boolean }) {
   return (
-    <div data-rose className="absolute inset-0 flex items-center justify-center">
-      <Icon
-        iconNode={flowerRoseSingle}
-        aria-hidden
-        className="h-[30%] w-[30%]"
-        style={{ color: CRIMSON }}
-        strokeWidth={2}
+    <g data-candle>
+      <ellipse cx={x} cy="66" rx="9" ry="12" fill={glow} />
+      <rect x={x - 1.6} y="70" width="3.2" height="12" rx="0.8" fill="oklch(0.88 0.03 85)" />
+      <path
+        className={moving ? "ct-flame" : undefined}
+        d={`M${String(x)} 63c1.8 2.6 2 4.6 0 6.6c-2-2-1.8-4 0-6.6z`}
+        fill="oklch(0.88 0.15 80)"
       />
-    </div>
+    </g>
+  );
+}
+
+/** Mahogany in a brass rim, with a moulding, studs at sheet size and a medallion. */
+function Lid({ detailed }: { detailed: boolean }) {
+  const id = useId();
+  const brass = `url(#${id}b)`;
+  return (
+    <svg data-lid aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
+          {BRASS.map((c, i) => (
+            <stop key={c} offset={i / 2} stopColor={c} />
+          ))}
+        </linearGradient>
+        <linearGradient id={`${id}w`} x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stopColor="oklch(0.42 0.08 35)" />
+          <stop offset="0.55" stopColor="oklch(0.27 0.06 28)" />
+          <stop offset="1" stopColor="oklch(0.18 0.04 24)" />
+        </linearGradient>
+        <pattern id={`${id}g`} width="2.6" height="100" patternUnits="userSpaceOnUse">
+          <rect width="0.5" height="100" fill="black" opacity="0.16" />
+        </pattern>
+        <radialGradient id={`${id}s`} cx="35%" cy="25%" r="60%">
+          <stop offset="0" stopColor="white" stopOpacity="0.16" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="51.5" cy="92" rx="17" ry="3.2" fill="black" opacity="0.55" />
+      <polygon points={outline(1)} fill={brass} />
+      <polygon points={outline(0.94)} fill={`url(#${id}w)`} />
+      <polygon points={outline(0.94)} fill={`url(#${id}g)`} />
+      <polygon points={outline(0.94)} fill={`url(#${id}s)`} />
+      <polygon points={outline(0.74)} fill="none" stroke={brass} strokeWidth="0.7" opacity="0.75" />
+      {detailed &&
+        LID.map(([x, y]) => (
+          <circle key={`${String(x)},${String(y)}`} cx={50 + (x - 50) * 0.86} cy={47 + (y - 47) * 0.86} r="1.25" fill={brass} />
+        ))}
+      <circle
+        cx="50"
+        cy="40"
+        r={detailed ? 10 : 12}
+        fill="oklch(0.2 0.06 20)"
+        stroke={brass}
+        strokeWidth={detailed ? 1.5 : 2}
+      />
+    </svg>
+  );
+}
+
+/** Lucide Lab's rose, in the medallion: no icon set has a coffin (0084). */
+function Rose({ large }: { large: boolean }) {
+  return (
+    <Icon
+      data-rose
+      iconNode={flowerRoseSingle}
+      aria-hidden
+      className={`absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 ${
+        large ? "h-[20%] w-[20%]" : "h-[17%] w-[17%]"
+      }`}
+      style={{ color: CRIMSON }}
+      strokeWidth={large ? 2.2 : 1.9}
+    />
   );
 }

@@ -15,6 +15,7 @@ const sdk = vi.hoisted(() => ({
   use: vi.fn(() => Promise.resolve({ status: "applied" })),
   setValue: vi.fn(() => Promise.resolve()),
   setMember: vi.fn(() => Promise.resolve()),
+  rollHitDice: vi.fn(() => Promise.resolve(7)),
 }));
 
 vi.mock("@/addons/sdk", async (original) => ({
@@ -41,6 +42,7 @@ vi.mock("@/addons/sdk", async (original) => ({
     setValue: sdk.setValue,
   }),
   setAddOnMember: sdk.setMember,
+  useHitDiceRoll: () => sdk.rollHitDice,
   requestRoll: sdk.requestRoll,
   uploadCharacterImage: sdk.upload,
   useCharacterAddOnData: () => ({
@@ -83,13 +85,19 @@ describe("HungerPanel", () => {
     ).toBeInTheDocument();
   });
 
-  it("R8: healing raises Hunger by 1 and heals one Hit Die + CON, at least 1", async () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.45); // a 5 on a d10
+  it("R8, R4 (0088): healing throws one Hit Die + CON on the dice roller and raises Hunger", async () => {
     setup();
     await userEvent.click(screen.getByRole("button", { name: "Heal: +1 Hunger" }));
+    expect(sdk.rollHitDice).toHaveBeenCalledWith({
+      campaignId: "c",
+      characterName: "Isolde",
+      count: 1,
+      hitDie: 10,
+      conMod: 2,
+      label: "Heal (Hunger)",
+    });
     expect(sdk.use).toHaveBeenCalledWith("heal", "me", { heal: 7 });
     expect(await screen.findByRole("status")).toHaveTextContent("Healed 7 HP.");
-    vi.mocked(Math.random).mockRestore();
   });
 
   it("R8: at Hunger 5 there's no healing until they feed", () => {

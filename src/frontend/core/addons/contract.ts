@@ -103,8 +103,13 @@ export interface AddOnBundle {
 // ── Slots: named places in the app an add-on can draw into ──────────────────
 
 export interface SlotProps {
-  /** A panel on the character sheet. */
+  /** A panel on the character sheet, below the rest of it. */
   sheetPanel: { campaignId: string; characterId: string; canEdit: boolean };
+  /**
+   * The character's play state, at the top of the sheet, above the stats
+   * (decision 0086): what the player watches during play.
+   */
+  sheetTop: { campaignId: string; characterId: string; canEdit: boolean };
   /**
    * A small badge on a character card and encounter row. A badge marked
    * `data-addon-accent="danger"` turns the card's border to the danger
@@ -260,6 +265,11 @@ export interface AddOn {
   forms?: (data: unknown) => readonly AddOnForm[];
   /** Its meters, by bundle key, that it draws itself, so core's lists skip them (0079). */
   drawsMeters?: readonly string[];
+  /**
+   * Whether its meter, by bundle key, fits this character; false hides it
+   * wherever a character's meters are listed (decision 0087).
+   */
+  showsMeter?: (meterKey: string, character: { class: string | null }) => boolean;
 }
 
 /** One registry entry: the eager listing, and the module loader if there is one. */

@@ -63,6 +63,17 @@ export async function runHook<K extends HookName>(
   }
 }
 
+/** Whether the meter's add-on lets it show for this character (decision 0087). */
+export function meterShown(
+  addons: readonly AddOn[],
+  meter: { addon_id: string | null; addon_key: string | null },
+  character: { class: string | null },
+): boolean {
+  const owner = addons.find((a) => a.id === meter.addon_id);
+  if (!owner?.showsMeter || !meter.addon_key) return true;
+  return owner.showsMeter(meter.addon_key, character);
+}
+
 /** Whether one of the add-ons draws this meter itself (decision 0079). */
 export function drawnByAddOn(
   addons: readonly AddOn[],

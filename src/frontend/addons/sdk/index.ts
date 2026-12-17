@@ -24,6 +24,7 @@ export { CardArtFrame } from "./CardArtFrame";
 export { readCharacterAddOnData, useCharacterAddOnData } from "./useAddOnData";
 export { sendCampaignSignal, useCampaignSignal } from "@/core/addons/campaignSignal";
 export { Button } from "@/core/components/ui/button";
+export { MeterSegments } from "@/core/components/MeterSegments";
 export { Checkbox } from "@/core/components/ui/checkbox";
 export { Input } from "@/core/components/ui/input";
 export { Label } from "@/core/components/ui/label";
@@ -73,7 +74,7 @@ export {
   type Fight,
   type VampireFeed,
 } from "./feeds";
-export { useSaveRoll } from "./rolls";
+export { useHitDiceRoll, useSaveRoll, type HitDiceRoll } from "./rolls";
 export { RollPrompt } from "@/features/characters/components/sheet/RollPrompt";
 export {
   uploadCharacterImage,

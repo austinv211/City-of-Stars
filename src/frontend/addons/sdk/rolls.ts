@@ -3,6 +3,8 @@ import { useAuth } from "@/core/context/AuthContext";
 // The dice system is app-wide but lives in the encounter feature (see QuickRolls).
 import { useDice } from "@/features/encounter/context/DiceContext";
 
+export { useHitDiceRoll, type HitDiceRoll } from "@/features/characters/hooks/useHitDiceRoll";
+
 /** A d20 saving throw a character makes for an add-on. */
 export interface SaveRoll {
   campaignId: string;

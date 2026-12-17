@@ -151,7 +151,7 @@ const crimsonThirst: AddOn = {
     },
   },
   slots: {
-    sheetPanel: HungerPanel,
+    sheetTop: HungerPanel,
     characterBadge: HungerBadge,
     creatorStep: StartAsVampire,
     settings: Settings,

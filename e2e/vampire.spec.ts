@@ -67,6 +67,19 @@ test("R1, R2, R8: turned by the DM, a vampire heals with Hunger and not by resti
     await expect.poll(async () => (await hp(hero.id)).hp_current).toBeGreaterThan(3);
   });
 
+  await test.step("R4 (sheet-addon-polish): the heal's Hit Die is in the roll log", async () => {
+    await expect
+      .poll(async () => {
+        const { data } = await admin()
+          .from("dice_rolls")
+          .select("dice_type")
+          .eq("character_name", hero.name)
+          .eq("roll_type", "Heal (Hunger)");
+        return data?.map((r) => r.dice_type);
+      })
+      .toEqual([expect.stringMatching(/^1d\d+$/)]);
+  });
+
   await test.step("R8: a Long Rest restores no HP or Hit Dice", async () => {
     await admin().from("characters").update({ hp_current: 2, hit_dice_current: 1 }).eq("id", hero.id);
     await page.reload();
