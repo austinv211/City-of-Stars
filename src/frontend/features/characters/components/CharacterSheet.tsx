@@ -11,6 +11,7 @@ import { ArtUpload } from "./ArtUpload";
 import { SheetHeader } from "./sheet/SheetHeader";
 import { SheetAbilities, SheetCombat, SheetVitals } from "./sheet/SheetSections";
 import { SheetMechanics } from "./sheet/SheetMechanics";
+import { AddOnSlot } from "@/core/addons/AddOnSlot";
 import { useSheetView, type Props } from "./sheet/useSheetView";
 
 /** A character's full sheet (the page's body, under the edit controls). */
@@ -37,6 +38,12 @@ export function CharacterSheet(props: Props) {
 
       {/* ── Choices the rules say are still open (decision 0006) ── */}
       {isOwn && !character.level_up_pending && <ChoicesPrompt />}
+
+      {/* ── Add-ons' play state, above the stats (decision 0086) ── */}
+      <AddOnSlot
+        name="sheetTop"
+        props={{ campaignId: character.campaign_id, characterId: character.id, canEdit: isOwn || isDM }}
+      />
 
       <SheetVitals v={v} />
 

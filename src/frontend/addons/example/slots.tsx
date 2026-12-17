@@ -1,6 +1,12 @@
 import { Button, useCharacterAddOnData, type SlotProps } from "@/addons/sdk";
 import { meta } from "./meta";
 
+/** The same taps at the top of the sheet: one copy shared with the panel below. */
+export function SheetTop({ characterId }: SlotProps["sheetTop"]) {
+  const { data } = useCharacterAddOnData(meta, characterId, { taps: 0 });
+  return <p className="text-sm">Example taps at the top: {data.taps}</p>;
+}
+
 export function SheetPanel({ characterId, canEdit }: SlotProps["sheetPanel"]) {
   const { data, save } = useCharacterAddOnData(meta, characterId, { taps: 0 });
   return (

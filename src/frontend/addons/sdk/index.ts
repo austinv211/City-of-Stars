@@ -24,6 +24,7 @@ export { CardArtFrame } from "./CardArtFrame";
 export { readCharacterAddOnData, useCharacterAddOnData } from "./useAddOnData";
 export { sendCampaignSignal, useCampaignSignal } from "@/core/addons/campaignSignal";
 export { Button } from "@/core/components/ui/button";
+export { MeterSegments } from "@/core/components/MeterSegments";
 export { Checkbox } from "@/core/components/ui/checkbox";
 export { Input } from "@/core/components/ui/input";
 export { Label } from "@/core/components/ui/label";

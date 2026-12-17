@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { HungerPanel } from "./HungerPanel";
 
 const sdk = vi.hoisted(() => ({
   member: false,
@@ -26,7 +27,15 @@ vi.mock("@/addons/sdk", async (original) => ({
 const { default: crimsonThirst } = await import("./index");
 
 /** Plan crimson-thirst-addon R1, R2, R8; decisions 0074, 0077, 0079. */
+describe("Crimson Thirst on the sheet (plan sheet-addon-polish)", () => {
+  it("R1 (0086): the Vampire panel sits at the top of the sheet", () => {
+    expect(crimsonThirst.slots?.sheetTop).toBe(HungerPanel);
+    expect(crimsonThirst.slots?.sheetPanel).toBeUndefined();
+  });
+});
+
 describe("Crimson Thirst module", () => {
+
   beforeEach(() => {
     vi.clearAllMocks();
   });

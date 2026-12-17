@@ -4,6 +4,7 @@ import {
   collectSlots,
   drawnByAddOn,
   isSupported,
+  meterShown,
   readData,
   restLimit,
   restSceneBy,
@@ -97,6 +98,16 @@ describe("meters an add-on draws (Crimson Thirst; decision 0079)", () => {
     expect(drawnByAddOn(addons, meter("ct", "other"))).toBe(false);
     expect(drawnByAddOn(addons, meter("wf", "hunger"))).toBe(false);
     expect(drawnByAddOn(addons, meter(null, null))).toBe(false);
+  });
+
+  it("R3 (0087): an add-on can hide its meter from a character it doesn't fit", () => {
+    const addons = [
+      base({ id: "wf", showsMeter: (key, c) => key !== "evolution" || c.class === "Druid" }),
+    ];
+    expect(meterShown(addons, meter("wf", "evolution"), { class: "Fighter" })).toBe(false);
+    expect(meterShown(addons, meter("wf", "evolution"), { class: "Druid" })).toBe(true);
+    expect(meterShown(addons, meter("wf", "other"), { class: "Fighter" })).toBe(true);
+    expect(meterShown(addons, meter(null, null), { class: "Fighter" })).toBe(true);
   });
 });
 
