@@ -75,8 +75,9 @@ test("R5, R6: Evolution fills, the DM unlocks and approves, the form applies", a
     await setCharacter(druid.id, { transformation: null });
   });
 
-  await test.step("R6: nothing unlocked, the player sees no ultimate forms", async () => {
-    await expect(panel).toBeHidden();
+  await test.step("R6, sheet-addon-polish R3: nothing unlocked, Evolution shows but no forms", async () => {
+    await expect(panel.getByRole("meter", { name: "Evolution" })).toBeVisible();
+    await expect(panel.getByRole("button", { name: /^Become/ })).toHaveCount(0);
   });
 
   await test.step("R6: the DM unlocks the Owlbear and the spider", async () => {
