@@ -81,14 +81,12 @@ beforeEach(async () => {
     .from("character_spell_slots")
     .delete()
     .eq("character_id", fx.characterId);
-  await service
-    .from("character_spell_slots")
-    .insert({
-      character_id: fx.characterId,
-      spell_level: 4,
-      slots_total: 1,
-      slots_expended: 0,
-    });
+  await service.from("character_spell_slots").insert({
+    character_id: fx.characterId,
+    spell_level: 4,
+    slots_total: 1,
+    slots_expended: 0,
+  });
   await service
     .from("characters")
     .update({

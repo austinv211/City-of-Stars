@@ -38,6 +38,7 @@ describe("registry (R1, R3, R10)", () => {
     expect(addon?.contractVersion).toBe(CONTRACT_VERSION);
     expect(Object.keys(addon?.slots ?? {}).sort()).toEqual([
       "campaignPanel",
+      "encounterSection",
       "portrait",
       "sheetPanel",
       "sheetTop",
