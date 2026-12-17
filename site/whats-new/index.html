@@ -89,7 +89,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body>
+<body class="desk">
 
 <header class="band hero">
 <svg class="sky" aria-hidden="true" id="sky"></svg>
@@ -114,7 +114,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
 <nav><div class="bar"><div class="scroll">
  <a href="#update">Updating</a><a href="#v13">0.13: Wild Shape</a><a href="#table">0.14: At the table</a><a href="#wild">Wild Forms</a><a href="#crimson">Crimson Thirst</a><a href="#more">Also new</a>
 </div>
- <div class="seg" role="group" aria-label="Screenshots from"><button type="button" id="vp-phone" aria-pressed="true">Phone</button><button type="button" id="vp-desk" aria-pressed="false">Desktop</button></div>
+ <div class="seg" role="group" aria-label="Screenshots from"><button type="button" id="vp-desk" aria-pressed="true">Desktop</button><button type="button" id="vp-phone" aria-pressed="false">Phone</button></div>
 </div></nav>
 
 <section class="band" id="update">
@@ -141,7 +141,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>The Wild Shape row lists the Beasts you know. How many, how strong (CR) and whether they fly all follow the Beast Shapes table for your level. Each form has its stat block.</p>
    <p><strong>Shape-shift</strong> spends a use and gives you Temporary HP equal to your Druid level. The sheet then shows the form's AC, speeds, size, Strength, Dexterity, Constitution and attacks. You keep your own HP, Hit Dice, mental scores and features. A banner reminds you that you can't cast spells, and <strong>Return to normal</strong> ends it.</p>
   </div>
-  <div class="shot pair"><img src="img/wildshape-forms.webp" data-p="img/wildshape-forms.webp" data-d="img/d/wildshape-forms.webp" alt="The Wild Shape row listing Baboon, Badger, Cat and Crab, each with Stat block and Shape-shift"><img src="img/wildshape-shifted.webp" data-p="img/wildshape-shifted.webp" data-d="img/d/wildshape-shifted.webp" alt="The sheet's banner: Shape-shifted, Baboon, with Return to normal"></div>
+  <div class="shot pair"><img src="img/d/wildshape-forms.webp" data-p="img/wildshape-forms.webp" data-d="img/d/wildshape-forms.webp" alt="The Wild Shape row listing Baboon, Badger, Cat and Crab, each with Stat block and Shape-shift"><img src="img/d/wildshape-shifted.webp" data-p="img/wildshape-shifted.webp" data-d="img/d/wildshape-shifted.webp" alt="The sheet's banner: Shape-shifted, Baboon, with Return to normal"></div>
  </div>
 
  <div class="small">
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>When the DM asks for a check or a save, a banner appears at the top of any page: <em>"The DM asks Isolde Brightwater for a Wisdom saving throw."</em> Press <strong>Answer</strong>, or <strong>Later</strong> to set it aside. The request badge keeps it until you answer.</p>
    <p>On your sheet, <strong>Roll</strong> uses the app's dice with your own modifier and any advantage the DM asked for. If you rolled real dice, choose <strong>Table dice</strong> and type in what the d20 shows. When the DM shows the DC, you also see whether you passed.</p>
   </div>
-  <div class="shot pair"><img src="img/roll-banner.webp" data-p="img/roll-banner.webp" data-d="img/d/roll-banner.webp" alt="A banner under the top bar: The DM asks Isolde Brightwater for a Wisdom saving throw, with Answer and Later"><img src="img/roll-request.webp" data-p="img/roll-request.webp" data-d="img/d/roll-request.webp" alt="The request on the sheet, with Roll +1, Table dice and a box for what the d20 shows"></div>
+  <div class="shot pair"><img src="img/d/roll-banner.webp" data-p="img/roll-banner.webp" data-d="img/d/roll-banner.webp" alt="A banner under the top bar: The DM asks Isolde Brightwater for a Wisdom saving throw, with Answer and Later"><img src="img/d/roll-request.webp" data-p="img/roll-request.webp" data-d="img/d/roll-request.webp" alt="The request on the sheet, with Roll +1, Table dice and a box for what the d20 shows"></div>
  </div>
 
  <div class="f flip">
@@ -175,7 +175,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>Some abilities need the DM's approval: <strong>Ask the DM</strong> sends the request, and the DM approves it in a tap. Requests and their answers land in the inbox badge at the top of every page.</p>
    <p class="note">In City of Stars, the Void's meters and powers now work this way.</p>
   </div>
-  <div class="shot pair"><img src="img/meters.webp" data-p="img/meters.webp" data-d="img/d/meters.webp" alt="The sheet's Campaign section: a Shadow Taint meter at 1 of 5, with Shadow Step and Umbral Ward abilities and Use buttons"><img src="img/ask-dm.webp" data-p="img/ask-dm.webp" data-d="img/d/ask-dm.webp" alt="Using Shadow Step: The DM approves it first, Shadow Taint 1 to 3, with Ask the DM"></div>
+  <div class="shot pair"><img src="img/d/meters.webp" data-p="img/meters.webp" data-d="img/d/meters.webp" alt="The sheet's Campaign section: a Shadow Taint meter at 1 of 5, with Shadow Step and Umbral Ward abilities and Use buttons"><img src="img/d/ask-dm.webp" data-p="img/ask-dm.webp" data-d="img/d/ask-dm.webp" alt="Using Shadow Step: The DM approves it first, Shadow Taint 1 to 3, with Ask the DM"></div>
  </div>
 
  <div class="f">
@@ -186,7 +186,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>Each campaign has its own currency, and prices across the app (items, starting equipment) read in it. Starting gold goes straight into your wallet.</p>
    <p class="note">City of Stars uses dollars. Gold you already had was converted at 1 GP to $100, and old "Gold Pieces" items were folded into your balance.</p>
   </div>
-  <div class="shot"><img src="img/money.webp" data-p="img/money.webp" data-d="img/d/money.webp" alt="The Money card showing $14,274.50"></div>
+  <div class="shot"><img src="img/d/money.webp" data-p="img/money.webp" data-d="img/d/money.webp" alt="The Money card showing $14,274.50"></div>
  </div>
 
  <div class="f flip">
@@ -199,7 +199,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
     <li>A Short Rest gives back one use, not all of them.</li>
    </ul>
   </div>
-  <div class="shot"><img src="img/encounter-forms.webp" data-p="img/encounter-forms.webp" data-d="img/d/encounter-forms.webp" alt="The encounter's Wild Shape, Bonus Action row, offering Wolf and Rat"></div>
+  <div class="shot"><img src="img/d/encounter-forms.webp" data-p="img/encounter-forms.webp" data-d="img/d/encounter-forms.webp" alt="The encounter's Wild Shape, Bonus Action row, offering Wolf and Rat"></div>
  </div>
 </div>
 </section>
@@ -216,7 +216,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>When you change form, leaves swirl over your portrait, the picture changes underneath, and they scatter. It takes about a second, plays on every screen that shows you (sheet, cards, the encounter), and a tap skips it.</p>
    <p><strong>Form art:</strong> give each of your forms its own picture. A form without one shows its creature group's icon.</p>
   </div>
-  <div class="shot"><img src="img/form-art.webp" data-p="img/form-art.webp" data-d="img/d/form-art.webp" alt="The Form art panel: Wolf and Rat, each with a creature icon and Set picture"></div>
+  <div class="shot"><img src="img/d/form-art.webp" data-p="img/form-art.webp" data-d="img/d/form-art.webp" alt="The Form art panel: Wolf and Rat, each with a creature icon and Set picture"></div>
  </div>
 
  <div class="f flip">
@@ -225,7 +225,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p>An <strong>Evolution</strong> meter fills by one each time an encounter ends with you in Wild Shape. The DM unlocks ultimate forms for you: a young dragon, a giant spider hybrid, an owlbear, or one they made themselves. With Evolution full, ask the DM, and an approved form takes over. Your portrait wears a gold crest while it lasts.</p>
    <p class="note">The DM can also make campaign Wild Shape forms and grant them to you; they appear with the ones you picked.</p>
   </div>
-  <div class="shot"><img src="img/ultimate.webp" data-p="img/ultimate.webp" data-d="img/d/ultimate.webp" alt="Ultimate form: Owlbear, with an owl emblem in a gold crest on the portrait"></div>
+  <div class="shot"><img src="img/d/ultimate.webp" data-p="img/ultimate.webp" data-d="img/d/ultimate.webp" alt="Ultimate form: Owlbear, with an owl emblem in a gold crest on the portrait"></div>
  </div>
 
  <div class="f">
@@ -233,7 +233,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <h3>A scene for every rest</h3>
    <p>Choose how your character rests: by the campfire, a bedroll under the stars, quiet meditation, curled up like a cat, a dog at your feet, tea and a book, a song by the fire, or tending a sprout. When you rest, it plays over your portrait on everyone's screen. A long rest is at night, with a moon.</p>
   </div>
-  <div class="shot pair"><img src="img/rest-picker.webp" data-p="img/rest-picker.webp" data-d="img/d/rest-picker.webp" alt="The Rest scene picker with eight scenes, By the campfire selected"><img src="img/rest-play.webp" data-p="img/rest-play.webp" data-d="img/d/rest-play.webp" alt="A song by the fire playing over a portrait at night, with a moon"></div>
+  <div class="shot pair"><img src="img/d/rest-picker.webp" data-p="img/rest-picker.webp" data-d="img/d/rest-picker.webp" alt="The Rest scene picker with eight scenes, By the campfire selected"><img src="img/d/rest-play.webp" data-p="img/rest-play.webp" data-d="img/d/rest-play.webp" alt="A song by the fire playing over a portrait at night, with a moon"></div>
  </div>
 
  <div class="f flip">
@@ -242,7 +242,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <p><strong>Polymorph:</strong> cast it from your sheet on anyone in the campaign, choosing a Beast up to their level. The DM approves it. Your spell slot and Concentration are handled for you, and the target becomes the Beast, with its HP as Temporary HP. It ends when those run out, when you drop Concentration, or on a Long Rest.</p>
    <p><strong>Disguises:</strong> choose a name others see and, optionally, a picture. No approval is needed, because no numbers change. Everyone sees your real name, marked "Disguised as…".</p>
   </div>
-  <div class="shot"><img src="img/disguise.webp" data-p="img/disguise.webp" data-d="img/d/disguise.webp" alt="Campaign characters: Corin Ashgrove, Disguised as Old Wen, with a mask badge on the portrait"></div>
+  <div class="shot"><img src="img/d/disguise.webp" data-p="img/disguise.webp" data-d="img/d/disguise.webp" alt="Campaign characters: Corin Ashgrove, Disguised as Old Wen, with a mask badge on the portrait"></div>
  </div>
 </div>
 </section>
@@ -258,7 +258,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <h3>Hunger, not rest, heals you</h3>
    <p>A vampire's rests restore no HP or Hit Dice. Instead, <strong>Heal: +1 Hunger</strong> rolls a Hit Die plus Constitution and raises your Hunger, shown as five crimson drops on your sheet, your card and in encounters. Spell slots and features still come back on a rest.</p>
   </div>
-  <div class="shot"><img src="img/hunger.webp" data-p="img/hunger.webp" data-d="img/d/hunger.webp" alt="The Vampire panel: three of five drops filled, Hunger 3 of 5, Hungry, with Heal: +1 Hunger"></div>
+  <div class="shot"><img src="img/d/hunger.webp" data-p="img/hunger.webp" data-d="img/d/hunger.webp" alt="The Vampire panel: three of five drops filled, Hunger 3 of 5, Hungry, with Heal: +1 Hunger"></div>
  </div>
 
  <div class="f flip">
@@ -266,7 +266,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <h3>At five, the frenzy</h3>
    <p>At full Hunger, each of your turns starts with a <strong>DC 15 Wisdom save</strong>. Fail and you're <strong>Frenzied</strong>: you attack the nearest creature with blood and feed if you can. Your portrait, card and sheet turn crimson until you feed or the DM ends it.</p>
   </div>
-  <div class="shot"><img src="img/frenzy.webp" data-p="img/frenzy.webp" data-d="img/d/frenzy.webp" alt="Frenzied banner: attack the nearest creature with blood, and feed fully if you can, at Hunger 5 of 5"></div>
+  <div class="shot"><img src="img/d/frenzy.webp" data-p="img/frenzy.webp" data-d="img/d/frenzy.webp" alt="Frenzied banner: attack the nearest creature with blood, and feed fully if you can, at Hunger 5 of 5"></div>
  </div>
 
  <div class="f">
@@ -280,7 +280,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    </div>
    <p>After drinking deep you can offer your blood. If the victim dies, they rise as a vampire.</p>
   </div>
-  <div class="shot"><img src="img/feed.webp" data-p="img/feed.webp" data-d="img/d/feed.webp" alt="Pick who to feed on: Goblin, Medium, up to 2 Hunger; Ask the DM to feed"></div>
+  <div class="shot"><img src="img/d/feed.webp" data-p="img/feed.webp" data-d="img/d/feed.webp" alt="Pick who to feed on: Goblin, Medium, up to 2 Hunger; Ask the DM to feed"></div>
  </div>
 
  <div class="f flip">
@@ -288,7 +288,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
    <h3>The coffin</h3>
    <p>A vampire's long rest closes a coffin lid, marked with a rose, over their portrait on every screen. With Wild Forms on, it replaces their long-rest scene; short rests keep theirs. A tap skips it.</p>
   </div>
-  <div class="shot"><img src="img/coffin.webp" data-p="img/coffin.webp" data-d="img/d/coffin.webp" alt="A portrait with the coffin lid drawn over it and a crimson rose"></div>
+  <div class="shot"><img src="img/d/coffin.webp" data-p="img/coffin.webp" data-d="img/d/coffin.webp" alt="A portrait with the coffin lid drawn over it and a crimson rose"></div>
  </div>
 </div>
 </section>
@@ -326,7 +326,7 @@ footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--line)}
  bp.addEventListener('click',()=>show(false));
  bd.addEventListener('click',()=>show(true));
  let saved=null;try{saved=localStorage.getItem('cos-preview-view')}catch(e){}
- if(saved==='desk')show(true);
+ if(saved==='phone')show(false);
 }
 </script>
 </body>
