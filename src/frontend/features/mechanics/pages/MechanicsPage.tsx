@@ -27,7 +27,7 @@ import { useCampaignLog } from "../hooks/useCampaignLog";
 import { MeterDialog } from "../components/MeterDialog";
 import { AbilityDialog } from "../components/AbilityDialog";
 import { TriggerEditor } from "../components/TriggerEditor";
-import { newTrigger } from "../lib/triggerDraft";
+import { editableTrigger, newTrigger } from "../lib/triggerDraft";
 import { useMechanicRows, type Deleting } from "../hooks/useMechanicRows";
 
 type Editing =
@@ -244,7 +244,11 @@ function MechanicsEditor({ campaignId }: { campaignId: string }) {
               <MechanicRow
                 key={t.id}
                 {...row("trigger", t, sentence(t), i, ed.triggers.length)}
-                onEdit={() => setEditing({ kind: "trigger", item: t })}
+                onEdit={
+                  editableTrigger(t)
+                    ? () => setEditing({ kind: "trigger", item: t })
+                    : undefined
+                }
               />
             ))}
           </Section>

@@ -49,6 +49,13 @@ function problem(t: Trigger): string | null {
   return t.target_meter_id ? null : "Choose the meter it changes.";
 }
 
+/**
+ * Whether the DM's editor can change the trigger. Turn-start saves come only
+ * from add-on bundles, and the editor offers neither part (decision 0098).
+ */
+export const editableTrigger = (t: Trigger) =>
+  t.event_kind !== "turn_started" && t.effect !== "request_save";
+
 /** Only the fields the trigger's event and effect use. */
 function fieldsOf(t: Trigger): TriggerFields {
   const reaches = t.event_kind === "meter_reaches";

@@ -31,7 +31,8 @@ export function MechanicRow({
   last: boolean;
   onToggle: () => void;
   onMove: (dir: -1 | 1) => void;
-  onEdit: () => void;
+  /** Absent when the editor can't change this row, such as an add-on's turn-start save (0098). */
+  onEdit?: () => void;
   onDelete: () => void;
   /** The add-on this came from. */
   owner?: string;
@@ -86,15 +87,17 @@ export function MechanicRow({
             >
               <ArrowDown className="size-4" />
             </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-11"
-              aria-label={`Edit ${title}`}
-              onClick={onEdit}
-            >
-              <Pencil className="size-4" />
-            </Button>
+            {onEdit && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-11"
+                aria-label={`Edit ${title}`}
+                onClick={onEdit}
+              >
+                <Pencil className="size-4" />
+              </Button>
+            )}
             {!locked && (
               <Button
                 variant="ghost"

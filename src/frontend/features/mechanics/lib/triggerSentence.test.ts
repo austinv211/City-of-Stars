@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { editableTrigger } from "./triggerDraft";
 import { triggerSentence, type SentenceNames } from "./triggerSentence";
 import type { Trigger } from "@/core/lib/mechanics";
 
@@ -71,6 +72,14 @@ describe("triggerSentence", () => {
     expect(text({ ...save, event_meter_id: null })).toMatch(
       /^When their turn starts, ask/,
     );
+  });
+
+  it("#57: the DM's editor leaves turn-start saves alone; others it edits", () => {
+    expect(
+      editableTrigger(t({ event_kind: "turn_started", effect: "request_save" })),
+    ).toBe(false);
+    expect(editableTrigger(t({ effect: "request_save" }))).toBe(false);
+    expect(editableTrigger(t({}))).toBe(true);
   });
 
   it("R5: an ability reaching every character", () => {
