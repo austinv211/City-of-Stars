@@ -55,6 +55,11 @@ export interface StageState {
   phase: StagePhase;
   round: number;
   active: EncounterParticipant | null;
+  /**
+   * The encounter has a current turn. `active` may still be null while its
+   * combatants load, so only an unstarted one says "Not started" (0096).
+   */
+  started: boolean;
   /** Whoever acts after `active` (wrapping); the first in order before turn 1. */
   next: EncounterParticipant | null;
   own: EncounterParticipant | null;
@@ -155,6 +160,7 @@ export function deriveStage(input: StageInput): StageState {
     phase: derivePhase(input.isDM, own, activeId, next),
     round: input.encounter.round,
     active,
+    started: activeId !== null,
     next,
     own,
     economy,

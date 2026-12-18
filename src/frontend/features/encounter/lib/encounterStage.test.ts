@@ -8,7 +8,6 @@ import {
 import type { EncounterEffect } from "../types/encounter.types";
 import { combatant } from "./participantFixture";
 
-
 // Order: fighter(1), goblin(2), me(3).
 const fighter = combatant("fighter", 1);
 const goblin = combatant("goblin", 2, { is_player: false });
@@ -178,5 +177,18 @@ describe("peekReleaseKey", () => {
       peekReleaseKey(false, p, null),
     );
     for (let i = 1; i < keys.length; i++) expect(keys[i]).not.toBe(keys[i - 1]);
+  });
+});
+
+/** Plan addon-encounter-polish R3 (#58); decision 0096. */
+describe("deriveStage: started", () => {
+  it("R3: an encounter with a current turn is started, even before its combatants load", () => {
+    const s = stage({ participants: [] });
+    expect(s.started).toBe(true);
+    expect(s.active).toBeNull();
+  });
+
+  it("R3: with no current turn it isn't", () => {
+    expect(stage({ activeId: null }).started).toBe(false);
   });
 });

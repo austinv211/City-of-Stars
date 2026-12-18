@@ -15,7 +15,7 @@ export function TurnBar({
   stage: StageState;
   className?: string;
 }) {
-  const { phase, round, active, next, own } = stage;
+  const { phase, round, active, next, own, started } = stage;
   const isMe = (id: string | undefined) => !!own && id === own.id;
 
   return (
@@ -39,6 +39,11 @@ export function TurnBar({
             {isMe(active.id) ? "Your" : `${active.name}'s`}
           </span>{" "}
           <span className="text-muted-foreground">turn</span>
+        </span>
+      ) : started ? (
+        // The turn is set but its combatant hasn't loaded yet (#58).
+        <span aria-hidden="true" className="text-muted-foreground">
+          …
         </span>
       ) : (
         <span className="text-muted-foreground">Not started</span>
