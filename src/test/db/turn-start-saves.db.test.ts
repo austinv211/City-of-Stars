@@ -95,7 +95,7 @@ async function clear() {
   }
 }
 
-async function enable(bundle: unknown = BUNDLE) {
+async function enable(bundle: typeof BUNDLE = BUNDLE) {
   const { error } = await dm.rpc("enable_addon", {
     p_campaign_id: fx.campaignId,
     p_addon_id: ADDON,
@@ -205,7 +205,7 @@ describe("turn_started saves", () => {
   });
 
   it("R4: sync adds the keyed trigger to a campaign installed without it, once", async () => {
-    await enable({ ...BUNDLE, triggers: [] });
+    await enable({ ...BUNDLE, triggers: [] as (typeof SAVE)[] });
     for (let i = 0; i < 2; i++) {
       const { error } = await dm.rpc("sync_addon_bundle", {
         p_campaign_id: fx.campaignId,

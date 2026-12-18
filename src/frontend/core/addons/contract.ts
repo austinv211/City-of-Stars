@@ -80,14 +80,38 @@ export interface BundleAbility {
 }
 
 export interface BundleTrigger {
+  /**
+   * Names the trigger, so bundle sync can add it to campaigns that already
+   * have the add-on on (decision 0098). Unkeyed triggers come only with
+   * the first install.
+   */
+  key?: string;
+  /**
+   * `turn_started`: a combatant's turn begins, from the database, with no
+   * DM screen needed. With `event_meter` it fires only while the
+   * character's value is at least `event_value` (decision 0098).
+   */
   event_kind:
-    "ability_used" | "meter_reaches" | "short_rest" | "long_rest" | "encounter_ended";
+    | "ability_used"
+    | "meter_reaches"
+    | "short_rest"
+    | "long_rest"
+    | "encounter_ended"
+    | "turn_started";
   /** For `encounter_ended`: only for a character still in Wild Shape. */
   event_condition?: "wild_shape";
   event_ability?: string;
   event_meter?: string;
   event_value?: number;
-  effect: "add" | "subtract" | "reset_min" | "reset_max" | "notify";
+  /**
+   * `request_save`: asks the character for a `save_ability` save at
+   * `save_dc`; a fail sets `target_meter` to `amount`. Not asked when it
+   * already is there.
+   */
+  effect: "add" | "subtract" | "reset_min" | "reset_max" | "notify" | "request_save";
+  save_ability?:
+    "strength" | "dexterity" | "constitution" | "intelligence" | "wisdom" | "charisma";
+  save_dc?: number;
   amount?: string;
   message?: string;
   target?: "same" | "party" | "all";
@@ -211,7 +235,10 @@ export type AddOnHooks = {
    * Why this character's rests restore no HP or Hit Dice, or null when they
    * heal as usual (decision 0079).
    */
-  restLimit?: (ctx: { campaignId: string; characterId: string }) => Promise<string | null>;
+  restLimit?: (ctx: {
+    campaignId: string;
+    characterId: string;
+  }) => Promise<string | null>;
   /**
    * Whether this add-on plays its own scene for this rest, in place of any
    * other's (decision 0085). The first add-on to say yes plays it.

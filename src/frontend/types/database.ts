@@ -1922,6 +1922,7 @@ export type Database = {
       mechanic_triggers: {
         Row: {
           addon_id: string | null
+          addon_key: string | null
           amount: string | null
           campaign_id: string
           created_at: string
@@ -1935,12 +1936,15 @@ export type Database = {
           id: string
           message: string | null
           position: number
+          save_ability: string | null
+          save_dc: number | null
           target: string
           target_meter_id: string | null
         }
         ComputedFields: never
         Insert: {
           addon_id?: string | null
+          addon_key?: string | null
           amount?: string | null
           campaign_id: string
           created_at?: string
@@ -1954,11 +1958,14 @@ export type Database = {
           id?: string
           message?: string | null
           position?: number
+          save_ability?: string | null
+          save_dc?: number | null
           target?: string
           target_meter_id?: string | null
         }
         Update: {
           addon_id?: string | null
+          addon_key?: string | null
           amount?: string | null
           campaign_id?: string
           created_at?: string
@@ -1972,6 +1979,8 @@ export type Database = {
           id?: string
           message?: string | null
           position?: number
+          save_ability?: string | null
+          save_dc?: number | null
           target?: string
           target_meter_id?: string | null
         }

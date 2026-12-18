@@ -150,6 +150,9 @@ describe("TriggerEditor", () => {
     created_at: "",
     addon_id: null,
     event_condition: null,
+    addon_key: null,
+    save_ability: null,
+    save_dc: null,
   };
 
   function setup(t: Trigger = base) {

@@ -26,6 +26,9 @@ export function newTrigger(campaignId: string, meterId: string | null): Trigger 
     created_at: "",
     addon_id: null,
     event_condition: null,
+    addon_key: null,
+    save_ability: null,
+    save_dc: null,
   };
 }
 

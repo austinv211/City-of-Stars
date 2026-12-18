@@ -35,7 +35,6 @@ describe("Crimson Thirst on the sheet (plan sheet-addon-polish)", () => {
 });
 
 describe("Crimson Thirst module", () => {
-
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -114,53 +113,21 @@ describe("Crimson Thirst module", () => {
     );
   });
 
-  const turn = {
-    campaignId: "c",
-    encounterId: "e",
-    round: 3,
-    participantId: "p",
-    characterId: "me",
-  };
-
-  it("R3: a turn at Hunger 5 sends one keyed DC 15 Wisdom save that frenzies on a failure", async () => {
-    await crimsonThirst.hooks?.onTurnStartDM?.(turn);
-    expect(sdk.meters).toHaveBeenCalledWith("c", "crimson-thirst", "me");
-    expect(sdk.requestRoll).toHaveBeenCalledWith(
-      expect.objectContaining({
-        campaignId: "c",
-        characterIds: ["me"],
-        encounterId: "e",
-        kind: "save",
-        ability: "wisdom",
-        dc: 15,
-        showDc: true,
-        key: "frenzy:e:3:p",
-        onFail: { meter_id: "m-frenzy", value: 1 },
-      }),
-    );
-  });
-
-  it("R3: no check below Hunger 5, while frenzied, for non-vampires or monsters", async () => {
-    const cases = [
-      {
-        hunger: { id: "h", value: 4, applies: true },
-        frenzy: { id: "f", value: 0, applies: true },
-      },
-      {
-        hunger: { id: "h", value: 5, applies: true },
-        frenzy: { id: "f", value: 1, applies: true },
-      },
-      {
-        hunger: { id: "h", value: 5, applies: false },
-        frenzy: { id: "f", value: 0, applies: false },
-      },
-    ];
-    for (const meters of cases) {
-      sdk.meters.mockResolvedValueOnce(meters);
-      await crimsonThirst.hooks?.onTurnStartDM?.(turn);
-    }
-    await crimsonThirst.hooks?.onTurnStartDM?.({ ...turn, characterId: null });
-    expect(sdk.requestRoll).not.toHaveBeenCalled();
+  it("R3, #57 R5: the frenzy save is a keyed turn-start trigger the database sends", () => {
+    expect(crimsonThirst.mechanics.triggers).toContainEqual({
+      // Matches the key v0.17.x DM screens send, so mixed versions ask once (0098).
+      key: "frenzy",
+      event_kind: "turn_started",
+      event_meter: "hunger",
+      event_value: 5,
+      effect: "request_save",
+      save_ability: "wisdom",
+      save_dc: 15,
+      amount: "1",
+      target_meter: "frenzy",
+      message: "Frenzy check: Hunger is 5. Fail and you frenzy.",
+    });
+    expect(crimsonThirst.hooks?.onTurnStartDM).toBeUndefined();
   });
 });
 
@@ -181,11 +148,19 @@ describe("the coffin rest", () => {
   });
 
   it("R10: tells the campaign's screens to play the coffin only for a rest it claimed", async () => {
-    await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: "crimson-thirst" });
+    await crimsonThirst.hooks?.onRest?.({
+      ...rest,
+      kind: "long",
+      sceneBy: "crimson-thirst",
+    });
     expect(sdk.send).toHaveBeenCalledWith("c", "coffin", { characterId: "me" });
     sdk.send.mockClear();
     await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: null });
-    await crimsonThirst.hooks?.onRest?.({ ...rest, kind: "long", sceneBy: "wild-forms" });
+    await crimsonThirst.hooks?.onRest?.({
+      ...rest,
+      kind: "long",
+      sceneBy: "wild-forms",
+    });
     expect(sdk.send).not.toHaveBeenCalled();
   });
 });
