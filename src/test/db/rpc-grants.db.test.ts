@@ -54,6 +54,23 @@ describe("an unauthenticated (anon) caller", () => {
     });
     expect(error?.code).toBe(DENIED);
   });
+
+  it("#62 R1: cannot level up a campaign or change its session", async () => {
+    const level = await anon.rpc("level_up_campaign", { campaign_id: fx.campaignId });
+    expect(level.error?.code).toBe(DENIED);
+    const session = await anon.rpc("set_campaign_session", {
+      p_campaign_id: fx.campaignId,
+      p_session: 2,
+    });
+    expect(session.error?.code).toBe(DENIED);
+  });
+
+  it("#62 R2: can still check an email before signing in", async () => {
+    const { error } = await anon.rpc("is_email_allowed", {
+      user_email: USERS.player1.email,
+    });
+    expect(error).toBeNull();
+  });
 });
 
 describe("advance_encounter_turn", () => {
@@ -127,5 +144,23 @@ describe("find_user_id_by_email", () => {
     });
     expect(error).toBeNull();
     expect(data).toBe(USERS.player2.id);
+  });
+});
+
+describe("#62: the DM's campaign writes", () => {
+  it("R1: the DM still sets the session and levels up the campaign", async () => {
+    const session = await dm.rpc("set_campaign_session", {
+      p_campaign_id: fx.campaignId,
+      p_session: 3,
+    });
+    expect(session.error).toBeNull();
+    const level = await dm.rpc("level_up_campaign", { campaign_id: fx.campaignId });
+    expect(level.error).toBeNull();
+    const { data } = await service
+      .from("campaigns")
+      .select("current_session")
+      .eq("id", fx.campaignId)
+      .single<{ current_session: number }>();
+    expect(data?.current_session).toBe(3);
   });
 });
