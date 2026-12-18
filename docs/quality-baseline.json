@@ -8,11 +8,11 @@
   "measuredAt": "2026-12-16",
   "eslint": {
     "errors": 0,
-    "maxWarnings": 277,
+    "maxWarnings": 276,
     "byRule": {
       "@typescript-eslint/no-unnecessary-condition": 47,
       "@typescript-eslint/no-floating-promises": 29,
-      "@typescript-eslint/no-misused-promises": 29,
+      "@typescript-eslint/no-misused-promises": 28,
       "@typescript-eslint/no-deprecated": 26,
       "react-hooks/set-state-in-effect": 23,
       "max-lines-per-function": 16,

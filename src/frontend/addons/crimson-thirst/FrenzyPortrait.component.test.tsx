@@ -104,4 +104,12 @@ describe("FrenzyPortrait", () => {
       "https://img/frenzy.png",
     );
   });
+
+  it("R1 (0095): the frenzy picture covers the portrait, with an opaque backing", () => {
+    sdk.frenzy = 1;
+    sdk.art = "https://img/frenzy.png";
+    render(view());
+    // A picture with transparency must not show the portrait under it.
+    expect(screen.getByAltText("Frenzied").style.background).not.toBe("");
+  });
 });

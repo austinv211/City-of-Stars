@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from "react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "@/core/components/ui/button";
 
 interface Props {
@@ -17,13 +17,18 @@ export class ErrorBoundary extends Component<Props, State> {
     return { error };
   }
 
+  /** Keeps the cause findable in the console: the screen shows only the message. */
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("A screen failed to draw", error, info.componentStack);
+  }
+
   render() {
     if (this.state.error) {
       if (this.props.fallback) return this.props.fallback;
       return (
-        <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4 p-8 text-center">
-          <p className="text-destructive font-semibold">Something went wrong</p>
-          <p className="text-sm text-muted-foreground max-w-sm">
+        <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 p-8 text-center">
+          <p className="font-semibold text-destructive">Something went wrong</p>
+          <p className="max-w-sm text-sm text-muted-foreground">
             {this.state.error.message}
           </p>
           <Button variant="outline" onClick={() => this.setState({ error: null })}>
