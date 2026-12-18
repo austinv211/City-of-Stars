@@ -24,6 +24,9 @@ const CARD_DROPS = burstSet(7, 0.4, options);
 /** The scene's length (decision 0080): Wild Forms' 1.1 s, or a short fade. */
 const sceneMs = (reduced: boolean) => (reduced ? 150 : 1100);
 
+/** The dark crimson behind a frenzy picture, as in its sheet thumbnail. */
+const ART_BACKING = "oklch(0.22 0.07 25)";
+
 const cx = (...parts: (string | false)[]) => parts.filter(Boolean).join(" ");
 
 /**
@@ -151,6 +154,9 @@ function FrenzyFace({
           src={art}
           alt="Frenzied"
           className={cx("absolute inset-0 h-full w-full object-cover", shape, enter)}
+          // Opaque, as Wild Forms' form art is, so a picture with
+          // transparency hides the portrait under it (decision 0095).
+          style={{ background: ART_BACKING }}
         />
       ) : (
         <span

@@ -10,6 +10,7 @@ import { TooltipProvider } from "@/core/components/ui/tooltip";
 import { Button } from "@/core/components/ui/button";
 import { Badge } from "@/core/components/ui/badge";
 import { Separator } from "@/core/components/ui/separator";
+import { PageBoundary } from "@/core/components/PageBoundary";
 import { TitleBar } from "@/core/components/TitleBar";
 import { NavSections } from "@/core/components/nav/NavSections";
 import { MobileNav } from "@/core/components/nav/MobileNav";
@@ -171,7 +172,9 @@ export default function AppShell({ pageTop }: { pageTop?: ReactNode }) {
                 className="flex min-w-0 flex-1 flex-col overflow-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40 md:pb-[var(--safe-bottom)] md:pr-[var(--safe-right)] md:pt-[var(--safe-top)]"
               >
                 {pageTop}
-                <Outlet />
+                <PageBoundary>
+                  <Outlet />
+                </PageBoundary>
               </main>
             </div>
 
