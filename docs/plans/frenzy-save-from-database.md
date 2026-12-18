@@ -29,6 +29,9 @@ still calls for the save.
 - **R5** — Crimson Thirst declares its frenzy save as such a trigger and
   stops sending it from the DM's screen. The DM's Mechanics page reads it
   back as a sentence.
+- **R6** — The Mechanics page offers no Edit for a trigger its editor can't
+  change (`turn_started` or `request_save`): saving one would clear fields
+  the database requires. Found while checking R5's screenshot.
 
 ## In scope
 
@@ -50,9 +53,10 @@ still calls for the save.
 
 ## Test plan
 
-| Req    | Test                                                                                                          | Layer |
-| ------ | ------------------------------------------------------------------------------------------------------------- | ----- |
-| R1-R3  | a turn at Hunger 5 asks once; frenzied or Hunger 4 or not a member asks nothing; a player's End Turn asks too | db    |
-| R4     | sync adds the keyed trigger to a campaign installed without it                                                | db    |
-| R5     | the sentence reads back; the add-on has no turn hook                                                          | unit  |
-| R1, R5 | the vampire's turn starts with no DM screen open and the save pops up                                         | e2e   |
+| Req    | Test                                                                                                          | Layer           |
+| ------ | ------------------------------------------------------------------------------------------------------------- | --------------- |
+| R1-R3  | a turn at Hunger 5 asks once; frenzied or Hunger 4 or not a member asks nothing; a player's End Turn asks too | db              |
+| R4     | sync adds the keyed trigger to a campaign installed without it                                                | db              |
+| R5     | the sentence reads back; the add-on has no turn hook                                                          | unit            |
+| R6     | such a row has no Edit; the rule says which                                                                   | unit, component |
+| R1, R5 | the vampire's turn starts with no DM screen open and the save pops up                                         | e2e             |
