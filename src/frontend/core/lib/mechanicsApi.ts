@@ -68,6 +68,11 @@ export function answerAbilityRequest(requestId: string, approve: boolean) {
   );
 }
 
+/** A player takes back their own request while it waits (#60, decision 0097). */
+export async function withdrawAbilityRequest(requestId: string) {
+  await call(supabase.rpc("withdraw_ability_request", { p_request_id: requestId }));
+}
+
 /** Runs a character's short or long rest triggers (R5). */
 export function restMechanics(characterId: string, kind: "short" | "long") {
   return call<{ status: string }>(
