@@ -29,7 +29,8 @@ export function EditableNumber({
   // first of those counts, so Escape never saves and Enter saves once.
   const closed = useRef(false);
 
-  if (!canEdit) return <p className={cn("leading-none", className)}>{shown}</p>;
+  // leading-none goes last: tailwind-merge lets a text size reset it.
+  if (!canEdit) return <p className={cn(className, "leading-none")}>{shown}</p>;
 
   if (draft === null) {
     return (
@@ -37,7 +38,11 @@ export function EditableNumber({
         type="button"
         aria-label={`${label}: ${shown}. Edit`}
         title="Click to edit"
-        className={cn("leading-none transition-colors hover:text-primary", className)}
+        className={cn(
+          "block transition-colors hover:text-primary",
+          className,
+          "leading-none",
+        )}
         onClick={() => {
           closed.current = false;
           setDraft(value);
