@@ -14,6 +14,9 @@ own.
 ## Requirements
 
 - **R1** — Searching, choosing and adding monsters behave as before.
+  The library's Add and Remove buttons get names that say which monster
+  ("Add Imp to the encounter", "Remove Imp from the library"), as the SRD
+  tab's already do.
 - **R2** — `MonsterPicker`'s over-long function warning is gone.
 
 ## Out of scope
