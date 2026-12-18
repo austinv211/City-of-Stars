@@ -69,11 +69,24 @@ by a migration; nothing in the app knows about the Void any more.
 
 ## Events
 
-`ability_used`, `meter_reaches`, `short_rest`, `long_rest` and
-`encounter_ended`. The last fires once per character in an encounter that
+`ability_used`, `meter_reaches`, `short_rest`, `long_rest`,
+`encounter_ended` and `turn_started`. The last fires once per character in an encounter that
 goes from active to completed (trigger `encounters_mechanics_ended`). With
 `event_condition` `wild_shape` it fires only for a character still in Wild
 Shape then; the log's cause says "Ended an encounter in Wild Shape".
+
+`turn_started` (decision 0098) fires when an active encounter's combatant
+or round changes, for that combatant's character (trigger
+`encounters_mechanics_turn_started`), however the turn moved. With
+`event_meter` and `event_value` it fires only while the character's value
+is at least the value and the meter applies to them. Its usual effect is
+`request_save`: a roll request for `save_ability` at `save_dc`, created as
+the campaign's DM, whose fail sets the target meter to `amount`; skipped
+when the meter is already there, and keyed
+`<addon_key or trigger id>:<encounter>:<round>:<participant>`. Only
+add-on bundles make these today; the DM's editor doesn't offer them.
+Add-on triggers with a `key` are added by bundle sync, like meters and
+abilities.
 
 ## Add-on rows
 

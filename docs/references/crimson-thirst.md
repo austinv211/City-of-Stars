@@ -27,9 +27,12 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   Short rests are left to Wild Forms, or play nothing.
 - **Frenzy** (4b, decisions 0080, 0081): the `frenzy` meter (character,
   0 to 1, start 0, members only); 1 is frenzied.
-  - `onTurnStartDM` sends a DC 15 Wisdom save (`frenzyCheck.ts`) when a
-    vampire at Hunger 5, not frenzied, starts a turn. Keyed by encounter,
-    round and participant, so several DM screens send it once.
+  - The database sends a DC 15 Wisdom save when a vampire at Hunger 5, not
+    frenzied, starts a turn: the bundle's `turn_started` trigger keyed
+    `frenzy` (decision 0098), with no DM screen needed. Its request key
+    `frenzy:<encounter>:<round>:<participant>` is the one v0.17.x DM
+    screens sent from `onTurnStartDM`, so mixed versions ask once.
+    `frenzyCheck.ts` is the sheet's Call for a frenzy check.
   - A failure sets `frenzy` to 1 in the database with the answer
     (`on_fail`); no client applies it.
   - The sheet shows the banner, the DM's End the frenzy or Call for a
@@ -76,8 +79,8 @@ in `src/frontend/addons/crimson-thirst/`. It ships in four PRs (decision
   Campaign card, which would otherwise draw them a second time as bars.
 - The scene plays when a screen sees frenzy go from 0 to 1, never on load:
   a page opened on a frenzied vampire just shows the look.
-- No DM screen on the encounter means no turn-start save; the DM can call
-  for one from the sheet.
+- A campaign that had the add-on on before 0098 gets the trigger at the
+  DM's next bundle sync (once a session, on any DM screen).
 - `isAddOnMember` reads the meter rows, so it answers only while the
   add-on is on.
 - Feeding checks run twice: when the player asks and again when the DM
