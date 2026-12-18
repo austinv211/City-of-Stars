@@ -1,8 +1,6 @@
 import {
   CONTRACT_VERSION,
   isAddOnMember,
-  readAddOnMeters,
-  requestRoll,
   sendCampaignSignal,
   setAddOnMember,
   type AddOn,
@@ -11,10 +9,20 @@ import {
   type RestContext,
 } from "@/addons/sdk";
 import { FrenzyPortrait } from "./FrenzyPortrait";
-import { frenzyCheck } from "./frenzyCheck";
+import { FRENZY_MESSAGE } from "./frenzyCheck";
 import { HungerBadge } from "./HungerBadge";
 import { HungerPanel } from "./HungerPanel";
-import { BLOOD, COFFIN, FEED, FRENZY, HEAL, HUNGER, HUNGER_MAX, meta } from "./meta";
+import {
+  BLOOD,
+  COFFIN,
+  FEED,
+  FRENZY,
+  FRENZY_DC,
+  HEAL,
+  HUNGER,
+  HUNGER_MAX,
+  meta,
+} from "./meta";
 import { Settings } from "./Settings";
 import { StartAsVampire } from "./StartAsVampire";
 import { VampireEncounterSection } from "./VampireEncounterSection";
@@ -73,13 +81,30 @@ const mechanics: AddOnBundle = {
     {
       key: BLOOD,
       name: "Give your blood",
-      description: "Give a dying victim your blood. If they die, they rise as a vampire.",
+      description:
+        "Give a dying victim your blood. If they die, they rise as a vampire.",
       who: "approval",
       effect: "give_blood",
       members: true,
     },
   ],
-  triggers: [],
+  triggers: [
+    {
+      // The database asks at the start of a vampire's turn at Hunger 5, with
+      // no DM screen needed. The key matches what v0.17.x DM screens send,
+      // so mixed versions ask once (#57, decision 0098).
+      key: "frenzy",
+      event_kind: "turn_started",
+      event_meter: HUNGER,
+      event_value: HUNGER_MAX,
+      effect: "request_save",
+      save_ability: "wisdom",
+      save_dc: FRENZY_DC,
+      amount: "1",
+      target_meter: FRENZY,
+      message: FRENZY_MESSAGE,
+    },
+  ],
 };
 
 /** A vampire's rests restore no HP or Hit Dice (R8). */
@@ -105,24 +130,6 @@ async function claimsRestScene({ campaignId, characterId, kind }: RestContext) {
 /** Tells the campaign's screens to close the coffin on a rest it claimed. */
 function onRest({ campaignId, characterId, sceneBy }: HookContext["onRest"]) {
   if (sceneBy === meta.id) sendCampaignSignal(campaignId, COFFIN, { characterId });
-}
-
-/**
- * At the start of a vampire's turn at Hunger 5, a frenzy save, sent once
- * however many DM screens hear the turn (R3, decision 0081).
- */
-async function onTurnStartDM(turn: HookContext["onTurnStartDM"]) {
-  const { campaignId, encounterId, round, participantId, characterId } = turn;
-  if (!characterId) return;
-  const meters = await readAddOnMeters(campaignId, meta.id, characterId);
-  const hunger = meters[HUNGER];
-  const frenzy = meters[FRENZY];
-  if (!hunger?.applies || !frenzy?.applies) return;
-  if (hunger.value < HUNGER_MAX || frenzy.value > 0) return;
-  const key = `frenzy:${encounterId}:${String(round)}:${participantId}`;
-  await requestRoll(
-    frenzyCheck(campaignId, characterId, frenzy.id, { encounterId, key }),
-  );
 }
 
 /** A character created as a vampire is turned at once (R1, decision 0079). */
@@ -158,7 +165,7 @@ const crimsonThirst: AddOn = {
     portrait: FrenzyPortrait,
     encounterSection: VampireEncounterSection,
   },
-  hooks: { restLimit, claimsRestScene, onRest, onCharacterCreated, onTurnStartDM },
+  hooks: { restLimit, claimsRestScene, onRest, onCharacterCreated },
 };
 
 export default crimsonThirst;

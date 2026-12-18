@@ -162,7 +162,9 @@ every screen, so a hook that writes data writes it once. A player may end
 their own turn, so a write only the DM may make belongs in
 `onTurnStartDM` (decision 0081): it runs on each DM screen when the turn
 moves, but never for the turn a screen opened on. Several DM screens may
-each run it, so key what it writes. `onRest` likewise
+each run it, so key what it writes. With no DM screen open it doesn't run:
+for a save at the start of a turn, declare a `turn_started` trigger with
+`request_save` in the bundle instead (decision 0098). `onRest` likewise
 runs only on the resting device; to show something on the others, send a
 campaign signal from it.
 

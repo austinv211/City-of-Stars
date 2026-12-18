@@ -33,4 +33,9 @@ describe("MechanicRow (add-on base R5)", () => {
     expect(screen.getByRole("button", { name: "Delete Focus" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Show Focus to players" })).toBeEnabled();
   });
+
+  it("#57: a row the editor can't change offers no Edit", () => {
+    wrap(<MechanicRow {...props} onEdit={undefined} owner="Crimson Thirst" locked />);
+    expect(screen.queryByRole("button", { name: "Edit Focus" })).toBeNull();
+  });
 });

@@ -20,6 +20,10 @@ function eventText(t: Trigger, n: SentenceNames): string {
       return `${n.meter(t.event_meter_id)} reaches ${String(t.event_value ?? 0)},`;
     case "short_rest":
       return "a short rest ends,";
+    case "turn_started":
+      return t.event_meter_id
+        ? `their turn starts with ${n.meter(t.event_meter_id)} at ${String(t.event_value ?? 0)} or more,`
+        : "their turn starts,";
     case "encounter_ended":
       return t.event_condition === "wild_shape"
         ? "an encounter ends with them in Wild Shape,"
@@ -35,6 +39,8 @@ function targetText(t: Trigger, n: SentenceNames): string {
   if (t.target === "all") return `every character's ${meter}`;
   return `their ${meter}`;
 }
+
+const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 /**
  * A trigger read back as "When <event>, <effect> <target>." (R5), split
@@ -52,6 +58,18 @@ export function triggerSentence(t: Trigger, n: SentenceNames): SentencePart[] {
         { text: "tell the DM", part: "effect" },
         {
           text: `"${t.message ?? ""}"`,
+          part: "target",
+        },
+      );
+      break;
+    case "request_save":
+      parts.push(
+        {
+          text: `ask for a DC ${String(t.save_dc ?? 10)} ${capital(t.save_ability ?? "")} save;`,
+          part: "effect",
+        },
+        {
+          text: `if it fails, set ${targetText(t, n)} to ${t.amount ?? "1"}`,
           part: "target",
         },
       );

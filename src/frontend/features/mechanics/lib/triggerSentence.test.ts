@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { editableTrigger } from "./triggerDraft";
 import { triggerSentence, type SentenceNames } from "./triggerSentence";
 import type { Trigger } from "@/core/lib/mechanics";
 
@@ -25,7 +26,10 @@ function t(p: Partial<Trigger>): Trigger {
     position: 0,
     created_at: "",
     addon_id: null,
+    addon_key: null,
     event_condition: null,
+    save_ability: null,
+    save_dc: null,
     ...p,
   };
 }
@@ -50,6 +54,32 @@ describe("triggerSentence", () => {
     expect(text({ ...ended, event_condition: "wild_shape" })).toBe(
       "When an encounter ends with them in Wild Shape, add 1 to their Will of the Void.",
     );
+  });
+
+  it("#57 R5: a turn-start save reads back, with its meter condition", () => {
+    const save = t({
+      event_kind: "turn_started",
+      event_meter_id: "a",
+      event_value: 5,
+      effect: "request_save",
+      save_ability: "wisdom",
+      save_dc: 15,
+      amount: "1",
+    });
+    expect(text(save)).toBe(
+      "When their turn starts with Void Alignment at 5 or more, ask for a DC 15 Wisdom save; if it fails, set their Will of the Void to 1.",
+    );
+    expect(text({ ...save, event_meter_id: null })).toMatch(
+      /^When their turn starts, ask/,
+    );
+  });
+
+  it("#57: the DM's editor leaves turn-start saves alone; others it edits", () => {
+    expect(
+      editableTrigger(t({ event_kind: "turn_started", effect: "request_save" })),
+    ).toBe(false);
+    expect(editableTrigger(t({ effect: "request_save" }))).toBe(false);
+    expect(editableTrigger(t({}))).toBe(true);
   });
 
   it("R5: an ability reaching every character", () => {

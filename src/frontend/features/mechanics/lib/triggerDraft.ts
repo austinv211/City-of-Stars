@@ -26,6 +26,9 @@ export function newTrigger(campaignId: string, meterId: string | null): Trigger 
     created_at: "",
     addon_id: null,
     event_condition: null,
+    addon_key: null,
+    save_ability: null,
+    save_dc: null,
   };
 }
 
@@ -45,6 +48,13 @@ function problem(t: Trigger): string | null {
     return "Type an amount, like 2 or 1d6.";
   return t.target_meter_id ? null : "Choose the meter it changes.";
 }
+
+/**
+ * Whether the DM's editor can change the trigger. Turn-start saves come only
+ * from add-on bundles, and the editor offers neither part (decision 0098).
+ */
+export const editableTrigger = (t: Trigger) =>
+  t.event_kind !== "turn_started" && t.effect !== "request_save";
 
 /** Only the fields the trigger's event and effect use. */
 function fieldsOf(t: Trigger): TriggerFields {
