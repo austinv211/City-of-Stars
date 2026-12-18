@@ -5,6 +5,9 @@
 - **Release by label:** merge a PR labelled `release:patch`, `release:minor` or
   `release:major`. `release-on-merge.yml` bumps the version, commits
   "Release vX.Y.Z" to master, tags it and runs `release.yml`.
+  Label **before** merging: the workflow runs once, on close, with the labels
+  the PR had then. A label added after the merge, or a rerun, releases
+  nothing; ship that release with the next labelled PR.
 - **Release by hand:** `npm run version:bump -- minor` (or `patch`, `major`,
   `x.y.z`), commit, then push a `vX.Y.Z` tag. A tag push runs only
   `release.yml`, which first checks the tag matches the app version.
