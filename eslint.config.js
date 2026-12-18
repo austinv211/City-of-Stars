@@ -47,6 +47,8 @@ export default tseslint.config(
       "dist/**",
       "dist-e2e/**",
       "dist-e2e-android/**",
+      // Playwright's build and reports (#59).
+      "artifacts/**",
       // Generated from the live schema; regenerate, never hand-edit.
       "src/frontend/types/database.ts",
       "node_modules/**",
@@ -104,10 +106,7 @@ export default tseslint.config(
     rules: {
       // ── tier: error — real bugs ────────────────────────────────────────────
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "no-console": ["error", { allow: ["warn", "error"] }],
       eqeqeq: ["error", "always", { null: "ignore" }],
       "no-var": "error",
@@ -122,10 +121,7 @@ export default tseslint.config(
       // DmMonstersPage.tsx (917), CharacterQuickRef.tsx (772),
       // DmEncountersPage.tsx (736), EncounterPage.tsx (558),
       // RulesLookup.tsx (509). Phase 3 clears the two encounter files.
-      "max-lines": [
-        "warn",
-        { max: 300, skipBlankLines: true, skipComments: true },
-      ],
+      "max-lines": ["warn", { max: 300, skipBlankLines: true, skipComments: true }],
       "max-lines-per-function": [
         "warn",
         { max: 120, skipBlankLines: true, skipComments: true },
@@ -298,10 +294,7 @@ export default tseslint.config(
     rules: {
       // Scripts are CLIs; printing is their job.
       "no-console": "off",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_" },
-      ],
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
   },
 );

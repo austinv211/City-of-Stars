@@ -40,7 +40,8 @@ export default function AddOnsPage() {
             key={entry.listing.id}
             listing={entry.listing}
             on={isOn(entry.listing.id)}
-            busy={busy === entry.listing.id}
+            // Until the rows load every switch would read "off" (#55).
+            busy={current.loading || busy === entry.listing.id}
             onOpen={() => setOpenId(entry.listing.id)}
             onToggle={() => void toggle(entry, isOn(entry.listing.id))}
           />
@@ -51,7 +52,7 @@ export default function AddOnsPage() {
       <AddOnDetail
         listing={open?.listing ?? null}
         on={openId ? isOn(openId) : false}
-        busy={busy === openId}
+        busy={current.loading || busy === openId}
         onToggle={open ? () => void toggle(open, isOn(open.listing.id)) : undefined}
         onClose={() => setOpenId(null)}
       >
@@ -66,6 +67,7 @@ export default function AddOnsPage() {
             addon={openModule}
             name={open.listing.name}
             stored={openRow?.settings ?? {}}
+            onSaved={current.reload}
           />
         )}
       </AddOnDetail>

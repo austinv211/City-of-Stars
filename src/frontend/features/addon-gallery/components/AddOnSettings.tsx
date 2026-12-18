@@ -10,16 +10,19 @@ export function AddOnSettings({
   addon,
   name,
   stored,
+  onSaved,
 }: {
   campaignId: string;
   addon: AddOn;
   name: string;
   stored: Record<string, unknown>;
+  /** Shows the saved value now, not when the realtime row arrives (#56). */
+  onSaved: () => void;
 }) {
   if (!addon.slots?.settings) return null;
   const settings = withDefaults(addon.settings, stored);
   const onChange = (next: Record<string, unknown>) =>
-    void saveAddOnSettings(campaignId, addon.id, next).catch((e: unknown) =>
+    void saveAddOnSettings(campaignId, addon.id, next).then(onSaved, (e: unknown) =>
       toast.error(e instanceof Error ? e.message : "That didn't save."),
     );
   return (
