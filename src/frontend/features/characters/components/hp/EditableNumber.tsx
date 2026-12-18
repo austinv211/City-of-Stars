@@ -39,7 +39,7 @@ export function EditableNumber({
         aria-label={`${label}: ${shown}. Edit`}
         title="Click to edit"
         className={cn(
-          "block transition-colors hover:text-primary",
+          "block w-full transition-colors hover:text-primary",
           className,
           "leading-none",
         )}
