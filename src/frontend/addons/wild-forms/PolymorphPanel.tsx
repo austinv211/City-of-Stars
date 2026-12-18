@@ -8,6 +8,7 @@ import {
   useIsDM,
   useKnowsSpell,
   type SlotProps,
+  WaitingForDm,
 } from "@/addons/sdk";
 import { EnemyPolymorph } from "./EnemyPolymorph";
 import { meta } from "./meta";
@@ -60,9 +61,12 @@ function PlayerPolymorph({
   if (asked) {
     const targetName = roster.find((c) => c.id === asked.target)?.name ?? "someone";
     return (
-      <p role="status" className="text-sm">
+      <WaitingForDm
+        label="Polymorph"
+        onWithdraw={() => mech.withdraw(POLYMORPH, characterId)}
+      >
         Waiting for the DM: Polymorph on {targetName} as {nameOf(asked.form)}.
-      </p>
+      </WaitingForDm>
     );
   }
   return (

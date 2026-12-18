@@ -1,5 +1,9 @@
 import { useMechanics } from "@/core/hooks/useMechanics";
-import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
+import {
+  activateAbility,
+  setMeterValue,
+  withdrawAbilityRequest,
+} from "@/core/lib/mechanicsApi";
 import { AddOnSlot } from "@/core/addons/AddOnSlot";
 import { drawnByAddOn } from "@/core/addons/addons";
 import { useCurrentAddOns } from "@/core/addons/addOnsState";
@@ -41,6 +45,10 @@ export function SheetMechanics({
         }}
         onSetValue={async (meterId, value) => {
           await setMeterValue(meterId, value, characterId);
+        }}
+        onWithdraw={async (requestId) => {
+          await withdrawAbilityRequest(requestId);
+          m.reload();
         }}
       />
       <AddOnSlot

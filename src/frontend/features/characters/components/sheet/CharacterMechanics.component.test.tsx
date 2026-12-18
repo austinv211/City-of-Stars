@@ -72,6 +72,7 @@ const values: MeterValue[] = [
 function setup(p: Partial<Parameters<typeof CharacterMechanics>[0]> = {}) {
   const onUse = vi.fn(() => Promise.resolve({ status: "requested" as const }));
   const onSetValue = vi.fn(() => Promise.resolve());
+  const onWithdraw = vi.fn(() => Promise.resolve());
   render(
     <CharacterMechanics
       characterId="me"
@@ -83,10 +84,11 @@ function setup(p: Partial<Parameters<typeof CharacterMechanics>[0]> = {}) {
       isDM={false}
       onUse={onUse}
       onSetValue={onSetValue}
+      onWithdraw={onWithdraw}
       {...p}
     />,
   );
-  return { onUse, onSetValue };
+  return { onUse, onSetValue, onWithdraw };
 }
 
 describe("CharacterMechanics", () => {
@@ -120,32 +122,22 @@ describe("CharacterMechanics", () => {
   });
 
   it("Crimson Thirst R8: a healing ability isn't offered here; its add-on draws it (0078)", () => {
-    setup({ abilities: [ability({}), ability({ id: "heal", name: "Heal with Hunger", heals: true })] });
+    setup({
+      abilities: [
+        ability({}),
+        ability({ id: "heal", name: "Heal with Hunger", heals: true }),
+      ],
+    });
     expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
     expect(screen.queryByText("Heal with Hunger")).toBeNull();
   });
 
   it("Crimson Thirst R5: Feed isn't offered here; its add-on draws it (0083)", () => {
-    setup({ abilities: [ability({}), ability({ id: "feed", name: "Feed", effect: "feed" })] });
+    setup({
+      abilities: [ability({}), ability({ id: "feed", name: "Feed", effect: "feed" })],
+    });
     expect(screen.getByRole("button", { name: "Use Jump-Cut" })).toBeInTheDocument();
     expect(screen.queryByText("Feed")).toBeNull();
-  });
-
-  it("R11: with no mechanics for this character, nothing shows", () => {
-    const { container } = render(
-      <CharacterMechanics
-        characterId="me"
-        meters={[party]}
-        abilities={[]}
-        values={[]}
-        requests={[]}
-        canUse
-        isDM={false}
-        onUse={vi.fn()}
-        onSetValue={vi.fn()}
-      />,
-    );
-    expect(container).toBeEmptyDOMElement();
   });
 
   it("R7: a player's use says what it will cost and that the DM decides", async () => {
@@ -210,5 +202,51 @@ describe("CharacterMechanics", () => {
   it("R7: players can't change values by hand", () => {
     setup();
     expect(screen.queryByRole("button", { name: "Raise Will of the Void" })).toBeNull();
+  });
+});
+
+describe("CharacterMechanics: withdraw (#60)", () => {
+  it("#60 R3: a waiting request can be withdrawn from the list", async () => {
+    const { onWithdraw } = setup({
+      requests: [
+        {
+          id: "req-1",
+          campaign_id: "c",
+          ability_id: "jump",
+          character_id: "me",
+          requested_by: "u",
+          status: "open",
+          created_at: "",
+          answered_at: null,
+          answered_by: null,
+          details: null,
+        },
+      ],
+    });
+    expect(screen.getByText("Waiting for the DM")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Withdraw the Jump-Cut request" }),
+    );
+    expect(onWithdraw).toHaveBeenCalledWith("req-1");
+  });
+});
+
+describe("CharacterMechanics: empty", () => {
+  it("R11: with no mechanics for this character, nothing shows", () => {
+    const { container } = render(
+      <CharacterMechanics
+        characterId="me"
+        meters={[party]}
+        abilities={[]}
+        values={[]}
+        requests={[]}
+        canUse
+        isDM={false}
+        onUse={vi.fn()}
+        onSetValue={vi.fn()}
+        onWithdraw={vi.fn()}
+      />,
+    );
+    expect(container).toBeEmptyDOMElement();
   });
 });

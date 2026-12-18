@@ -21,6 +21,7 @@ export {
 } from "@/core/addons/contract";
 export { transitions, enterFrom, enterTo, EASE } from "@/core/lib/motion";
 export { CardArtFrame } from "./CardArtFrame";
+export { WaitingForDm } from "@/core/components/mechanics/WaitingForDm";
 export { readCharacterAddOnData, useCharacterAddOnData } from "./useAddOnData";
 export { sendCampaignSignal, useCampaignSignal } from "@/core/addons/campaignSignal";
 export { Button } from "@/core/components/ui/button";

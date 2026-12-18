@@ -3333,6 +3333,10 @@ export type Database = {
         Args: { p_ability_id: string; p_character_id: string; p_details?: Json }
         Returns: Json
       }
+      withdraw_ability_request: {
+        Args: { p_request_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "dm" | "player"

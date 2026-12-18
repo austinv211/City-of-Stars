@@ -2,7 +2,11 @@ import { useMemo } from "react";
 import { useDmView } from "@/core/hooks/useDmView";
 import { meterValue, useMechanics } from "@/core/hooks/useMechanics";
 import { appliesTo, type AbilityDetails } from "@/core/lib/mechanics";
-import { activateAbility, setMeterValue } from "@/core/lib/mechanicsApi";
+import {
+  activateAbility,
+  setMeterValue,
+  withdrawAbilityRequest,
+} from "@/core/lib/mechanicsApi";
 import { CLASSES } from "@/features/characters/data/dnd2024.constants";
 import { exhaustionD20Penalty } from "@/features/characters/data/rules2024";
 import { useCharacter } from "@/features/characters/hooks/useCharacter";
@@ -60,6 +64,16 @@ export function useAddOnMechanics(campaignId: string, addonId: string) {
         const result = await activateAbility(row.id, characterId, details);
         m.reload();
         return result;
+      },
+      /** The character's player takes back its waiting request (#60, decision 0097). */
+      withdraw: async (key: string, characterId: string) => {
+        const row = ability(key);
+        const request = m.requests.find(
+          (r) => r.ability_id === row?.id && r.character_id === characterId,
+        );
+        if (!request) return;
+        await withdrawAbilityRequest(request.id);
+        m.reload();
       },
     };
   }, [m, addonId]);

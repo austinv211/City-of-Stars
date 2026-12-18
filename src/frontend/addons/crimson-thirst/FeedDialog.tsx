@@ -12,6 +12,7 @@ import {
   useCharacterBasics,
   useFeeds,
   useIsDM,
+  WaitingForDm,
   type Fight,
   type VampireFeed,
 } from "@/addons/sdk";
@@ -109,7 +110,8 @@ type Ids = Omit<Props, "open" | "onOpenChange">;
 function FeedFlow({ campaignId, characterId }: Ids) {
   const mech = useAddOnMechanics(campaignId, meta.id);
   const { feeds } = useFeeds(campaignId);
-  const fight = useFight(campaignId, useIsDM());
+  const isDM = useIsDM();
+  const fight = useFight(campaignId, isDM);
   const [setAside, setSetAside] = useState<Set<string>>(new Set());
   const runner = useAct();
 
@@ -118,8 +120,17 @@ function FeedFlow({ campaignId, characterId }: Ids) {
   const waiting = blood ?? mech.openRequest(FEED, characterId);
   const ids = { campaignId, characterId };
   let step: React.ReactNode;
-  if (waiting) step = <Waiting details={waiting.details} blood={!!blood} />;
-  else if (feed) {
+  if (waiting) {
+    step = (
+      <Waiting
+        details={waiting.details}
+        blood={!!blood}
+        onWithdraw={
+          isDM ? undefined : () => mech.withdraw(blood ? BLOOD : FEED, characterId)
+        }
+      />
+    );
+  } else if (feed) {
     step = (
       <FeedUnderWay
         ids={ids}
@@ -226,14 +237,24 @@ function FeedUnderWay({
   );
 }
 
-function Waiting({ details, blood }: { details: unknown; blood: boolean }) {
+function Waiting({
+  details,
+  blood,
+  onWithdraw,
+}: {
+  details: unknown;
+  blood: boolean;
+  onWithdraw?: () => Promise<void>;
+}) {
   const summary = (details as { summary?: unknown } | null)?.summary;
   const what = typeof summary === "string" ? ` ${summary}` : "";
   return (
-    <p role="status" className="border border-dashed border-border p-3 text-sm">
-      {blood
-        ? `Your blood${what}: waiting for the DM.`
-        : `Feeding${what}: waiting for the DM.`}
-    </p>
+    <div className="border border-dashed border-border p-3">
+      <WaitingForDm label={blood ? "blood" : "Feed"} onWithdraw={onWithdraw}>
+        {blood
+          ? `Your blood${what}: waiting for the DM.`
+          : `Feeding${what}: waiting for the DM.`}
+      </WaitingForDm>
+    </div>
   );
 }
