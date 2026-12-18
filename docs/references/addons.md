@@ -103,7 +103,9 @@ are read), `uploadCharacterImage(characterId, label, file)` (the
 `character-portraits` bucket, under the uploader's id),
 `useReducedMotion()`, `useAddOnMechanics(campaignId, addonId)` (the
 add-on's own meters and abilities by bundle key: values, open requests,
-`use` with a form), `useCharacterBasics(characterId)`, `useIsDM()`,
+`use` with a form, and `withdraw(key, characterId)` for the character's
+player to take a waiting request back; decision 0097), `WaitingForDm` (a
+waiting line with an optional Withdraw), `useCharacterBasics(characterId)`, `useIsDM()`,
 `requestedForm(details)` and `HYBRID_PREFIX`. For campaign data and
 forms: `useCampaignAddOnData(meta, fallback)` (the current campaign's
 data and a save for the DM), `useCampaignDruids(campaignId)`,
