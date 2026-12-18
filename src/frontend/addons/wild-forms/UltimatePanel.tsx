@@ -10,6 +10,7 @@ import {
   useCharacterBasics,
   useFormNames,
   useIsDM,
+  WaitingForDm,
   type SlotProps,
 } from "@/addons/sdk";
 import type { CampaignForms } from "./customForms";
@@ -85,6 +86,8 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
   const campaign = useCampaignForms().data;
   const [error, setError] = useState<string | null>(null);
   const unlocked = data.unlocked ?? [];
+  const withdraw = (mayWithdraw: boolean) =>
+    mayWithdraw ? () => mech.withdraw(ULTIMATE, characterId) : undefined;
   if (
     !basics ||
     !isDruid(basics.className) ||
@@ -147,9 +150,13 @@ export function UltimatePanel({ campaignId, characterId, canEdit, data, save }: 
           : "It fills by one for each encounter that ends with you in Wild Shape."}
       </p>
       {asked && (
-        <p className="text-sm font-medium">
+        <WaitingForDm
+          label="ultimate form"
+          // Only the character's player takes it back (#60).
+          onWithdraw={withdraw(canEdit && !isDM)}
+        >
           Waiting for the DM to approve {nameOf(asked)}.
-        </p>
+        </WaitingForDm>
       )}
       {basics.transformation?.form === `${HYBRID_PREFIX}giant-spider` && (
         <SpiderLimbs basics={basics} />

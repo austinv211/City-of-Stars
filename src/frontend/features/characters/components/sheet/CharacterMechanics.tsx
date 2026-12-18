@@ -12,6 +12,7 @@ import {
   ResponsiveDialogTitle,
 } from "@/core/components/ui/responsive-dialog";
 import { MeterRow } from "@/core/components/MeterRow";
+import { WaitingForDm } from "@/core/components/mechanics/WaitingForDm";
 import { meterValue } from "@/core/hooks/useMechanics";
 import {
   SLOT_LABELS,
@@ -38,6 +39,8 @@ interface Props {
   isDM: boolean;
   onUse: (abilityId: string) => Promise<UseResult>;
   onSetValue: (meterId: string, value: number) => Promise<void>;
+  /** The player takes back a waiting request (#60). */
+  onWithdraw: (requestId: string) => Promise<void>;
 }
 
 function AbilityRow({
@@ -46,12 +49,15 @@ function AbilityRow({
   waiting,
   usable,
   onUse,
+  onWithdraw,
 }: {
   ability: Ability;
   cost: string | null;
   waiting: boolean;
   usable: boolean;
   onUse: () => void;
+  /** Present once the waiting request has loaded, so it can be taken back. */
+  onWithdraw?: () => Promise<void>;
 }) {
   return (
     <li className="flex items-start gap-3 border-t border-border py-3">
@@ -68,10 +74,10 @@ function AbilityRow({
         )}
       </div>
       {waiting ? (
-        <span className="flex items-center gap-1 text-sm text-secondary">
+        <WaitingForDm label={ability.name} onWithdraw={onWithdraw}>
           <Hourglass aria-hidden="true" className="size-4" />
           Waiting for the DM
-        </span>
+        </WaitingForDm>
       ) : (
         usable && (
           <Button
@@ -166,7 +172,11 @@ export function CharacterMechanics(p: Props) {
   // (decisions 0060, 0078, 0083).
   const abilities = p.abilities.filter(
     (a) =>
-      a.enabled && !a.transforms && !a.heals && !a.effect && appliesTo(a, p.characterId),
+      a.enabled &&
+      !a.transforms &&
+      !a.heals &&
+      !a.effect &&
+      appliesTo(a, p.characterId),
   );
   if (mine.length === 0 && abilities.length === 0) return null;
 
@@ -179,9 +189,14 @@ export function CharacterMechanics(p: Props) {
     const now = valueOf(m).value;
     return `${m.name} ${String(now)} → ${String(Math.min(m.max_value, now + a.cost_amount))}`;
   };
+  const openFor = (a: Ability) =>
+    p.requests.find((r) => r.ability_id === a.id && r.character_id === p.characterId);
   const waiting = (a: Ability) =>
-    asked.some((x) => x.abilityId === a.id && x.during === p.requests) ||
-    p.requests.some((r) => r.ability_id === a.id && r.character_id === p.characterId);
+    asked.some((x) => x.abilityId === a.id && x.during === p.requests) || !!openFor(a);
+  const withdrawFor = (a: Ability) => {
+    const request = p.canUse ? openFor(a) : undefined;
+    return request ? () => p.onWithdraw(request.id) : undefined;
+  };
 
   async function confirm(a: Ability) {
     const r = await p.onUse(a.id);
@@ -222,6 +237,7 @@ export function CharacterMechanics(p: Props) {
                 waiting={!p.isDM && waiting(a)}
                 usable={p.isDM || (p.canUse && a.who !== "dm")}
                 onUse={() => setUsing(a)}
+                onWithdraw={withdrawFor(a)}
               />
             );
           })}
